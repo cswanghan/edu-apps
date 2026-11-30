@@ -86,3 +86,37 @@ and/or sell copies of the Software, subject to the above copyright notice and th
 notice being included in all copies or substantial portions of the Software.
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
 ```
+
+## HSK 1–6 字帖的分级数据
+
+依据教育部、国家语言文字工作委员会《国际中文教育中文水平等级标准》GF 0025–2021 汉字分级。内置第 1–6 级，每级 300 字，合计 1,800 个独立汉字，与内置笔顺库逐字核对。
+
+- 标准原文： https://www.moe.gov.cn/jyb_xwfb/gzdt_gzdt/s5987/202103/W020210329527301787356.pdf
+- 分级事实转录： https://github.com/ivankra/hsk30/blob/4ff9e3915ce87baaecd7ebe263085573a4ea3192/hsk30-chars.csv
+- Git 数据对象： `1d4e4f5a9fe2aa169caf2aeb2eff51625b84840f`。生成器只读取汉字和等级，不分发示例词汇、频率或其他字段。
+- MIT 许可全文：
+
+MIT License
+
+Copyright (c) 2023 Ivan Krasilnikov
+Copyright (c) 2021 Shawky
+Copyright (c) 2021 Pleco Inc.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND
+NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

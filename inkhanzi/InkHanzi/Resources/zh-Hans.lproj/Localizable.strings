@@ -86,3 +86,16 @@
 "ink.custom.length" = "请输入 1 至 20 个字。";
 "ink.custom.missing %@" = "字库尚未收录「%@」。";
 "ink.pro.restored" = "已恢复购买。";
+"ink.curriculum.primary" = "小学教材字帖";
+"ink.curriculum.hsk" = "HSK 一至六级";
+"ink.curriculum.trial" = "可免费练习本包的前 3 个汉字。";
+"ink.curriculum.unlock" = "解锁本字帖包";
+"ink.curriculum.practice" = "进入笔顺练习";
+"ink.curriculum.preview" = "预览本组字帖";
+"ink.curriculum.pdfLocked" = "解锁本字帖包即可保存或打印字帖。";
+"ink.curriculum.previous" = "上一组";
+"ink.curriculum.next" = "下一组";
+"ink.curriculum.page %lld %lld" = "第 %lld 组，共 %lld 组";
+"ink.curriculum.grade.first %lld" = "%lld 年级 · 上册";
+"ink.curriculum.grade.second %lld" = "%lld 年级 · 下册";
+"ink.curriculum.level %lld" = "第 %lld 级";

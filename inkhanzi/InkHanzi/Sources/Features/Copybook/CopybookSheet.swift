@@ -7,6 +7,7 @@ import UniformTypeIdentifiers
 struct CopybookSheet: View {
     let lessons: [InkLesson]
     let canExport: Bool
+    var lockedReason: LocalizedStringKey = "ink.pdf.dailyLimit"
     let didExport: () -> Void
 
     private enum Export: String, Identifiable {
@@ -16,6 +17,12 @@ struct CopybookSheet: View {
         var id: Self { self }
     }
 
+    private struct PreviewOptions: Equatable {
+        let glyphs: [String]
+        let grid: PDFGridStyle
+        let columns: Int
+    }
+
     @Environment(\.dismiss) private var dismiss
     @State private var grid: PDFGridStyle = .rice
     @State private var columns = 10
@@ -23,13 +30,18 @@ struct CopybookSheet: View {
     @State private var authorizedAction: Export?
     @State private var saving = false
     @State private var failed = false
+    @State private var renderedOptions: PreviewOptions?
+    @State private var renderedPDF: Data?
 
     var body: some View {
-        let data = document
+        let options = PreviewOptions(glyphs: lessons.map(\.glyph), grid: grid, columns: columns)
+        let data = renderedOptions == options ? renderedPDF : nil
         NavigationStack {
             VStack(spacing: 12) {
                 if let data {
                     InkPDFPreview(data: data)
+                } else if renderedOptions != options {
+                    ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     ContentUnavailableView("ink.pdf.error", systemImage: "doc.badge.ellipsis")
                 }
@@ -52,13 +64,28 @@ struct CopybookSheet: View {
                 }
                 .buttonStyle(.bordered)
                 if !canExport {
-                    Text("ink.pdf.dailyLimit").font(.footnote).foregroundStyle(.secondary)
+                    Text(lockedReason).font(.footnote).foregroundStyle(.secondary)
                 }
             }
             .padding(16)
             .navigationTitle("ink.pdf.title")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("ink.close", role: .cancel) { dismiss() } }
+        }
+        .task(id: options) {
+            let lessons = lessons
+            let title = String(localized: "ink.pdf.title")
+            let nameLine = String(localized: "ink.pdf.nameLine")
+            let dateLine = String(localized: "ink.pdf.dateLine")
+            let data = await Task.detached(priority: .userInitiated) {
+                try? CopybookPDF.render(
+                    lessons, title: title, nameLine: nameLine, dateLine: dateLine,
+                    grid: options.grid, columns: options.columns
+                )
+            }.value
+            guard !Task.isCancelled else { return }
+            renderedPDF = data
+            renderedOptions = options
         }
         .sheet(item: $parentAction, onDismiss: { continueAfterGate(data) }) { action in
             InkParentGate {
@@ -79,14 +106,6 @@ struct CopybookSheet: View {
         .alert("ink.pdf.error", isPresented: $failed) {
             Button("ink.ok", role: .cancel) {}
         }
-    }
-
-    private var document: Data? {
-        try? CopybookPDF.render(
-            lessons, title: String(localized: "ink.pdf.title"),
-            nameLine: String(localized: "ink.pdf.nameLine"), dateLine: String(localized: "ink.pdf.dateLine"),
-            grid: grid, columns: columns
-        )
     }
 
     @ViewBuilder private func exportControls(disabled: Bool) -> some View {
@@ -131,6 +150,12 @@ struct CopybookSheet: View {
 private struct InkPDFPreview: UIViewRepresentable {
     let data: Data
 
+    final class Coordinator {
+        var displayedData: Data?
+    }
+
+    func makeCoordinator() -> Coordinator { Coordinator() }
+
     func makeUIView(context: Context) -> PDFView {
         let view = PDFView()
         view.autoScales = true
@@ -139,9 +164,9 @@ private struct InkPDFPreview: UIViewRepresentable {
     }
 
     func updateUIView(_ view: PDFView, context: Context) {
-        if view.document?.dataRepresentation() != data {
-            view.document = PDFDocument(data: data)
-        }
+        guard context.coordinator.displayedData != data else { return }
+        context.coordinator.displayedData = data
+        view.document = PDFDocument(data: data)
     }
 }
 

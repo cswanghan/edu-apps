@@ -14,10 +14,18 @@ enum InkProducts {
     static let catalog: [StoreProductDescriptor] = [
         .init(id: "com.hanwang.inkhanzi.pro.lifetime", kind: .lifetime, grantsPro: true),
         .init(id: customNameID, kind: .nonConsumablePack, grantsPro: false)
-    ]
+    ] + InkCurriculum.availableSeries.map {
+        .init(id: $0.productID, kind: .nonConsumablePack, grantsPro: false)
+    }
 
     static func allowsNames(_ access: EntitlementSnapshot) -> Bool {
         access.isPro || access.activeProductIDs.contains(customNameID)
+    }
+
+    static func allowsArchivePractice(_ glyph: String, access: EntitlementSnapshot) -> Bool {
+        access.isPro || InkCurriculum.availableSeries.contains { series in
+            InkCurriculum.catalog(for: series).permits(glyph, unlocked: series.isUnlocked(by: access))
+        }
     }
 }
 
@@ -53,6 +61,7 @@ private struct InkHanziHome: View {
     @State private var customText = ""
     @State private var customLessons: [InkLesson] = []
     @State private var customError: LocalizedStringKey?
+    @State private var curriculumSeries: InkCurriculumSeries?
     @State private var store = EntitlementManager(catalog: InkProducts.catalog)
 
     private var palette: InkPalette { InkPalette(colorScheme: scheme) }
@@ -61,7 +70,9 @@ private struct InkHanziHome: View {
         InkProducts.allowsNames(store.snapshot)
     }
     private var plan: [InkLesson] {
-        let available = store.snapshot.isPro ? freeLessons + licensedLessons : freeLessons
+        let available = freeLessons + licensedLessons.filter {
+            InkProducts.allowsArchivePractice($0.glyph, access: store.snapshot)
+        }
         return history.dailyPlan(from: available, now: .now)
     }
     private var activeLesson: InkLesson { plan.contains(focus) ? focus : plan.first ?? focus }
@@ -103,14 +114,13 @@ private struct InkHanziHome: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active { activation = .now }
         }
-        .task(id: ArchiveReviewRefresh(isPro: store.snapshot.isPro, records: savedRecords, activation: activation)) {
-            guard store.snapshot.isPro else {
-                licensedLessons = []
-                return
-            }
+        .task(id: ArchiveReviewRefresh(access: store.snapshot, records: savedRecords, activation: activation)) {
+            let access = store.snapshot
             let progress = InkPracticeHistory.decode(savedRecords)
             let free = Set(InkLesson.freeGlyphs)
-            let candidates = progress.reviewCandidates(now: .now).filter { !free.contains($0) }.prefix(5)
+            let candidates = progress.reviewCandidates(now: .now).filter {
+                !free.contains($0) && InkProducts.allowsArchivePractice($0, access: access)
+            }.prefix(5)
             let results = await Task.detached(priority: .utility) {
                 guard let archive = HanziArchive.bundled else { return [InkLesson]() }
                 return candidates.compactMap { try? archive.lesson(for: $0) }
@@ -119,6 +129,9 @@ private struct InkHanziHome: View {
         }
         .sheet(isPresented: $showingSettings) {
             InkSettingsSheet(store: store, palette: palette)
+        }
+        .sheet(item: $curriculumSeries) { series in
+            InkCurriculumSheet(series: series, store: store, palette: palette, practice: practiceView)
         }
         .sheet(item: $copybookSelection) { selection in
             switch selection {
@@ -132,14 +145,16 @@ private struct InkHanziHome: View {
             Button("ink.settings") { showingSettings = true }
             Button("ink.close", role: .cancel) {}
         }
-        .fullScreenCover(item: $openLesson) { lesson in
-            StrokePracticeView(lesson: lesson, duePreviews: history.preview(for: lesson.glyph, at: .now)) { score, rating in
-                var updated = history
-                updated.record(InkPracticeRecord(glyph: lesson.glyph, date: .now, score: score), rating: rating)
-                let data = try JSONEncoder().encode(updated)
-                history = updated
-                savedRecords = data
-            }
+        .fullScreenCover(item: $openLesson, content: practiceView)
+    }
+
+    private func practiceView(_ lesson: InkLesson) -> some View {
+        StrokePracticeView(lesson: lesson, duePreviews: history.preview(for: lesson.glyph, at: .now)) { score, rating in
+            var updated = history
+            updated.record(InkPracticeRecord(glyph: lesson.glyph, date: .now, score: score), rating: rating)
+            let data = try JSONEncoder().encode(updated)
+            history = updated
+            savedRecords = data
         }
     }
 
@@ -153,7 +168,7 @@ private struct InkHanziHome: View {
     }
 
     private struct ArchiveReviewRefresh: Equatable {
-        let isPro: Bool
+        let access: EntitlementSnapshot
         let records: Data
         let activation: Date
     }
@@ -279,6 +294,19 @@ private struct InkHanziHome: View {
     private var library: some View {
         VStack(alignment: .leading, spacing: 14) {
             title("ink.library")
+            ForEach(InkCurriculum.availableSeries) { series in
+                Button { curriculumSeries = series } label: {
+                    HStack {
+                        Label(series.title, systemImage: "books.vertical")
+                        Spacer()
+                        Image(systemName: series.isUnlocked(by: store.snapshot) ? "chevron.forward" : "lock")
+                            .accessibilityHidden(true)
+                    }
+                    .frame(minHeight: 44)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+            }
             DisclosureGroup("ink.custom.title") {
                 VStack(alignment: .leading, spacing: 12) {
                     TextField("ink.custom.hint", text: $customText)
@@ -348,7 +376,7 @@ private struct InkHanziHome: View {
                 Divider()
             }
             ForEach(extra) { entry in
-                let locked = !InkLesson.freeGlyphs.contains(entry.glyph) && !store.snapshot.isPro
+                let locked = !InkLesson.freeGlyphs.contains(entry.glyph) && !InkProducts.allowsArchivePractice(entry.glyph, access: store.snapshot)
                 Button {
                     if locked {
                         needsAccess = true

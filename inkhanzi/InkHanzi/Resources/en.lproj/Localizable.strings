@@ -86,3 +86,16 @@
 "ink.custom.length" = "Enter between 1 and 20 characters.";
 "ink.custom.missing %@" = "The stroke archive does not contain %@.";
 "ink.pro.restored" = "Purchases restored.";
+"ink.curriculum.primary" = "Primary textbook copybooks";
+"ink.curriculum.hsk" = "HSK levels 1–6";
+"ink.curriculum.trial" = "Try the first three characters in this pack for free.";
+"ink.curriculum.unlock" = "Unlock this pack";
+"ink.curriculum.practice" = "Opens stroke practice";
+"ink.curriculum.preview" = "Preview this copybook";
+"ink.curriculum.pdfLocked" = "Unlock this pack to save or print its copybooks.";
+"ink.curriculum.previous" = "Previous group of characters";
+"ink.curriculum.next" = "Next group of characters";
+"ink.curriculum.page %lld %lld" = "Group %lld of %lld";
+"ink.curriculum.grade.first %lld" = "Grade %lld · first semester";
+"ink.curriculum.grade.second %lld" = "Grade %lld · second semester";
+"ink.curriculum.level %lld" = "Level %lld";
