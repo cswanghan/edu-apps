@@ -140,6 +140,14 @@ struct CapitalMapView: View {
 
     private var guide: some View {
         List {
+            Section {
+                let language = locale.language.languageCode?.identifier == "zh" ? "" : "#english"
+                if let privacy = URL(string: "https://eduapps-support.pages.dev/atlasgo/privacy" + language),
+                   let support = URL(string: "https://eduapps-support.pages.dev/atlasgo/" + language) {
+                    Link("Privacy policy", destination: privacy)
+                    Link("Technical support", destination: support)
+                }
+            }
             Section(scopeTitle(scope)) {
                 ForEach(scope.entries.sorted { $0.english < $1.english }) { entry in
                     if let place = entry.point {

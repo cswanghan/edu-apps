@@ -65,3 +65,6 @@
 "poem.parent.prompt" = "请家长回答下面的问题后继续。";
 "poem.parent.retry" = "请试一试下面这道题。";
 "poem.parent.continue" = "继续";
+"Privacy policy" = "隐私政策";
+"Technical support" = "技术支持";
+"Terms of use" = "使用条款";

@@ -54,3 +54,5 @@
 "cardseq.decks.invalid" = "请填写路径中的每级牌组名称。";
 "cardseq.decks.duplicate" = "已有同名牌组。";
 "cardseq.decks.csv" = "CSV 对应牌组";
+"Privacy policy" = "隐私政策";
+"Technical support" = "技术支持";

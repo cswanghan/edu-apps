@@ -2,6 +2,7 @@ import EduStore
 import SwiftUI
 
 struct ReadingProView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     let purchases: EntitlementManager
     @State private var didLoad = false
@@ -47,6 +48,9 @@ struct ReadingProView: View {
                 Section {
                     Button("zipp.pro.restore") { Task { await restore() } }
                         .disabled(purchases.isBusy)
+                    if let privacy = ZippHelpPage.privacy.url(for: locale) {
+                        Link("Privacy policy", destination: privacy)
+                    }
                     if let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/") {
                         Link("zipp.pro.terms", destination: terms)
                     }

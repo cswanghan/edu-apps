@@ -65,3 +65,5 @@
 "zipp.quiz.slower %lld" = "Try %lld WPM next time to build comprehension.";
 "zipp.quiz.faster %lld" = "Try %lld WPM next time.";
 "zipp.pro.history" = "Keep the full reading history and trend charts";
+"Privacy policy" = "Privacy policy";
+"Technical support" = "Technical support";

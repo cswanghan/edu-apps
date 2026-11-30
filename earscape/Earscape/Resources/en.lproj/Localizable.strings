@@ -123,3 +123,5 @@
 "ears.pass.pending" = "The purchase is awaiting approval.";
 "ears.pass.error" = "The purchase or restore could not be completed.";
 "ears.pass.none" = "No active purchase was found.";
+"Privacy policy" = "Privacy policy";
+"Technical support" = "Technical support";

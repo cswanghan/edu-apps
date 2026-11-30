@@ -97,19 +97,7 @@ struct PoemStudyView: View {
         .task { try? await entitlements.refresh() }
         .task { await entitlements.watchTransactions() }
         .sheet(isPresented: $showingSettings) {
-            NavigationStack {
-                List {
-                    if let url = Bundle.main.url(forResource: "NOTICE", withExtension: "md"),
-                       let notice = try? String(contentsOf: url, encoding: .utf8) {
-                        NavigationLink("poem.notices") {
-                            ScrollView { Text(notice).padding() }
-                                .navigationTitle("poem.notices")
-                        }
-                    }
-                }
-                .navigationTitle("poem.settings")
-                .toolbar { Button("poem.done") { showingSettings = false } }
-            }
+            PoemSettingsSheet()
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {

@@ -14,6 +14,7 @@ struct EarscapeApp: App {
 }
 
 private struct EarscapeWorkspace: View {
+    @Environment(\.locale) private var locale
     private enum Tab { case listening, singing, reading, archive }
 
     @Environment(\.openURL) private var openURL
@@ -457,13 +458,20 @@ private struct EarscapeWorkspace: View {
     private var licenses: some View {
         NavigationStack {
             ScrollView {
-                if let url = Bundle.main.url(forResource: "NOTICE", withExtension: "md"),
-                   let notice = try? String(contentsOf: url, encoding: .utf8) {
-                    Text(notice)
-                        .frame(maxWidth: 640, alignment: .leading)
-                        .padding(22)
-                        .frame(maxWidth: .infinity)
+                VStack(alignment: .leading, spacing: 10) {
+                    if let privacy = EarscapeHelpPage.privacy.url(for: locale),
+                       let support = EarscapeHelpPage.support.url(for: locale) {
+                        Link("Privacy policy", destination: privacy).frame(minHeight: 44)
+                        Link("Technical support", destination: support).frame(minHeight: 44)
+                    }
+                    if let url = Bundle.main.url(forResource: "NOTICE", withExtension: "md"),
+                       let notice = try? String(contentsOf: url, encoding: .utf8) {
+                        Text(notice)
+                    }
                 }
+                .frame(maxWidth: 640, alignment: .leading)
+                .padding(22)
+                .frame(maxWidth: .infinity)
             }
             .navigationTitle("ears.notices")
             .navigationBarTitleDisplayMode(.inline)

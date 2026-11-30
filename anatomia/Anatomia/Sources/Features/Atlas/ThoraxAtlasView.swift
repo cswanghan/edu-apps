@@ -107,6 +107,14 @@ struct ThoraxAtlasView: View {
                             Section("Educational use") {
                                 Text("app.medicalDisclaimer")
                             }
+                            Section {
+                                let language = locale.language.languageCode?.identifier == "zh" ? "" : "#english"
+                                if let privacy = URL(string: "https://eduapps-support.pages.dev/anatomia/privacy" + language),
+                                   let support = URL(string: "https://eduapps-support.pages.dev/anatomia/" + language) {
+                                    Link("Privacy policy", destination: privacy)
+                                    Link("Technical support", destination: support)
+                                }
+                            }
                             Section("Sources and licenses") {
                                 if let source = URL(string: "https://ifaa.net/committees/anatomical-terminology-fipat/fipat-ifaa-terminologies/") {
                                     Link("Terminologia Anatomica, 2nd edition", destination: source)

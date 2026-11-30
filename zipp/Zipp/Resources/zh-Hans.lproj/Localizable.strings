@@ -65,3 +65,5 @@
 "zipp.quiz.slower %lld" = "下次可尝试 %lld 词/分钟，先稳固理解。";
 "zipp.quiz.faster %lld" = "下次可尝试 %lld 词/分钟。";
 "zipp.pro.history" = "查看全部阅读记录与趋势图";
+"Privacy policy" = "隐私政策";
+"Technical support" = "技术支持";

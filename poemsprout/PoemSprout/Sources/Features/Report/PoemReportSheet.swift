@@ -13,11 +13,15 @@ struct PoemReportSheet: View {
         case export
         case products
         case restore
+        case privacy
+        case terms
 
         var id: Self { self }
     }
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+    @Environment(\.openURL) private var openURL
     @State private var pending: ParentAction?
     @State private var authorized: ParentAction?
     @State private var showingProducts = false
@@ -116,6 +120,10 @@ struct PoemReportSheet: View {
             if store.products.isEmpty {
                 Text("poem.report.productUnavailable").foregroundStyle(theme.secondary)
             }
+            Section {
+                Button("Privacy policy") { pending = .privacy }
+                Button("Terms of use") { pending = .terms }
+            }
         }
         .task { try? await store.loadProducts() }
     }
@@ -126,6 +134,9 @@ struct PoemReportSheet: View {
         switch authorized {
         case .products:
             showingProducts = true
+        case .privacy, .terms:
+            let page: PoemExternalPage = authorized == .privacy ? .privacy : .terms
+            if let url = page.url(for: locale) { openURL(url) }
         case .restore:
             Task {
                 do {
@@ -166,7 +177,7 @@ struct PoemReportSheet: View {
     }
 }
 
-private struct PoemGuardianCheck: View {
+struct PoemGuardianCheck: View {
     let allow: () -> Void
 
     @Environment(\.dismiss) private var dismiss

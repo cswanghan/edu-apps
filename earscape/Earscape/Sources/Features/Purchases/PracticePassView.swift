@@ -3,6 +3,7 @@ import SwiftUI
 
 struct PracticePassView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     let purchases: EntitlementManager
     @State private var feedback: LocalizedStringKey?
     @State private var loaded = false
@@ -56,6 +57,9 @@ struct PracticePassView: View {
                     Button("ears.pass.restore") { Task { await restore() } }
                         .frame(minHeight: 44)
                         .disabled(purchases.isBusy)
+                    if let privacy = EarscapeHelpPage.privacy.url(for: locale) {
+                        Link("Privacy policy", destination: privacy).frame(minHeight: 44)
+                    }
                     if let terms = URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/") {
                         Link("ears.pass.terms", destination: terms).frame(minHeight: 44)
                     }
@@ -103,5 +107,15 @@ struct PracticePassView: View {
         } catch {
             feedback = "ears.pass.error"
         }
+    }
+}
+
+enum EarscapeHelpPage: String {
+    case privacy
+    case support = ""
+
+    func url(for locale: Locale) -> URL? {
+        let language = locale.language.languageCode?.identifier == "zh" ? "" : "#english"
+        return URL(string: "https://eduapps-support.pages.dev/earscape/" + rawValue + language)
     }
 }

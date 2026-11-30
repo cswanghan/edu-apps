@@ -2,6 +2,7 @@ import CardSeqCore
 import SwiftUI
 
 struct DeckIndexView: View {
+    @Environment(\.locale) private var locale
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.colorScheme) private var colorScheme
     @State private var adding = false
@@ -197,6 +198,12 @@ struct DeckIndexView: View {
             List {
                 if !store.loadFailed {
                     NavigationLink("cardseq.exchange") { CardExchangeView(store: store, theme: theme, deck: currentDeck) }
+                }
+                let language = locale.language.languageCode?.identifier == "zh" ? "" : "#english"
+                if let privacy = URL(string: "https://eduapps-support.pages.dev/cardseq/privacy" + language),
+                   let support = URL(string: "https://eduapps-support.pages.dev/cardseq/" + language) {
+                    Link("Privacy policy", destination: privacy)
+                    Link("Technical support", destination: support)
                 }
                 if let url = Bundle.main.url(forResource: "NOTICE", withExtension: "md"),
                    let notice = try? String(contentsOf: url, encoding: .utf8) {

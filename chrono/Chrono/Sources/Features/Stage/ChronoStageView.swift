@@ -156,6 +156,14 @@ struct ChronoStageView: View {
     private var settings: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 15) {
+                let language = locale.language.languageCode?.identifier == "zh" ? "" : "#english"
+                if let privacy = URL(string: "https://eduapps-support.pages.dev/chrono/privacy" + language),
+                   let support = URL(string: "https://eduapps-support.pages.dev/chrono/" + language) {
+                    Link("Privacy policy", destination: privacy)
+                        .frame(minHeight: 44)
+                    Link("Technical support", destination: support)
+                        .frame(minHeight: 44)
+                }
                 Text("Sources and licenses")
                     .font(.title2.weight(.semibold))
                 if let url = Bundle.main.url(forResource: "NOTICE", withExtension: "md"),

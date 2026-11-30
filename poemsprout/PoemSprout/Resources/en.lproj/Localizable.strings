@@ -65,3 +65,6 @@
 "poem.parent.prompt" = "An adult can answer this question to continue.";
 "poem.parent.retry" = "Please try this question.";
 "poem.parent.continue" = "Continue";
+"Privacy policy" = "Privacy policy";
+"Technical support" = "Technical support";
+"Terms of use" = "Terms of use";

@@ -54,3 +54,5 @@
 "cardseq.decks.invalid" = "Enter a name for every part of the deck path.";
 "cardseq.decks.duplicate" = "A deck with that name already exists.";
 "cardseq.decks.csv" = "Deck for CSV";
+"Privacy policy" = "Privacy policy";
+"Technical support" = "Technical support";
