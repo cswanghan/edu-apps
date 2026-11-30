@@ -83,7 +83,7 @@ private struct PhonixHome: View {
                 Button {
                     showsSettings = true
                 } label: {
-                    Label("phonix.settings", systemImage: "gearshape")
+                    Label("phonix.appSettings", systemImage: "gearshape")
                         .labelStyle(.iconOnly)
                         .frame(minWidth: 44, minHeight: 44)
                 }

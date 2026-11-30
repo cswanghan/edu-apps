@@ -31,6 +31,9 @@
 "phonix.compare.audio" = "依次播放示范和录音";
 "phonix.record.denied" = "麦克风权限未开启。你可以跳过录音继续。";
 "phonix.settings" = "打开系统设置";
+"phonix.appSettings" = "设置";
+"phonix.privacy" = "隐私政策";
+"phonix.support" = "技术支持";
 "phonix.record.failed" = "录音或回放失败，请重试或继续。";
 "phonix.question %lld / %lld" = "第 %lld / %lld 题";
 "phonix.play.prompt" = "播放题目";

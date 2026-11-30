@@ -31,6 +31,9 @@
 "phonix.compare.audio" = "Play reference, then my recording";
 "phonix.record.denied" = "Microphone access is off. You can continue without recording.";
 "phonix.settings" = "Open Settings";
+"phonix.appSettings" = "Settings";
+"phonix.privacy" = "Privacy policy";
+"phonix.support" = "Technical support";
 "phonix.record.failed" = "Audio could not be recorded or played. Try again or continue.";
 "phonix.question %lld / %lld" = "Question %lld of %lld";
 "phonix.play.prompt" = "Play the word";

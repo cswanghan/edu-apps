@@ -3,6 +3,7 @@ import SwiftUI
 
 struct PhonixSettingsView: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     let purchases: EntitlementManager
     @State private var showsPurchase = false
 
@@ -10,6 +11,12 @@ struct PhonixSettingsView: View {
         NavigationStack {
             Form {
                 Button("phonix.purchase.title") { showsPurchase = true }
+                let fragment = locale.language.languageCode?.identifier == "zh" ? "" : "#english"
+                if let privacy = URL(string: "https://eduapps-support.pages.dev/phonix/privacy" + fragment),
+                   let support = URL(string: "https://eduapps-support.pages.dev/phonix/" + fragment) {
+                    Link("phonix.privacy", destination: privacy)
+                    Link("phonix.support", destination: support)
+                }
                 if let url = Bundle.main.url(forResource: "NOTICE", withExtension: "md"),
                    let notice = try? String(contentsOf: url, encoding: .utf8) {
                     NavigationLink("phonix.notices") {
@@ -24,7 +31,7 @@ struct PhonixSettingsView: View {
                     }
                 }
             }
-            .navigationTitle("phonix.settings")
+            .navigationTitle("phonix.appSettings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("phonix.close") { dismiss() } }
             .sheet(isPresented: $showsPurchase) { PhonixPurchaseView(purchases: purchases) }
