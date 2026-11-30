@@ -68,7 +68,34 @@ struct EquationBalancerTests {
         }
     }
 
-    @Test func reportsRepresentativeAndExactReductionForMultipleFreeVariables() throws {
+    @Test func diagnosesOriginalCharacterPositionsThroughNormalization() {
+        let cases: [(input: String, reason: EquationError, offset: Int)] = [
+            (" 2 Fe³⁺ <=>  Ca(OH₂ ", .invalidFormula(")"), 19),
+            (" Fe²⁺ + e⁻  -->  Xx⁺", .unknownElement("Xx"), 17),
+            ("CuSO₄ · 0H₂O → H₂O", .invalidCount, 8),
+            ("H₂ -> H👩‍🔬", .invalidFormula("👩‍🔬"), 7),
+            ("H  -> H  === H", .missingArrow, 9),
+            (" H₂ + O₂  ", .missingArrow, 10),
+            ("H2 -> + Xx", .invalidFormula(""), 6),
+            ("   -> H₂O", .emptySide, 3),
+            ("H₂ ->   ", .emptySide, 8),
+            (" H O [ O H ) H ] -> H", .invalidFormula(")"), 11),
+        ]
+        for sample in cases {
+            #expect(throws: EquationInputError(reason: sample.reason, position: sample.offset)) {
+                try EquationBalancer.balanceWithDiagnostics(sample.input)
+            }
+        }
+        #expect(throws: EquationInputError(reason: .invalidCount, position: 4)) {
+            try ReactionSpecies.parseWithDiagnostics("  Fe⁰⁺ (aq)")
+        }
+        let overflow = "(((((H)10000)10000)10000)10000)10000 -> H"
+        #expect(throws: EquationInputError(reason: .arithmeticOverflow, position: 31)) {
+            try EquationBalancer.balanceWithDiagnostics(overflow)
+        }
+    }
+
+    @Test func reportsMinimumAndExactReductionForMultipleFreeVariables() throws {
         let result = try EquationBalancer.balance("C + O2 -> CO + CO2")
         let terms = result.reactants + result.products
         #expect(terms.map(\.coefficient) == [3, 2, 2, 1])
@@ -77,6 +104,46 @@ struct EquationBalancerTests {
         #expect(result.trace.reduced == [["1", "0", "-1", "-1"], ["0", "1", "-1/2", "-1"]])
         #expect(result.trace.steps.count == 1)
         #expect(result.conservation.allSatisfy { $0.reactants == $0.products })
+    }
+
+    @Test func minimizesTotalCoefficientsAcrossIntegerFreeVariables() throws {
+        // Test an integral optimum beyond the old per-variable sample grid.
+        let balance = try EquationBalancer.balance("C20 + O2 -> CO + CO2")
+        let coefficients = (balance.reactants + balance.products).map(\.coefficient)
+        #expect(coefficients == [1, 11, 18, 2])
+        #expect(balance.trace.freeColumns.count == 2)
+
+        // Independently enumerate full coefficient vectors up to the reported objective.
+        let sum = coefficients.reduce(0, +)
+        var competing: [[Int64]] = []
+        for carbon in 1...sum {
+            for oxygen in 1...sum {
+                for monoxide in 1...sum {
+                    let dioxide = 20 * carbon - monoxide
+                    if dioxide > 0, monoxide + 2 * dioxide == 2 * oxygen,
+                       carbon + oxygen + monoxide + dioxide <= sum {
+                        competing.append([carbon, oxygen, monoxide, dioxide])
+                    }
+                }
+            }
+        }
+        #expect(competing == [coefficients])
+
+        let tie = try EquationBalancer.balance("H + H -> H3 + H")
+        #expect((tie.reactants + tie.products).map(\.coefficient) == [1, 3, 1, 1])
+    }
+
+    @Test func multivariableSearchLimitNeverReturnsAnUnprovenCandidate() {
+        #expect(throws: EquationError.minimumSearchLimit) {
+            try EquationBalancer.balance("C10000 + O2 -> CO + CO2")
+        }
+        // [3, 10001, 2, 1] conserves the test equation, but that alone proves no minimum.
+        #expect(throws: EquationError.minimumSearchLimit) {
+            try EquationBalancer.balance("C + O2 -> CO + CO10000")
+        }
+        #expect(throws: EquationError.noPositiveSolution) {
+            try EquationBalancer.balance("H2O + O2 -> H2 + H")
+        }
     }
 
     @Test func shipsAndSearchesEveryElement() {

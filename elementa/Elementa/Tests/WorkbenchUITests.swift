@@ -47,6 +47,19 @@ final class WorkbenchUITests: XCTestCase {
     }
 
     @MainActor
+    func testPrivacyAndSupportAreAvailableFromSettings() {
+        let app = XCUIApplication()
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        app.buttons["Settings"].tap()
+        for title in ["Privacy policy", "Technical support"] {
+            let control = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", title)).firstMatch
+            XCTAssertTrue(control.waitForExistence(timeout: 5), title)
+            XCTAssertTrue(control.isHittable, title)
+        }
+    }
+
+    @MainActor
     func testCalculatorsMatrixAndQuizOpenFromWorkspace() {
         let app = XCUIApplication()
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US", "-elementa.dailyQuizTime", "0"]

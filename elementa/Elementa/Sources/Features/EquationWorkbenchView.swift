@@ -3,6 +3,11 @@ import SwiftUI
 
 @Observable
 final class EquationWorkbenchState {
+    struct Failure: Error {
+        let reason: EquationError
+        let position: Int?
+    }
+
     static let examples = [
         "H2 + O2 → H2O",
         "Fe2O3 + CO → Fe + CO2",
@@ -15,17 +20,19 @@ final class EquationWorkbenchState {
             if oldValue != equation { outcome = nil }
         }
     }
-    private(set) var outcome: Result<BalancedEquation, EquationError>? = EquationWorkbenchState.solve(examples[0])
+    private(set) var outcome: Result<BalancedEquation, Failure>? = EquationWorkbenchState.solve(examples[0])
 
     func balance() {
         outcome = Self.solve(equation)
     }
 
-    private static func solve(_ equation: String) -> Result<BalancedEquation, EquationError> {
+    private static func solve(_ equation: String) -> Result<BalancedEquation, Failure> {
         do {
-            return .success(try EquationBalancer.balance(equation))
+            return .success(try EquationBalancer.balanceWithDiagnostics(equation))
+        } catch let error as EquationInputError {
+            return .failure(.init(reason: error.reason, position: error.position))
         } catch {
-            return .failure(error as? EquationError ?? .arithmeticOverflow)
+            return .failure(.init(reason: error as? EquationError ?? .arithmeticOverflow, position: nil))
         }
     }
 }
@@ -181,11 +188,20 @@ struct EquationWorkbenchView: View {
             }
             .blueprintPanel(palette)
         } else if case .failure(let error) = model.outcome {
-            Label(message(for: error), systemImage: "exclamationmark.circle")
-                .font(.subheadline)
-                .foregroundStyle(palette.warning)
-                .blueprintPanel(palette)
-                .accessibilityIdentifier("equationError")
+            VStack(alignment: .leading, spacing: 6) {
+                Label(message(for: error.reason), systemImage: "exclamationmark.circle")
+                if let position = error.position {
+                    Text(position == model.equation.count
+                         ? "equation.error.endPosition \(position + 1)"
+                         : "equation.error.position \(position + 1)")
+                        .font(.footnote.monospacedDigit())
+                }
+            }
+            .font(.subheadline)
+            .foregroundStyle(palette.warning)
+            .blueprintPanel(palette)
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("equationError")
         }
     }
 
@@ -293,7 +309,7 @@ struct EquationWorkbenchView: View {
         case .invalidCount: "equation.error.count"
         case .tooComplex, .arithmeticOverflow: "equation.error.complex"
         case .noPositiveSolution: "equation.error.noSolution"
-        case .multipleFreeVariables: "equation.error.multiple"
+        case .minimumSearchLimit: "equation.error.minimumSearchLimit"
         }
     }
 }

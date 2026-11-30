@@ -26,7 +26,9 @@
 "equation.error.count" = "Each count must be a positive whole number up to 10,000.";
 "equation.error.complex" = "This equation exceeds the workbench’s calculation limits. Try a shorter equation.";
 "equation.error.noSolution" = "No positive coefficients conserve the atoms and charge. Check the formulas and reaction sides.";
-"equation.error.multiple" = "The equation has more than one free variable. Try balancing the reactions separately.";
+"equation.error.minimumSearchLimit" = "The workbench reached its search limit before it could verify the smallest positive coefficients. Try balancing the reactions separately.";
+"equation.error.position %lld" = "Character %lld in your input";
+"equation.error.endPosition %lld" = "End of input, character %lld";
 "table.search" = "Element name, symbol or number";
 "table.clearSearch" = "Clear search";
 "table.unavailable" = "Element data unavailable";
@@ -56,6 +58,8 @@
 "lab.pro" = "Elementa Pro";
 "lab.settings" = "Settings";
 "lab.license" = "Licenses and data sources";
+"lab.privacy" = "Privacy policy";
+"lab.support" = "Technical support";
 "calc.mode" = "Calculator type";
 "calc.mode.mass" = "Molar mass";
 "calc.mode.concentration" = "Molarity";
@@ -84,7 +88,7 @@
 "calc.ka" = "Dissociation constant (Ka)";
 "calc.kb" = "Dissociation constant (Kb)";
 "calc.aqueous" = "Ideal aqueous calculation at 25 °C. Strong electrolytes are treated as fully dissociated.";
-"equation.representative" = "One positive integer ratio is shown. The conservation equations allow multiple ratios.";
+"equation.representative" = "Several balancing ratios are possible. The result has the smallest sum of positive integer coefficients.";
 "equation.gas %@" = "%@ may appear as a gas";
 "equation.solid %@" = "%@ may appear as a precipitate";
 "equation.color.white" = "White";

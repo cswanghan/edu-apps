@@ -39,6 +39,14 @@ public struct BalanceTrace: Equatable, Sendable {
 
 public enum EquationBalancer {
     public static func balance(_ input: String) throws -> BalancedEquation {
+        do {
+            return try balanceWithDiagnostics(input)
+        } catch let error as EquationInputError {
+            throw error.reason
+        }
+    }
+
+    public static func balanceWithDiagnostics(_ input: String) throws -> BalancedEquation {
         let equation = try FormulaParser.equation(input)
         let species = equation.reactants + equation.products
         let symbols = Set(species.flatMap { $0.atoms.keys }).sorted()
@@ -135,16 +143,26 @@ public enum EquationBalancer {
     private static func positiveNullVector(_ reduction: Reduction, columnCount: Int) throws -> [Int64] {
         let free = reduction.trace.freeColumns
         guard !free.isEmpty else { throw EquationError.noPositiveSolution }
+        let pivotRows = reduction.pivots.indices.map { row in
+            free.enumerated().compactMap { index, column in
+                let entry = reduction.matrix[row][column]
+                return entry.isZero ? nil : (index, entry)
+            }
+        }
+        guard !pivotRows.contains(where: { $0.allSatisfy { $0.1.numerator >= 0 } }) else {
+            throw EquationError.noPositiveSolution
+        }
 
         func ratios(_ values: [Int64]) throws -> [Rational] {
+            let parameters = try values.map { try Rational($0) }
             var result = Array(repeating: Rational.one, count: columnCount)
-            for (column, value) in zip(free, values) {
-                result[column] = try Rational(value)
+            for (column, parameter) in zip(free, parameters) {
+                result[column] = parameter
             }
             for (row, column) in reduction.pivots.enumerated() {
                 var ratio = try Rational(0)
-                for (freeColumn, value) in zip(free, values) {
-                    ratio = try ratio.subtracting(reduction.matrix[row][freeColumn].multiplied(by: Rational(value)))
+                for (index, entry) in pivotRows[row] {
+                    ratio = try ratio.subtracting(entry.multiplied(by: parameters[index]))
                 }
                 result[column] = ratio
             }
@@ -157,33 +175,44 @@ public enum EquationBalancer {
             return try primitiveIntegers(result)
         }
 
-        // The design calls for a bounded representative search, while exposing the nullity to learners.
-        let upperBound = free.count <= 4 ? 8 : (free.count <= 7 ? 3 : 2)
+        // Every integer solution has integer free coefficients. Enumerate their positive
+        // compositions by sum. Each pivot adds at least one to the final coefficient sum.
+        let maximumFreeSum: Int64 = 512
+        let pivotMinimum = Int64(reduction.pivots.count)
+        var remainingNodes = 24_000
         var candidate = Array(repeating: Int64(1), count: free.count)
         var best: (coefficients: [Int64], total: Int64)?
-        for _ in 0..<4_096 {
-            let result = try ratios(candidate)
-            if result.allSatisfy({ $0.numerator > 0 }) {
-                let coefficients = try primitiveIntegers(result)
-                let total = try coefficients.reduce(0, CheckedInteger.add)
-                if let current = best {
-                    if total < current.total || (total == current.total && coefficients.lexicographicallyPrecedes(current.coefficients)) {
-                        best = (coefficients, total)
-                    }
-                } else {
-                    best = (coefficients, total)
-                }
-            }
 
-            guard let position = candidate.lastIndex(where: { $0 < upperBound }) else { break }
-            candidate[position] += 1
-            for index in candidate.indices where index > position {
-                candidate[index] = 1
+        func visit(index: Int, remaining: Int64) throws {
+            guard remainingNodes > 0 else { throw EquationError.minimumSearchLimit }
+            remainingNodes -= 1
+            let subsequent = candidate.count - index - 1
+            if subsequent > 0 {
+                for value in 1...(remaining - Int64(subsequent)) {
+                    candidate[index] = value
+                    try visit(index: index + 1, remaining: remaining - value)
+                }
+                return
             }
+            candidate[index] = remaining
+            let result = try ratios(candidate)
+            guard result.allSatisfy({ $0.numerator > 0 && $0.denominator == 1 }) else { return }
+            let coefficients = result.map(\.numerator)
+            let total = try coefficients.reduce(0, CheckedInteger.add)
+            if let current = best,
+               total > current.total || (total == current.total && !coefficients.lexicographicallyPrecedes(current.coefficients)) {
+                return
+            }
+            best = (coefficients, total)
         }
 
-        guard let best else { throw EquationError.multipleFreeVariables }
-        return best.coefficients
+        for sum in Int64(free.count)...maximumFreeSum {
+            try visit(index: 0, remaining: sum)
+            if let best, sum >= best.total - pivotMinimum {
+                return best.coefficients
+            }
+        }
+        throw EquationError.minimumSearchLimit
     }
 
     private static func primitiveIntegers(_ ratios: [Rational]) throws -> [Int64] {

@@ -60,6 +60,7 @@ private struct WorkbenchShell: View {
     @State private var route: Route?
     @State private var confirmClearHistory = false
     @Environment(\.colorScheme) private var systemColorScheme
+    @Environment(\.locale) private var locale
     @AppStorage("elementa.theme") private var theme: LabTheme = .blueprint
     @AppStorage("elementa.atomicWeightDigits") private var atomicWeightDigits = 4
     @AppStorage("elementa.equationHistory") private var historyData = Data()
@@ -217,6 +218,15 @@ private struct WorkbenchShell: View {
                 .disabled(history.isEmpty)
                 Button("lab.pro", systemImage: "cart") { self.route = .pro }
                 Button("lab.license", systemImage: "text.document") { self.route = .license }
+                let english = locale.language.languageCode?.identifier != "zh"
+                let policy = english ? "https://elementa-support.pages.dev/privacy#english" : "https://elementa-support.pages.dev/privacy"
+                let support = english ? "https://elementa-support.pages.dev/#english" : "https://elementa-support.pages.dev/"
+                Link(destination: URL(string: policy)!) {
+                    Label("lab.privacy", systemImage: "hand.raised")
+                }
+                Link(destination: URL(string: support)!) {
+                    Label("lab.support", systemImage: "questionmark.circle")
+                }
             }
             .buttonStyle(.bordered)
             .blueprintPanel(palette)
