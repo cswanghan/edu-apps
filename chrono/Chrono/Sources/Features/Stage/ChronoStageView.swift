@@ -3,23 +3,27 @@ import SwiftUI
 
 struct ChronoStageView: View {
     @Environment(\.locale) private var locale
-    @State private var selected = HistoricalExhibit.events[2]
+    @State private var selected: HistoricalEvent
+
+    init(initial: HistoricalEvent) {
+        _selected = State(initialValue: initial)
+    }
     @State private var panel: Panel?
     @State private var nearbyEvents: [HistoricalEvent] = []
     @State private var choosingLocation = false
-    @ScaledMetric(relativeTo: .subheadline) private var trackLabelWidth = 60.0
-    @ScaledMetric(relativeTo: .subheadline) private var trackWidth = 112.0
-    @ScaledMetric(relativeTo: .subheadline) private var trackHeight = 64.0
-    @ScaledMetric(relativeTo: .footnote) private var yearHeight = 20.0
 
     private enum Panel: Identifiable {
         case detail(HistoricalEvent)
         case search
+        case settings
+        case quiz
 
         var id: String {
             switch self {
             case .detail(let event): event.id
             case .search: "search"
+            case .settings: "settings"
+            case .quiz: "quiz"
             }
         }
     }
@@ -48,11 +52,15 @@ struct ChronoStageView: View {
             NavigationStack {
                 switch panel {
                 case .detail(let event):
-                    ExhibitDetailView(event: event)
+                    ExhibitDetailView(event: event, openConnection: open)
                         .toolbar { dismissButton }
                 case .search:
-                    ExhibitSearchView { selected = $0 }
+                    ExhibitSearchView(onSelect: { selected = $0 }, openConnection: open)
                         .toolbar { dismissButton }
+                case .settings:
+                    settings.toolbar { dismissButton }
+                case .quiz:
+                    VoyageQuizView().toolbar { dismissButton }
                 }
             }
             .tint(ChronoPalette.bronze)
@@ -68,10 +76,10 @@ struct ChronoStageView: View {
     private var header: some View {
         HStack(spacing: 12) {
             VStack(alignment: .leading, spacing: 3) {
-                Text("1405–1519")
+                Text(chronoYear(selected.year, locale: locale))
                     .font(.footnote.monospacedDigit())
                     .foregroundStyle(ChronoPalette.sand)
-                Text("An age of voyages")
+                Text("app.name")
                     .font(.system(.title2, design: .serif, weight: .semibold))
                     .accessibilityAddTraits(.isHeader)
             }
@@ -86,6 +94,24 @@ struct ChronoStageView: View {
             .buttonStyle(.plain)
             .foregroundStyle(ChronoPalette.bronze)
             .accessibilityLabel("Search events")
+            Button {
+                panel = .quiz
+            } label: {
+                Image(systemName: "list.bullet.rectangle")
+                    .frame(width: 44, height: 44)
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(ChronoPalette.bronze)
+            .accessibilityLabel("Exhibit quiz")
+            Button {
+                panel = .settings
+            } label: {
+                Image(systemName: "gearshape")
+                    .frame(width: 44, height: 44)
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(ChronoPalette.bronze)
+            .accessibilityLabel("Exhibit settings")
         }
         .padding(.horizontal, 18)
         .padding(.vertical, 8)
@@ -108,7 +134,7 @@ struct ChronoStageView: View {
         }
         .overlay(alignment: .bottomLeading) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(String(selected.year))
+                Text(chronoYear(selected.year, locale: locale))
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(ChronoPalette.bronze)
                 Text(selected.place.localized(locale))
@@ -122,66 +148,25 @@ struct ChronoStageView: View {
     }
 
     private var timeline: some View {
+        ChronoTimelineView(selected: $selected) {
+            panel = .detail(selected)
+        }
+    }
+
+    private var settings: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 15) {
-                HStack(alignment: .top, spacing: 8) {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Color.clear.frame(height: yearHeight)
-                        trackLabel("World history")
-                        trackLabel("China")
-                    }
-                    .frame(width: trackLabelWidth)
-                    .padding(.leading, 16)
-
-                    ScrollViewReader { proxy in
-                        ScrollView(.horizontal) {
-                            VStack(alignment: .leading, spacing: 8) {
-                                HStack(spacing: 8) {
-                                    ForEach(HistoricalExhibit.events) { event in
-                                        Text(String(event.year))
-                                            .font(.footnote.monospacedDigit().weight(event == selected ? .bold : .regular))
-                                            .foregroundStyle(event == selected ? ChronoPalette.bronze : ChronoPalette.sand)
-                                            .frame(width: trackWidth, height: yearHeight, alignment: .leading)
-                                            .id(event.id)
-                                    }
-                                }
-                                track(.world)
-                                track(.china)
-                            }
-                            .padding(.trailing, 16)
-                        }
-                        .onAppear {
-                            if let previous = HistoricalExhibit.events.last(where: { $0.year < selected.year }) {
-                                proxy.scrollTo(previous.id, anchor: .leading)
-                            }
-                        }
-                        .onChange(of: selected.id) { _, id in proxy.scrollTo(id, anchor: .center) }
-                    }
+                Text("Sources and licenses")
+                    .font(.title2.weight(.semibold))
+                if let url = Bundle.main.url(forResource: "NOTICE", withExtension: "md"),
+                   let text = try? String(contentsOf: url, encoding: .utf8) {
+                    Text(verbatim: text).textSelection(.enabled)
                 }
-                Divider().padding(.horizontal, 16)
-                Button {
-                    panel = .detail(selected)
-                } label: {
-                    HStack(spacing: 12) {
-                        VStack(alignment: .leading, spacing: 3) {
-                            Text(selected.title.localized(locale))
-                                .font(.system(.title3, design: .serif, weight: .semibold))
-                            Text("Read event")
-                                .font(.subheadline)
-                                .foregroundStyle(ChronoPalette.bronze)
-                        }
-                        Spacer()
-                        Image(systemName: "chevron.right")
-                            .foregroundStyle(ChronoPalette.bronze)
-                    }
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                    .padding(.horizontal, 18)
-                    .contentShape(.rect)
-                }
-                .buttonStyle(.plain)
             }
-            .padding(.vertical, 12)
+            .padding(20)
         }
+        .navigationTitle("Exhibit settings")
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private func open(_ event: HistoricalEvent) {
@@ -189,46 +174,6 @@ struct ChronoStageView: View {
         panel = .detail(event)
     }
 
-    private func trackLabel(_ title: LocalizedStringKey) -> some View {
-        Text(title)
-            .font(.caption.weight(.semibold))
-            .foregroundStyle(ChronoPalette.sand)
-            .frame(maxWidth: .infinity, alignment: .leading)
-            .frame(height: trackHeight)
-            .accessibilityAddTraits(.isHeader)
-    }
-
-    private func track(_ track: HistoricalTrack) -> some View {
-        HStack(spacing: 8) {
-            ForEach(HistoricalExhibit.events) { event in
-                if event.track == track {
-                    Button {
-                        selected = event
-                    } label: {
-                        Text(event.title.localized(locale))
-                            .font(.subheadline)
-                            .multilineTextAlignment(.leading)
-                            .padding(8)
-                            .frame(width: trackWidth, height: trackHeight, alignment: .leading)
-                            .background(ChronoPalette.walnut, in: RoundedRectangle(cornerRadius: 4))
-                            .overlay {
-                                RoundedRectangle(cornerRadius: 4)
-                                    .strokeBorder(event == selected ? ChronoPalette.bronze : ChronoPalette.coast)
-                            }
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(Text("\(event.title.localized(locale)), \(event.year, format: .number.grouping(.never))"))
-                    .accessibilityAddTraits(event == selected ? .isSelected : [])
-                } else {
-                    Rectangle()
-                        .fill(ChronoPalette.coast.opacity(0.45))
-                        .frame(width: trackWidth, height: 1)
-                        .accessibilityHidden(true)
-                }
-            }
-        }
-        .frame(height: trackHeight)
-    }
 }
 
 private struct ExhibitMapView: View {
@@ -294,15 +239,16 @@ private struct ExhibitSearchView: View {
     @Environment(\.locale) private var locale
     @State private var query = ""
     let onSelect: (HistoricalEvent) -> Void
+    let openConnection: (HistoricalEvent) -> Void
 
     var body: some View {
         let matches = HistoricalExhibit.search(query)
         List(matches) { event in
             NavigationLink {
-                ExhibitDetailView(event: event)
+                ExhibitDetailView(event: event, openConnection: openConnection)
                     .onAppear { onSelect(event) }
             } label: {
-                LabeledContent(event.title.localized(locale), value: String(event.year))
+                LabeledContent(event.title.localized(locale), value: chronoYear(event.year, locale: locale))
             }
         }
         .overlay {
@@ -318,11 +264,12 @@ private struct ExhibitSearchView: View {
 private struct ExhibitDetailView: View {
     @Environment(\.locale) private var locale
     let event: HistoricalEvent
+    var openConnection: ((HistoricalEvent) -> Void)?
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("\(event.year, format: .number.grouping(.never)) · \(event.place.localized(locale))")
+                Text("\(chronoYear(event.year, locale: locale)) · \(event.place.localized(locale))")
                     .font(.subheadline.monospacedDigit())
                 Text(event.title.localized(locale))
                     .font(.system(.largeTitle, design: .serif, weight: .semibold))
@@ -330,6 +277,35 @@ private struct ExhibitDetailView: View {
                 detail("Context", event.context)
                 detail("Event", event.event)
                 detail("Afterward", event.consequence)
+                if let graph = CausalDAG.exhibit {
+                    let connections = graph.subgraph(centeredAt: event.id)
+                    if !connections.isEmpty {
+                        Divider()
+                        Text("Causal connections")
+                            .font(.headline)
+                            .accessibilityAddTraits(.isHeader)
+                        ForEach(connections) { connection in
+                            VStack(alignment: .leading, spacing: 5) {
+                                if let openConnection {
+                                    Button {
+                                        openConnection(connection.event)
+                                    } label: {
+                                        Label(
+                                            connection.event.title.localized(locale),
+                                            systemImage: connection.depth < 0 ? "arrow.left" : "arrow.right"
+                                        )
+                                    }
+                                } else {
+                                    Text(connection.event.title.localized(locale))
+                                        .font(.subheadline.weight(.semibold))
+                                }
+                                Text(connection.edge.explanation.localized(locale))
+                                Link("Connection source", destination: connection.edge.sourceURL)
+                                    .font(.caption)
+                            }
+                        }
+                    }
+                }
                 if let source = event.source {
                     Link("Wikidata · \(event.id)", destination: source)
                         .foregroundStyle(ChronoPalette.ink)
@@ -369,7 +345,7 @@ private enum ChronoPalette {
     static let ink = Color(red: 42/255, green: 33/255, blue: 24/255)
 }
 
-private extension ExhibitText {
+extension ExhibitText {
     func localized(_ locale: Locale) -> String {
         locale.language.languageCode?.identifier == "zh" ? chinese : english
     }
@@ -377,4 +353,162 @@ private extension ExhibitText {
 
 private extension ExhibitPoint {
     func scaled(to size: CGSize) -> CGPoint { CGPoint(x: x * size.width, y: y * size.height) }
+}
+
+private func chronoYear(_ year: Int, locale: Locale) -> String {
+    year < 0 ? String(localized: "\(abs(year)) BCE", locale: locale) : String(year)
+}
+
+private struct ChronoTimelineView: View {
+    @Binding var selected: HistoricalEvent
+    let showDetail: () -> Void
+    @Environment(\.locale) private var locale
+    @State private var scale: TimelineEngine.Scale = .century
+    @ScaledMetric(relativeTo: .subheadline) private var labelWidth = 68.0
+    @ScaledMetric(relativeTo: .subheadline) private var cardWidth = 124.0
+    @ScaledMetric(relativeTo: .subheadline) private var laneHeight = 65.0
+    @ScaledMetric(relativeTo: .footnote) private var rulerHeight = 22.0
+
+    private let engine = TimelineEngine(events: HistoricalExhibit.events)
+
+    var body: some View {
+        ScrollView {
+            if let years = engine.years {
+                let width = Double(years.upperBound - years.lowerBound) * scale.pointsPerYear + cardWidth
+                let world = positions(years, track: .world, lanes: 3)
+                let china = positions(years, track: .china, lanes: 2)
+                let worldLanes = laneCount(world)
+                let chinaLanes = laneCount(china)
+                VStack(alignment: .leading, spacing: 12) {
+                    Picker("Timeline scale", selection: $scale) {
+                        Text("Millennium").tag(TimelineEngine.Scale.millennium)
+                        Text("Century").tag(TimelineEngine.Scale.century)
+                        Text("Decade").tag(TimelineEngine.Scale.decade)
+                    }
+                    .pickerStyle(.segmented)
+                    .padding(.horizontal, 16)
+
+                    HStack(alignment: .top, spacing: 8) {
+                        VStack(alignment: .leading, spacing: 5) {
+                            Color.clear.frame(height: rulerHeight)
+                            trackLabel("World history", lanes: worldLanes)
+                            trackLabel("China", lanes: chinaLanes)
+                        }
+                        .frame(width: labelWidth)
+                        .padding(.leading, 12)
+
+                        ScrollViewReader { proxy in
+                            ScrollView(.horizontal) {
+                                VStack(alignment: .leading, spacing: 5) {
+                                    ruler(years, width: width)
+                                    track(world, width: width, lanes: worldLanes)
+                                    track(china, width: width, lanes: chinaLanes)
+                                }
+                                .padding(.trailing, 12)
+                            }
+                            .onAppear { proxy.scrollTo("year-" + selected.id, anchor: .center) }
+                            .onChange(of: selected.id) { _, id in proxy.scrollTo("year-" + id, anchor: .center) }
+                            .onChange(of: scale) { _, _ in proxy.scrollTo("year-" + selected.id, anchor: .center) }
+                        }
+                    }
+
+                    Divider().padding(.horizontal, 16)
+                    Button(action: showDetail) {
+                        HStack {
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(selected.title.localized(locale))
+                                    .font(.system(.title3, design: .serif, weight: .semibold))
+                                Text("Read event")
+                                    .font(.subheadline)
+                                    .foregroundStyle(ChronoPalette.bronze)
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                        .contentShape(.rect)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier("chrono.read-event")
+                    .padding(.horizontal, 16)
+                }
+                .padding(.vertical, 12)
+            }
+        }
+    }
+
+    private func ruler(_ years: ClosedRange<Int>, width: Double) -> some View {
+        let increment = scale == .millennium ? 500 : scale == .century ? 50 : 10
+        let first = Int(ceil(Double(years.lowerBound) / Double(increment))) * increment
+        let events = Array(engine.events(in: years))
+
+        return ZStack(alignment: .topLeading) {
+            ForEach(Array(stride(from: first, through: years.upperBound, by: increment)), id: \.self) { year in
+                Text(chronoYear(year, locale: locale))
+                    .font(.footnote.monospacedDigit())
+                    .foregroundStyle(ChronoPalette.sand)
+                    .fixedSize()
+                    .offset(x: Double(year - years.lowerBound) * scale.pointsPerYear)
+                    .accessibilityHidden(true)
+            }
+            HStack(spacing: 0) {
+                ForEach(Array(events.enumerated()), id: \.element.id) { index, event in
+                    let prior = index == 0 ? years.lowerBound : events[index - 1].year
+                    Color.clear.frame(width: Double(event.year - prior) * scale.pointsPerYear, height: rulerHeight)
+                    Color.clear.frame(width: 0, height: rulerHeight)
+                        .id("year-" + event.id)
+                }
+            }
+            .accessibilityHidden(true)
+        }
+        .frame(width: width, height: rulerHeight, alignment: .topLeading)
+    }
+
+    private func track(_ entries: [TimelineEngine.Position], width: Double, lanes: Int) -> some View {
+        ZStack(alignment: .topLeading) {
+            ForEach(entries) { position in
+                let event = position.event
+                Button {
+                    selected = event
+                } label: {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(chronoYear(event.year, locale: locale))
+                            .font(.caption.monospacedDigit())
+                            .foregroundStyle(ChronoPalette.sand)
+                        Text(event.title.localized(locale))
+                            .font(.subheadline)
+                            .lineLimit(2)
+                    }
+                    .padding(8)
+                    .frame(width: cardWidth, height: laneHeight - 5, alignment: .topLeading)
+                    .background(ChronoPalette.walnut, in: RoundedRectangle(cornerRadius: 5))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 5)
+                            .strokeBorder(event == selected ? ChronoPalette.bronze : ChronoPalette.coast)
+                    }
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(event == selected ? .isSelected : [])
+                .offset(x: position.x, y: CGFloat(position.lane) * laneHeight)
+            }
+        }
+        .frame(width: width, height: CGFloat(lanes) * laneHeight, alignment: .topLeading)
+    }
+
+    private func trackLabel(_ title: LocalizedStringKey, lanes: Int) -> some View {
+        Text(title)
+            .font(.caption.weight(.semibold))
+            .foregroundStyle(ChronoPalette.sand)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(height: CGFloat(lanes) * laneHeight, alignment: .topLeading)
+            .accessibilityAddTraits(.isHeader)
+    }
+
+    private func positions(_ years: ClosedRange<Int>, track: HistoricalTrack, lanes: Int) -> [TimelineEngine.Position] {
+        engine.positions(in: years, track: track, scale: scale, cardWidth: cardWidth, gap: 8, maxLanes: lanes)
+    }
+
+    private func laneCount(_ entries: [TimelineEngine.Position]) -> Int {
+        (entries.map(\.lane).max() ?? 0) + 1
+    }
 }

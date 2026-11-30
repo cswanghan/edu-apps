@@ -1,1 +1,3 @@
 "CFBundleDisplayName" = "诗芽";
+"NSMicrophoneUsageDescription" = "在本机收听孩子背诵的诗句。";
+"NSSpeechRecognitionUsageDescription" = "使用设备端语音识别核对诗句。";

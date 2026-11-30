@@ -17,6 +17,8 @@
 - **Terminologia Anatomica (TA98 / TA2)** — Federative International Programme for Anatomical Terminology (FIPAT), International Federation of Associations of Anatomists (IFAA).
 - **《人体解剖学名词》** — 全国科学技术名词审定委员会审定公布。
 
+胸椎（TA2 1058）和气管（TA2 3213）的编号与术语依 FIPAT 的独立条目校对。胸部三视图为原创二维示意图。 [FIPAT Part II](https://fipat.library.dal.ca/wp-content/uploads/2020/09/FIPAT-TA2-Part-2.pdf) · [FIPAT Part III](https://cdn.dal.ca/content/dam/dalhousie/pdf/library/FIPAT/TA2/FIPAT-TA2-Part-3.pdf)
+
 ---
 
 ## 3. 第三方代码与交互参考署名

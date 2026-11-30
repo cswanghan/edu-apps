@@ -1,0 +1,2472 @@
+[
+  {
+    "id": "fleece",
+    "britishSymbol": "iː",
+    "americanSymbol": "i",
+    "category": "longVowel",
+    "pose": {
+      "tongueHeight": 0.92,
+      "frontness": 0.88,
+      "jawOpening": 0.14,
+      "lipRounding": 0
+    },
+    "endPose": null,
+    "place": null,
+    "voiced": true,
+    "isFree": true,
+    "words": [
+      {
+        "prefix": "sh",
+        "spelling": "ee",
+        "suffix": "p"
+      },
+      {
+        "prefix": "b",
+        "spelling": "ea",
+        "suffix": "t"
+      },
+      {
+        "prefix": "k",
+        "spelling": "ey",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "sheep",
+        "second": "ship",
+        "accent": null
+      },
+      {
+        "first": "beat",
+        "second": "bit",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Raise the front of the tongue and keep the lips gently spread.",
+    "chineseGuide": "舌前部抬高，嘴唇自然微展。"
+  },
+  {
+    "id": "kit",
+    "britishSymbol": "ɪ",
+    "americanSymbol": "ɪ",
+    "category": "shortVowel",
+    "pose": {
+      "tongueHeight": 0.73,
+      "frontness": 0.73,
+      "jawOpening": 0.29,
+      "lipRounding": 0
+    },
+    "endPose": null,
+    "place": null,
+    "voiced": true,
+    "isFree": true,
+    "words": [
+      {
+        "prefix": "sh",
+        "spelling": "i",
+        "suffix": "p"
+      },
+      {
+        "prefix": "b",
+        "spelling": "i",
+        "suffix": "t"
+      },
+      {
+        "prefix": "f",
+        "spelling": "i",
+        "suffix": "sh"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "ship",
+        "second": "sheep",
+        "accent": null
+      },
+      {
+        "first": "bit",
+        "second": "beat",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Keep the front of the tongue high but more relaxed than in sheep.",
+    "chineseGuide": "舌前部仍较高，比 sheep 的舌位稍低，嘴唇放松。"
+  },
+  {
+    "id": "dress",
+    "britishSymbol": "e",
+    "americanSymbol": "ɛ",
+    "category": "shortVowel",
+    "pose": {
+      "tongueHeight": 0.53,
+      "frontness": 0.83,
+      "jawOpening": 0.45,
+      "lipRounding": 0
+    },
+    "endPose": null,
+    "place": null,
+    "voiced": true,
+    "isFree": true,
+    "words": [
+      {
+        "prefix": "b",
+        "spelling": "e",
+        "suffix": "d"
+      },
+      {
+        "prefix": "p",
+        "spelling": "e",
+        "suffix": "n"
+      },
+      {
+        "prefix": "t",
+        "spelling": "e",
+        "suffix": "n"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "bed",
+        "second": "bad",
+        "accent": null
+      },
+      {
+        "first": "pen",
+        "second": "pan",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Open the jaw slightly with the tongue toward the front.",
+    "chineseGuide": "下颌稍放低，舌前部保持在中间高度。"
+  },
+  {
+    "id": "trap",
+    "britishSymbol": "æ",
+    "americanSymbol": "æ",
+    "category": "shortVowel",
+    "pose": {
+      "tongueHeight": 0.2,
+      "frontness": 0.77,
+      "jawOpening": 0.77,
+      "lipRounding": 0
+    },
+    "endPose": null,
+    "place": null,
+    "voiced": true,
+    "isFree": true,
+    "words": [
+      {
+        "prefix": "b",
+        "spelling": "a",
+        "suffix": "d"
+      },
+      {
+        "prefix": "p",
+        "spelling": "a",
+        "suffix": "n"
+      },
+      {
+        "prefix": "c",
+        "spelling": "a",
+        "suffix": "t"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "bad",
+        "second": "bud",
+        "accent": null
+      },
+      {
+        "first": "cat",
+        "second": "cut",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Open the jaw wider than in bed and keep the tongue forward.",
+    "chineseGuide": "嘴张得比 bed 更大，舌头保持靠前。"
+  },
+  {
+    "id": "nurse",
+    "britishSymbol": "ɜː",
+    "americanSymbol": "ɝ",
+    "category": "longVowel",
+    "pose": {
+      "tongueHeight": 0.51,
+      "frontness": 0.48,
+      "jawOpening": 0.44,
+      "lipRounding": 0.04
+    },
+    "endPose": null,
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "b",
+        "spelling": "ir",
+        "suffix": "d"
+      },
+      {
+        "prefix": "t",
+        "spelling": "ur",
+        "suffix": "n"
+      },
+      {
+        "prefix": "h",
+        "spelling": "er",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "bird",
+        "second": "bed",
+        "accent": null
+      },
+      {
+        "first": "turn",
+        "second": "ten",
+        "accent": null
+      },
+      {
+        "first": "burn",
+        "second": "born",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Keep the tongue central. In rhotic American speech the vowel has an r quality.",
+    "chineseGuide": "舌头居中；多数美式发音的元音带 r 音色。"
+  },
+  {
+    "id": "palm",
+    "britishSymbol": "ɑː",
+    "americanSymbol": "ɑ",
+    "category": "longVowel",
+    "pose": {
+      "tongueHeight": 0.19,
+      "frontness": 0.28,
+      "jawOpening": 0.8,
+      "lipRounding": 0.08
+    },
+    "endPose": null,
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "sp",
+        "spelling": "a",
+        "suffix": ""
+      },
+      {
+        "prefix": "p",
+        "spelling": "al",
+        "suffix": "m"
+      },
+      {
+        "prefix": "dr",
+        "spelling": "a",
+        "suffix": "ma"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "spa",
+        "second": "spay",
+        "accent": null
+      },
+      {
+        "first": "ma",
+        "second": "may",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Open the jaw and keep the lips unrounded.",
+    "chineseGuide": "下颌放低，舌位偏后，嘴唇不拢圆。"
+  },
+  {
+    "id": "thought",
+    "britishSymbol": "ɔː",
+    "americanSymbol": "ɔ",
+    "category": "longVowel",
+    "pose": {
+      "tongueHeight": 0.48,
+      "frontness": 0.19,
+      "jawOpening": 0.43,
+      "lipRounding": 0.82
+    },
+    "endPose": null,
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "s",
+        "spelling": "aw",
+        "suffix": ""
+      },
+      {
+        "prefix": "l",
+        "spelling": "aw",
+        "suffix": ""
+      },
+      {
+        "prefix": "c",
+        "spelling": "augh",
+        "suffix": "t"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "caught",
+        "second": "coat",
+        "accent": null
+      },
+      {
+        "first": "law",
+        "second": "low",
+        "accent": null
+      },
+      {
+        "first": "saw",
+        "second": "say",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Round the lips in the traditional pronunciation. Some North American speakers use the vowel of cot instead.",
+    "chineseGuide": "传统发音的嘴唇拢圆；部分北美口音中此音与 cot 的元音合并。"
+  },
+  {
+    "id": "goose",
+    "britishSymbol": "uː",
+    "americanSymbol": "u",
+    "category": "longVowel",
+    "pose": {
+      "tongueHeight": 0.93,
+      "frontness": 0.21,
+      "jawOpening": 0.16,
+      "lipRounding": 0.92
+    },
+    "endPose": null,
+    "place": null,
+    "voiced": true,
+    "isFree": true,
+    "words": [
+      {
+        "prefix": "p",
+        "spelling": "oo",
+        "suffix": "l"
+      },
+      {
+        "prefix": "f",
+        "spelling": "oo",
+        "suffix": "l"
+      },
+      {
+        "prefix": "m",
+        "spelling": "oo",
+        "suffix": "n"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "pool",
+        "second": "pull",
+        "accent": null
+      },
+      {
+        "first": "fool",
+        "second": "full",
+        "accent": null
+      },
+      {
+        "first": "Luke",
+        "second": "look",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Raise the tongue and round the lips. Keep the vowel steady.",
+    "chineseGuide": "抬高舌头，嘴唇拢圆，保持音色平稳。"
+  },
+  {
+    "id": "schwa",
+    "britishSymbol": "ə",
+    "americanSymbol": "ə",
+    "category": "shortVowel",
+    "pose": {
+      "tongueHeight": 0.48,
+      "frontness": 0.52,
+      "jawOpening": 0.36,
+      "lipRounding": 0
+    },
+    "endPose": null,
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "a",
+        "suffix": "bout"
+      },
+      {
+        "prefix": "",
+        "spelling": "a",
+        "suffix": "go"
+      },
+      {
+        "prefix": "",
+        "spelling": "a",
+        "suffix": "gain"
+      }
+    ],
+    "listeningPairs": [],
+    "englishGuide": "Use a relaxed central vowel in an unstressed syllable. Listen for the first vowel of the example words.",
+    "chineseGuide": "在非重读音节放松舌头，轻读这个中央元音。注意例词第一个音节中的弱读元音。"
+  },
+  {
+    "id": "strut",
+    "britishSymbol": "ʌ",
+    "americanSymbol": "ʌ",
+    "category": "shortVowel",
+    "pose": {
+      "tongueHeight": 0.38,
+      "frontness": 0.49,
+      "jawOpening": 0.59,
+      "lipRounding": 0
+    },
+    "endPose": null,
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "c",
+        "spelling": "u",
+        "suffix": "t"
+      },
+      {
+        "prefix": "c",
+        "spelling": "u",
+        "suffix": "p"
+      },
+      {
+        "prefix": "s",
+        "spelling": "u",
+        "suffix": "n"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "cup",
+        "second": "cap",
+        "accent": null
+      },
+      {
+        "first": "luck",
+        "second": "lock",
+        "accent": null
+      },
+      {
+        "first": "bud",
+        "second": "bed",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Keep the tongue around the center with the jaw moderately open.",
+    "chineseGuide": "舌位接近中央，下颌适度张开。"
+  },
+  {
+    "id": "lot",
+    "britishSymbol": "ɒ",
+    "americanSymbol": "ɑ",
+    "category": "shortVowel",
+    "pose": {
+      "tongueHeight": 0.24,
+      "frontness": 0.23,
+      "jawOpening": 0.66,
+      "lipRounding": 0.66
+    },
+    "endPose": null,
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "c",
+        "spelling": "o",
+        "suffix": "t"
+      },
+      {
+        "prefix": "l",
+        "spelling": "o",
+        "suffix": "ck"
+      },
+      {
+        "prefix": "h",
+        "spelling": "o",
+        "suffix": "t"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "cot",
+        "second": "cut",
+        "accent": null
+      },
+      {
+        "first": "lock",
+        "second": "lack",
+        "accent": null
+      },
+      {
+        "first": "hot",
+        "second": "hat",
+        "accent": null
+      }
+    ],
+    "englishGuide": "The traditional British vowel is open and rounded. The American vowel is commonly unrounded.",
+    "chineseGuide": "传统英式发音开口且圆唇；不少美式口音使用不圆唇元音。"
+  },
+  {
+    "id": "foot",
+    "britishSymbol": "ʊ",
+    "americanSymbol": "ʊ",
+    "category": "shortVowel",
+    "pose": {
+      "tongueHeight": 0.75,
+      "frontness": 0.28,
+      "jawOpening": 0.27,
+      "lipRounding": 0.72
+    },
+    "endPose": null,
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "b",
+        "spelling": "oo",
+        "suffix": "k"
+      },
+      {
+        "prefix": "f",
+        "spelling": "oo",
+        "suffix": "t"
+      },
+      {
+        "prefix": "p",
+        "spelling": "u",
+        "suffix": "t"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "full",
+        "second": "fool",
+        "accent": null
+      },
+      {
+        "first": "pull",
+        "second": "pool",
+        "accent": null
+      },
+      {
+        "first": "could",
+        "second": "cooed",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Round the lips lightly and keep the tongue lower and more relaxed than in goose.",
+    "chineseGuide": "轻微圆唇，舌头比 goose 的元音稍低、更放松。"
+  },
+  {
+    "id": "face",
+    "britishSymbol": "eɪ",
+    "americanSymbol": "eɪ",
+    "category": "diphthong",
+    "pose": {
+      "tongueHeight": 0.53,
+      "frontness": 0.83,
+      "jawOpening": 0.45,
+      "lipRounding": 0
+    },
+    "endPose": {
+      "tongueHeight": 0.73,
+      "frontness": 0.73,
+      "jawOpening": 0.29,
+      "lipRounding": 0
+    },
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "b",
+        "spelling": "ai",
+        "suffix": "t"
+      },
+      {
+        "prefix": "l",
+        "spelling": "a",
+        "suffix": "te"
+      },
+      {
+        "prefix": "s",
+        "spelling": "ay",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "bait",
+        "second": "beat",
+        "accent": null
+      },
+      {
+        "first": "late",
+        "second": "light",
+        "accent": null
+      },
+      {
+        "first": "pain",
+        "second": "pan",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Glide from a mid front vowel toward a higher front position.",
+    "chineseGuide": "从中舌位前元音向更高的前舌位滑动。"
+  },
+  {
+    "id": "price",
+    "britishSymbol": "aɪ",
+    "americanSymbol": "aɪ",
+    "category": "diphthong",
+    "pose": {
+      "tongueHeight": 0.2,
+      "frontness": 0.77,
+      "jawOpening": 0.77,
+      "lipRounding": 0
+    },
+    "endPose": {
+      "tongueHeight": 0.73,
+      "frontness": 0.73,
+      "jawOpening": 0.29,
+      "lipRounding": 0
+    },
+    "place": null,
+    "voiced": true,
+    "isFree": true,
+    "words": [
+      {
+        "prefix": "b",
+        "spelling": "i",
+        "suffix": "te"
+      },
+      {
+        "prefix": "r",
+        "spelling": "i",
+        "suffix": "de"
+      },
+      {
+        "prefix": "l",
+        "spelling": "igh",
+        "suffix": "t"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "bite",
+        "second": "boat",
+        "accent": null
+      },
+      {
+        "first": "ride",
+        "second": "road",
+        "accent": null
+      },
+      {
+        "first": "fine",
+        "second": "fan",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Start with the jaw open and raise the tongue toward the front.",
+    "chineseGuide": "从开口较大的舌位起音，滑向较高的前舌位。"
+  },
+  {
+    "id": "choice",
+    "britishSymbol": "ɔɪ",
+    "americanSymbol": "ɔɪ",
+    "category": "diphthong",
+    "pose": {
+      "tongueHeight": 0.48,
+      "frontness": 0.19,
+      "jawOpening": 0.43,
+      "lipRounding": 0.82
+    },
+    "endPose": {
+      "tongueHeight": 0.73,
+      "frontness": 0.73,
+      "jawOpening": 0.29,
+      "lipRounding": 0
+    },
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "b",
+        "spelling": "oy",
+        "suffix": ""
+      },
+      {
+        "prefix": "b",
+        "spelling": "oi",
+        "suffix": "l"
+      },
+      {
+        "prefix": "t",
+        "spelling": "oy",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "boy",
+        "second": "bay",
+        "accent": null
+      },
+      {
+        "first": "boil",
+        "second": "bale",
+        "accent": null
+      },
+      {
+        "first": "toy",
+        "second": "tie",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Begin rounded and back, then glide toward the front and release the rounding.",
+    "chineseGuide": "起音舌位靠后且圆唇，随后滑向前舌位并放松圆唇。"
+  },
+  {
+    "id": "goat",
+    "britishSymbol": "əʊ",
+    "americanSymbol": "oʊ",
+    "category": "diphthong",
+    "pose": {
+      "tongueHeight": 0.48,
+      "frontness": 0.52,
+      "jawOpening": 0.36,
+      "lipRounding": 0
+    },
+    "endPose": {
+      "tongueHeight": 0.75,
+      "frontness": 0.28,
+      "jawOpening": 0.27,
+      "lipRounding": 0.72
+    },
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "c",
+        "spelling": "oa",
+        "suffix": "t"
+      },
+      {
+        "prefix": "b",
+        "spelling": "oa",
+        "suffix": "t"
+      },
+      {
+        "prefix": "l",
+        "spelling": "oa",
+        "suffix": "d"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "coat",
+        "second": "cot",
+        "accent": null
+      },
+      {
+        "first": "load",
+        "second": "loud",
+        "accent": null
+      },
+      {
+        "first": "boat",
+        "second": "bat",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Glide toward a rounded position. Many American pronunciations begin farther back.",
+    "chineseGuide": "向较高的圆唇舌位滑动；许多美式发音起点更靠后。"
+  },
+  {
+    "id": "mouth",
+    "britishSymbol": "aʊ",
+    "americanSymbol": "aʊ",
+    "category": "diphthong",
+    "pose": {
+      "tongueHeight": 0.2,
+      "frontness": 0.77,
+      "jawOpening": 0.77,
+      "lipRounding": 0
+    },
+    "endPose": {
+      "tongueHeight": 0.75,
+      "frontness": 0.28,
+      "jawOpening": 0.27,
+      "lipRounding": 0.72
+    },
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "l",
+        "spelling": "ou",
+        "suffix": "d"
+      },
+      {
+        "prefix": "sh",
+        "spelling": "ou",
+        "suffix": "t"
+      },
+      {
+        "prefix": "h",
+        "spelling": "ow",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "loud",
+        "second": "lead",
+        "accent": null
+      },
+      {
+        "first": "shout",
+        "second": "shoot",
+        "accent": null
+      },
+      {
+        "first": "how",
+        "second": "who",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Start open, then raise the back of the tongue and round the lips.",
+    "chineseGuide": "先张口，随后抬高舌后部并拢圆嘴唇。"
+  },
+  {
+    "id": "near",
+    "britishSymbol": "ɪə",
+    "americanSymbol": "ɪɹ",
+    "category": "diphthong",
+    "pose": {
+      "tongueHeight": 0.73,
+      "frontness": 0.73,
+      "jawOpening": 0.29,
+      "lipRounding": 0
+    },
+    "endPose": {
+      "tongueHeight": 0.48,
+      "frontness": 0.52,
+      "jawOpening": 0.36,
+      "lipRounding": 0
+    },
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "b",
+        "spelling": "eer",
+        "suffix": ""
+      },
+      {
+        "prefix": "p",
+        "spelling": "eer",
+        "suffix": ""
+      },
+      {
+        "prefix": "h",
+        "spelling": "ere",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "beer",
+        "second": "bear",
+        "accent": null
+      },
+      {
+        "first": "peer",
+        "second": "pear",
+        "accent": null
+      },
+      {
+        "first": "here",
+        "second": "hair",
+        "accent": null
+      }
+    ],
+    "englishGuide": "The traditional British vowel glides centrally. Rhotic speech keeps an r-like ending.",
+    "chineseGuide": "传统英式音向中央舌位滑动；带卷舌的口音保留 r 音色。"
+  },
+  {
+    "id": "square",
+    "britishSymbol": "eə",
+    "americanSymbol": "ɛɹ",
+    "category": "diphthong",
+    "pose": {
+      "tongueHeight": 0.53,
+      "frontness": 0.83,
+      "jawOpening": 0.45,
+      "lipRounding": 0
+    },
+    "endPose": {
+      "tongueHeight": 0.48,
+      "frontness": 0.52,
+      "jawOpening": 0.36,
+      "lipRounding": 0
+    },
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "b",
+        "spelling": "ear",
+        "suffix": ""
+      },
+      {
+        "prefix": "sh",
+        "spelling": "are",
+        "suffix": ""
+      },
+      {
+        "prefix": "h",
+        "spelling": "air",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "share",
+        "second": "shear",
+        "accent": null
+      },
+      {
+        "first": "hair",
+        "second": "hear",
+        "accent": null
+      },
+      {
+        "first": "care",
+        "second": "core",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Start at a mid front position. Traditional British speech glides centrally; rhotic speech ends with r coloring.",
+    "chineseGuide": "从中舌位前元音起音；传统英式音向中央滑动，卷舌口音保留 r 音色。"
+  },
+  {
+    "id": "cure",
+    "britishSymbol": "ʊə",
+    "americanSymbol": "ʊɹ",
+    "category": "diphthong",
+    "pose": {
+      "tongueHeight": 0.75,
+      "frontness": 0.28,
+      "jawOpening": 0.27,
+      "lipRounding": 0.72
+    },
+    "endPose": {
+      "tongueHeight": 0.48,
+      "frontness": 0.52,
+      "jawOpening": 0.36,
+      "lipRounding": 0
+    },
+    "place": null,
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "p",
+        "spelling": "oor",
+        "suffix": ""
+      },
+      {
+        "prefix": "t",
+        "spelling": "our",
+        "suffix": ""
+      },
+      {
+        "prefix": "c",
+        "spelling": "ure",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "poor",
+        "second": "peer",
+        "accent": "RP"
+      }
+    ],
+    "englishGuide": "This is a traditional pronunciation. The vowels of poor and tour vary by speaker.",
+    "chineseGuide": "这里示意传统发音；poor 与 tour 的实际元音因说话者而异。"
+  },
+  {
+    "id": "p",
+    "britishSymbol": "p",
+    "americanSymbol": "p",
+    "category": "stop",
+    "pose": {
+      "tongueHeight": 0.48,
+      "frontness": 0.51,
+      "jawOpening": 0.06,
+      "lipRounding": 0.18
+    },
+    "endPose": null,
+    "place": "bilabial",
+    "voiced": false,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "p",
+        "suffix": "in"
+      },
+      {
+        "prefix": "",
+        "spelling": "p",
+        "suffix": "at"
+      },
+      {
+        "prefix": "ca",
+        "spelling": "p",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "pin",
+        "second": "bin",
+        "accent": null
+      },
+      {
+        "first": "pat",
+        "second": "bat",
+        "accent": null
+      },
+      {
+        "first": "cap",
+        "second": "cab",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Close both lips, then release the air without voicing.",
+    "chineseGuide": "先闭合双唇，再松开送气，声带不振动。"
+  },
+  {
+    "id": "b",
+    "britishSymbol": "b",
+    "americanSymbol": "b",
+    "category": "stop",
+    "pose": {
+      "tongueHeight": 0.48,
+      "frontness": 0.51,
+      "jawOpening": 0.06,
+      "lipRounding": 0.18
+    },
+    "endPose": null,
+    "place": "bilabial",
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "b",
+        "suffix": "in"
+      },
+      {
+        "prefix": "",
+        "spelling": "b",
+        "suffix": "at"
+      },
+      {
+        "prefix": "ca",
+        "spelling": "b",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "bill",
+        "second": "pill",
+        "accent": null
+      },
+      {
+        "first": "back",
+        "second": "pack",
+        "accent": null
+      },
+      {
+        "first": "rib",
+        "second": "rip",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Close both lips and release them for the voiced stop.",
+    "chineseGuide": "闭合双唇阻住气流，再松开；这是浊塞音。"
+  },
+  {
+    "id": "t",
+    "britishSymbol": "t",
+    "americanSymbol": "t",
+    "category": "stop",
+    "pose": {
+      "tongueHeight": 0.79,
+      "frontness": 0.89,
+      "jawOpening": 0.21,
+      "lipRounding": 0.02
+    },
+    "endPose": null,
+    "place": "alveolar",
+    "voiced": false,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "t",
+        "suffix": "en"
+      },
+      {
+        "prefix": "",
+        "spelling": "t",
+        "suffix": "ie"
+      },
+      {
+        "prefix": "ca",
+        "spelling": "t",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "ten",
+        "second": "den",
+        "accent": null
+      },
+      {
+        "first": "tie",
+        "second": "die",
+        "accent": null
+      },
+      {
+        "first": "bet",
+        "second": "bed",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Touch the ridge behind the upper teeth with the tongue tip, then release.",
+    "chineseGuide": "舌尖抵住上齿后方的齿龈，然后松开。"
+  },
+  {
+    "id": "d",
+    "britishSymbol": "d",
+    "americanSymbol": "d",
+    "category": "stop",
+    "pose": {
+      "tongueHeight": 0.79,
+      "frontness": 0.89,
+      "jawOpening": 0.21,
+      "lipRounding": 0.02
+    },
+    "endPose": null,
+    "place": "alveolar",
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "d",
+        "suffix": "en"
+      },
+      {
+        "prefix": "",
+        "spelling": "d",
+        "suffix": "ip"
+      },
+      {
+        "prefix": "be",
+        "spelling": "d",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "dip",
+        "second": "tip",
+        "accent": null
+      },
+      {
+        "first": "do",
+        "second": "too",
+        "accent": null
+      },
+      {
+        "first": "ride",
+        "second": "right",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Place the tongue tip at the upper ridge and release the voiced stop.",
+    "chineseGuide": "舌尖贴上齿龈后松开；这是浊塞音。"
+  },
+  {
+    "id": "k",
+    "britishSymbol": "k",
+    "americanSymbol": "k",
+    "category": "stop",
+    "pose": {
+      "tongueHeight": 0.8,
+      "frontness": 0.11,
+      "jawOpening": 0.23,
+      "lipRounding": 0.06
+    },
+    "endPose": null,
+    "place": "velar",
+    "voiced": false,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "c",
+        "suffix": "oat"
+      },
+      {
+        "prefix": "",
+        "spelling": "c",
+        "suffix": "old"
+      },
+      {
+        "prefix": "ba",
+        "spelling": "ck",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "coat",
+        "second": "goat",
+        "accent": null
+      },
+      {
+        "first": "cold",
+        "second": "gold",
+        "accent": null
+      },
+      {
+        "first": "back",
+        "second": "bag",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Lift the back of the tongue against the soft palate and release.",
+    "chineseGuide": "抬起舌后部贴住软腭，再迅速松开。"
+  },
+  {
+    "id": "g",
+    "britishSymbol": "ɡ",
+    "americanSymbol": "ɡ",
+    "category": "stop",
+    "pose": {
+      "tongueHeight": 0.8,
+      "frontness": 0.11,
+      "jawOpening": 0.23,
+      "lipRounding": 0.06
+    },
+    "endPose": null,
+    "place": "velar",
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "g",
+        "suffix": "oat"
+      },
+      {
+        "prefix": "",
+        "spelling": "g",
+        "suffix": "ate"
+      },
+      {
+        "prefix": "ba",
+        "spelling": "g",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "gate",
+        "second": "Kate",
+        "accent": null
+      },
+      {
+        "first": "gap",
+        "second": "cap",
+        "accent": null
+      },
+      {
+        "first": "log",
+        "second": "lock",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Use the same closure as k, then release without forcing extra air.",
+    "chineseGuide": "闭合位置和 k 相同，松开时不刻意加重送气。"
+  },
+  {
+    "id": "f",
+    "britishSymbol": "f",
+    "americanSymbol": "f",
+    "category": "fricative",
+    "pose": {
+      "tongueHeight": 0.49,
+      "frontness": 0.53,
+      "jawOpening": 0.2,
+      "lipRounding": 0.02
+    },
+    "endPose": null,
+    "place": "labiodental",
+    "voiced": false,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "f",
+        "suffix": "an"
+      },
+      {
+        "prefix": "",
+        "spelling": "f",
+        "suffix": "ine"
+      },
+      {
+        "prefix": "lea",
+        "spelling": "f",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "fan",
+        "second": "van",
+        "accent": null
+      },
+      {
+        "first": "fine",
+        "second": "vine",
+        "accent": null
+      },
+      {
+        "first": "leaf",
+        "second": "leave",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Let air pass between the upper teeth and lower lip without voicing.",
+    "chineseGuide": "上齿轻触下唇，气流从缝隙通过，声带不振动。"
+  },
+  {
+    "id": "v",
+    "britishSymbol": "v",
+    "americanSymbol": "v",
+    "category": "fricative",
+    "pose": {
+      "tongueHeight": 0.49,
+      "frontness": 0.53,
+      "jawOpening": 0.2,
+      "lipRounding": 0.02
+    },
+    "endPose": null,
+    "place": "labiodental",
+    "voiced": true,
+    "isFree": true,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "v",
+        "suffix": "an"
+      },
+      {
+        "prefix": "",
+        "spelling": "v",
+        "suffix": "ine"
+      },
+      {
+        "prefix": "lea",
+        "spelling": "v",
+        "suffix": "e"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "vest",
+        "second": "fest",
+        "accent": null
+      },
+      {
+        "first": "veal",
+        "second": "feel",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Bring the upper teeth to the lower lip and let the voice vibrate.",
+    "chineseGuide": "上齿轻触下唇，让带声的气流通过。"
+  },
+  {
+    "id": "theta",
+    "britishSymbol": "θ",
+    "americanSymbol": "θ",
+    "category": "fricative",
+    "pose": {
+      "tongueHeight": 0.66,
+      "frontness": 0.99,
+      "jawOpening": 0.2,
+      "lipRounding": 0.01
+    },
+    "endPose": null,
+    "place": "dental",
+    "voiced": false,
+    "isFree": true,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "th",
+        "suffix": "in"
+      },
+      {
+        "prefix": "",
+        "spelling": "th",
+        "suffix": "igh"
+      },
+      {
+        "prefix": "pa",
+        "spelling": "th",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "thin",
+        "second": "sin",
+        "accent": null
+      },
+      {
+        "first": "thigh",
+        "second": "tie",
+        "accent": null
+      },
+      {
+        "first": "thought",
+        "second": "taught",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Place the tongue tip lightly at the upper teeth, letting air pass without voicing.",
+    "chineseGuide": "舌尖轻靠上齿，留缝送气，声带不振动。"
+  },
+  {
+    "id": "eth",
+    "britishSymbol": "ð",
+    "americanSymbol": "ð",
+    "category": "fricative",
+    "pose": {
+      "tongueHeight": 0.66,
+      "frontness": 0.99,
+      "jawOpening": 0.2,
+      "lipRounding": 0.01
+    },
+    "endPose": null,
+    "place": "dental",
+    "voiced": true,
+    "isFree": true,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "th",
+        "suffix": "en"
+      },
+      {
+        "prefix": "",
+        "spelling": "th",
+        "suffix": "ey"
+      },
+      {
+        "prefix": "mo",
+        "spelling": "th",
+        "suffix": "er"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "then",
+        "second": "den",
+        "accent": null
+      },
+      {
+        "first": "they",
+        "second": "day",
+        "accent": null
+      },
+      {
+        "first": "though",
+        "second": "dough",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Use the same dental contact as in thin, with voicing.",
+    "chineseGuide": "舌尖位置和 thin 开头一样，同时保持声带振动。"
+  },
+  {
+    "id": "s",
+    "britishSymbol": "s",
+    "americanSymbol": "s",
+    "category": "fricative",
+    "pose": {
+      "tongueHeight": 0.79,
+      "frontness": 0.89,
+      "jawOpening": 0.21,
+      "lipRounding": 0.02
+    },
+    "endPose": null,
+    "place": "alveolar",
+    "voiced": false,
+    "isFree": true,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "s",
+        "suffix": "ip"
+      },
+      {
+        "prefix": "",
+        "spelling": "s",
+        "suffix": "ue"
+      },
+      {
+        "prefix": "bu",
+        "spelling": "s",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "sip",
+        "second": "zip",
+        "accent": null
+      },
+      {
+        "first": "sue",
+        "second": "zoo",
+        "accent": null
+      },
+      {
+        "first": "rice",
+        "second": "rise",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Guide a narrow stream of air over the ridge behind the upper teeth.",
+    "chineseGuide": "舌尖靠近上齿龈，让窄气流产生清晰的嘶声。"
+  },
+  {
+    "id": "z",
+    "britishSymbol": "z",
+    "americanSymbol": "z",
+    "category": "fricative",
+    "pose": {
+      "tongueHeight": 0.79,
+      "frontness": 0.89,
+      "jawOpening": 0.21,
+      "lipRounding": 0.02
+    },
+    "endPose": null,
+    "place": "alveolar",
+    "voiced": true,
+    "isFree": true,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "z",
+        "suffix": "ip"
+      },
+      {
+        "prefix": "",
+        "spelling": "z",
+        "suffix": "oo"
+      },
+      {
+        "prefix": "ri",
+        "spelling": "s",
+        "suffix": "e"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "zeal",
+        "second": "seal",
+        "accent": null
+      },
+      {
+        "first": "zinc",
+        "second": "sink",
+        "accent": null
+      },
+      {
+        "first": "eyes",
+        "second": "ice",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Use the same narrow gap as s and let the voice vibrate.",
+    "chineseGuide": "口型接近 s，但加入声带振动。"
+  },
+  {
+    "id": "sh",
+    "britishSymbol": "ʃ",
+    "americanSymbol": "ʃ",
+    "category": "fricative",
+    "pose": {
+      "tongueHeight": 0.73,
+      "frontness": 0.65,
+      "jawOpening": 0.24,
+      "lipRounding": 0.28
+    },
+    "endPose": null,
+    "place": "postalveolar",
+    "voiced": false,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "sh",
+        "suffix": "ip"
+      },
+      {
+        "prefix": "",
+        "spelling": "sh",
+        "suffix": "oe"
+      },
+      {
+        "prefix": "fi",
+        "spelling": "sh",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "ship",
+        "second": "sip",
+        "accent": null
+      },
+      {
+        "first": "shoe",
+        "second": "sue",
+        "accent": null
+      },
+      {
+        "first": "she",
+        "second": "see",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Aim the airflow just behind the upper ridge with a slight rounding of the lips.",
+    "chineseGuide": "舌头靠近齿龈后方，嘴唇稍圆，使气流在缝隙发声。"
+  },
+  {
+    "id": "zh",
+    "britishSymbol": "ʒ",
+    "americanSymbol": "ʒ",
+    "category": "fricative",
+    "pose": {
+      "tongueHeight": 0.73,
+      "frontness": 0.65,
+      "jawOpening": 0.24,
+      "lipRounding": 0.28
+    },
+    "endPose": null,
+    "place": "postalveolar",
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "vi",
+        "spelling": "s",
+        "suffix": "ion"
+      },
+      {
+        "prefix": "plea",
+        "spelling": "s",
+        "suffix": "ure"
+      },
+      {
+        "prefix": "bei",
+        "spelling": "ge",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "lesion",
+        "second": "legion",
+        "accent": null
+      },
+      {
+        "first": "confusion",
+        "second": "Confucian",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Use the same airflow as sh, with the voice switched on.",
+    "chineseGuide": "位置接近 sh，保持声带振动。"
+  },
+  {
+    "id": "h",
+    "britishSymbol": "h",
+    "americanSymbol": "h",
+    "category": "fricative",
+    "pose": {
+      "tongueHeight": 0.45,
+      "frontness": 0.48,
+      "jawOpening": 0.33,
+      "lipRounding": 0.03
+    },
+    "endPose": null,
+    "place": "glottal",
+    "voiced": false,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "h",
+        "suffix": "eat"
+      },
+      {
+        "prefix": "",
+        "spelling": "h",
+        "suffix": "ill"
+      },
+      {
+        "prefix": "",
+        "spelling": "h",
+        "suffix": "and"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "heat",
+        "second": "eat",
+        "accent": null
+      },
+      {
+        "first": "hill",
+        "second": "ill",
+        "accent": null
+      },
+      {
+        "first": "hair",
+        "second": "air",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Let air pass gently through the glottis just before the vowel.",
+    "chineseGuide": "在元音前让气流轻轻通过声门，口腔随下一个元音摆位。"
+  },
+  {
+    "id": "r",
+    "britishSymbol": "r",
+    "americanSymbol": "ɹ",
+    "category": "approximant",
+    "pose": {
+      "tongueHeight": 0.73,
+      "frontness": 0.65,
+      "jawOpening": 0.24,
+      "lipRounding": 0.28
+    },
+    "endPose": null,
+    "place": "postalveolar",
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "r",
+        "suffix": "ay"
+      },
+      {
+        "prefix": "",
+        "spelling": "r",
+        "suffix": "ight"
+      },
+      {
+        "prefix": "",
+        "spelling": "r",
+        "suffix": "ed"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "ray",
+        "second": "lay",
+        "accent": null
+      },
+      {
+        "first": "right",
+        "second": "light",
+        "accent": null
+      },
+      {
+        "first": "red",
+        "second": "led",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Bring the tongue near the roof of the mouth without making a trill or full contact.",
+    "chineseGuide": "舌尖或舌面靠近上腭但不贴住，也不颤动。"
+  },
+  {
+    "id": "ch",
+    "britishSymbol": "tʃ",
+    "americanSymbol": "tʃ",
+    "category": "affricate",
+    "pose": {
+      "tongueHeight": 0.73,
+      "frontness": 0.65,
+      "jawOpening": 0.24,
+      "lipRounding": 0.28
+    },
+    "endPose": null,
+    "place": "postalveolar",
+    "voiced": false,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "ch",
+        "suffix": "eap"
+      },
+      {
+        "prefix": "",
+        "spelling": "ch",
+        "suffix": "in"
+      },
+      {
+        "prefix": "wat",
+        "spelling": "ch",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "cheap",
+        "second": "jeep",
+        "accent": null
+      },
+      {
+        "first": "chin",
+        "second": "gin",
+        "accent": null
+      },
+      {
+        "first": "choke",
+        "second": "joke",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Start with a closure and release smoothly into a short sh-like sound.",
+    "chineseGuide": "由短暂闭塞过渡到类似 sh 的摩擦气流。"
+  },
+  {
+    "id": "j-affricate",
+    "britishSymbol": "dʒ",
+    "americanSymbol": "dʒ",
+    "category": "affricate",
+    "pose": {
+      "tongueHeight": 0.73,
+      "frontness": 0.65,
+      "jawOpening": 0.24,
+      "lipRounding": 0.28
+    },
+    "endPose": null,
+    "place": "postalveolar",
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "j",
+        "suffix": "eep"
+      },
+      {
+        "prefix": "",
+        "spelling": "j",
+        "suffix": "oke"
+      },
+      {
+        "prefix": "bri",
+        "spelling": "dge",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "jest",
+        "second": "chest",
+        "accent": null
+      },
+      {
+        "first": "ridge",
+        "second": "rich",
+        "accent": null
+      },
+      {
+        "first": "jeer",
+        "second": "cheer",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Use a brief voiced closure followed by a voiced release.",
+    "chineseGuide": "先形成短暂闭塞，再带声松开产生摩擦。"
+  },
+  {
+    "id": "tr",
+    "britishSymbol": "tr",
+    "americanSymbol": "tɹ",
+    "category": "cluster",
+    "pose": {
+      "tongueHeight": 0.73,
+      "frontness": 0.65,
+      "jawOpening": 0.24,
+      "lipRounding": 0.28
+    },
+    "endPose": null,
+    "place": "postalveolar",
+    "voiced": false,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "tr",
+        "suffix": "ip"
+      },
+      {
+        "prefix": "",
+        "spelling": "tr",
+        "suffix": "ain"
+      },
+      {
+        "prefix": "",
+        "spelling": "tr",
+        "suffix": "ee"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "trip",
+        "second": "drip",
+        "accent": null
+      },
+      {
+        "first": "train",
+        "second": "drain",
+        "accent": null
+      },
+      {
+        "first": "try",
+        "second": "dry",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Release the t closure directly into r. This lesson practices two adjacent sounds.",
+    "chineseGuide": "先闭塞发 t，紧接着滑入 r。此处练习两个相邻辅音。"
+  },
+  {
+    "id": "dr",
+    "britishSymbol": "dr",
+    "americanSymbol": "dɹ",
+    "category": "cluster",
+    "pose": {
+      "tongueHeight": 0.73,
+      "frontness": 0.65,
+      "jawOpening": 0.24,
+      "lipRounding": 0.28
+    },
+    "endPose": null,
+    "place": "postalveolar",
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "dr",
+        "suffix": "ip"
+      },
+      {
+        "prefix": "",
+        "spelling": "dr",
+        "suffix": "op"
+      },
+      {
+        "prefix": "",
+        "spelling": "dr",
+        "suffix": "aw"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "drop",
+        "second": "crop",
+        "accent": null
+      },
+      {
+        "first": "draw",
+        "second": "craw",
+        "accent": null
+      },
+      {
+        "first": "drill",
+        "second": "thrill",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Start with d and move into r without inserting a vowel.",
+    "chineseGuide": "先发 d，紧接着过渡到 r，中间不要插入元音。"
+  },
+  {
+    "id": "ts",
+    "britishSymbol": "ts",
+    "americanSymbol": "ts",
+    "category": "cluster",
+    "pose": {
+      "tongueHeight": 0.79,
+      "frontness": 0.89,
+      "jawOpening": 0.21,
+      "lipRounding": 0.02
+    },
+    "endPose": null,
+    "place": "alveolar",
+    "voiced": false,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "ca",
+        "spelling": "ts",
+        "suffix": ""
+      },
+      {
+        "prefix": "ba",
+        "spelling": "ts",
+        "suffix": ""
+      },
+      {
+        "prefix": "boo",
+        "spelling": "ts",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "cats",
+        "second": "caps",
+        "accent": null
+      },
+      {
+        "first": "bats",
+        "second": "bass",
+        "accent": null
+      },
+      {
+        "first": "rates",
+        "second": "race",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Release t into s at the end of the word, without an extra vowel.",
+    "chineseGuide": "词尾 t 松开后立刻发 s，不添元音。"
+  },
+  {
+    "id": "dz",
+    "britishSymbol": "dz",
+    "americanSymbol": "dz",
+    "category": "cluster",
+    "pose": {
+      "tongueHeight": 0.79,
+      "frontness": 0.89,
+      "jawOpening": 0.21,
+      "lipRounding": 0.02
+    },
+    "endPose": null,
+    "place": "alveolar",
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "bi",
+        "spelling": "ds",
+        "suffix": ""
+      },
+      {
+        "prefix": "bea",
+        "spelling": "ds",
+        "suffix": ""
+      },
+      {
+        "prefix": "wor",
+        "spelling": "ds",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "bids",
+        "second": "biz",
+        "accent": null
+      },
+      {
+        "first": "beads",
+        "second": "bees",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Move from the d closure straight into a voiced z sound.",
+    "chineseGuide": "从 d 的闭塞直接过渡到声带振动的 z。"
+  },
+  {
+    "id": "m",
+    "britishSymbol": "m",
+    "americanSymbol": "m",
+    "category": "nasal",
+    "pose": {
+      "tongueHeight": 0.48,
+      "frontness": 0.51,
+      "jawOpening": 0.06,
+      "lipRounding": 0.18
+    },
+    "endPose": null,
+    "place": "bilabial",
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "m",
+        "suffix": "ap"
+      },
+      {
+        "prefix": "",
+        "spelling": "m",
+        "suffix": "an"
+      },
+      {
+        "prefix": "sea",
+        "spelling": "m",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "map",
+        "second": "nap",
+        "accent": null
+      },
+      {
+        "first": "man",
+        "second": "van",
+        "accent": null
+      },
+      {
+        "first": "seam",
+        "second": "seen",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Close both lips and send the voicing through the nose.",
+    "chineseGuide": "双唇闭合，带声的气流经鼻腔通过。"
+  },
+  {
+    "id": "n",
+    "britishSymbol": "n",
+    "americanSymbol": "n",
+    "category": "nasal",
+    "pose": {
+      "tongueHeight": 0.79,
+      "frontness": 0.89,
+      "jawOpening": 0.21,
+      "lipRounding": 0.02
+    },
+    "endPose": null,
+    "place": "alveolar",
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "n",
+        "suffix": "ap"
+      },
+      {
+        "prefix": "",
+        "spelling": "n",
+        "suffix": "eck"
+      },
+      {
+        "prefix": "su",
+        "spelling": "n",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "net",
+        "second": "met",
+        "accent": null
+      },
+      {
+        "first": "sin",
+        "second": "sing",
+        "accent": null
+      },
+      {
+        "first": "sun",
+        "second": "sum",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Touch the upper ridge with the tongue tip while air escapes through the nose.",
+    "chineseGuide": "舌尖抵齿龈，带声气流经鼻腔通过。"
+  },
+  {
+    "id": "ng",
+    "britishSymbol": "ŋ",
+    "americanSymbol": "ŋ",
+    "category": "nasal",
+    "pose": {
+      "tongueHeight": 0.8,
+      "frontness": 0.11,
+      "jawOpening": 0.23,
+      "lipRounding": 0.06
+    },
+    "endPose": null,
+    "place": "velar",
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "si",
+        "spelling": "ng",
+        "suffix": ""
+      },
+      {
+        "prefix": "thi",
+        "spelling": "ng",
+        "suffix": ""
+      },
+      {
+        "prefix": "ri",
+        "spelling": "ng",
+        "suffix": ""
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "thing",
+        "second": "thin",
+        "accent": null
+      },
+      {
+        "first": "rang",
+        "second": "ran",
+        "accent": null
+      },
+      {
+        "first": "hung",
+        "second": "hum",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Raise the tongue back to the soft palate and let the sound pass through the nose.",
+    "chineseGuide": "舌后部抵软腭，声带振动，气流走鼻腔。"
+  },
+  {
+    "id": "l",
+    "britishSymbol": "l",
+    "americanSymbol": "l",
+    "category": "lateral",
+    "pose": {
+      "tongueHeight": 0.79,
+      "frontness": 0.89,
+      "jawOpening": 0.21,
+      "lipRounding": 0.02
+    },
+    "endPose": null,
+    "place": "alveolar",
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "l",
+        "suffix": "ay"
+      },
+      {
+        "prefix": "",
+        "spelling": "l",
+        "suffix": "ight"
+      },
+      {
+        "prefix": "",
+        "spelling": "l",
+        "suffix": "ate"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "late",
+        "second": "rate",
+        "accent": null
+      },
+      {
+        "first": "led",
+        "second": "red",
+        "accent": null
+      },
+      {
+        "first": "lock",
+        "second": "rock",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Touch the upper ridge with the tongue tip and leave the sides open.",
+    "chineseGuide": "舌尖抵上齿龈，气流从舌两侧通过。"
+  },
+  {
+    "id": "w",
+    "britishSymbol": "w",
+    "americanSymbol": "w",
+    "category": "approximant",
+    "pose": {
+      "tongueHeight": 0.82,
+      "frontness": 0.23,
+      "jawOpening": 0.21,
+      "lipRounding": 0.85
+    },
+    "endPose": null,
+    "place": "labialVelar",
+    "voiced": true,
+    "isFree": true,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "w",
+        "suffix": "et"
+      },
+      {
+        "prefix": "",
+        "spelling": "w",
+        "suffix": "ine"
+      },
+      {
+        "prefix": "",
+        "spelling": "w",
+        "suffix": "ell"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "wet",
+        "second": "vet",
+        "accent": null
+      },
+      {
+        "first": "wine",
+        "second": "vine",
+        "accent": null
+      },
+      {
+        "first": "west",
+        "second": "vest",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Round the lips as the back of the tongue rises, then glide to the vowel.",
+    "chineseGuide": "先拢圆嘴唇并抬起舌后部，再滑向后面的元音。"
+  },
+  {
+    "id": "y",
+    "britishSymbol": "j",
+    "americanSymbol": "j",
+    "category": "approximant",
+    "pose": {
+      "tongueHeight": 0.89,
+      "frontness": 0.73,
+      "jawOpening": 0.17,
+      "lipRounding": 0.0
+    },
+    "endPose": null,
+    "place": "palatal",
+    "voiced": true,
+    "isFree": false,
+    "words": [
+      {
+        "prefix": "",
+        "spelling": "y",
+        "suffix": "et"
+      },
+      {
+        "prefix": "",
+        "spelling": "y",
+        "suffix": "ell"
+      },
+      {
+        "prefix": "",
+        "spelling": "y",
+        "suffix": "es"
+      }
+    ],
+    "listeningPairs": [
+      {
+        "first": "yet",
+        "second": "wet",
+        "accent": null
+      },
+      {
+        "first": "yell",
+        "second": "well",
+        "accent": null
+      },
+      {
+        "first": "year",
+        "second": "ear",
+        "accent": null
+      }
+    ],
+    "englishGuide": "Raise the front of the tongue toward the hard palate and glide into the vowel.",
+    "chineseGuide": "舌前部抬向硬腭，轻轻滑入后面的元音。"
+  }
+]

@@ -41,37 +41,14 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 
 ---
 
-## 3. 内置 20 本公版书版权核验清单
+## 3. 随应用发行的公版文本与原创练习
 
-本应用内置的 20 本中英文书籍均已逐本核验进入**公有领域（Public Domain）**，章末配套的 3 道理解力测验题与解析为本应用独立原创编写。
+内置书架收录以下作品的完整选章。选章只包含公版作品正文。四选一章末习题由本应用编写。
 
-### 3.1 英文公版书（10 本，源自 Project Gutenberg 公有领域文本）
-依据 Project Gutenberg 商标规范，本应用已完整移除原文件头尾的 Project Gutenberg 许可页眉与商标声明，仅保留纯公有领域文学正文：
+1. *The Gift of the Magi & Selected Stories* — O. Henry，收录 *The Gift of the Magi*、*The Cop and the Anthem* 与 *After Twenty Years*。三篇均刊于 1906 年出版的 *The Four Million*。电子文本来源为 [Project Gutenberg #2776](https://www.gutenberg.org/ebooks/2776)（[GITenberg 文本镜像](https://github.com/GITenberg/The-Four-Million_2776)）。
+2. *Alice’s Adventures in Wonderland* — Lewis Carroll，收录 1865 年原作前三章。电子文本来源为 [Project Gutenberg #11](https://www.gutenberg.org/ebooks/11)（[GITenberg 文本镜像](https://github.com/GITenberg/Alice-s-Adventures-in-Wonderland_11)）。
 
-1. *The Gift of the Magi & Selected Stories* — O. Henry (d. 1910, Public Domain)
-2. *Alice's Adventures in Wonderland* — Lewis Carroll (d. 1898, Public Domain)
-3. *Pride and Prejudice* — Jane Austen (d. 1817, Public Domain)
-4. *The Adventures of Sherlock Holmes* — Arthur Conan Doyle (d. 1930, Public Domain)
-5. *The Art of War* — Sun Tzu, trans. Lionel Giles (1910 translation, Public Domain)
-6. *Meditations* — Marcus Aurelius, trans. George Long (1862 translation, Public Domain)
-7. *Frankenstein* — Mary Shelley (d. 1851, Public Domain)
-8. *The Great Gatsby* — F. Scott Fitzgerald (1925, Public Domain in US & 70-year p.m.a. jurisdictions)
-9. *A Christmas Carol* — Charles Dickens (d. 1870, Public Domain)
-10. *The Time Machine* — H. G. Wells (d. 1946, Public Domain)
-
-### 3.2 中文公版经典与现代早期散文（10 本）
-依据《中华人民共和国著作权法》（作者终生及其死亡后五十年）逐本核验作者逝世年份，全部采用无现代受保护评注的纯公版通行正文：
-
-1. 《背影与荷塘月色精选》— 朱自清（1948 年逝世，1998 年底进入公有领域）
-2. 《呐喊》精选 — 鲁迅（1936 年逝世，1986 年底进入公有领域）
-3. 《朝花夕拾》精选 — 鲁迅（1936 年逝世，1986 年底进入公有领域）
-4. 《呼兰河传》精选 — 萧红（1942 年逝世，1992 年底进入公有领域）
-5. 《郁达夫散文选》— 郁达夫（1945 年逝世，1995 年底进入公有领域）
-6. 《徐志摩散文与书信选》— 徐志摩（1931 年逝世，1981 年底进入公有领域）
-7. 《三国演义》精选回 — 罗贯中（明代古籍通行本，公有领域）
-8. 《水浒传》精选回 — 施耐庵（明代古籍通行本，公有领域）
-9. 《西游记》精选回 — 吴承恩（明代古籍通行本，公有领域）
-10. 《聊斋志异》精选 — 蒲松龄（清代古籍通行本，公有领域）
+电子文本的 Project Gutenberg 页眉、许可附录与目录未纳入选章。选章保留原文段落和叙事内容，调整换行以便速读。短篇训练另收录《庄子·养生主》节选《庖丁解牛》，以及基于伊索寓言独立改写的 *The Wind and the Sun*。
 
 ---
 

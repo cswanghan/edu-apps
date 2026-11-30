@@ -3,16 +3,18 @@ import SwiftUI
 
 struct ThoraxAtlasView: View {
     @Environment(\.locale) private var locale
+    @State private var projection = ThoraxProjection.anterior
     @State private var depth = 0.0
     @State private var xray = false
     @State private var isolate = false
     @State private var selectedID = 1129
     @State private var sheet: Sheet?
+    @State private var reviews = ThoraxReviewStore()
 
-    private let atlas = ThoraxAtlas.anterior
+    private var atlas: ThoraxAtlas { ThoraxAtlas.view(projection) }
 
     private enum Sheet: String, Identifiable {
-        case structures, detail, sources
+        case structures, detail, sources, quiz, review
         var id: String { rawValue }
     }
 
@@ -26,6 +28,7 @@ struct ThoraxAtlasView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 12) {
                     header
+                    projectionSelector
                     if sideBySide {
                         HStack(alignment: .center, spacing: 20) {
                             viewport
@@ -51,60 +54,84 @@ struct ThoraxAtlasView: View {
         .background(AnatomiaPalette.void.ignoresSafeArea())
         .foregroundStyle(AnatomiaPalette.primary)
         .tint(AnatomiaPalette.cyan)
+        .onChange(of: projection) {
+            if atlas.structures.contains(where: { $0.id == selectedID }) == false {
+                selectedID = atlas.structures.first?.id ?? -1
+            }
+            if let selection {
+                depth = Double(selection.layer.rawValue)
+            }
+            isolate = false
+        }
         .sheet(item: $sheet) { sheet in
             NavigationStack {
-                switch sheet {
-                case .structures:
-                    ThoraxIndex { structure in
-                        selectedID = structure.id
-                        depth = Double(structure.layer.rawValue)
-                        isolate = false
-                        self.sheet = nil
-                    }
-                case .detail:
-                    if let selection {
+                Group {
+                    switch sheet {
+                    case .structures:
+                        ThoraxIndex(projection: projection) { result in
+                            projection = result.projection
+                            selectedID = result.structure.id
+                            depth = Double(result.structure.layer.rawValue)
+                            isolate = false
+                            self.sheet = nil
+                        }
+                    case .detail:
+                        if let selection {
+                            Form {
+                                Section {
+                                    Text(selection.displayName(locale))
+                                        .font(.title2.weight(.semibold))
+                                    Text(selection.latin)
+                                        .font(.system(.body, design: .serif).italic())
+                                    Text("TA2-\(selection.id, format: .number.grouping(.never))")
+                                        .font(.footnote.monospaced())
+                                    Text(locale.isChinese ? selection.chineseDescription : selection.englishDescription)
+                                }
+                                Section {
+                                    Button("Add to review") { reviews.enqueue(selection.id) }
+                                }
+                                Section {
+                                    Text("app.medicalDisclaimer")
+                                        .foregroundStyle(AnatomiaPalette.secondary)
+                                }
+                            }
+                            .navigationTitle("Structure")
+                            .navigationBarTitleDisplayMode(.inline)
+                        }
+                    case .quiz:
+                        ThoraxQuizView(atlas: atlas, reviews: reviews)
+                    case .review:
+                        ThoraxReviewView(atlas: atlas, reviews: reviews)
+                    case .sources:
                         Form {
-                            Section {
-                                Text(selection.displayName(locale))
-                                    .font(.title2.weight(.semibold))
-                                Text(selection.latin)
-                                    .font(.system(.body, design: .serif).italic())
-                                Text("TA2-\(selection.id, format: .number.grouping(.never))")
-                                    .font(.footnote.monospaced())
-                                Text(locale.isChinese ? selection.chineseDescription : selection.englishDescription)
-                            }
-                            Section {
+                            Section("Educational use") {
                                 Text("app.medicalDisclaimer")
-                                    .foregroundStyle(AnatomiaPalette.secondary)
                             }
-                        }
-                        .navigationTitle("Structure")
-                        .navigationBarTitleDisplayMode(.inline)
-                    }
-                case .sources:
-                    Form {
-                        Section("Educational use") {
-                            Text("app.medicalDisclaimer")
-                        }
-                        Section("Sources and licenses") {
-                            if let source = URL(string: "https://ifaa.net/committees/anatomical-terminology-fipat/fipat-ifaa-terminologies/") {
-                                Link("Terminologia Anatomica, 2nd edition", destination: source)
-                            }
-                            if let url = Bundle.main.url(forResource: "NOTICE", withExtension: "md"),
-                               let contents = try? String(contentsOf: url, encoding: .utf8) {
-                                NavigationLink("Open-source notices") {
-                                    ScrollView {
-                                        Text(contents)
-                                            .textSelection(.enabled)
-                                            .padding()
+                            Section("Sources and licenses") {
+                                if let source = URL(string: "https://ifaa.net/committees/anatomical-terminology-fipat/fipat-ifaa-terminologies/") {
+                                    Link("Terminologia Anatomica, 2nd edition", destination: source)
+                                }
+                                if let url = Bundle.main.url(forResource: "NOTICE", withExtension: "md"),
+                                   let contents = try? String(contentsOf: url, encoding: .utf8) {
+                                    NavigationLink("Open-source notices") {
+                                        ScrollView {
+                                            Text(contents)
+                                                .textSelection(.enabled)
+                                                .padding()
+                                        }
+                                        .navigationTitle("Open-source notices")
                                     }
-                                    .navigationTitle("Open-source notices")
                                 }
                             }
                         }
+                        .navigationTitle("Sources")
+                        .navigationBarTitleDisplayMode(.inline)
                     }
-                    .navigationTitle("Sources")
-                    .navigationBarTitleDisplayMode(.inline)
+                }
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Done") { self.sheet = nil }
+                    }
                 }
             }
             .tint(AnatomiaPalette.cyan)
@@ -114,7 +141,7 @@ struct ThoraxAtlasView: View {
     private var header: some View {
         HStack(spacing: 8) {
             VStack(alignment: .leading, spacing: 3) {
-                Text("Anterior · 2D illustration")
+                Text("2D illustration")
                     .font(.footnote)
                     .foregroundStyle(AnatomiaPalette.secondary)
                 Text("Thorax")
@@ -123,68 +150,40 @@ struct ThoraxAtlasView: View {
             }
             Spacer()
             toolbarButton("Find a structure", icon: "magnifyingglass", sheet: .structures)
-            toolbarButton("Sources", icon: "info.circle", sheet: .sources)
+            studyMenu
         }
         .padding(.vertical, 8)
     }
 
+    private var projectionSelector: some View {
+        Picker("View", selection: $projection) {
+            Text("Anterior").tag(ThoraxProjection.anterior)
+            Text("Posterior").tag(ThoraxProjection.posterior)
+            Text("Right lateral").tag(ThoraxProjection.rightLateral)
+        }
+        .pickerStyle(.segmented)
+        .frame(maxWidth: 430)
+    }
+
+    private var studyMenu: some View {
+        Menu {
+            Button("Structure quiz", systemImage: "checklist") { sheet = .quiz }
+            Button("Review", systemImage: "clock.arrow.circlepath") { sheet = .review }
+            Button("Sources", systemImage: "info.circle") { sheet = .sources }
+        } label: {
+            Image(systemName: "ellipsis.circle")
+                .font(.headline)
+                .frame(width: 44, height: 44)
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(AnatomiaPalette.cyan)
+        .accessibilityLabel("Study and settings")
+    }
+
     private var viewport: some View {
-        Canvas { context, size in
-            for structure in atlas.structures.reversed() {
-                let opacity = atlas.renderingOpacity(
-                    for: structure, depth: depth, selectedID: selectedID, xray: xray, isolate: isolate
-                )
-                guard opacity > 0 else { continue }
-                let selected = structure.id == selectedID
-                let color = AnatomiaPalette.color(for: structure.layer)
-                for contour in structure.contours {
-                    let path = Path { path in
-                        path.addLines(contour.points.map { CGPoint(x: $0.x * size.width, y: $0.y * size.height) })
-                        if contour.isClosed { path.closeSubpath() }
-                    }
-                    if contour.isClosed && (!xray || selected) {
-                        context.fill(path, with: .color(color.opacity(opacity * (selected ? 0.40 : 0.17))))
-                    }
-                    context.stroke(
-                        path, with: .color((selected ? AnatomiaPalette.cyan : color).opacity(opacity)),
-                        style: StrokeStyle(lineWidth: selected ? 2.5 : 1.4, lineCap: .round, lineJoin: .round)
-                    )
-                }
-            }
+        ThoraxDiagram(atlas: atlas, depth: depth, selectedID: selectedID, xray: xray, isolate: isolate) {
+            selectedID = $0
         }
-        .aspectRatio(1, contentMode: .fit)
-        .frame(maxWidth: 530)
-        .frame(maxWidth: .infinity)
-        .background(AnatomiaPalette.slice, in: RoundedRectangle(cornerRadius: 8))
-        .overlay(alignment: .top) {
-            HStack {
-                Text("R")
-                Spacer()
-                Text("L")
-            }
-            .font(.caption.monospaced())
-            .foregroundStyle(AnatomiaPalette.secondary)
-            .padding(12)
-            .allowsHitTesting(false)
-        }
-        .overlay {
-            GeometryReader { geometry in
-                let length = min(geometry.size.width, geometry.size.height)
-                Rectangle()
-                    .fill(.clear)
-                    .contentShape(.rect)
-                    .frame(width: length, height: length)
-                    .position(x: geometry.size.width / 2, y: geometry.size.height / 2)
-                    .gesture(SpatialTapGesture().onEnded { value in
-                        guard length > 0 else { return }
-                        let point = AnatomyPoint(x: value.location.x / length, y: value.location.y / length)
-                        if let structure = atlas.hit(at: point, depth: depth, selectedID: selectedID, isolate: isolate) {
-                            selectedID = structure.id
-                        }
-                    })
-            }
-        }
-        .accessibilityHidden(true)
     }
 
     private var controls: some View {
@@ -253,6 +252,7 @@ struct ThoraxAtlasView: View {
                     .background(AnatomiaPalette.slice, in: RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("anatomiaStructureDetails")
             }
             Text("app.medicalDisclaimer")
                 .font(.footnote)
@@ -277,28 +277,36 @@ struct ThoraxAtlasView: View {
 private struct ThoraxIndex: View {
     @Environment(\.locale) private var locale
     @State private var query = ""
-    let select: (ThoraxStructure) -> Void
+    let projection: ThoraxProjection
+    let select: (ThoraxSearchResult) -> Void
 
     var body: some View {
-        let results = ThoraxAtlas.anterior.search(query)
-        List(results) { structure in
-            Button {
-                select(structure)
-            } label: {
-                LabeledContent(structure.displayName(locale), value: structure.latin)
+        let results = ThoraxSearch.results(query, preferring: projection)
+        VStack(spacing: 0) {
+            TextField("Name or TA2 number", text: $query)
+                .textFieldStyle(.roundedBorder)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .padding()
+                .accessibilityIdentifier("anatomiaIndexSearch")
+            List(results) { result in
+                Button {
+                    select(result)
+                } label: {
+                    LabeledContent(result.structure.displayName(locale), value: result.structure.latin)
+                }
             }
-        }
-        .overlay {
-            if results.isEmpty {
-                ContentUnavailableView.search(text: query)
+            .overlay {
+                if results.isEmpty {
+                    ContentUnavailableView.search(text: query)
+                }
             }
         }
         .navigationTitle("Thorax structures")
-        .searchable(text: $query, prompt: "Name or TA2 number")
     }
 }
 
-private enum AnatomiaPalette {
+enum AnatomiaPalette {
     static let void = Color(red: 14/255, green: 17/255, blue: 22/255)
     static let slice = Color(red: 27/255, green: 33/255, blue: 43/255)
     static let primary = Color(red: 248/255, green: 250/255, blue: 252/255)
@@ -314,11 +322,11 @@ private enum AnatomiaPalette {
     }
 }
 
-private extension Locale {
+extension Locale {
     var isChinese: Bool { language.languageCode?.identifier == "zh" }
 }
 
-private extension ThoraxStructure {
+extension ThoraxStructure {
     func displayName(_ locale: Locale) -> String {
         locale.isChinese ? chinese : english
     }

@@ -14,7 +14,8 @@ let package = Package(
                 .product(name: "EduStore", package: "EduCoreKit"),
                 .product(name: "EduContent", package: "EduCoreKit"),
                 .product(name: "EduAudio", package: "EduCoreKit"),
-            ]
+            ],
+            resources: [.process("Resources")]
         ),
         .testTarget(name: "PhonixCoreTests", dependencies: ["PhonixCore"]),
     ]

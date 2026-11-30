@@ -13,7 +13,7 @@ struct PhonemeLessonTests {
     }
 
     @Test func quizRequiresValidUniqueSelectionsAndRetainsActualScore() throws {
-        var quiz = WordListeningQuiz(pairs: PhonemeLesson.starters[0].pairs)
+        var quiz = WordListeningQuiz(pairs: PhonemeLesson.starters[0].pairs(in: .british))
         #expect(quiz.rounds.count == 4)
         quiz.advance()
         #expect(quiz.index == 0)
@@ -33,4 +33,37 @@ struct PhonemeLessonTests {
         #expect(quiz.index == 4)
         #expect(WordListeningQuiz(pairs: [[], [round.target, round.target]]).rounds.isEmpty)
     }
+}
+
+@Test func catalogContains48DistinctLessonsAndEnoughAccentContrasts() {
+    let lessons = PhonemeLesson.catalog
+    #expect(lessons.count == 48)
+    #expect(lessons.filter { $0.category.isVowel }.count == 20)
+    #expect(lessons.filter { !$0.category.isVowel }.count == 28)
+    #expect(Set(lessons.map(\.id)).count == 48)
+    #expect(lessons.filter { $0.isFree }.count == 12)
+    for accent in PhonixAccent.allCases {
+        let contrasts = Set(lessons.flatMap { $0.pairs(in: accent) }.map { $0.map(\.text).sorted() })
+        #expect(contrasts.count >= 60)
+    }
+}
+
+@Test func diphthongPalateGeometryInterpolatesBetweenAuthoredPositions() throws {
+    let lesson = try #require(PhonemeLesson.catalog.first { $0.id == "price" })
+    let end = try #require(lesson.endPose)
+    let middle = lesson.pose.interpolated(to: end, progress: 0.5)
+    #expect(lesson.pose.interpolated(to: end, progress: -1) == lesson.pose)
+    #expect(lesson.pose.interpolated(to: end, progress: 2) == end)
+    #expect(middle.tongueTop.y < lesson.pose.tongueTop.y)
+    #expect(middle.tongueTop.y > end.tongueTop.y)
+}
+
+@Test func accentSpecificContrastsAreUsedOnlyForTheirAccent() throws {
+    let cure = try #require(PhonemeLesson.catalog.first { $0.id == "cure" })
+    #expect(!cure.pairs(in: .british).isEmpty)
+    #expect(cure.pairs(in: .american).isEmpty)
+    let theta = try #require(PhonemeLesson.catalog.first { $0.id == "theta" })
+    #expect(theta.place == .dental)
+    #expect(!theta.voiced)
+    #expect(theta.isFree)
 }

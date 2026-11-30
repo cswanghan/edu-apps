@@ -1,10 +1,19 @@
+import EduStore
 import SwiftUI
+import UniformTypeIdentifiers
 import ZippCore
 
 struct BookshelfView: View {
     @State private var selection: ReadingPassage?
     @State private var theme: ReadingTheme = .paper
     @State private var presentsSettings = false
+    @State private var showsImporter = false
+    @State private var showsPro = false
+    @State private var library = LibraryStore()
+    @State private var journal = ReadingJournal()
+    @State private var showsTrends = false
+    @State private var purchases = EntitlementManager(catalog: ReadingProView.catalog)
+    @State private var bookToRemove: ImportedReadingBook?
 
     var body: some View {
         NavigationStack {
@@ -15,31 +24,57 @@ struct BookshelfView: View {
                         .padding(.vertical, 24)
                         .accessibilityAddTraits(.isHeader)
 
-                    ForEach(ReadingPassage.library) { passage in
-                        Rectangle().fill(theme.rule).frame(height: 1)
-                        Button {
-                            selection = passage
+                    ForEach(BuiltinReadingBook.library) { book in
+                        rowSeparator
+                        NavigationLink {
+                            chapters(title: book.title, passages: book.chapters)
                         } label: {
-                            HStack(spacing: 20) {
-                                VStack(alignment: .leading, spacing: 7) {
-                                    Text(passage.title)
-                                        .font(.title3.weight(.semibold))
-                                    Text(passage.attribution)
-                                        .font(.subheadline)
-                                        .foregroundStyle(theme.secondary)
-                                }
-                                Spacer()
-                                Image(systemName: "arrow.up.right")
-                                    .font(.subheadline.weight(.medium))
-                                    .accessibilityHidden(true)
-                            }
-                            .padding(.vertical, 19)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .contentShape(Rectangle())
+                            row(title: book.title, subtitle: book.author, icon: "chevron.forward")
                         }
                         .buttonStyle(.plain)
                     }
-                    Rectangle().fill(theme.rule).frame(height: 1)
+
+                    Text("zipp.shelf.practice")
+                        .font(.title2.bold())
+                        .padding(.top, 28)
+                        .padding(.bottom, 12)
+                        .accessibilityAddTraits(.isHeader)
+                    ForEach(ReadingPassage.library) { passage in
+                        rowSeparator
+                        Button {
+                            selection = passage
+                        } label: {
+                            row(title: passage.title, subtitle: passage.attribution, icon: "arrow.up.right")
+                        }
+                        .buttonStyle(.plain)
+                    }
+
+                    if !library.books.isEmpty {
+                        Text("zipp.import.section")
+                            .font(.title2.bold())
+                            .padding(.top, 28)
+                            .padding(.bottom, 12)
+                            .accessibilityAddTraits(.isHeader)
+                        ForEach(library.books) { book in
+                            rowSeparator
+                            NavigationLink {
+                                chapters(title: book.title, passages: book.chapters)
+                            } label: {
+                                row(title: book.title, subtitle: book.author, icon: "chevron.forward")
+                            }
+                            .buttonStyle(.plain)
+                            .contextMenu {
+                                Button("zipp.import.delete", systemImage: "trash", role: .destructive) {
+                                    bookToRemove = book
+                                }
+                            }
+                        }
+                    }
+
+                    rowSeparator
+                    if library.isImporting {
+                        ProgressView("zipp.import.loading").padding(.top, 22)
+                    }
                 }
                 .frame(maxWidth: 640)
                 .padding(.horizontal, 24)
@@ -50,7 +85,12 @@ struct BookshelfView: View {
             .navigationTitle("app.name")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarTrailing) {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    Button("zipp.import.add", systemImage: "plus") {
+                        if purchases.snapshot.isPro { showsImporter = true } else { showsPro = true }
+                    }
+                    .disabled(library.isImporting)
+                    Button("zipp.stats.title", systemImage: "chart.line.uptrend.xyaxis") { showsTrends = true }
                     Button("zipp.settings", systemImage: "textformat.size") { presentsSettings = true }
                 }
             }
@@ -58,11 +98,108 @@ struct BookshelfView: View {
             .toolbarBackground(.visible, for: .navigationBar)
             .preferredColorScheme(theme == .dark ? .dark : .light)
             .fullScreenCover(item: $selection) { passage in
-                ReadingStage(passage: passage, theme: $theme)
+                ReadingStage(passage: passage, theme: $theme, pro: purchases.snapshot.isPro) { entry in
+                    Task { await journal.append(entry) }
+                }
             }
             .sheet(isPresented: $presentsSettings) {
-                ReadingSettings(theme: $theme)
+                ReadingSettings(theme: $theme, purchases: purchases)
+            }
+            .sheet(isPresented: $showsPro) {
+                ReadingProView(purchases: purchases)
+            }
+            .sheet(isPresented: $showsTrends) {
+                ReadingTrends(journal: journal, pro: purchases.snapshot.isPro, theme: theme)
+            }
+            .fileImporter(isPresented: $showsImporter, allowedContentTypes: [.plainText, .epub]) { result in
+                switch result {
+                case .success(let url):
+                    guard purchases.snapshot.isPro else { return }
+                    Task { await library.add(from: url) }
+                case .failure:
+                    library.notice = "zipp.import.failure"
+                }
+            }
+            .alert("zipp.import.message", isPresented: showingNotice) {
+                Button("zipp.done", role: .cancel) {}
+            } message: {
+                if let notice = library.notice { Text(notice) }
+            }
+            .confirmationDialog(
+                "zipp.import.delete",
+                isPresented: showingRemove,
+                titleVisibility: .visible,
+                presenting: bookToRemove
+            ) { book in
+                Button("zipp.import.delete", role: .destructive) {
+                    Task { await library.remove(book) }
+                }
+            } message: { book in
+                Text(book.title)
             }
         }
+        .task { await library.load() }
+        .task { await journal.load() }
+        .task {
+            try? await purchases.refresh()
+            await purchases.watchTransactions()
+        }
+    }
+
+    private func chapters(title: String, passages: [ReadingPassage]) -> some View {
+        ScrollView {
+            VStack(spacing: 0) {
+                ForEach(passages) { chapter in
+                    rowSeparator
+                    Button {
+                        selection = chapter
+                    } label: {
+                        row(title: chapter.title, subtitle: nil, icon: "arrow.up.right")
+                    }
+                    .buttonStyle(.plain)
+                }
+                rowSeparator
+            }
+            .frame(maxWidth: 640)
+            .padding(24)
+            .frame(maxWidth: .infinity)
+        }
+        .background(theme.canvas)
+        .foregroundStyle(theme.ink)
+        .navigationTitle(title)
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var rowSeparator: some View {
+        Rectangle().fill(theme.rule).frame(height: 1)
+    }
+
+    private func row(title: String, subtitle: String?, icon: String) -> some View {
+        HStack(spacing: 20) {
+            VStack(alignment: .leading, spacing: 7) {
+                Text(title)
+                    .font(.title3.weight(.semibold))
+                if let subtitle, !subtitle.isEmpty {
+                    Text(subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(theme.secondary)
+                }
+            }
+            Spacer()
+            Image(systemName: icon)
+                .font(.subheadline.weight(.medium))
+                .accessibilityHidden(true)
+        }
+        .padding(.vertical, 19)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(Rectangle())
+    }
+
+    private var showingNotice: Binding<Bool> {
+        Binding(get: { library.notice != nil }, set: { if !$0 { library.notice = nil } })
+    }
+
+    private var showingRemove: Binding<Bool> {
+        Binding(get: { bookToRemove != nil }, set: { if !$0 { bookToRemove = nil } })
     }
 }

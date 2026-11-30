@@ -6,6 +6,7 @@ struct NewCardView: View {
     @State private var front = ""
     @State private var back = ""
     @State private var error: LocalizedStringKey?
+    @State var deck: CardDeck
     let store: IndexStore
 
     var body: some View {
@@ -18,6 +19,11 @@ struct NewCardView: View {
                 Section("cardseq.back") {
                     TextField("cardseq.back", text: $back, axis: .vertical)
                         .lineLimit(2...7)
+                }
+                Picker("cardseq.decks.selection", selection: $deck) {
+                    ForEach(store.library.decks, id: \.self) { option in
+                        CardDeckTitle(deck: option).tag(option)
+                    }
                 }
                 if let error {
                     Text(error).foregroundStyle(.red)
@@ -35,7 +41,7 @@ struct NewCardView: View {
 
     private func save() {
         do {
-            try store.add(front: front, back: back)
+            try store.add(front: front, back: back, in: deck)
             dismiss()
         } catch CardLibraryError.missingText {
             error = "cardseq.missing"

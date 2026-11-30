@@ -1,12 +1,17 @@
+import EduStore
 import SwiftUI
 
 struct ReadingSettings: View {
     @Environment(\.dismiss) private var dismiss
     @Binding var theme: ReadingTheme
+    let purchases: EntitlementManager
+    @State private var showsPro = false
 
     var body: some View {
         NavigationStack {
             Form {
+                Button("zipp.pro.title") { showsPro = true }
+
                 Picker("zipp.theme", selection: $theme) {
                     ForEach(ReadingTheme.allCases) { theme in
                         Text(theme.label).tag(theme)
@@ -23,6 +28,7 @@ struct ReadingSettings: View {
             .navigationTitle("zipp.settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("zipp.done") { dismiss() } }
+            .sheet(isPresented: $showsPro) { ReadingProView(purchases: purchases) }
         }
     }
 }

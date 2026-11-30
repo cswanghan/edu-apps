@@ -16,6 +16,9 @@ let package = Package(
                 .product(name: "EduAudio", package: "EduCoreKit"),
             ]
         ),
-        .testTarget(name: "EarscapeCoreTests", dependencies: ["EarscapeCore"]),
+        .testTarget(
+            name: "EarscapeCoreTests",
+            dependencies: ["EarscapeCore", .product(name: "EduAudio", package: "EduCoreKit")]
+        ),
     ]
 )

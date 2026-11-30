@@ -10,7 +10,7 @@
 >
 > **`aourednik/historical-basemaps`（GPL-3.0）**：**严禁复制、转换、打包或引用其任何 GeoJSON / TopoJSON 数据文件或处理脚本！**
 >
-> 本项目仅在早期产品调研阶段参考了“按历史断面展示势力范围”的时代切片概念。本应用内打包的所有陆地海岸线与历史疆域多边形数据，均 **100% 独立重建** 于下述 Public Domain 海岸线底图与本团队原创/CC0 简化历史势力范围矢量，不含任何 GPL-3.0 受传染资产或代码。
+> 本项目在产品调研阶段参考过按历史断面展示势力范围的概念。当前展陈地图使用下述 Natural Earth 公有领域海岸线及历史事件地点。
 
 ---
 
@@ -20,19 +20,17 @@
 - **数据用途**：本应用离线地图的全球陆地与主要岛屿海岸线底图（110m 比例尺简化矢量）。
 - **首批展陈底图**：取自 [Natural Earth Land v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson) 的 1:110m 陆地轮廓，已转为应用内只读坐标资源。
 - **版权状态**：[Public Domain](https://www.naturalearthdata.com/about/terms-of-use/)（Natural Earth 明确声明其公有领域地图数据可免费用于任何个人、教育或商业作品，无需特殊授权，在此致谢）。
-- **历史疆域多边形**：24 个历史年份断面的帝国与文明势力范围多边形，均为本应用基于公认历史地理学术地图轮廓原创绘制的简化矢量轮廓（标注为教育示意图，非精确现代国界测绘数据）。
 
 ---
 
 ## 3. 史学事实数据与原创文案说明
 
 ### 3.1 Wikidata（CC0 1.0 Universal Public Domain Dedication）
-- **数据用途**：用于核验 300 个历史事件的客观纪年、地理坐标（经纬度）、人物关系及实体标识符（Wikidata QID）。
+- **数据用途**：用于核验当前 11 个展陈事件的客观纪年、地点及实体标识符（Wikidata QID）。事件详情附 Wikidata 条目链接。
 - **许可证**：[CC0 1.0 Public Domain](https://creativecommons.org/publicdomain/zero/1.0/)。
 
-### 3.2 Wikipedia（CC-BY-SA 4.0）规避与原创声明
-- 为确保史学叙事精炼一致并彻底避免 CC-BY-SA Share-Alike 文本依赖，本应用 v1.0 **不直接复制或镜像任何 Wikipedia 正文段落**；
-- 全部 300 个历史事件的「背景 → 转折 → 后果」三段式结构化简评、100 条因果链阐释及 36 道时代测验题，均由本团队依据 Wikidata（CC0）客观事实与公开通史学术共识独立原创撰写。
+### 3.2 史料与原创说明
+- 「背景 → 转折 → 后果」三段式简评和两条因果链接阐释为原创文字。三道大航海时代测验使用展陈事件和因果链接。因果关系依据[联合国教科文组织《托尔德西利亚斯条约》档案](https://www.unesco.org/en/memory-world/treaty-tordesillas)及[世界遗产提名档案资料](https://whc.unesco.org/uploads/nominations/1466.pdf)。阿波罗 11 号展陈参考 [NASA 任务记录](https://www.nasa.gov/mission/apollo-11/)。
 - 若未来版本在特定专题中直接引用 Wikipedia 原文摘录，必须明确标注原条目链接并遵循 CC-BY-SA 4.0 署名与同类共享条款。
 
 ---

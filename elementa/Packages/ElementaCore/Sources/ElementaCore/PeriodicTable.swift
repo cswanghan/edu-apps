@@ -7,6 +7,15 @@ public struct ChemicalElement: Codable, Identifiable, Equatable, Sendable {
     public let chineseName: String?
     public let atomicWeight: String
     public let family: String
+    public let standardAtomicWeight: String?
+    public let standardState: String?
+    public let electronConfiguration: String?
+    public let oxidationStates: String?
+    public let electronegativity: Double?
+    public let atomicRadius: Double?
+    public let ionizationEnergy: Double?
+    public let meltingPoint: Double?
+    public let boilingPoint: Double?
     public let row: Int
     public let column: Int
 
@@ -14,13 +23,7 @@ public struct ChemicalElement: Codable, Identifiable, Equatable, Sendable {
 }
 
 public enum PeriodicTable {
-    public static let elements: [ChemicalElement] = {
-        guard let url = Bundle.module.url(forResource: "elements_118", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let elements = try? JSONDecoder().decode([ChemicalElement].self, from: data)
-        else { return [] }
-        return elements
-    }()
+    public static let elements = (try? ElementaContent.load([ChemicalElement].self, resource: "elements_118")) ?? []
 
     public static let symbols = Set(elements.map(\.symbol))
 

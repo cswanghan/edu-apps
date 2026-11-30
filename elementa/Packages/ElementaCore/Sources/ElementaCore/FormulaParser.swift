@@ -13,9 +13,24 @@ public enum EquationError: Error, Equatable, Sendable {
 }
 
 public struct ReactionSpecies: Equatable, Sendable {
+    public enum Phase: String, Sendable {
+        case aqueous = "(aq)"
+        case solid = "(s)"
+        case liquid = "(l)"
+        case gas = "(g)"
+        case precipitate = "↓"
+        case gasEvolution = "↑"
+    }
+
+    public static func parse(_ input: String) throws -> Self {
+        guard input.count <= 512 else { throw EquationError.tooComplex }
+        return try FormulaParser.species(FormulaParser.normalize(input))
+    }
+
     public let formula: String
     public let atoms: [String: Int64]
     public let charge: Int64
+    public let phase: Phase?
 }
 
 struct ParsedEquation {
@@ -42,7 +57,7 @@ enum FormulaParser {
         return ParsedEquation(reactants: reactants, products: products)
     }
 
-    private static func normalize(_ input: String) -> String {
+    static func normalize(_ input: String) -> String {
         let asciiCharge = Array("0123456789+-")
         var result = ""
         var inSuperscript = false
@@ -83,16 +98,18 @@ enum FormulaParser {
         return result
     }
 
-    private static func species(_ term: String) throws -> ReactionSpecies {
+    static func species(_ term: String) throws -> ReactionSpecies {
         var source = term[...]
         _ = try consumeNumber(in: &source)
         let phase = phases.first { source.hasSuffix($0) } ?? ""
         source = source.dropLast(phase.count)
+        let state = ReactionSpecies.Phase(rawValue: phase)
+        guard !source.isEmpty else { throw EquationError.invalidFormula(term) }
 
         let charge = try consumeCharge(in: &source)
         let formula = displayFormula(source) + displayCharge(charge) + phase
         if source == "e", charge == -1 {
-            return ReactionSpecies(formula: formula, atoms: [:], charge: charge)
+            return ReactionSpecies(formula: formula, atoms: [:], charge: charge, phase: state)
         }
 
         var total: [String: Int64] = [:]
@@ -105,7 +122,7 @@ enum FormulaParser {
             guard fragment.isEmpty, !atoms.isEmpty else { throw EquationError.invalidFormula(term) }
             try add(atoms, multipliedBy: multiplier, to: &total)
         }
-        return ReactionSpecies(formula: formula, atoms: total, charge: charge)
+        return ReactionSpecies(formula: formula, atoms: total, charge: charge, phase: state)
     }
 
     private static func consumeCharge(in formula: inout Substring) throws -> Int64 {

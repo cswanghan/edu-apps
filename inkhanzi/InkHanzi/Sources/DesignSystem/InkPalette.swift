@@ -30,6 +30,7 @@ struct InkBoard: View {
     let diagonal: Bool
     let ghost: [[InkPoint]]
     let strokes: [[InkPoint]]
+    var outlines: [CGPath?] = []
     var inProgress: [InkPoint] = []
     var startPoint: InkPoint?
     var preview: (paths: [[InkPoint]], position: Double)?
@@ -49,20 +50,39 @@ struct InkBoard: View {
             }
             context.stroke(centerLines, with: .color(palette.grid), style: StrokeStyle(lineWidth: 1, dash: [4, 5]))
             let brush = StrokeStyle(lineWidth: size.width * 0.038, lineCap: .round, lineJoin: .round)
-            for stroke in ghost {
-                context.stroke(path(stroke, in: size), with: .color(palette.ghost), style: brush)
+            for (index, stroke) in ghost.enumerated() {
+                if let outline = outline(at: index, in: size) {
+                    context.fill(outline, with: .color(palette.ghost))
+                } else {
+                    context.stroke(path(stroke, in: size), with: .color(palette.ghost), style: brush)
+                }
             }
-            for stroke in strokes {
-                context.stroke(path(stroke, in: size), with: .color(palette.ink), style: brush)
+            for (index, stroke) in strokes.enumerated() {
+                if let outline = outline(at: index, in: size) {
+                    context.fill(outline, with: .color(palette.ink))
+                } else {
+                    context.stroke(path(stroke, in: size), with: .color(palette.ink), style: brush)
+                }
             }
             if let preview {
                 for (index, stroke) in preview.paths.enumerated() {
                     let portion = min(max(preview.position - Double(index), 0), 1)
                     if portion > 0 {
-                        context.stroke(
-                            path(stroke, in: size).trimmedPath(from: 0, to: portion),
-                            with: .color(palette.ink), style: brush
-                        )
+                        let trail = path(stroke, in: size).trimmedPath(from: 0, to: portion)
+                        if let outline = outline(at: index, in: size) {
+                            if portion == 1 {
+                                context.fill(outline, with: .color(palette.ink))
+                            } else {
+                                var clipped = context
+                                clipped.clip(to: outline)
+                                clipped.stroke(
+                                    trail, with: .color(palette.ink),
+                                    style: StrokeStyle(lineWidth: size.width * 0.13, lineCap: .round, lineJoin: .round)
+                                )
+                            }
+                        } else {
+                            context.stroke(trail, with: .color(palette.ink), style: brush)
+                        }
                     }
                 }
             }
@@ -79,6 +99,11 @@ struct InkBoard: View {
         .clipShape(.rect(cornerRadius: 6))
         .overlay { RoundedRectangle(cornerRadius: 6).strokeBorder(palette.border, lineWidth: 1) }
         .aspectRatio(1, contentMode: .fit)
+    }
+
+    private func outline(at index: Int, in size: CGSize) -> Path? {
+        guard outlines.indices.contains(index), let outline = outlines[index] else { return nil }
+        return Path(outline).applying(CGAffineTransform(scaleX: size.width, y: size.height))
     }
 
     private func point(_ position: InkPoint, in size: CGSize) -> CGPoint {

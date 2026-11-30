@@ -1,1 +1,3 @@
 "CFBundleDisplayName" = "PoemSprout";
+"NSMicrophoneUsageDescription" = "Listen to your poem recitation on this device.";
+"NSSpeechRecognitionUsageDescription" = "Match spoken lines to the poem with on-device voice recognition.";

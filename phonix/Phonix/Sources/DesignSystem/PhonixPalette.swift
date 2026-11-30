@@ -22,9 +22,43 @@ struct PhonixPalette {
     }
 }
 
-struct PhonixDiagram: View {
-    let pose: VowelPose
+struct PhonixDiagram: View, Animatable {
+    let start: VowelPose
+    let end: VowelPose?
+    let place: ArticulationPlace?
+    let voiced: Bool
     let palette: PhonixPalette
+    nonisolated var progress: Double
+
+    init(lesson: PhonemeLesson, palette: PhonixPalette, progress: Double = 0) {
+        start = lesson.pose
+        end = lesson.endPose
+        place = lesson.place
+        voiced = lesson.voiced
+        self.palette = palette
+        self.progress = progress
+    }
+
+    nonisolated var animatableData: Double {
+        get { progress }
+        set { progress = newValue }
+    }
+
+    private var pose: VowelPose { end.map { start.interpolated(to: $0, progress: progress) } ?? start }
+
+    private var contact: (Double, Double)? {
+        switch place {
+        case .bilabial: (0.18, 0.52)
+        case .labiodental: (0.22, 0.51)
+        case .dental: (0.24, 0.47)
+        case .alveolar: (0.31, 0.40)
+        case .postalveolar: (0.39, 0.35)
+        case .velar, .labialVelar: (0.68, 0.37)
+        case .glottal: (0.76, 0.83)
+        case .palatal: (0.50, 0.34)
+        case nil: nil
+        }
+    }
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 18) {
@@ -64,16 +98,22 @@ struct PhonixDiagram: View {
                         path.addLine(to: CGPoint(x: base.x + 4, y: base.y + offset))
                     }
                 }
-                context.stroke(voicing, with: .color(palette.indigo), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
+                context.stroke(voicing, with: .color(palette.indigo.opacity(voiced ? 1 : 0.22)), style: StrokeStyle(lineWidth: 1.5, lineCap: .round))
+                if let contact {
+                    let point = p(contact.0, contact.1)
+                    let marker = CGRect(x: point.x - 3, y: point.y - 3, width: 6, height: 6)
+                    context.fill(Path(ellipseIn: marker), with: .color(palette.coralInk))
+                }
             }
             .aspectRatio(1.27, contentMode: .fit)
             Canvas { context, size in
                 let center = CGPoint(x: size.width / 2, y: size.height / 2)
-                let opening = size.height * (0.16 + 0.36 * pose.jawOpening)
+                let opening = size.height * (pose.jawOpening < 0.09 ? 0.02 : 0.10 + 0.38 * pose.jawOpening)
+                let inset = 6 + pose.lipRounding * 14
                 let lips = Path { path in
-                    path.move(to: CGPoint(x: 6, y: center.y))
-                    path.addQuadCurve(to: CGPoint(x: size.width - 6, y: center.y), control: CGPoint(x: center.x, y: center.y - opening))
-                    path.addQuadCurve(to: CGPoint(x: 6, y: center.y), control: CGPoint(x: center.x, y: center.y + opening))
+                    path.move(to: CGPoint(x: inset, y: center.y))
+                    path.addQuadCurve(to: CGPoint(x: size.width - inset, y: center.y), control: CGPoint(x: center.x, y: center.y - opening))
+                    path.addQuadCurve(to: CGPoint(x: inset, y: center.y), control: CGPoint(x: center.x, y: center.y + opening))
                     path.closeSubpath()
                 }
                 context.fill(lips, with: .color(palette.coral.opacity(0.14)))

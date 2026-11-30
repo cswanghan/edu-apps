@@ -38,3 +38,44 @@ import Testing
     #expect(atlas.search("True ribs").map(\.id) == [1106])
     #expect(atlas.search("missing").isEmpty)
 }
+
+@Test func separateProjectionsExposeRegionalStructuresInTheirOwnCoordinates() {
+    let posterior = ThoraxAtlas.view(.posterior)
+    #expect(posterior.search("TA2-1058").first?.contours.count == 12)
+    #expect(posterior.search("Sternum").isEmpty)
+    #expect(posterior.hit(at: .init(x: 0.5, y: 0.11), depth: 0, selectedID: 1058, isolate: false)?.id == 1058)
+
+    let lateral = ThoraxAtlas.view(.rightLateral)
+    #expect(lateral.search("Left lung").isEmpty)
+    #expect(lateral.search("TA2-3213").count == 1)
+    #expect(ThoraxAtlas.containing(3299, preferring: .rightLateral)?.projection == .anterior)
+    #expect(ThoraxAtlas.containing(1058, preferring: .anterior)?.projection == .posterior)
+    #expect(ThoraxAtlas.containing(1058, preferring: .rightLateral)?.projection == .rightLateral)
+    #expect(ThoraxAtlas.containing(-1, preferring: .posterior) == nil)
+}
+
+@Test func trilingualSearchRoutesResultsToAnEligibleProjection() {
+    let all = ThoraxSearch.results("  ", preferring: .anterior)
+    #expect(Set(all.map(\.id)).count == all.count)
+    #expect(all.count == 7)
+    #expect(ThoraxSearch.results("ＴＡ２－１０５８", preferring: .anterior).first?.projection == .posterior)
+    #expect(ThoraxSearch.results("3213", preferring: .rightLateral).first?.projection == .rightLateral)
+    #expect(ThoraxSearch.results("右肺", preferring: .posterior).map(\.id) == [3283])
+    #expect(ThoraxSearch.results("Pulmo", preferring: .anterior).map(\.id) == [3283, 3299])
+    #expect(ThoraxSearch.results("lung", preferring: .anterior).count == 2)
+    #expect(ThoraxSearch.results("unknown anatomy", preferring: .anterior).isEmpty)
+}
+
+@Test func cameraClampsZoomAndMapsTouchesBackToTheOriginalAtlas() {
+    let camera = AnatomyCamera(scale: 10, offset: .init(x: 0.14, y: -0.17))
+    #expect(camera.scale == 5)
+    let original = AnatomyPoint(x: 0.515, y: 0.4)
+    let mapped = camera.project(original)
+    let restored = camera.unproject(mapped)
+    #expect(abs(restored.x - original.x) < 0.000_001)
+    #expect(abs(restored.y - original.y) < 0.000_001)
+    #expect(ThoraxAtlas.anterior.hit(at: restored, depth: 0, selectedID: 1129, isolate: false)?.id == 1129)
+    #expect(AnatomyCamera(scale: .nan, offset: .init(x: .infinity, y: -5)) == AnatomyCamera())
+    let bounded = AnatomyCamera(scale: 2, offset: .init(x: 4, y: -5))
+    #expect(bounded.offset == AnatomyPoint(x: 0.5, y: -0.5))
+}

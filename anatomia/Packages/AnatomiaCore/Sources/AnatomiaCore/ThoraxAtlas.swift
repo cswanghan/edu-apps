@@ -65,14 +65,40 @@ public struct ThoraxStructure: Identifiable, Sendable {
     public let contours: [AnatomyContour]
 }
 
+public enum ThoraxProjection: String, CaseIterable, Identifiable, Sendable {
+    case anterior, posterior, rightLateral
+
+    public var id: Self { self }
+}
+
 public protocol AnatomyViewportProvider: Sendable {
+    var projection: ThoraxProjection { get }
     var structures: [ThoraxStructure] { get }
 }
 
 public struct ThoraxAtlas: AnatomyViewportProvider {
-    public static let anterior = Self()
+    public let projection: ThoraxProjection
+    public let structures: [ThoraxStructure]
 
-    public let structures: [ThoraxStructure] = [
+    public static let anterior = Self(projection: .anterior, structures: anteriorStructures)
+    public static let posterior = Self(projection: .posterior, structures: posteriorStructures)
+    public static let rightLateral = Self(projection: .rightLateral, structures: lateralStructures)
+
+    public static func view(_ projection: ThoraxProjection) -> Self {
+        switch projection {
+        case .anterior: anterior
+        case .posterior: posterior
+        case .rightLateral: rightLateral
+        }
+    }
+
+    public static func containing(_ id: Int, preferring projection: ThoraxProjection) -> Self? {
+        let preferred = view(projection)
+        if preferred.structures.contains(where: { $0.id == id }) { return preferred }
+        return [anterior, posterior, rightLateral].first { diagram in diagram.structures.contains { $0.id == id } }
+    }
+
+    private static let anteriorStructures: [ThoraxStructure] = [
         .init(
             id: 1129, english: "Sternum", chinese: "胸骨", latin: "Sternum", layer: .bone,
             englishDescription: "The sternum is a flat bone at the front of the thorax. Its parts are the manubrium, body, and xiphoid process.",
@@ -100,8 +126,14 @@ public struct ThoraxAtlas: AnatomyViewportProvider {
             )]
         ),
         .init(
+            id: 3213, english: "Trachea", chinese: "气管", latin: "Trachea", layer: .organs,
+            englishDescription: "The trachea continues from the larynx and divides into the right and left main bronchi.",
+            chineseDescription: "气管上接喉，下分为左、右主支气管。",
+            contours: trachea(x: 174, top: 83, bottom: 178)
+        ),
+        .init(
             id: 3283, english: "Right lung", chinese: "右肺", latin: "Pulmo dexter", layer: .organs,
-            englishDescription: "The right lung has superior, middle, and inferior lobes. It appears on the left of this anterior view.",
+            englishDescription: "The right lung has superior, middle, and inferior lobes. It appears on the left when viewed from the front.",
             chineseDescription: "右肺分为上叶、中叶和下叶。前位图中，右肺位于观察者左侧。",
             contours: [outline(
                 curve(point(152, 115), point(108, 120), point(67, 164), point(59, 245))
@@ -123,6 +155,37 @@ public struct ThoraxAtlas: AnatomyViewportProvider {
             )]
         )
     ]
+
+    private static let posteriorStructures: [ThoraxStructure] = [
+        vertebrae(centerX: 175, top: 103, spacing: 21),
+        withContours(1106, contours: posteriorRibs()),
+        withContours(3213, contours: trachea(x: 175, top: 83, bottom: 178)),
+        withContours(3299, contours: [posteriorLung(mirrored: false)]),
+        withContours(3283, contours: [posteriorLung(mirrored: true)])
+    ].compactMap { $0 }
+
+    private static let lateralStructures: [ThoraxStructure] = [
+        vertebrae(centerX: 262, top: 103, spacing: 21),
+        withContours(1129, contours: [
+            outline([point(83, 120), point(94, 124), point(91, 192), point(85, 253),
+                     point(95, 290), point(85, 296), point(75, 253), point(80, 186)])
+        ]),
+        withContours(3213, contours: trachea(x: 165, top: 83, bottom: 178)),
+        withContours(3283, contours: [outline(
+            curve(point(165, 114), point(110, 128), point(90, 202), point(101, 314))
+            + curve(point(101, 314), point(117, 345), point(224, 362), point(246, 337))
+            + curve(point(246, 337), point(251, 273), point(240, 155), point(165, 114))
+        )])
+    ].compactMap { $0 }
+
+    private static func withContours(_ id: Int, contours: [AnatomyContour]) -> ThoraxStructure? {
+        guard let term = anteriorStructures.first(where: { $0.id == id }) else { return nil }
+        return ThoraxStructure(
+            id: id, english: term.english, chinese: term.chinese, latin: term.latin, layer: term.layer,
+            englishDescription: term.englishDescription, chineseDescription: term.chineseDescription,
+            contours: contours
+        )
+    }
 
     public func search(_ query: String) -> [ThoraxStructure] {
         let term = query.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -189,6 +252,54 @@ private func ribs() -> [AnatomyContour] {
         let left = curve(
             point(162, rib.start), point(124, rib.start - 8), point(rib.outer + 10, rib.outerY - 31), turn
         ) + curve(turn, point(rib.outer + 23, rib.outerY - 9), point(127, rib.end - 3), point(162, rib.end))
+        let right = left.map { AnatomyPoint(x: 1 - $0.x, y: $0.y) }
+        return [AnatomyContour(points: left, isClosed: false), AnatomyContour(points: right, isClosed: false)]
+    }
+}
+
+private func vertebrae(centerX: Double, top: Double, spacing: Double) -> ThoraxStructure {
+    let contours = (0..<12).map { index in
+        let y = top + Double(index) * spacing
+        return outline([
+            point(centerX - 10, y), point(centerX + 10, y), point(centerX + 12, y + 9),
+            point(centerX + 3, y + 13), point(centerX, y + 19),
+            point(centerX - 3, y + 13), point(centerX - 12, y + 9)
+        ])
+    }
+    return ThoraxStructure(
+        id: 1058, english: "Thoracic vertebrae", chinese: "胸椎", latin: "Vertebrae thoracicae", layer: .bone,
+        englishDescription: "The twelve thoracic vertebrae lie between the cervical and lumbar spine. They articulate with ribs.",
+        chineseDescription: "胸椎共 12 块，位于颈椎与腰椎之间，并与肋相接。",
+        contours: contours
+    )
+}
+
+private func trachea(x: Double, top: Double, bottom: Double) -> [AnatomyContour] {
+    let border = outline([point(x - 8, top), point(x + 8, top), point(x + 7, bottom),
+                          point(x - 7, bottom)])
+    let rings = stride(from: top + 10, to: bottom - 4, by: 10).map {
+        AnatomyContour(points: [point(x - 7, $0), point(x + 7, $0)], isClosed: false)
+    }
+    return [border] + rings
+}
+
+private func posteriorLung(mirrored: Bool) -> AnatomyContour {
+    let contour =
+        curve(point(141, 116), point(95, 123), point(58, 198), point(54, 268))
+        + curve(point(54, 268), point(48, 331), point(72, 372), point(120, 376))
+        + curve(point(120, 376), point(148, 377), point(156, 344), point(155, 316))
+        + curve(point(155, 316), point(164, 251), point(161, 160), point(141, 116))
+    return outline(mirrored ? contour.map { AnatomyPoint(x: 1 - $0.x, y: $0.y) } : contour)
+}
+
+private func posteriorRibs() -> [AnatomyContour] {
+    (0..<7).flatMap { index in
+        let level = Double(index)
+        let root = 111 + level * 26
+        let edge = 85 - min(level, 4) * 8
+        let left = curve(
+            point(162, root), point(133, root + 9), point(edge, root + 20), point(edge - 4, root + 44)
+        )
         let right = left.map { AnatomyPoint(x: 1 - $0.x, y: $0.y) }
         return [AnatomyContour(points: left, isClosed: false), AnatomyContour(points: right, isClosed: false)]
     }

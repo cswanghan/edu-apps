@@ -56,3 +56,21 @@ import Testing
     let fourCharacters = ReadingToken(text: "山高水长", anchor: 1, sentence: 0, endsParagraph: false)
     #expect(ReadingEngine.duration(for: threeCharacters, speed: 300) < ReadingEngine.duration(for: fourCharacters, speed: 300))
 }
+
+@Test func offlineBooksIncludeCompleteChaptersAndFourAnswerChoices() {
+    let books = BuiltinReadingBook.library
+    let chapters = books.flatMap(\.chapters)
+    #expect(Set(books.map(\.id)).isSuperset(of: ["henry-selected", "alice-selected"]))
+    #expect(Set(chapters.map(\.id)).count == chapters.count)
+    for book in books {
+        #expect((3...5).contains(book.chapters.count))
+    }
+    for chapter in chapters {
+        #expect(ReadingEngine.tokenize(chapter.text).count > 500)
+        #expect(chapter.questions.count == 3)
+        for question in chapter.questions {
+            #expect(Set(question.answers).count == 4)
+            #expect(question.answers.indices.contains(question.correctIndex))
+        }
+    }
+}

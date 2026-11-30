@@ -16,6 +16,6 @@ let package = Package(
             ],
             resources: [.process("Resources")]
         ),
-        .testTarget(name: "ElementaCoreTests", dependencies: ["ElementaCore"]),
+        .testTarget(name: "ElementaCoreTests", dependencies: ["ElementaCore"], resources: [.process("Fixtures")]),
     ]
 )

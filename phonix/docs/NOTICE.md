@@ -9,12 +9,14 @@
 - **标准来源**：International Phonetic Alphabet (IPA)，由国际语音学会（International Phonetic Association）发布。
 - **使用说明**：本应用展示的 48 个英语国际音标符号（含英式 RP/DJ 与美式 GA/KK 对应表）属于公开学术语言学标准符号体系；所有口腔矢状剖面图与正面唇形动画均为本项目原创参数化矢量图形（SwiftUI `Path`）。
 
+- **参考**：[Peter Roach 英式英语语音说明](https://www.cambridge.org/core/services/aop-cambridge-core/content/view/S0025100304001768) · [爱荷华大学 Sounds of Speech](https://soundsofspeech.uiowa.edu/)
+
 ---
 
 ## 2. 音频资产合规策略
 
 1. **原创/自有录制音频**：
-   - 48 国际音标单音及核心最小对立对发音音频为本项目原创录制或获正式商用授权的音频资产（本地 AAC/M4A 打包）。
+   - 正式素材计划采用自有录制或商用授权的 AAC/M4A。当前构建的例词和听辨示范使用设备系统合成语音。
 2. **可选语音校对参考 — Mozilla Common Voice**：
    - **项目主页**：https://commonvoice.mozilla.org/
    - **许可证**：CC0 1.0 Universal (Public Domain Dedication)

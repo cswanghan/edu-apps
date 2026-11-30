@@ -1,1 +1,3 @@
 "CFBundleDisplayName" = "Earscape";
+
+"NSMicrophoneUsageDescription" = "Measure the pitch of your singing on your device.";

@@ -1,0 +1,11 @@
+{
+  "packId": "inkhanzi.hanzi-writer-data",
+  "version": "2.0.1",
+  "schemaVersion": 1,
+  "itemCount": 9565,
+  "sizeBytes": 16482304,
+  "sha256": "97442704b76e1749eb16c7daae5cbded09986f938321aec6fd5f5a4179efc486",
+  "source": "https://registry.npmjs.org/hanzi-writer-data/-/hanzi-writer-data-2.0.1.tgz",
+  "sourceSHA256": "72baf3d82b114e60d6e40ea05f24d2262a05cd39d544e2f322ba2fceb7beff15",
+  "licenseSummary": "InkHanzi format conversion, 2026-11-30: individual stroke JSON payloads from Hanzi Writer Data 2.0.1 were packaged in a searchable SQLite database and DEFLATE-compressed without altering stroke shapes. Default pinyin is provided by Apple's Mandarin transliterator. Stroke data remains under the Arphic Public License. See accompanying ARPHICPL.TXT."
+}

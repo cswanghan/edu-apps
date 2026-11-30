@@ -4,6 +4,13 @@ public struct InkLesson: Identifiable, Hashable, Sendable {
     public struct Stroke: Hashable, Sendable {
         public let name: String
         public let median: [InkPoint]
+        public let outline: String?
+
+        init(name: String, median: [InkPoint], outline: String? = nil) {
+            self.name = name
+            self.median = median
+            self.outline = outline
+        }
     }
 
     public let glyph: String
@@ -13,6 +20,7 @@ public struct InkLesson: Identifiable, Hashable, Sendable {
     public let words: [String]
     public let strokes: [Stroke]
     public var id: String { glyph }
+    public static let freeGlyphs = "一二三四五六七八九十人入大小口天工水火日月星云雨风土木金石山川田草花虫鸟鱼牛羊马犬手足眼耳鼻牙目心力身衣食米饭车舟门户书笔字文画写读学左右上下中东西南北里外开关出进来去多少长短高低黑白红黄青绿春夏秋冬".map(String.init)
 
     public func matches(_ query: String) -> Bool {
         let term = query.trimmingCharacters(in: .whitespacesAndNewlines)

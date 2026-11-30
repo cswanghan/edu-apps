@@ -1,0 +1,315 @@
+{
+  "cations": [
+    {
+      "display": "Na⁺",
+      "formula": "Na",
+      "magnitude": 1
+    },
+    {
+      "display": "K⁺",
+      "formula": "K",
+      "magnitude": 1
+    },
+    {
+      "display": "NH₄⁺",
+      "formula": "NH4",
+      "magnitude": 1
+    },
+    {
+      "display": "Ag⁺",
+      "formula": "Ag",
+      "magnitude": 1
+    },
+    {
+      "display": "Ca²⁺",
+      "formula": "Ca",
+      "magnitude": 2
+    },
+    {
+      "display": "Ba²⁺",
+      "formula": "Ba",
+      "magnitude": 2
+    },
+    {
+      "display": "Sr²⁺",
+      "formula": "Sr",
+      "magnitude": 2
+    },
+    {
+      "display": "Mg²⁺",
+      "formula": "Mg",
+      "magnitude": 2
+    },
+    {
+      "display": "Zn²⁺",
+      "formula": "Zn",
+      "magnitude": 2
+    },
+    {
+      "display": "Cu²⁺",
+      "formula": "Cu",
+      "magnitude": 2
+    },
+    {
+      "display": "Fe²⁺",
+      "formula": "Fe",
+      "magnitude": 2
+    },
+    {
+      "display": "Fe³⁺",
+      "formula": "Fe",
+      "magnitude": 3
+    },
+    {
+      "display": "Al³⁺",
+      "formula": "Al",
+      "magnitude": 3
+    },
+    {
+      "display": "Pb²⁺",
+      "formula": "Pb",
+      "magnitude": 2
+    }
+  ],
+  "anions": [
+    {
+      "display": "Cl⁻",
+      "formula": "Cl",
+      "magnitude": 1
+    },
+    {
+      "display": "NO₃⁻",
+      "formula": "NO3",
+      "magnitude": 1
+    },
+    {
+      "display": "SO₄²⁻",
+      "formula": "SO4",
+      "magnitude": 2
+    },
+    {
+      "display": "CO₃²⁻",
+      "formula": "CO3",
+      "magnitude": 2
+    },
+    {
+      "display": "OH⁻",
+      "formula": "OH",
+      "magnitude": 1
+    },
+    {
+      "display": "Br⁻",
+      "formula": "Br",
+      "magnitude": 1
+    },
+    {
+      "display": "I⁻",
+      "formula": "I",
+      "magnitude": 1
+    },
+    {
+      "display": "PO₄³⁻",
+      "formula": "PO4",
+      "magnitude": 3
+    },
+    {
+      "display": "HCO₃⁻",
+      "formula": "HCO3",
+      "magnitude": 1
+    },
+    {
+      "display": "S²⁻",
+      "formula": "S",
+      "magnitude": 2
+    },
+    {
+      "display": "CH₃COO⁻",
+      "formula": "CH3COO",
+      "magnitude": 1
+    }
+  ],
+  "rows": [
+    [
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble"
+    ],
+    [
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble"
+    ],
+    [
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "decomposes",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble",
+      "soluble"
+    ],
+    [
+      "insoluble",
+      "soluble",
+      "sparinglySoluble",
+      "insoluble",
+      "decomposes",
+      "insoluble",
+      "insoluble",
+      "insoluble",
+      "unknown",
+      "insoluble",
+      "sparinglySoluble"
+    ],
+    [
+      "soluble",
+      "soluble",
+      "sparinglySoluble",
+      "insoluble",
+      "sparinglySoluble",
+      "soluble",
+      "soluble",
+      "insoluble",
+      "soluble",
+      "soluble",
+      "soluble"
+    ],
+    [
+      "soluble",
+      "soluble",
+      "insoluble",
+      "insoluble",
+      "sparinglySoluble",
+      "soluble",
+      "soluble",
+      "insoluble",
+      "soluble",
+      "soluble",
+      "soluble"
+    ],
+    [
+      "soluble",
+      "soluble",
+      "sparinglySoluble",
+      "insoluble",
+      "sparinglySoluble",
+      "soluble",
+      "soluble",
+      "insoluble",
+      "soluble",
+      "soluble",
+      "soluble"
+    ],
+    [
+      "soluble",
+      "soluble",
+      "soluble",
+      "insoluble",
+      "insoluble",
+      "soluble",
+      "soluble",
+      "insoluble",
+      "soluble",
+      "decomposes",
+      "soluble"
+    ],
+    [
+      "soluble",
+      "soluble",
+      "soluble",
+      "insoluble",
+      "insoluble",
+      "soluble",
+      "soluble",
+      "insoluble",
+      "unknown",
+      "insoluble",
+      "soluble"
+    ],
+    [
+      "soluble",
+      "soluble",
+      "soluble",
+      "unknown",
+      "insoluble",
+      "soluble",
+      "soluble",
+      "insoluble",
+      "unknown",
+      "insoluble",
+      "soluble"
+    ],
+    [
+      "soluble",
+      "soluble",
+      "soluble",
+      "insoluble",
+      "insoluble",
+      "soluble",
+      "soluble",
+      "insoluble",
+      "unknown",
+      "insoluble",
+      "soluble"
+    ],
+    [
+      "soluble",
+      "soluble",
+      "soluble",
+      "decomposes",
+      "insoluble",
+      "soluble",
+      "decomposes",
+      "insoluble",
+      "unknown",
+      "decomposes",
+      "soluble"
+    ],
+    [
+      "soluble",
+      "soluble",
+      "soluble",
+      "decomposes",
+      "insoluble",
+      "soluble",
+      "soluble",
+      "insoluble",
+      "unknown",
+      "decomposes",
+      "soluble"
+    ],
+    [
+      "insoluble",
+      "soluble",
+      "insoluble",
+      "insoluble",
+      "insoluble",
+      "insoluble",
+      "insoluble",
+      "insoluble",
+      "unknown",
+      "insoluble",
+      "soluble"
+    ]
+  ]
+}

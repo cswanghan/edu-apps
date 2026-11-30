@@ -29,6 +29,8 @@ targets:
     platform: iOS
     sources:
       - Chrono/Sources
+      - path: docs/NOTICE.md
+        buildPhase: resources
       - path: Chrono/Resources
         excludes:
           - "**/*.storekit"
@@ -48,6 +50,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hanwang.chrono
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "时序"
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.reference
@@ -70,12 +73,25 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.hanwang.chrono.storekittests
         GENERATE_INFOPLIST_FILE: YES
 
+  ChronoUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - Chrono/Tests
+    dependencies:
+      - target: Chrono
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hanwang.chrono.uitests
+        GENERATE_INFOPLIST_FILE: YES
+
 schemes:
   Chrono:
     build:
       targets:
         Chrono: all
         ChronoStoreKitTests: [test]
+        ChronoUITests: [test]
     run:
       config: Debug
       storeKitConfiguration: Chrono/Resources/StoreKit/Chrono.storekit
@@ -83,3 +99,4 @@ schemes:
       config: Debug
       targets:
         - ChronoStoreKitTests
+        - ChronoUITests

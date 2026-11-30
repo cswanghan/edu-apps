@@ -1,13 +1,13 @@
 import Foundation
 
-public enum PhonixAccent: String, CaseIterable, Sendable {
+public enum PhonixAccent: String, Codable, CaseIterable, Sendable {
     case british = "RP"
     case american = "GA"
 
     public var voiceLanguage: String { self == .british ? "en-GB" : "en-US" }
 }
 
-public struct PhonixWord: Hashable, Sendable {
+public struct PhonixWord: Codable, Hashable, Sendable {
     public let prefix: String
     public let spelling: String
     public let suffix: String
@@ -21,50 +21,113 @@ public struct PhonixWord: Hashable, Sendable {
     public var text: String { prefix + spelling + suffix }
 }
 
-public struct VowelPose: Hashable, Sendable {
+public enum PhonemeCategory: String, Codable, CaseIterable, Sendable {
+    case longVowel, shortVowel, diphthong, stop, fricative, affricate, cluster, nasal, lateral, approximant
+
+    public var isVowel: Bool {
+        self == .longVowel || self == .shortVowel || self == .diphthong
+    }
+}
+
+public enum ArticulationPlace: String, Codable, Sendable {
+    case bilabial, labiodental, dental, alveolar, postalveolar, velar, glottal, labialVelar, palatal
+}
+
+public struct VowelPose: Codable, Hashable, Sendable {
     public let tongueHeight: Double
     public let frontness: Double
     public let jawOpening: Double
+    public let lipRounding: Double
 
     public var tongueTop: (x: Double, y: Double) {
         (0.64 - 0.34 * frontness, 0.67 - 0.28 * tongueHeight)
     }
+
+    public func interpolated(to end: VowelPose, progress: Double) -> VowelPose {
+        let t = min(1, max(0, progress))
+        let blend = t * t * (3 - 2 * t)
+        func interpolate(_ start: Double, _ finish: Double) -> Double {
+            start + (finish - start) * blend
+        }
+        return VowelPose(
+            tongueHeight: interpolate(tongueHeight, end.tongueHeight),
+            frontness: interpolate(frontness, end.frontness),
+            jawOpening: interpolate(jawOpening, end.jawOpening),
+            lipRounding: interpolate(lipRounding, end.lipRounding)
+        )
+    }
+
+    fileprivate var isValid: Bool {
+        [tongueHeight, frontness, jawOpening, lipRounding].allSatisfy { (0...1).contains($0) }
+    }
 }
 
-public struct PhonemeLesson: Identifiable, Hashable, Sendable {
+public struct PhonixContrast: Codable, Hashable, Sendable {
+    public let first: String
+    public let second: String
+    public let accent: PhonixAccent?
+}
+
+public struct PhonemeLesson: Codable, Identifiable, Hashable, Sendable {
     public let id: String
     public let britishSymbol: String
     public let americanSymbol: String
+    public let category: PhonemeCategory
     public let pose: VowelPose
+    public let endPose: VowelPose?
+    public let place: ArticulationPlace?
+    public let voiced: Bool
+    public let isFree: Bool
     public let words: [PhonixWord]
-    public let contrast: [PhonixWord]
+    public let listeningPairs: [PhonixContrast]
+    public let englishGuide: String
+    public let chineseGuide: String
 
     public func symbol(in accent: PhonixAccent) -> String {
         accent == .british ? britishSymbol : americanSymbol
     }
 
-    public var pairs: [[PhonixWord]] {
-        zip(words, contrast).map { [$0, $1] }
+    public func pairs(in accent: PhonixAccent) -> [[PhonixWord]] {
+        listeningPairs.filter { $0.accent == nil || $0.accent == accent }
+            .map { [PhonixWord("", $0.first, ""), PhonixWord("", $0.second, "")] }
     }
 
-    public static let starters = [
-        Self(id: "fleece", britishSymbol: "iː", americanSymbol: "i",
-             pose: VowelPose(tongueHeight: 0.92, frontness: 0.88, jawOpening: 0.14),
-             words: [.init("sh", "ee", "p"), .init("b", "ea", "t"), .init("k", "ey", "")],
-             contrast: [.init("sh", "i", "p"), .init("b", "i", "t")]),
-        Self(id: "kit", britishSymbol: "ɪ", americanSymbol: "ɪ",
-             pose: VowelPose(tongueHeight: 0.73, frontness: 0.73, jawOpening: 0.29),
-             words: [.init("sh", "i", "p"), .init("b", "i", "t"), .init("f", "i", "sh")],
-             contrast: [.init("sh", "ee", "p"), .init("b", "ea", "t")]),
-        Self(id: "dress", britishSymbol: "e", americanSymbol: "ɛ",
-             pose: VowelPose(tongueHeight: 0.53, frontness: 0.83, jawOpening: 0.45),
-             words: [.init("b", "e", "d"), .init("p", "e", "n"), .init("t", "e", "n")],
-             contrast: [.init("b", "a", "d"), .init("p", "a", "n")]),
-        Self(id: "trap", britishSymbol: "æ", americanSymbol: "æ",
-             pose: VowelPose(tongueHeight: 0.20, frontness: 0.77, jawOpening: 0.77),
-             words: [.init("b", "a", "d"), .init("p", "a", "n"), .init("c", "a", "t")],
-             contrast: [.init("b", "e", "d"), .init("p", "e", "n")])
-    ]
+    public static let catalog: [PhonemeLesson] = {
+        guard let url = Bundle.module.url(forResource: "phonemes_48", withExtension: "json"),
+              let data = try? Data(contentsOf: url),
+              let lessons = try? JSONDecoder().decode([PhonemeLesson].self, from: data),
+              validate(lessons) else { return [] }
+        return lessons
+    }()
+
+    // The four front vowels used by earlier builds retain their identifiers and ordering.
+    public static var starters: [PhonemeLesson] { Array(catalog.prefix(4)) }
+
+    private static func validate(_ lessons: [PhonemeLesson]) -> Bool {
+        lessons.count == 48
+            && Set(lessons.map(\.id)).count == lessons.count
+            && lessons.filter { $0.category.isVowel }.count == 20
+            && lessons.filter(\.isFree).count == 12
+            && lessons.allSatisfy { lesson in
+                !lesson.id.isEmpty && !lesson.britishSymbol.isEmpty && !lesson.americanSymbol.isEmpty
+                    && lesson.category.isVowel == (lesson.place == nil)
+                    && (lesson.category == .diphthong) == (lesson.endPose != nil)
+                    && lesson.pose.isValid && lesson.endPose?.isValid != false
+                    && (3...5).contains(lesson.words.count)
+                    && lesson.words.allSatisfy { !$0.spelling.isEmpty }
+                    && !lesson.englishGuide.isEmpty && !lesson.chineseGuide.isEmpty
+                    && lesson.listeningPairs.allSatisfy { pair in
+                        !pair.first.isEmpty && !pair.second.isEmpty
+                            && pair.first.caseInsensitiveCompare(pair.second) != .orderedSame
+                    }
+            }
+            && PhonixAccent.allCases.allSatisfy { accent in
+                let groups = Set(lessons.flatMap { $0.pairs(in: accent) }.map {
+                    $0.map { $0.text.lowercased() }.sorted()
+                })
+                return groups.count >= 60
+            }
+    }
 }
 
 public struct WordListeningQuiz: Sendable {

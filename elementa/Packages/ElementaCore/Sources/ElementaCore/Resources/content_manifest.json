@@ -1,0 +1,23 @@
+{
+  "packId": "com.hanwang.elementa.chemistry",
+  "version": 1,
+  "schemaVersion": 1,
+  "licenseSummary": "CIAAW and PubChem objective scientific facts; original classroom exercises and descriptions. See NOTICE.",
+  "entries": [
+    {
+      "file": "elements_118.json",
+      "itemCount": 118,
+      "sha256": "58265c8a76fec9bafd1f3522cbc21318e84541c582a161739f194c680eb405ec"
+    },
+    {
+      "file": "solubility_v1.json",
+      "itemCount": 154,
+      "sha256": "14835f177a8126b4018295b93758983e20b232457e2e620a348fac0f6d4e3e9d"
+    },
+    {
+      "file": "reaction_templates_v1.json",
+      "itemCount": 118,
+      "sha256": "fd043a3b359f2ab257b415e4bf1631c9cd07d636dddf5159fa43966ffbe7127e"
+    }
+  ]
+}

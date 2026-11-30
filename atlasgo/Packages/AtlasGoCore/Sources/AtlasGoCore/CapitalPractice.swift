@@ -57,14 +57,18 @@ public struct CapitalRound: Sendable {
     }
 
     public let places: [AtlasPlace]
+    public let answers: [AtlasPlace]
     public private(set) var index = 0
     public private(set) var correctCount = 0
+    public private(set) var streak = 0
+    public private(set) var bestStreak = 0
     public private(set) var missedPlaces: [AtlasPlace] = []
     public private(set) var feedback: Feedback?
     private var attemptedIDs: Set<String> = []
 
-    public init(places: [AtlasPlace] = AtlasPlace.europeanCapitals) {
+    public init(places: [AtlasPlace] = AtlasPlace.europeanCapitals, answers: [AtlasPlace]? = nil) {
         self.places = places
+        self.answers = answers ?? places
     }
 
     public var target: AtlasPlace? {
@@ -79,13 +83,18 @@ public struct CapitalRound: Sendable {
     }
 
     public mutating func select(_ place: AtlasPlace) {
-        guard let target, places.contains(place), !isResolved, attemptedIDs.insert(place.id).inserted else {
+        guard let target, answers.contains(place), !isResolved, attemptedIDs.insert(place.id).inserted else {
             return
         }
         if place == target {
             correctCount += 1
+            if attemptedIDs.count == 1 {
+                streak += 1
+                bestStreak = max(bestStreak, streak)
+            }
             feedback = .correct
         } else {
+            streak = 0
             let distance = AtlasDistance(from: place.coordinate, to: target.coordinate)
             if attemptedIDs.count == 1 {
                 feedback = .hint(place, distance)

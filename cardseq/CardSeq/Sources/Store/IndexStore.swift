@@ -21,15 +21,29 @@ final class IndexStore {
         }
     }
 
-    func add(front: String, back: String) throws {
+    func add(front: String, back: String, in deck: CardDeck) throws {
         var updated = library
-        try updated.add(front: front, back: back)
+        try updated.add(front: front, back: back, in: deck)
         try persist(updated)
     }
 
-    func rate(card id: StudyCard.ID, _ rating: StudyRating) throws {
+    func createDeck(_ name: String) throws -> CardDeck {
         var updated = library
-        try updated.rate(card: id, rating, at: .now)
+        let deck = try updated.createDeck(name)
+        try persist(updated)
+        return deck
+    }
+
+    func rate(card id: StudyCard.ID, _ rating: StudyRating) throws -> CardLibrary.ReviewUndo {
+        var updated = library
+        let undo = try updated.rate(card: id, rating, at: .now)
+        try persist(updated)
+        return undo
+    }
+
+    func undo(_ review: CardLibrary.ReviewUndo) throws {
+        var updated = library
+        try updated.undo(review)
         try persist(updated)
     }
 
@@ -37,6 +51,13 @@ final class IndexStore {
         var updated = library
         updated.remove(card: id)
         try persist(updated)
+    }
+
+    func importCards(_ data: Data, format: CardExchangeFormat, csvDeck: CardDeck) throws -> Int {
+        let updated = try CardExchange.importCards(data, format: format, into: library, csvDeck: csvDeck)
+        let count = updated.cards.count - library.cards.count
+        try persist(updated)
+        return count
     }
 
     private func persist(_ updated: CardLibrary) throws {

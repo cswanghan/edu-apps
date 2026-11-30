@@ -1,13 +1,13 @@
 import NaturalLanguage
 
-public struct ReadingPassage: Identifiable, Sendable {
+public struct ReadingPassage: Codable, Equatable, Identifiable, Sendable {
     public let id: String
     public let title: String
     public let attribution: String
     public let text: String
     public let questions: [Question]
 
-    public struct Question: Sendable {
+    public struct Question: Codable, Equatable, Sendable {
         public let prompt: String
         public let answers: [String]
         public let correctIndex: Int
@@ -63,6 +63,7 @@ public struct ReadingToken: Equatable, Sendable {
 
 public enum ReadingEngine {
     public static let speedRange = 150...350
+    public static let proSpeedRange = 150...1000
 
     public static func tokenize(_ text: String) -> [ReadingToken] {
         var result: [ReadingToken] = []
@@ -105,10 +106,15 @@ public enum ReadingEngine {
         return text.distance(from: text.startIndex, to: letters[offset])
     }
 
-    public static func duration(for token: ReadingToken, speed: Int, warmupStep: Int? = nil) -> Double {
+    public static func duration(
+        for token: ReadingToken,
+        speed: Int,
+        warmupStep: Int? = nil,
+        speedRange: ClosedRange<Int> = speedRange
+    ) -> Double {
         let text = token.text
         let letters = text.filter { $0.isLetter || $0.isNumber }
-        let speed = min(max(speed, speedRange.lowerBound), speedRange.upperBound)
+        let speed = min(max(speed, speedRange.lowerBound, 1), max(1, speedRange.upperBound))
         let characters = letters.count
         let lengthFactor: Double
         if letters.first.map(isHan) == true {

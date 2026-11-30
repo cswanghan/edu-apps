@@ -6,6 +6,8 @@ struct PhonixLessonView: View {
     let accent: PhonixAccent
     let didComplete: () -> Void
 
+    @Environment(\.locale) private var locale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dismiss) private var dismiss
     @Environment(\.openURL) private var openURL
@@ -13,6 +15,7 @@ struct PhonixLessonView: View {
     @State private var audio = PhonixAudio()
     @State private var step = 0
     @State private var slow = false
+    @State private var glideProgress = 0.0
     @State private var heardPrompt = false
     @State private var quiz: WordListeningQuiz
 
@@ -20,7 +23,7 @@ struct PhonixLessonView: View {
         self.lesson = lesson
         self.accent = accent
         self.didComplete = didComplete
-        _quiz = State(initialValue: WordListeningQuiz(pairs: lesson.pairs))
+        _quiz = State(initialValue: WordListeningQuiz(pairs: lesson.pairs(in: accent)))
     }
 
     private static let titles: [LocalizedStringKey] = [
@@ -103,19 +106,32 @@ struct PhonixLessonView: View {
             }
         case 1:
             VStack(alignment: .leading, spacing: 12) {
-                PhonixDiagram(pose: lesson.pose, palette: palette)
+                PhonixDiagram(lesson: lesson, palette: palette, progress: glideProgress)
                     .frame(maxWidth: 420)
                     .padding(14)
                     .background(palette.surface, in: .rect(cornerRadius: 10))
-                Text(LocalizedStringKey("phonix.pose." + lesson.id))
+                Text(locale.language.languageCode?.identifier == "zh" ? lesson.chineseGuide : lesson.englishGuide)
                     .fixedSize(horizontal: false, vertical: true)
-                Label("phonix.voiced", systemImage: "waveform")
+                Label(lesson.voiced ? "phonix.voiced" : "phonix.unvoiced", systemImage: lesson.voiced ? "waveform" : "wind")
                     .foregroundStyle(palette.indigo)
+                if lesson.endPose != nil {
+                    Button("phonix.glide", systemImage: "arrow.left.and.right") {
+                        audio.speak(lesson.words[0].text, accent: accent, slow: slow)
+                        withAnimation(reduceMotion ? nil : .linear(duration: 0.65)) {
+                            glideProgress = glideProgress == 0 ? 1 : 0
+                        }
+                    }
+                    .frame(minHeight: 44)
+                }
             }
         case 2:
             VStack(alignment: .leading, spacing: 8) {
                 Text("phonix.synthetic").foregroundStyle(palette.secondary).font(.subheadline)
-                ForEach(lesson.pairs, id: \.self) { row in
+                if lesson.pairs(in: accent).isEmpty {
+                    Text("phonix.pairs.unavailable").foregroundStyle(palette.secondary)
+                    ForEach(lesson.words, id: \.self) { wordButton($0, spelling: false) }
+                }
+                ForEach(lesson.pairs(in: accent), id: \.self) { row in
                     ViewThatFits(in: .horizontal) {
                         HStack(spacing: 10) {
                             ForEach(row, id: \.self) { wordButton($0, spelling: false) }
@@ -142,18 +158,8 @@ struct PhonixLessonView: View {
             Text("phonix.record.hint").foregroundStyle(palette.secondary)
             wordButton(lesson.words[0], spelling: false)
                 .disabled(audio.status == .recording || audio.status == .pending)
-            if !audio.levels.isEmpty {
-                let peak = max(audio.levels.max() ?? 0, 0.08)
-                HStack(spacing: 2) {
-                    ForEach(Array(audio.levels.prefix(48).enumerated()), id: \.offset) { sample in
-                        RoundedRectangle(cornerRadius: 2)
-                            .fill(palette.coral)
-                            .frame(height: max(2, 54 * sample.element / peak))
-                    }
-                }
-                .frame(height: 54)
-                .accessibilityHidden(true)
-            }
+            waveform("phonix.reference.audio", samples: audio.referenceLevels, color: palette.indigo)
+            waveform("phonix.audio.take", samples: audio.levels, color: palette.coral)
             Button {
                 Task { await audio.toggleRecording() }
             } label: {
@@ -166,6 +172,12 @@ struct PhonixLessonView: View {
             }
             .disabled(audio.status == .pending)
             if audio.hasTake && audio.status != .recording {
+                Button {
+                    audio.playComparison(lesson.words[0].text, accent: accent, slow: slow)
+                } label: {
+                    Label("phonix.compare.audio", systemImage: "ear")
+                        .frame(minHeight: 44)
+                }
                 Button { audio.playTake() } label: {
                     Label("phonix.take", systemImage: "play")
                         .frame(minHeight: 44)
@@ -181,6 +193,26 @@ struct PhonixLessonView: View {
                 Text("phonix.record.failed").foregroundStyle(palette.coralInk)
             }
         }
+        .task { audio.prepareReference(lesson.words[0].text, accent: accent, slow: slow) }
+    }
+
+    private func waveform(_ name: LocalizedStringKey, samples: [Double], color: Color) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(name).font(.caption).foregroundStyle(palette.secondary)
+            Canvas { context, size in
+                let spacing = size.width / 48
+                let width = max(1, spacing * 0.63)
+                for (index, value) in samples.prefix(48).enumerated() {
+                    let height = max(2, size.height * min(1, value))
+                    let bounds = CGRect(x: spacing * Double(index), y: (size.height - height) / 2, width: width, height: height)
+                    context.fill(Path(roundedRect: bounds, cornerRadius: width / 2), with: .color(color))
+                }
+            }
+            .frame(height: 42)
+            .accessibilityHidden(true)
+        }
+        .padding(8)
+        .background(palette.surface, in: .rect(cornerRadius: 8))
     }
 
     @ViewBuilder private var quizContent: some View {
@@ -221,8 +253,12 @@ struct PhonixLessonView: View {
             }
         } else {
             VStack(alignment: .leading, spacing: 12) {
-                Text("phonix.result \(quiz.score) / \(quiz.rounds.count)")
-                    .font(.title2.bold().monospacedDigit())
+                if quiz.rounds.isEmpty {
+                    Text("phonix.quiz.unavailable").foregroundStyle(palette.secondary)
+                } else {
+                    Text("phonix.result \(quiz.score) / \(quiz.rounds.count)")
+                        .font(.title2.bold().monospacedDigit())
+                }
                 Button("phonix.finish") {
                     didComplete()
                     dismiss()

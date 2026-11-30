@@ -19,7 +19,7 @@ public struct PitchNote: Comparable, Hashable, Sendable {
     public static func < (lhs: Self, rhs: Self) -> Bool { lhs.midi < rhs.midi }
 }
 
-public enum MusicalInterval: Int, CaseIterable, Sendable {
+public enum MusicalInterval: Int, Codable, CaseIterable, Sendable {
     case unison, minorSecond, majorSecond, minorThird, majorThird, fourth, tritone
     case fifth, minorSixth, majorSixth, minorSeventh, majorSeventh, octave
 

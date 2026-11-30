@@ -1,0 +1,20 @@
+[
+  {
+    "fromID": "Q18280110",
+    "toID": "Q1134342",
+    "sourceURL": "https://whc.unesco.org/uploads/nominations/1466.pdf",
+    "explanation": {
+      "english": "The return from the first voyage changed the territorial claims that the papal bull addressed.",
+      "chinese": "首次远航归来改变了双方的领土主张，成为教宗谕令涉及的背景。"
+    }
+  },
+  {
+    "fromID": "Q1134342",
+    "toID": "Q180897",
+    "sourceURL": "https://www.unesco.org/en/memory-world/treaty-tordesillas",
+    "explanation": {
+      "english": "The treaty replaced the earlier demarcation with a line farther west after negotiation.",
+      "chinese": "经过谈判，两国通过条约将此前的划界线向西调整。"
+    }
+  }
+]

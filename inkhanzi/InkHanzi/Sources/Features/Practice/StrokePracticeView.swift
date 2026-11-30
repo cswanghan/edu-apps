@@ -1,10 +1,20 @@
 import AVFoundation
+import EduSRS
 import InkHanziCore
 import SwiftUI
 
 struct StrokePracticeView: View {
     let lesson: InkLesson
-    let finish: (Int) -> Void
+    let duePreviews: [FSRSRating: Date]
+    let finish: (Int, FSRSRating) throws -> Void
+    private let outlines: [CGPath?]
+
+    init(lesson: InkLesson, duePreviews: [FSRSRating: Date], finish: @escaping (Int, FSRSRating) throws -> Void) {
+        self.lesson = lesson
+        self.duePreviews = duePreviews
+        self.finish = finish
+        outlines = lesson.strokes.map { $0.outline.flatMap(StrokeOutline.path) }
+    }
 
     @Environment(\.colorScheme) private var scheme
     @Environment(\.dismiss) private var dismiss
@@ -17,11 +27,16 @@ struct StrokePracticeView: View {
     @State private var diagonal = true
     @State private var showGuide = true
     @State private var saved = false
+    @State private var saveFailed = false
+    @State private var mistakes = 0
+    @State private var selectedRating: FSRSRating?
 
     private var palette: InkPalette { InkPalette(colorScheme: scheme) }
     private var medians: [[InkPoint]] { lesson.strokes.map(\.median) }
     private var finished: Bool { scores.count == medians.count }
     private var score: Int { scores.reduce(0, +) / max(1, scores.count) }
+    private var recommendation: FSRSRating { InkPracticeHistory.recommendedRating(score: score, mistakes: mistakes) }
+    private var rating: FSRSRating { selectedRating ?? recommendation }
     private var reference: [InkPoint]? { finished ? nil : medians[scores.count] }
 
     var body: some View {
@@ -53,6 +68,9 @@ struct StrokePracticeView: View {
             if !Task.isCancelled { previewStart = nil }
         }
         .onDisappear { speech.stopSpeaking(at: .immediate) }
+        .alert("ink.save.failed", isPresented: $saveFailed) {
+            Button("ink.ok", role: .cancel) {}
+        }
     }
 
     private var header: some View {
@@ -80,8 +98,12 @@ struct StrokePracticeView: View {
         VStack(alignment: .leading, spacing: 10) {
             HStack {
                 if let stroke = reference, !stroke.isEmpty {
-                    Text(LocalizedStringKey(lesson.strokes[scores.count].name))
-                        .font(.headline)
+                    let name = lesson.strokes[scores.count].name
+                    if name == "ink.stroke.number" {
+                        Text("ink.stroke.position \(scores.count + 1)").font(.headline)
+                    } else {
+                        Text(LocalizedStringKey(name)).font(.headline)
+                    }
                 } else {
                     Label("ink.complete", systemImage: "checkmark")
                         .font(.headline)
@@ -101,7 +123,7 @@ struct StrokePracticeView: View {
                         palette: palette, diagonal: diagonal,
                         ghost: showGuide ? medians : [],
                         strokes: position == nil ? Array(medians.prefix(scores.count)) : [],
-                        inProgress: drawPoints,
+                        outlines: outlines, inProgress: drawPoints,
                         startPoint: position == nil && showGuide ? reference?.first : nil,
                         preview: position.map { (medians, $0) }
                     )
@@ -117,7 +139,11 @@ struct StrokePracticeView: View {
                         drawPoints.append(normalize(gesture.location, within: geometry.size))
                         let next = StrokeEvaluator().evaluate(drawPoints, against: reference)
                         if next != .ignored { outcome = next }
-                        if case .accepted(let tally) = next { scores.append(tally) }
+                        if case .accepted(let tally) = next {
+                            scores.append(tally)
+                        } else if next != .ignored {
+                            mistakes += 1
+                        }
                     }
                     drawPoints.removeAll(keepingCapacity: true)
                 })
@@ -159,14 +185,34 @@ struct StrokePracticeView: View {
             if finished {
                 VStack(alignment: .leading, spacing: 6) {
                     Text(LocalizedStringKey(lesson.meaning)).font(.headline)
-                    Text(lesson.words.joined(separator: " · "))
+                    if !lesson.words.isEmpty {
+                        Text(lesson.words.joined(separator: " · ")).foregroundStyle(palette.secondary)
+                    }
+                }
+                Picker("ink.review.rating", selection: Binding(
+                    get: { rating },
+                    set: { selectedRating = $0 }
+                )) {
+                    Text("ink.review.again").tag(FSRSRating.again)
+                    Text("ink.review.hard").tag(FSRSRating.hard)
+                    Text("ink.review.good").tag(FSRSRating.good)
+                    Text("ink.review.easy").tag(FSRSRating.easy)
+                }
+                .pickerStyle(.segmented)
+                if let due = duePreviews[rating] {
+                    Text("ink.review.next \(due.formatted(date: .abbreviated, time: .shortened))")
+                        .font(.subheadline)
                         .foregroundStyle(palette.secondary)
                 }
                 Button("ink.save") {
                     guard !saved else { return }
-                    saved = true
-                    finish(score)
-                    dismiss()
+                    do {
+                        try finish(score, rating)
+                        saved = true
+                        dismiss()
+                    } catch {
+                        saveFailed = true
+                    }
                 }
                 .buttonStyle(InkPrimaryButtonStyle(palette: palette))
                 .disabled(saved)
@@ -204,6 +250,8 @@ struct StrokePracticeView: View {
 
     private func restart() {
         scores.removeAll(keepingCapacity: true)
+        mistakes = 0
+        selectedRating = nil
         previewStart = nil
         outcome = nil
     }

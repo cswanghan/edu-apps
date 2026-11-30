@@ -1,1 +1,3 @@
 "CFBundleDisplayName" = "耳界";
+
+"NSMicrophoneUsageDescription" = "仅在视唱练习时测量唱音音准，音频在设备本地分析。";

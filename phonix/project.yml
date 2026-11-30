@@ -32,6 +32,8 @@ targets:
       - path: Phonix/Resources
         excludes:
           - "**/*.storekit"
+      - path: docs/NOTICE.md
+        buildPhase: resources
       - path: Phonix/Resources/Phonix.storekit
         buildPhase: none
     dependencies:
@@ -45,6 +47,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hanwang.phonix
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "音标"
         INFOPLIST_KEY_NSMicrophoneUsageDescription: 'Record and compare your pronunciation on this device.'

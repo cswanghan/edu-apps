@@ -15,7 +15,8 @@ let package = Package(
                 .product(name: "EduStore", package: "EduCoreKit"),
                 .product(name: "EduContent", package: "EduCoreKit"),
                 .product(name: "EduPDF", package: "EduCoreKit"),
-            ]
+            ],
+            resources: [.process("Resources")]
         ),
         .testTarget(name: "InkHanziCoreTests", dependencies: ["InkHanziCore"]),
     ]

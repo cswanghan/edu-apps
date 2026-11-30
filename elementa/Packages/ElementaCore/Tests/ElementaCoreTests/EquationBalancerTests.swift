@@ -62,11 +62,21 @@ struct EquationBalancerTests {
         #expect(throws: EquationError.invalidFormula("Ⅹ")) { try EquationBalancer.balance("HⅩ -> H") }
         #expect(throws: EquationError.noPositiveSolution) { try EquationBalancer.balance("H2 + O2 -> CO2") }
         #expect(throws: EquationError.noPositiveSolution) { try EquationBalancer.balance("H2O + O2 -> H2") }
-        #expect(throws: EquationError.multipleFreeVariables) { try EquationBalancer.balance("C + O2 -> CO + CO2") }
         #expect(throws: EquationError.tooComplex) { try EquationBalancer.balance(String(repeating: "H", count: 513)) }
         #expect(throws: EquationError.arithmeticOverflow) {
             try EquationBalancer.balance("(((((H)10000)10000)10000)10000)10000 -> H")
         }
+    }
+
+    @Test func reportsRepresentativeAndExactReductionForMultipleFreeVariables() throws {
+        let result = try EquationBalancer.balance("C + O2 -> CO + CO2")
+        let terms = result.reactants + result.products
+        #expect(terms.map(\.coefficient) == [3, 2, 2, 1])
+        #expect(result.trace.freeColumns == [2, 3])
+        #expect(result.trace.initial == [["1", "0", "-1", "-1"], ["0", "2", "-1", "-2"]])
+        #expect(result.trace.reduced == [["1", "0", "-1", "-1"], ["0", "1", "-1/2", "-1"]])
+        #expect(result.trace.steps.count == 1)
+        #expect(result.conservation.allSatisfy { $0.reactants == $0.products })
     }
 
     @Test func shipsAndSearchesEveryElement() {

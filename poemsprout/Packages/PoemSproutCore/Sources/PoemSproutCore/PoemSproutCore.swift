@@ -55,7 +55,7 @@ public struct Poem: Identifiable, Equatable, Sendable {
             gloss: "春天睡得香，不知不觉天亮了，周围都是鸟叫声。昨夜听到风雨，不知道有多少花落了。",
             question: Question(prompt: "夜来风雨声，下一句是？", options: ["处处闻啼鸟", "春眠不觉晓", "花落知多少"], answer: "花落知多少")
         )
-    ]
+    ] + additionalClassics
 
     public static func daily(at date: Date, calendar: Calendar = .current) -> Poem {
         guard date.timeIntervalSinceReferenceDate.isFinite,

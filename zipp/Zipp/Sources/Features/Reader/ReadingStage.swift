@@ -10,14 +10,26 @@ struct ReadingStage: View {
     @State private var playing = false
     @State private var showQuiz = false
     @State private var showPassage = false
+    @State private var displayedFrames = Set<Int>()
+    @State private var displaySeconds = 0.0
+    @State private var result: ReadingJournalEntry?
 
     let passage: ReadingPassage
     let tokens: [ReadingToken]
+    let speedRange: ClosedRange<Int>
+    let saveResult: (ReadingJournalEntry) -> Void
 
-    init(passage: ReadingPassage, theme: Binding<ReadingTheme>) {
+    init(
+        passage: ReadingPassage,
+        theme: Binding<ReadingTheme>,
+        pro: Bool = false,
+        saveResult: @escaping (ReadingJournalEntry) -> Void
+    ) {
         self.passage = passage
+        self.saveResult = saveResult
         self.tokens = ReadingEngine.tokenize(passage.text)
         self._theme = theme
+        speedRange = pro ? ReadingEngine.proSpeedRange : ReadingEngine.speedRange
     }
 
     var body: some View {
@@ -39,6 +51,10 @@ struct ReadingStage: View {
             ProgressView(value: Double(index + 1), total: Double(max(1, tokens.count)))
                 .tint(ReadingTheme.crimson)
                 .accessibilityLabel("zipp.progress")
+            if let result, passage.questions.isEmpty {
+                ReadingResultValues(entry: result, percentage: nil)
+                    .foregroundStyle(theme.secondary)
+            }
             controls
         }
         .padding(.horizontal, 22)
@@ -53,16 +69,26 @@ struct ReadingStage: View {
             guard playing else { return }
             var warmup = 0
             while !Task.isCancelled, playing, tokens.indices.contains(index) {
-                let delay = ReadingEngine.duration(for: tokens[index], speed: speed, warmupStep: warmup)
+                let delay = ReadingEngine.duration(for: tokens[index], speed: speed, warmupStep: warmup, speedRange: speedRange)
+                let frame = index
+                let start = ContinuousClock.now
                 do {
                     try await Task.sleep(for: .seconds(delay))
                 } catch {
                     return
                 }
-                guard !Task.isCancelled, playing else { return }
+                guard !Task.isCancelled, playing, frame == index else { return }
+                let elapsed = start.duration(to: .now).components
+                let seconds = Double(elapsed.seconds) + Double(elapsed.attoseconds) / 1e18
+                displaySeconds += max(0, seconds)
+                displayedFrames.insert(frame)
                 if index + 1 == tokens.count {
                     playing = false
-                    showQuiz = true
+                    if passage.questions.isEmpty {
+                        _ = record(comprehension: nil)
+                    } else {
+                        showQuiz = true
+                    }
                     return
                 }
                 index += 1
@@ -73,7 +99,9 @@ struct ReadingStage: View {
             if phase != .active { playing = false }
         }
         .sheet(isPresented: $showQuiz) {
-            ReadingQuiz(passage: passage, theme: theme) { dismiss() }
+            ReadingQuiz(passage: passage, theme: theme, speed: speed, speedRange: speedRange) { score in
+                record(comprehension: score)
+            }
         }
         .sheet(isPresented: $showPassage) {
             NavigationStack {
@@ -90,6 +118,20 @@ struct ReadingStage: View {
                 .toolbar { Button("zipp.done") { showPassage = false } }
             }
         }
+    }
+
+    private func record(comprehension: Double?) -> ReadingJournalEntry? {
+        if let result { return result }
+        guard displayedFrames.count == tokens.count,
+              let entry = ReadingJournalEntry(
+                passage: passage,
+                words: ReadingJournalEntry.countWords(passage.text),
+                seconds: displaySeconds,
+                comprehension: comprehension
+              ) else { return nil }
+        result = entry
+        saveResult(entry)
+        return entry
     }
 
     private var header: some View {
@@ -119,7 +161,7 @@ struct ReadingStage: View {
             Button("zipp.slower", systemImage: "minus") { speed -= 25 }
                 .labelStyle(.iconOnly)
                 .frame(minWidth: 44, minHeight: 44)
-                .disabled(speed <= ReadingEngine.speedRange.lowerBound)
+                .disabled(speed <= speedRange.lowerBound)
             Text("\(speed) WPM")
                 .font(.system(.footnote, design: .monospaced))
                 .accessibilityLabel("zipp.speed")
@@ -127,7 +169,7 @@ struct ReadingStage: View {
             Button("zipp.faster", systemImage: "plus") { speed += 25 }
                 .labelStyle(.iconOnly)
                 .frame(minWidth: 44, minHeight: 44)
-                .disabled(speed >= ReadingEngine.speedRange.upperBound)
+                .disabled(speed >= speedRange.upperBound)
         }
         .buttonStyle(.bordered)
         .tint(theme.ink)
@@ -153,7 +195,7 @@ struct ReadingStage: View {
             .frame(minWidth: 52, minHeight: 44)
             .disabled(tokens.isEmpty)
             Spacer()
-            if index + 1 == tokens.count, !playing {
+            if index + 1 == tokens.count, !playing, !passage.questions.isEmpty {
                 Button("zipp.quiz", systemImage: "text.badge.checkmark") { showQuiz = true }
                     .labelStyle(.iconOnly)
                     .frame(minWidth: 44, minHeight: 44)
@@ -221,9 +263,13 @@ private struct FocusWord: View {
 private struct ReadingQuiz: View {
     @Environment(\.dismiss) private var dismiss
     @State private var responses: [Int: Int] = [:]
+    @State private var score: Double?
+    @State private var result: ReadingJournalEntry?
     let passage: ReadingPassage
     let theme: ReadingTheme
-    let finish: () -> Void
+    let speed: Int
+    let speedRange: ClosedRange<Int>
+    let finish: (Double) -> ReadingJournalEntry?
 
     var body: some View {
         NavigationStack {
@@ -249,17 +295,37 @@ private struct ReadingQuiz: View {
                                     .background(theme.rule.opacity(0.46))
                                 }
                                 .buttonStyle(.plain)
+                                .disabled(responses[index] != nil)
                                 .accessibilityAddTraits(responses[index] == answerIndex ? .isSelected : [])
                             }
                             if let answer = responses[index] {
-                                Text(answer == question.correctIndex ? "zipp.correct" : "zipp.retry")
-                                    .font(.footnote)
-                                    .foregroundStyle(theme.secondary)
+                                if answer == question.correctIndex {
+                                    Text("zipp.correct").font(.footnote).foregroundStyle(theme.secondary)
+                                } else {
+                                    Text("zipp.quiz.answer \(question.answers[question.correctIndex])")
+                                        .font(.footnote)
+                                        .foregroundStyle(theme.secondary)
+                                }
                             }
                         }
                     }
-                    if responses.count == passage.questions.count {
-                        Button("zipp.finish") { finish() }
+                    if let score {
+                        VStack(alignment: .leading, spacing: 9) {
+                            Text("zipp.stats.finished").font(.headline)
+                            ReadingResultValues(entry: result, percentage: (result?.comprehension ?? score) * 100)
+                            if let suggestion = speedSuggestion(for: result) {
+                                Text(suggestion).font(.footnote).foregroundStyle(theme.secondary)
+                            }
+                        }
+                    } else if responses.count == passage.questions.count {
+                        Button("zipp.quiz.results") {
+                            let correct = passage.questions.enumerated().filter {
+                                responses[$0.offset] == $0.element.correctIndex
+                            }.count
+                            let accuracy = Double(correct) / Double(passage.questions.count)
+                            score = accuracy
+                            result = finish(accuracy)
+                        }
                             .buttonStyle(.borderedProminent)
                             .tint(theme.ink)
                             .foregroundStyle(theme.canvas)
@@ -276,5 +342,38 @@ private struct ReadingQuiz: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("zipp.done") { dismiss() } }
         }
+    }
+
+    private func speedSuggestion(for result: ReadingJournalEntry?) -> LocalizedStringKey? {
+        guard let result, let comprehension = result.comprehension else { return nil }
+        if comprehension < 2.0 / 3, speed > speedRange.lowerBound {
+            return "zipp.quiz.slower \(max(speedRange.lowerBound, speed - 50))"
+        }
+        if comprehension >= 2.0 / 3, abs(result.averageWPM - Double(speed)) <= Double(speed) * 0.12,
+           speed < speedRange.upperBound {
+            return "zipp.quiz.faster \(min(speedRange.upperBound, speed + 25))"
+        }
+        return nil
+    }
+}
+
+private struct ReadingResultValues: View {
+    let entry: ReadingJournalEntry?
+    let percentage: Double?
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            if let entry {
+                Text("zipp.stats.observed \(entry.averageWPM, specifier: "%.0f")")
+                Text("zipp.stats.seconds \(entry.seconds, specifier: "%.0f")")
+            }
+            if let percentage {
+                Text("zipp.stats.understood \(percentage, specifier: "%.0f")")
+            }
+            if let effective = entry?.effectiveWPM {
+                Text("zipp.stats.effective \(effective, specifier: "%.0f")")
+            }
+        }
+        .font(.subheadline.monospacedDigit())
     }
 }

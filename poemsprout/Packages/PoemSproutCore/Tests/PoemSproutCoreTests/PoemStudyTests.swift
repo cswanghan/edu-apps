@@ -3,6 +3,7 @@ import Testing
 @testable import PoemSproutCore
 
 @Test func corpusHasOnePinyinPerCharacterAndOneValidAnswerPerPoem() {
+    #expect(Poem.library.count == 20)
     #expect(Set(Poem.library.map(\.id)).count == Poem.library.count)
     for poem in Poem.library {
         #expect(poem.lines.count == 4)
@@ -10,6 +11,17 @@ import Testing
         #expect(poem.question.options.filter(poem.question.accepts).count == 1)
         #expect(poem.question.options.allSatisfy { option in poem.lines.contains { $0.text == option } })
     }
+}
+
+@Test func corpusPreservesContextualMandarinReadings() throws {
+    let earlyDeparture = try #require(Poem.library.first { $0.id == "leaving-white-emperor" })
+    #expect(earlyDeparture.lines[0].pinyin.first == "zhāo")
+    #expect(earlyDeparture.lines[1].pinyin.last == "huán")
+    #expect(earlyDeparture.lines[3].pinyin[5] == "chóng")
+
+    let egrets = try #require(Poem.library.first { $0.id == "orioles-and-egrets" })
+    #expect(egrets.lines[1].pinyin[1] == "háng")
+    #expect(egrets.lines[3].pinyin[1] == "bó")
 }
 
 @Test func dailyPoemFollowsTheLocalCalendar() throws {

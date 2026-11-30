@@ -15,7 +15,8 @@ let package = Package(
                 .product(name: "EduStore", package: "EduCoreKit"),
                 .product(name: "EduContent", package: "EduCoreKit"),
                 .product(name: "EduGeo", package: "EduCoreKit"),
-            ]
+            ],
+            resources: [.process("Resources")]
         ),
         .testTarget(name: "AtlasGoCoreTests", dependencies: ["AtlasGoCore"]),
     ]

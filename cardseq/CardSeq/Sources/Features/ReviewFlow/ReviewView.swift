@@ -8,6 +8,7 @@ struct ReviewView: View {
     @State private var turn = 0
     @State private var showingBack = false
     @State private var saveFailed = false
+    @State private var undo: CardLibrary.ReviewUndo?
 
     let cards: [StudyCard]
     let store: IndexStore
@@ -18,6 +19,20 @@ struct ReviewView: View {
                 Text("cardseq.review")
                     .font(.headline)
                 Spacer()
+                if let undo {
+                    Button("cardseq.undo", systemImage: "arrow.uturn.backward") {
+                        do {
+                            try store.undo(undo)
+                            turn -= 1
+                            showingBack = true
+                            self.undo = nil
+                        } catch {
+                            saveFailed = true
+                        }
+                    }
+                    .labelStyle(.iconOnly)
+                    .frame(minWidth: 44, minHeight: 44)
+                }
                 Button("cardseq.close", systemImage: "xmark") { dismiss() }
                     .labelStyle(.iconOnly)
                     .frame(minWidth: 44, minHeight: 44)
@@ -103,20 +118,35 @@ struct ReviewView: View {
         .overlay { Rectangle().strokeBorder(theme.rule) }
     }
 
+    private static func intervalLabel(_ interval: TimeInterval) -> String {
+        let format = DateComponentsFormatter()
+        format.allowedUnits = interval < 86_400 ? [.minute] : [.day]
+        format.unitsStyle = .abbreviated
+        format.maximumUnitCount = 1
+        return format.string(from: interval) ?? ""
+    }
+
     private var ratingButtons: some View {
         ForEach(Array(StudyRating.allCases.enumerated()), id: \.element) { index, rating in
             Button {
                 guard cards.indices.contains(turn) else { return }
                 do {
-                    try store.rate(card: cards[turn].id, rating)
+                    undo = try store.rate(card: cards[turn].id, rating)
                     turn += 1
                     showingBack = false
                 } catch {
                     saveFailed = true
                 }
             } label: {
-                Text(LocalizedStringKey("cardseq.rating." + rating.rawValue))
-                    .font(.subheadline.weight(.semibold))
+                VStack(spacing: 3) {
+                    Text(LocalizedStringKey("cardseq.rating." + rating.rawValue))
+                        .font(.subheadline.weight(.semibold))
+                    if cards.indices.contains(turn) {
+                        let interval = cards[turn].interval(for: rating, at: .now)
+                        Text(Self.intervalLabel(interval))
+                            .font(.system(.caption, design: .monospaced))
+                    }
+                }
                     .fixedSize(horizontal: true, vertical: false)
                     .padding(.horizontal, 8)
                     .frame(maxWidth: .infinity, minHeight: 44)

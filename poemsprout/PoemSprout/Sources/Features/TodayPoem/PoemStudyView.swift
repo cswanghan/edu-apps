@@ -1,3 +1,4 @@
+import EduStore
 import PoemSproutCore
 import SwiftUI
 
@@ -6,15 +7,24 @@ struct PoemStudyView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.dynamicTypeSize) private var typeSize
-    @State private var today = Poem.daily(at: .now)
+    @State private var currentDate = Date.now
+    @State private var study = PoetryStudyStore()
     @State private var selectedPoem: Poem?
     @State private var narrator = PoemNarrator()
     @State private var vertical = true
     @State private var showsPinyin = true
     @State private var browsing = false
+    @State private var libraryQuery = ""
     @State private var showingSettings = false
     @State private var practicing = false
-    @State private var practiced: Set<String> = []
+    @State private var reciting = false
+    @State private var showingReport = false
+    @State private var showingChallenge = false
+    @State private var entitlements = EntitlementManager(catalog: [
+        .init(id: "com.hanwang.poemsprout.pro.monthly", kind: .subscriptionMonthly, grantsPro: true),
+        .init(id: "com.hanwang.poemsprout.pro.yearly", kind: .subscriptionYearly, grantsPro: true),
+        .init(id: "com.hanwang.poemsprout.pro.lifetime", kind: .lifetime, grantsPro: true),
+    ])
 
     var body: some View {
         NavigationStack {
@@ -30,6 +40,10 @@ struct PoemStudyView: View {
                                 .accessibilityAddTraits(.isHeader)
                             Spacer()
                         }
+                        if study.failedToLoad {
+                            Text("poem.study.loadError").foregroundStyle(theme.secondary)
+                        }
+                        dueBookmarks
                         layoutControls
                         if sizeClass == .regular && !typeSize.isAccessibilitySize {
                             HStack(alignment: .top, spacing: 26) {
@@ -60,8 +74,28 @@ struct PoemStudyView: View {
             }
         }
         .sheet(isPresented: $practicing) {
-            PoemQuiz(poem: poem, theme: theme) { practiced.insert(poem.id) }
+            PoemQuiz(poem: poem, theme: theme) { mistakes in
+                currentDate = .now
+                return try study.record(poem, mistakes: mistakes, date: currentDate)
+            }
         }
+        .sheet(isPresented: $reciting) {
+            RecitationSheet(poem: poem, theme: theme) { mistakes in
+                currentDate = .now
+                return try study.record(poem, mistakes: mistakes, date: currentDate)
+            }
+        }
+        .sheet(isPresented: $showingReport) {
+            PoemReportSheet(
+                report: WeeklyPoemReport(progress: study.progress, now: .now),
+                theme: theme, store: entitlements
+            )
+        }
+        .sheet(isPresented: $showingChallenge) {
+            SpringVerseSheet(theme: theme)
+        }
+        .task { try? await entitlements.refresh() }
+        .task { await entitlements.watchTransactions() }
         .sheet(isPresented: $showingSettings) {
             NavigationStack {
                 List {
@@ -79,33 +113,74 @@ struct PoemStudyView: View {
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
-                today = Poem.daily(at: .now)
+                currentDate = .now
             } else {
                 narrator.stop()
             }
         }
     }
 
+    private var today: Poem { study.progress.todayPoem(at: currentDate) }
     private var poem: Poem { selectedPoem ?? today }
     private var theme: SongPaper { SongPaper(isDark: colorScheme == .dark) }
 
-    private var readingTabs: some View {
-        HStack(spacing: 8) {
-            Button("poem.study") { browsing = false }
-                .accessibilityAddTraits(browsing ? [] : .isSelected)
-                .fontWeight(browsing ? .regular : .bold)
-            Button("poem.library") {
-                narrator.stop()
-                browsing = true
+    @ViewBuilder private var dueBookmarks: some View {
+        let due = study.progress.duePoems(at: currentDate).filter { $0.id != poem.id }
+        if !due.isEmpty {
+            VStack(alignment: .leading, spacing: 6) {
+                Text("poem.review.due")
+                    .font(.subheadline.weight(.medium))
+                ScrollView(.horizontal) {
+                    HStack(spacing: 8) {
+                        ForEach(due) { verse in
+                            Button {
+                                narrator.stop()
+                                selectedPoem = verse
+                            } label: {
+                                Label(verse.title, systemImage: "bookmark")
+                                    .padding(.horizontal, 10)
+                                    .frame(minHeight: 44)
+                                    .background(theme.paper, in: .rect(cornerRadius: 5))
+                                    .overlay { RoundedRectangle(cornerRadius: 5).strokeBorder(theme.line) }
+                            }
+                            .buttonStyle(.plain)
+                        }
+                    }
+                }
             }
-            .accessibilityAddTraits(browsing ? .isSelected : [])
-            .fontWeight(browsing ? .bold : .regular)
+        }
+    }
+
+    private var readingTabs: some View {
+        ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) { tabActions }
+            ScrollView(.horizontal) { HStack(spacing: 8) { tabActions }.padding(.horizontal) }
         }
         .buttonStyle(.bordered)
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity, minHeight: 50)
         .background(theme.canvas)
         .overlay(alignment: .top) { Rectangle().fill(theme.line).frame(height: 1) }
+    }
+
+    @ViewBuilder private var tabActions: some View {
+        Button("poem.study") { browsing = false }
+            .accessibilityAddTraits(browsing ? [] : .isSelected)
+            .fontWeight(browsing ? .regular : .bold)
+        Button("poem.library") {
+            narrator.stop()
+            browsing = true
+        }
+        .accessibilityAddTraits(browsing ? .isSelected : [])
+        .fontWeight(browsing ? .bold : .regular)
+        Button("poem.challenge.title") {
+            narrator.stop()
+            showingChallenge = true
+        }
+        Button("poem.report.title") {
+            narrator.stop()
+            showingReport = true
+        }
     }
 
     private var layoutControls: some View {
@@ -137,7 +212,20 @@ struct PoemStudyView: View {
                 .font(.largeTitle.weight(.semibold))
                 .padding(.bottom, 8)
                 .accessibilityAddTraits(.isHeader)
-            ForEach(Poem.library) { verse in
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass").accessibilityHidden(true)
+                TextField("poem.library.search", text: $libraryQuery)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+            }
+            .padding(.horizontal, 10)
+            .frame(minHeight: 44)
+            .background(theme.paper, in: .rect(cornerRadius: 5))
+            .overlay { RoundedRectangle(cornerRadius: 5).strokeBorder(theme.line) }
+            if filteredPoems.isEmpty {
+                Text("poem.library.empty").foregroundStyle(theme.secondary)
+            }
+            ForEach(filteredPoems) { verse in
                 Rectangle().fill(theme.line).frame(height: 1)
                 Button {
                     narrator.stop()
@@ -163,6 +251,15 @@ struct PoemStudyView: View {
         .frame(maxWidth: .infinity)
     }
 
+    private var filteredPoems: [Poem] {
+        let query = libraryQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !query.isEmpty else { return Poem.library }
+        return Poem.library.filter { poem in
+            poem.title.localizedStandardContains(query) || poem.author.localizedStandardContains(query)
+                || poem.lines.contains { $0.text.localizedStandardContains(query) }
+        }
+    }
+
     private var scripture: some View {
         VStack(alignment: .leading, spacing: 18) {
             if vertical && !typeSize.isAccessibilitySize {
@@ -170,7 +267,7 @@ struct PoemStudyView: View {
             } else {
                 horizontalPaper
             }
-            if practiced.contains(poem.id) {
+            if study.progress.studied(poem) {
                 Text("poem.completed")
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(theme.seal)
@@ -291,6 +388,11 @@ struct PoemStudyView: View {
             }
             .padding(.vertical, 6)
 
+            Button("poem.recite", systemImage: "mic") {
+                narrator.stop()
+                reciting = true
+            }
+            .frame(minHeight: 44)
             Button("poem.practice", systemImage: "text.line.first.and.arrowtriangle.forward") {
                 narrator.stop()
                 practicing = true

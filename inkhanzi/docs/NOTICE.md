@@ -4,6 +4,15 @@
 
 ---
 
+## 本次内置笔顺数据
+
+墨字内置只读 SQLite 笔顺库，来自 Hanzi Writer Data 2.0.1（Make Me a Hanzi，Shaunak Kishore；打包者 David Chanin），共 9,565 个原始几何条目。2026-11-30 转换为 SQLite 与 DEFLATE，保留上游 SVG 轮廓和中轴，未修改笔形。默认拼音用系统普通话转写生成。数据包不含 Make Me a Hanzi 字典、教材内容或第三方字体。
+
+文鼎公众授权书原文随数据包提供，并写入数据库的 metadata 表。成年人可在「进度 → 设置 → 开源许可」验证后导出完整数据库。数据可依据文鼎公众授权书复制、修改和再分发。构建脚本为 \`Scripts/build_hanzi_db.py\`，输入为锁定 SHA-256 的 [Hanzi Writer Data 2.0.1 数据包](https://registry.npmjs.org/hanzi-writer-data/-/hanzi-writer-data-2.0.1.tgz)。
+
+共享的 FSRS-6 数值回归使用 ts-fsrs 5.4.2，Open Spaced Repetition © 2026，MIT 许可证与来源见 [EduCoreKit/NOTICE](../../EduCoreKit/NOTICE)。
+
+
 ## 一、第三方开源资源清单与合规边界
 
 | 项目 | 仓库地址 | 许可证 | 本项目使用方式 | 合规义务与限制 |

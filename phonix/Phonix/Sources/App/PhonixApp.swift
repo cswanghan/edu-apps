@@ -1,3 +1,4 @@
+import EduStore
 import PhonixCore
 import SwiftUI
 
@@ -9,12 +10,28 @@ struct PhonixApp: App {
 }
 
 private struct PhonixHome: View {
+    private enum Filter: String, CaseIterable {
+        case all, vowels, consonants
+
+        func includes(_ category: PhonemeCategory) -> Bool {
+            switch self {
+            case .all: true
+            case .vowels: category.isVowel
+            case .consonants: !category.isVowel
+            }
+        }
+    }
+
     @Environment(\.colorScheme) private var scheme
     @AppStorage("phonix.accent") private var accent = PhonixAccent.british
     @AppStorage("phonix.completed") private var completion = ""
-    @State private var selection = PhonemeLesson.starters[0]
     @State private var active: PhonemeLesson?
-    @State private var audio = PhonixAudio()
+    @State private var filter: Filter = .all
+    @State private var showsSettings = false
+    @State private var showsPurchase = false
+    @State private var purchases = EntitlementManager(catalog: [
+        .init(id: PhonixPurchaseView.productID, kind: .lifetime, grantsPro: true)
+    ])
 
     private var completed: Set<String> { Set(completion.split(separator: ",").map(String.init)) }
     private var palette: PhonixPalette { PhonixPalette(scheme: scheme) }
@@ -22,27 +39,13 @@ private struct PhonixHome: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 22) {
-                ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .firstTextBaseline) {
-                        title
-                        Spacer()
-                        accentPicker.frame(width: 132)
-                    }
-                    VStack(alignment: .leading, spacing: 12) {
-                        title
-                        accentPicker
-                    }
-                }
-                ViewThatFits(in: .horizontal) {
-                    HStack(alignment: .top, spacing: 28) {
-                        matrix.frame(minWidth: 340)
-                        selectedLesson.frame(minWidth: 250, idealWidth: 300)
-                    }
-                    VStack(alignment: .leading, spacing: 24) {
-                        matrix
-                        Divider()
-                        selectedLesson
-                    }
+                header
+                if PhonemeLesson.catalog.isEmpty {
+                    ContentUnavailableView("phonix.catalog.unavailable", systemImage: "text.book.closed")
+                } else {
+                    accentPicker
+                    filterPicker
+                    matrix
                 }
             }
             .frame(maxWidth: 840)
@@ -58,12 +61,37 @@ private struct PhonixHome: View {
                 completion = completed.union([lesson.id]).sorted().joined(separator: ",")
             }
         }
+        .sheet(isPresented: $showsSettings) {
+            PhonixSettingsView(purchases: purchases)
+        }
+        .sheet(isPresented: $showsPurchase) {
+            PhonixPurchaseView(purchases: purchases)
+        }
+        .task {
+            try? await purchases.refresh()
+            await purchases.watchTransactions()
+        }
     }
 
-    private var title: some View {
-        Text("app.name")
-            .font(.system(.largeTitle, design: .rounded, weight: .bold))
-            .accessibilityAddTraits(.isHeader)
+    private var header: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 12) {
+                Text("app.name")
+                    .font(.system(.largeTitle, design: .rounded, weight: .bold))
+                    .accessibilityAddTraits(.isHeader)
+                Spacer()
+                Button {
+                    showsSettings = true
+                } label: {
+                    Label("phonix.settings", systemImage: "gearshape")
+                        .labelStyle(.iconOnly)
+                        .frame(minWidth: 44, minHeight: 44)
+                }
+            }
+            Text("phonix.practiced \(completed.count) / \(PhonemeLesson.catalog.count)")
+                .font(.footnote.monospacedDigit())
+                .foregroundStyle(palette.secondary)
+        }
     }
 
     private var accentPicker: some View {
@@ -73,71 +101,73 @@ private struct PhonixHome: View {
             }
         }
         .pickerStyle(.segmented)
+        .frame(maxWidth: 240)
+    }
+
+    private var filterPicker: some View {
+        Picker("phonix.filter.label", selection: $filter) {
+            ForEach(Filter.allCases, id: \.self) { item in
+                Text(LocalizedStringKey("phonix.filter." + item.rawValue)).tag(item)
+            }
+        }
+        .pickerStyle(.segmented)
     }
 
     private var matrix: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            HStack(alignment: .firstTextBaseline) {
-                Text("phonix.vowels").font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                Spacer()
-                Text("phonix.practiced \(completed.count) / \(PhonemeLesson.starters.count)")
-                    .font(.footnote.monospacedDigit())
-                    .foregroundStyle(palette.secondary)
-            }
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 67), spacing: 8)], spacing: 8) {
-                ForEach(PhonemeLesson.starters) { lesson in
-                    Button {
-                        selection = lesson
-                        audio.speak(lesson.words[0].text, accent: accent)
-                    } label: {
-                        VStack(spacing: 5) {
-                            Text("/\(lesson.symbol(in: accent))/")
-                                .font(.system(.title2, design: .rounded, weight: .semibold))
-                            Text(lesson.words[0].text)
-                                .font(.caption)
-                                .foregroundStyle(palette.secondary)
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 76)
-                        .padding(.horizontal, 3)
-                        .background(palette.surface, in: .rect(cornerRadius: 8))
-                        .overlay {
-                            RoundedRectangle(cornerRadius: 8)
-                                .strokeBorder(selection == lesson ? palette.indigo : palette.line)
-                        }
-                        .overlay(alignment: .topTrailing) {
-                            if completed.contains(lesson.id) {
-                                Image(systemName: "checkmark")
-                                    .font(.caption2)
-                                    .foregroundStyle(palette.jade)
-                                    .padding(6)
-                                    .accessibilityHidden(true)
-                            }
+        VStack(alignment: .leading, spacing: 24) {
+            ForEach(PhonemeCategory.allCases.filter(filter.includes), id: \.self) { category in
+                let lessons = PhonemeLesson.catalog.filter { $0.category == category }
+                if !lessons.isEmpty {
+                    VStack(alignment: .leading, spacing: 10) {
+                        Text(LocalizedStringKey("phonix.category." + category.rawValue))
+                            .font(.title2.bold())
+                            .accessibilityAddTraits(.isHeader)
+                        LazyVGrid(columns: [GridItem(.adaptive(minimum: 72), spacing: 8)], spacing: 8) {
+                            ForEach(lessons) { lesson in lessonTile(lesson) }
                         }
                     }
-                    .buttonStyle(.plain)
-                    .accessibilityAddTraits(selection == lesson ? .isSelected : [])
-                    .accessibilityValue(completed.contains(lesson.id) ? Text("phonix.complete") : Text(""))
                 }
             }
         }
     }
 
-    private var selectedLesson: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text("/\(selection.symbol(in: accent))/")
-                .font(.system(.largeTitle, design: .rounded, weight: .semibold))
-            PhonixDiagram(pose: selection.pose, palette: palette)
-                .frame(maxWidth: 380)
-                .padding(10)
-                .background(palette.surface, in: .rect(cornerRadius: 10))
-            Text(selection.words.map(\.text).joined(separator: " · "))
-                .font(.subheadline)
-                .foregroundStyle(palette.secondary)
-            Button("phonix.start") {
-                audio.stop()
-                active = selection
+    private func lessonTile(_ lesson: PhonemeLesson) -> some View {
+        let locked = !lesson.isFree && !purchases.snapshot.isPro
+        return Button {
+            if locked { showsPurchase = true } else { active = lesson }
+        } label: {
+            VStack(spacing: 5) {
+                Text("/\(lesson.symbol(in: accent))/")
+                    .font(.system(.title2, design: .rounded, weight: .semibold))
+                if let word = lesson.words.first {
+                    Text(word.text)
+                        .font(.caption)
+                        .foregroundStyle(palette.secondary)
+                }
             }
-            .buttonStyle(PhonixPrimaryButton(palette: palette))
+            .frame(maxWidth: .infinity, minHeight: 76)
+            .padding(.horizontal, 4)
+            .background(palette.surface, in: .rect(cornerRadius: 8))
+            .overlay {
+                RoundedRectangle(cornerRadius: 8).strokeBorder(palette.line)
+            }
+            .overlay(alignment: .topTrailing) {
+                if locked {
+                    Image(systemName: "lock")
+                        .font(.caption2)
+                        .foregroundStyle(palette.secondary)
+                        .padding(6)
+                        .accessibilityHidden(true)
+                } else if completed.contains(lesson.id) {
+                    Image(systemName: "checkmark")
+                        .font(.caption2)
+                        .foregroundStyle(palette.jade)
+                        .padding(6)
+                        .accessibilityHidden(true)
+                }
+            }
         }
+        .buttonStyle(.plain)
+        .accessibilityValue(locked ? Text("phonix.locked") : completed.contains(lesson.id) ? Text("phonix.complete") : Text(""))
     }
 }

@@ -1,3 +1,4 @@
+import Foundation
 import Testing
 @testable import AtlasGoCore
 
@@ -51,4 +52,52 @@ import Testing
     let distance = AtlasDistance(from: start, to: end)
     #expect(distance.direction == .east)
     #expect((222...223).contains(distance.kilometers))
+}
+
+@Test func aMistakeBreaksStreakEvenIfTheRetrySucceeds() {
+    let places = AtlasPlace.europeanCapitals
+    var round = CapitalRound(places: [places[0], places[1], places[2]], answers: places)
+    round.select(places[0])
+    round.advance()
+    #expect(round.streak == 1)
+    round.select(places[5])
+    round.select(places[1])
+    round.advance()
+    #expect(round.streak == 0)
+    #expect(round.correctCount == 2)
+    round.select(places[2])
+    #expect(round.streak == 1)
+    #expect(round.bestStreak == 1)
+}
+
+@Test func mistakeReviewPersistsAndReschedulesWithFSRS() throws {
+    var progress = AtlasProgress()
+    let now = Date(timeIntervalSince1970: 1_700_000_000)
+    progress.recordMiss(id: "FR", now: now)
+    #expect(progress.dueMistakes(at: now).isEmpty)
+    let before = try #require(progress.mistakeCards["FR"])
+    #expect(progress.dueMistakes(at: before.due).map(\.id) == ["FR"])
+    progress.recordFirstTry(id: "FR", streak: 3, reviewing: false, now: before.due)
+    #expect(progress.mistakeCards["FR"] == before)
+    progress.recordFirstTry(id: "FR", streak: 1, reviewing: true, now: before.due)
+    #expect(progress.dueMistakes(at: before.due).isEmpty)
+    #expect(progress.mistakeCards["FR"]?.reps == 2)
+    let persisted = try JSONEncoder().encode(progress)
+    #expect(try JSONDecoder().decode(AtlasProgress.self, from: persisted) == progress)
+}
+
+@Test func streakBonusesAccumulateTowardExplorerRanks() {
+    var progress = AtlasProgress()
+    for streak in 1...10 {
+        progress.recordFirstTry(id: "FR", streak: streak, reviewing: false, now: .now)
+    }
+    #expect(progress.experience == 135)
+    #expect(progress.bestStreak == 10)
+    #expect(progress.rank == .apprentice)
+    for streak in 11...14 {
+        progress.recordFirstTry(id: "DE", streak: streak, reviewing: false, now: .now)
+    }
+    #expect(progress.experience == 215)
+    #expect(progress.rank == .coastalPilot)
+    #expect(progress.firstTryIDs == ["FR", "DE"])
 }

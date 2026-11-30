@@ -14,6 +14,27 @@ public struct BalancedEquation: Equatable, Sendable {
     public let reactants: [Term]
     public let products: [Term]
     public let conservation: [Conservation]
+    public let trace: BalanceTrace
+}
+
+
+public struct BalanceTrace: Equatable, Sendable {
+    public enum RowOperation: Equatable, Sendable {
+        case swap(first: Int, second: Int)
+        case divide(row: Int, divisor: String)
+        case subtract(target: Int, source: Int, multiplier: String)
+    }
+
+    public struct Step: Equatable, Sendable {
+        public let operation: RowOperation
+        public let affectedRow: [String]
+    }
+
+    public let labels: [String]
+    public let initial: [[String]]
+    public let reduced: [[String]]
+    public let steps: [Step]
+    public let freeColumns: [Int]
 }
 
 public enum EquationBalancer {
@@ -33,7 +54,8 @@ public enum EquationBalancer {
                 try Rational(index < pivotBoundary ? count : -count)
             }
         }
-        let coefficients = try positiveNullVector(matrix, columnCount: species.count)
+        let reduction = try reduce(matrix, columnCount: species.count, labels: labels)
+        let coefficients = try positiveNullVector(reduction, columnCount: species.count)
         let terms = zip(species, coefficients).map { BalancedEquation.Term(species: $0, coefficient: $1) }
         let conservation = try zip(labels, quantities).map { symbol, row in
             let weighted = try zip(row, coefficients).map(CheckedInteger.multiply)
@@ -45,22 +67,46 @@ public enum EquationBalancer {
         return BalancedEquation(
             reactants: Array(terms.prefix(pivotBoundary)),
             products: Array(terms.dropFirst(pivotBoundary)),
-            conservation: conservation
+            conservation: conservation,
+            trace: reduction.trace
         )
     }
 
-    private static func positiveNullVector(_ input: [[Rational]], columnCount: Int) throws -> [Int64] {
+    private struct Reduction {
+        let matrix: [[Rational]]
+        let pivots: [Int]
+        let trace: BalanceTrace
+    }
+
+    private static func reduce(
+        _ input: [[Rational]],
+        columnCount: Int,
+        labels: [String]
+    ) throws -> Reduction {
         var matrix = input
         var pivots: [Int] = []
+        var steps: [BalanceTrace.Step] = []
         for column in 0..<columnCount {
             let pivotRow = pivots.count
             guard let pivot = (pivotRow..<matrix.count).first(where: { !matrix[$0][column].isZero }) else {
                 continue
             }
-            matrix.swapAt(pivotRow, pivot)
+            if pivot != pivotRow {
+                matrix.swapAt(pivotRow, pivot)
+                steps.append(.init(
+                    operation: .swap(first: pivotRow, second: pivot),
+                    affectedRow: matrix[pivotRow].map(\.description)
+                ))
+            }
             let divisor = matrix[pivotRow][column]
-            for entry in column..<columnCount {
-                matrix[pivotRow][entry] = try matrix[pivotRow][entry].divided(by: divisor)
+            if divisor != .one {
+                for entry in column..<columnCount {
+                    matrix[pivotRow][entry] = try matrix[pivotRow][entry].divided(by: divisor)
+                }
+                steps.append(.init(
+                    operation: .divide(row: pivotRow, divisor: divisor.description),
+                    affectedRow: matrix[pivotRow].map(\.description)
+                ))
             }
             for row in matrix.indices where row != pivotRow && !matrix[row][column].isZero {
                 let factor = matrix[row][column]
@@ -68,35 +114,98 @@ public enum EquationBalancer {
                     let product = try factor.multiplied(by: matrix[pivotRow][entry])
                     matrix[row][entry] = try matrix[row][entry].subtracting(product)
                 }
+                steps.append(.init(
+                    operation: .subtract(target: row, source: pivotRow, multiplier: factor.description),
+                    affectedRow: matrix[row].map(\.description)
+                ))
             }
             pivots.append(column)
         }
 
-        let freeColumns = (0..<columnCount).filter { !pivots.contains($0) }
-        guard let free = freeColumns.first else { throw EquationError.noPositiveSolution }
-        guard freeColumns.count == 1 else { throw EquationError.multipleFreeVariables }
-        var ratios = Array(repeating: Rational.one, count: columnCount)
-        for (row, column) in pivots.enumerated() {
-            let value = matrix[row][free]
-            guard value.numerator < 0 else { throw EquationError.noPositiveSolution }
-            ratios[column] = try Rational(-value.numerator, value.denominator)
+        let trace = BalanceTrace(
+            labels: labels,
+            initial: input.map { $0.map(\.description) },
+            reduced: matrix.map { $0.map(\.description) },
+            steps: steps,
+            freeColumns: (0..<columnCount).filter { !pivots.contains($0) }
+        )
+        return Reduction(matrix: matrix, pivots: pivots, trace: trace)
+    }
+
+    private static func positiveNullVector(_ reduction: Reduction, columnCount: Int) throws -> [Int64] {
+        let free = reduction.trace.freeColumns
+        guard !free.isEmpty else { throw EquationError.noPositiveSolution }
+
+        func ratios(_ values: [Int64]) throws -> [Rational] {
+            var result = Array(repeating: Rational.one, count: columnCount)
+            for (column, value) in zip(free, values) {
+                result[column] = try Rational(value)
+            }
+            for (row, column) in reduction.pivots.enumerated() {
+                var ratio = try Rational(0)
+                for (freeColumn, value) in zip(free, values) {
+                    ratio = try ratio.subtracting(reduction.matrix[row][freeColumn].multiplied(by: Rational(value)))
+                }
+                result[column] = ratio
+            }
+            return result
         }
+
+        if free.count == 1 {
+            let result = try ratios([1])
+            guard result.allSatisfy({ $0.numerator > 0 }) else { throw EquationError.noPositiveSolution }
+            return try primitiveIntegers(result)
+        }
+
+        // The design calls for a bounded representative search, while exposing the nullity to learners.
+        let upperBound = free.count <= 4 ? 8 : (free.count <= 7 ? 3 : 2)
+        var candidate = Array(repeating: Int64(1), count: free.count)
+        var best: (coefficients: [Int64], total: Int64)?
+        for _ in 0..<4_096 {
+            let result = try ratios(candidate)
+            if result.allSatisfy({ $0.numerator > 0 }) {
+                let coefficients = try primitiveIntegers(result)
+                let total = try coefficients.reduce(0, CheckedInteger.add)
+                if let current = best {
+                    if total < current.total || (total == current.total && coefficients.lexicographicallyPrecedes(current.coefficients)) {
+                        best = (coefficients, total)
+                    }
+                } else {
+                    best = (coefficients, total)
+                }
+            }
+
+            guard let position = candidate.lastIndex(where: { $0 < upperBound }) else { break }
+            candidate[position] += 1
+            for index in candidate.indices where index > position {
+                candidate[index] = 1
+            }
+        }
+
+        guard let best else { throw EquationError.multipleFreeVariables }
+        return best.coefficients
+    }
+
+    private static func primitiveIntegers(_ ratios: [Rational]) throws -> [Int64] {
         let denominator = try ratios.reduce(Int64(1)) { result, fraction in
             try CheckedInteger.multiply(
                 result / CheckedInteger.gcd(result, fraction.denominator),
                 fraction.denominator
             )
         }
-        return try ratios.map {
+        let integers = try ratios.map {
             try CheckedInteger.multiply($0.numerator, denominator / $0.denominator)
         }
+        let gcd = integers.reduce(Int64(0), CheckedInteger.gcd)
+        return integers.map { $0 / gcd }
     }
 }
 
-private struct Rational {
+private struct Rational: Equatable, CustomStringConvertible {
     let numerator: Int64
     let denominator: Int64
     var isZero: Bool { numerator == 0 }
+    var description: String { denominator == 1 ? String(numerator) : "\(numerator)/\(denominator)" }
 
     static let one = Rational(reducedNumerator: 1, denominator: 1)
 

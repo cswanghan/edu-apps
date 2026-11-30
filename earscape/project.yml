@@ -32,6 +32,8 @@ targets:
       - path: Earscape/Resources
         excludes:
           - "**/*.storekit"
+      - path: docs/NOTICE.md
+        buildPhase: resources
       - path: Earscape/Resources/Earscape.storekit
         buildPhase: none
     dependencies:
@@ -45,8 +47,10 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.hanwang.earscape
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_CFBundleDisplayName: "耳界"
+        INFOPLIST_KEY_NSMicrophoneUsageDescription: "Measure the pitch of your singing on your device."
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.music
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
         INFOPLIST_KEY_UILaunchScreen_Generation: YES

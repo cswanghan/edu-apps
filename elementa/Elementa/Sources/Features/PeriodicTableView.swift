@@ -2,6 +2,12 @@ import ElementaCore
 import SwiftUI
 
 struct PeriodicTableView: View {
+    private enum PaletteMetric: String, CaseIterable, Identifiable {
+        case family, state, electronegativity, radius, ionization
+        var id: Self { self }
+        var title: LocalizedStringKey { LocalizedStringKey("table.palette." + rawValue) }
+    }
+
     private struct Position: Hashable {
         let row: Int
         let column: Int
@@ -12,11 +18,17 @@ struct PeriodicTableView: View {
     })
 
     let palette: BlueprintPalette
+    let atomicWeightDigits: Int
 
     @Environment(\.locale) private var locale
     @ScaledMetric(relativeTo: .body) private var tileSize = 47
     @State private var query = ""
     @State private var selection: ChemicalElement?
+    @State private var metric: PaletteMetric = .family
+    @State private var zoom: CGFloat = 1
+    @GestureState private var pinch: CGFloat = 1
+
+    private var cellSize: CGFloat { max(44, tileSize * min(2.2, max(0.65, zoom * pinch))) }
 
     private var isSearching: Bool {
         !query.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -64,6 +76,22 @@ struct PeriodicTableView: View {
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(palette.muted)
 
+            HStack {
+                Picker("table.palette", selection: $metric) {
+                    ForEach(PaletteMetric.allCases) { Text($0.title).tag($0) }
+                }
+                .pickerStyle(.menu)
+                Spacer()
+                Button {
+                    zoom = max(0.65, zoom - 0.25)
+                } label: { Image(systemName: "minus.magnifyingglass").frame(minWidth: 44, minHeight: 44) }
+                    .accessibilityLabel("table.zoom.out")
+                Button {
+                    zoom = min(2.2, zoom + 0.25)
+                } label: { Image(systemName: "plus.magnifyingglass").frame(minWidth: 44, minHeight: 44) }
+                    .accessibilityLabel("table.zoom.in")
+            }
+
             ScrollView(.horizontal) {
                 VStack(alignment: .leading, spacing: 4) {
                     HStack(spacing: 4) {
@@ -71,7 +99,7 @@ struct PeriodicTableView: View {
                             Text(group, format: .number)
                                 .font(.system(.caption, design: .monospaced))
                                 .foregroundStyle(palette.muted)
-                                .frame(width: tileSize, height: 23)
+                                .frame(width: cellSize, height: 23)
                         }
                     }
                     .accessibilityHidden(true)
@@ -83,7 +111,7 @@ struct PeriodicTableView: View {
                                     tile(element)
                                 } else {
                                     Color.clear
-                                        .frame(width: tileSize, height: tileSize)
+                                        .frame(width: cellSize, height: cellSize)
                                         .accessibilityHidden(true)
                                 }
                             }
@@ -93,6 +121,11 @@ struct PeriodicTableView: View {
                 }
                 .padding(.bottom, 8)
             }
+            .simultaneousGesture(
+                MagnifyGesture()
+                    .updating($pinch) { value, state, _ in state = value.magnification }
+                    .onEnded { value in zoom = min(2.2, max(0.65, zoom * value.magnification)) }
+            )
         }
         .blueprintPanel(palette)
     }
@@ -107,10 +140,13 @@ struct PeriodicTableView: View {
                     .foregroundStyle(palette.muted)
                 Text(verbatim: element.symbol)
                     .font(.system(.body, design: .monospaced, weight: .semibold))
-                    .foregroundStyle(isReferenceGroup(element) ? palette.accent : palette.ink)
+                    .foregroundStyle(palette.ink)
             }
-            .frame(width: tileSize, height: tileSize)
+            .frame(width: cellSize, height: cellSize)
             .background(palette.key, in: RoundedRectangle(cornerRadius: 5))
+            .overlay(alignment: .top) {
+                Capsule().fill(indicator(element)).frame(width: cellSize - 12, height: 2).padding(.top, 3)
+            }
         }
         .buttonStyle(.plain)
         .accessibilityLabel("\(element.atomicNumber), \(displayName(element)), \(element.symbol)")
@@ -175,11 +211,35 @@ struct PeriodicTableView: View {
                         }
                         .accessibilityIdentifier("elementAtomicNumber")
                         LabeledContent("table.atomicWeight") {
-                            Text(verbatim: element.atomicWeight).monospacedDigit()
+                            if let mass = Double(element.atomicWeight) {
+                                Text(mass, format: .number.precision(.fractionLength(atomicWeightDigits)))
+                                    .monospacedDigit()
+                            } else {
+                                Text(verbatim: element.atomicWeight).monospacedDigit()
+                            }
+                        }
+                        if let weight = element.standardAtomicWeight, weight != element.atomicWeight {
+                            LabeledContent("table.standardWeight") { Text(verbatim: weight).monospacedDigit() }
                         }
                         LabeledContent("table.family") {
-                            Text(LocalizedStringKey("family.\(element.family)"))
+                            Text(LocalizedStringKey("family." + element.family))
                         }
+                        if let state = element.standardState {
+                            LabeledContent("table.palette.state") {
+                                Text(LocalizedStringKey("table.state." + state))
+                            }
+                        }
+                        if let configuration = element.electronConfiguration {
+                            LabeledContent("table.configuration") { Text(verbatim: configuration) }
+                        }
+                        if let oxidation = element.oxidationStates {
+                            LabeledContent("table.oxidation") { Text(verbatim: oxidation) }
+                        }
+                        property("table.palette.electronegativity", element.electronegativity, unit: "")
+                        property("table.palette.radius", element.atomicRadius, unit: "pm")
+                        property("table.palette.ionization", element.ionizationEnergy, unit: "eV")
+                        property("table.melting", element.meltingPoint, unit: "K")
+                        property("table.boiling", element.boilingPoint, unit: "K")
                     }
                     .blueprintPanel(palette)
 
@@ -212,7 +272,44 @@ struct PeriodicTableView: View {
         return element.name
     }
 
-    private func isReferenceGroup(_ element: ChemicalElement) -> Bool {
-        element.column == 1 || element.column == 18 || element.row >= 8
+    @ViewBuilder
+    private func property(_ title: LocalizedStringKey, _ value: Double?, unit: String) -> some View {
+        if let value {
+            LabeledContent(title) {
+                Text(value.formatted(.number.precision(.fractionLength(0...4))) + (unit.isEmpty ? "" : " " + unit))
+                    .monospacedDigit()
+            }
+        }
+    }
+
+    private func indicator(_ element: ChemicalElement) -> Color {
+        switch metric {
+        case .family:
+            switch element.family {
+            case "Noble gas", "Halogen": .teal
+            case "Alkali metal", "Alkaline earth metal": .indigo
+            case "Lanthanide", "Actinide": .purple
+            case "Metalloid", "Nonmetal": palette.warning
+            default: palette.accent
+            }
+        case .state:
+            switch element.standardState {
+            case "Gas": .teal
+            case "Liquid": .purple
+            case "Solid": palette.accent
+            default: palette.muted.opacity(0.3)
+            }
+        case .electronegativity:
+            scale(element.electronegativity, max: 4)
+        case .radius:
+            scale(element.atomicRadius, max: 300)
+        case .ionization:
+            scale(element.ionizationEnergy, max: 25)
+        }
+    }
+
+    private func scale(_ value: Double?, max upperBound: Double) -> Color {
+        guard let value else { return palette.muted.opacity(0.3) }
+        return palette.accent.opacity(min(1, max(0.25, value / upperBound)))
     }
 }

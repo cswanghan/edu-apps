@@ -6,10 +6,11 @@
 
 ## 1. 公开领域地图矢量数据 — Natural Earth
 
-- **项目名称**：Natural Earth（1:50m / 1:110m Cultural Vectors）
+- **项目名称**：Natural Earth（1:50m Cultural Vectors 国家轮廓与 1:10m Populated Places 城市点位）
 - **项目主页**：https://www.naturalearthdata.com/
 - **许可证**：Public Domain（公有领域，无使用与商用限制）
-- **使用说明**：仅用于海外地区（非中国大陆）世界/大洲模式的离线矢量底图简化多边形与 `EduGeo` 离线几何命中计算；不用于中国大陆地区界面底图展示。
+- **使用说明**：世界目录使用 195 个国家条目，首都练习提供 191 个对应城市点位。34 个省级行政区练习使用城市点位，不含省级边界。自然地球行政界线简化多边形仅在符合地区条件的海外世界或大洲地图显示。
+- **来源核验**：[Natural Earth 城市点位](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-populated-places/)、[联合国会员国](https://www.un.org/en/about-us/member-states)、[联合国观察员国](https://www.un.org/en/about-us/non-member-states)、[中国省级行政区](https://english.www.gov.cn/archive/china_abc/2014/08/27/content_281474983873401.htm)、[哈萨克斯坦首都更名法令](https://www.gov.kz/org/mfa-pretoria/press/news/details/429981?lang=ru)。
 
 ---
 
@@ -18,7 +19,7 @@
 - **项目名称**：`anki-geo/ultimate-geography`
 - **项目主页**：https://github.com/anki-geo/ultimate-geography
 - **许可证**：CC0 1.0 Universal / Public Domain（核心文本地理事实数据表）
-- **合规裁剪说明**：本项目仅参考其 CC0 文本题库字段结构（ISO 国家代码、主权国名、首都、大洲归属），**已严格排除**原仓库中任何带有 CC-BY-SA 或第三方版权约束的图片/摄影配图文件；所有中文地名依据标准中文规范独立校订，国旗采用独立矢量/标准 Unicode 资源。
+- **合规裁剪说明**：本项目参考其 CC0 文本字段结构（ISO 国家代码、国名、首都、大洲归属）。国旗由系统通过 Unicode 区域指示符呈现。
 
 ---
 
@@ -30,7 +31,7 @@
 
 ## 4. 中国大陆地区地图服务声明
 
-- 在中国大陆地区及「中国 34 省级行政区」专题模式下，本应用严格采用 Apple iOS 系统原生 **MapKit** 框架提供的合规底图服务，未在应用内自绘或分发未经审图号的中国国界矢量地图。
+- 中国大陆地区、「中国 34 省级行政区」模式以及地区信息缺失时使用 Apple iOS 原生 **MapKit**。练习界面叠加城市点位与答题连线。
 
 ---
 

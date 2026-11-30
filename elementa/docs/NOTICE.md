@@ -48,3 +48,9 @@
 3. 数据精度说明
    - 本应用内置的相对原子质量、溶解性表与常见弱酸碱电离常数（25°C）供教学与学习参考使用，高精度科研实验请以最新 IUPAC 与专业化学手册为准。
 ```
+
+### 1.0 数据版本
+
+- 元素标准原子量取 CIAAW《Abridged Standard Atomic Weights 2024》表列值。没有标准原子量的元素保留 PubChem 原始参考值供查阅，摩尔质量计算不会把该参考值当作标准原子量。 [CIAAW](https://ciaaw.org/abridged-atomic-weights.htm)
+- 118 个元素的物态、电子排布及部分物理量取自 PubChem 的公开周期表事实字段。 [PubChem](https://pubchem.ncbi.nlm.nih.gov/rest/pug/periodictable/CSV)
+- 室温溶解性矩阵采用基础化学定性规律，并为缺少通用结论的组合保留未知状态。沉淀提示不替代给定浓度、pH 和温度下的平衡计算。 [OpenStax 沉淀反应章节](https://openstax.org/books/chemistry-atoms-first-2e/pages/7-2-classifying-chemical-reactions) · [溶度积表](https://openstax.org/books/chemistry-2e/pages/j-solubility-products)

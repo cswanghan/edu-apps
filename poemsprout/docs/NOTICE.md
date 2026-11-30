@@ -6,28 +6,30 @@
 
 ## 1. 开源数据与语料来源
 
-### 1.1 chinese-poetry / chinese-poetry
-- **项目地址**：https://github.com/chinese-poetry/chinese-poetry
-- **用途**：用于筛选并核对小学必背 155 首公有领域中华古诗词的原始诗文、朝代与作者基础文本；应用内逐字拼音（含部编版多音字校对）、儿童白话简译、考点名句标示与飞花令索引均为本项目二次整理与原创编校。
-- **许可证**：MIT License
-- **版权声明**：Copyright (c) 2016–2025 chinese-poetry contributors
+### 1.1 古诗原文
+
+应用当前收录 20 首公有领域古诗，飞花令中另附 7 则唐宋诗句，采用简体字。原文参考《全唐诗》、《唐诗三百首》及宋代诗词的公版文本。逐字拼音、白话简释和练习由本项目编写。
+
+- 《唐诗三百首》：https://zh.wikisource.org/wiki/唐詩三百首
+- 杨万里《小池》：https://zh.wikisource.org/wiki/小池
+- 叶绍翁《游园不值》：https://zh.wikisource.org/wiki/遊園不值
 
 ---
 
 ## 2. 算法参考（由自研 Swift 代码实现）
 
 ### 2.1 open-spaced-repetition / ts-fsrs
-- **项目地址**：https://github.com/open-spaced-repetition/ts-fsrs
+- **项目地址**：https://github.com/open-spaced-repetition/ts-fsrs/releases/tag/v5.4.2
 - **用途**：FSRS-6 间隔重复数学公式与默认参数参考；由共享引擎 `EduCoreKit/EduSRS` 独立使用 Swift 6 原生实现，用于古诗词科学抗遗忘复习排程。
 - **许可证**：MIT License
-- **版权声明**：Copyright (c) 2023–2025 Open Spaced Repetition
+- **版权声明**：Copyright (c) 2026 Open Spaced Repetition
 
 ---
 
 ## 3. 音频与系统框架声明
 
 - 本应用不链接任何第三方闭源或 GPL/AGPL/CC-BY-NC 音频或代码库。
-- 范读音频优先使用本项目自采授权播音 M4A 离线文件，并在缺失或开发阶段由 Apple 系统框架 `AVFoundation`（`AVSpeechSynthesizer`）提供朗读支持。
+- 范读由 Apple 系统框架 `AVFoundation`（`AVSpeechSynthesizer`）提供朗读支持。
 - 语音跟读比对由 Apple 系统端侧 `Speech` 框架（`SFSpeechRecognizer` 离线模式）与自研 `PoemSproutCore` 拼音模糊对齐算法在设备本地完成，不上传任何音频数据。
 
 ---

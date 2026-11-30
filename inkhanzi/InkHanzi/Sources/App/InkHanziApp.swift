@@ -1,3 +1,4 @@
+import EduStore
 import SwiftUI
 import InkHanziCore
 
@@ -11,22 +12,37 @@ struct InkHanziApp: App {
 private struct InkHanziHome: View {
     private enum Tab { case today, library, progress }
 
-    struct Record: Identifiable, Codable {
-        let id: UUID
-        let glyph: String
-        let date: Date
-        let score: Int
-    }
-
     @Environment(\.colorScheme) private var scheme
+    @Environment(\.scenePhase) private var scenePhase
     @AppStorage("inkhanzi.practice.records") private var savedRecords = Data()
     @State private var tab = Tab.today
     @State private var focus = InkLesson.starter[0]
     @State private var openLesson: InkLesson?
     @State private var search = ""
+    @State private var archiveMatches: [HanziEntry] = []
+    @State private var archiveError = false
+    @State private var freeLessons = InkLesson.starter
+    @State private var licensedLessons: [InkLesson] = []
+    @State private var history = InkPracticeHistory()
+    @State private var activation = Date.now
+    @State private var showingSettings = false
+    @State private var needsAccess = false
+    @State private var showingCopybook = false
+    @State private var store = EntitlementManager(catalog: [
+        .init(id: "com.hanwang.inkhanzi.pro.lifetime", kind: .lifetime, grantsPro: true)
+    ])
 
     private var palette: InkPalette { InkPalette(colorScheme: scheme) }
-    private var records: [Record] { (try? JSONDecoder().decode([Record].self, from: savedRecords)) ?? [] }
+    private var records: [InkPracticeRecord] { history.attempts }
+    private var plan: [InkLesson] {
+        let available = store.snapshot.isPro ? freeLessons + licensedLessons : freeLessons
+        return history.dailyPlan(from: available, now: .now)
+    }
+    private var activeLesson: InkLesson { plan.contains(focus) ? focus : plan.first ?? focus }
+    private var completedInPlan: Int { plan.filter { practicedToday.contains($0.glyph) }.count }
+    private var canExportCopybook: Bool {
+        store.snapshot.isPro || history.exportedAt.map { !Calendar.current.isDateInToday($0) } != false
+    }
     private var practicedToday: Set<String> {
         Set(records.filter { Calendar.current.isDateInToday($0.date) }.map(\.glyph))
     }
@@ -44,13 +60,69 @@ private struct InkHanziHome: View {
                 .tag(Tab.progress)
         }
         .tint(palette.cinnabar)
-        .fullScreenCover(item: $openLesson) { lesson in
-            StrokePracticeView(lesson: lesson) { score in
-                var updated = records
-                updated.insert(Record(id: UUID(), glyph: lesson.glyph, date: .now, score: score), at: 0)
-                if let data = try? JSONEncoder().encode(updated) { savedRecords = data }
+        .task {
+            freeLessons = await Task.detached(priority: .utility) {
+                guard let archive = HanziArchive.bundled else { return InkLesson.starter }
+                let starters = Set(InkLesson.starter.map(\.glyph))
+                let additional = InkLesson.freeGlyphs.filter { !starters.contains($0) }
+                    .compactMap { try? archive.lesson(for: $0) }
+                return InkLesson.starter + additional
+            }.value
+        }
+        .task { try? await store.refresh() }
+        .task { await store.watchTransactions() }
+        .onChange(of: savedRecords, initial: true) { _, bytes in
+            history = InkPracticeHistory.decode(bytes)
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .active { activation = .now }
+        }
+        .task(id: ArchiveReviewRefresh(isPro: store.snapshot.isPro, records: savedRecords, activation: activation)) {
+            guard store.snapshot.isPro else {
+                licensedLessons = []
+                return
+            }
+            let progress = InkPracticeHistory.decode(savedRecords)
+            let free = Set(InkLesson.freeGlyphs)
+            let candidates = progress.reviewCandidates(now: .now).filter { !free.contains($0) }.prefix(5)
+            let results = await Task.detached(priority: .utility) {
+                guard let archive = HanziArchive.bundled else { return [InkLesson]() }
+                return candidates.compactMap { try? archive.lesson(for: $0) }
+            }.value
+            if !Task.isCancelled { licensedLessons = results }
+        }
+        .sheet(isPresented: $showingSettings) {
+            InkSettingsSheet(store: store, palette: palette)
+        }
+        .sheet(isPresented: $showingCopybook) {
+            CopybookSheet(lessons: plan, canExport: canExportCopybook) {
+                var updated = history
+                updated.markExport(at: .now)
+                if let data = try? JSONEncoder().encode(updated) {
+                    history = updated
+                    savedRecords = data
+                }
             }
         }
+        .alert("ink.pro.required", isPresented: $needsAccess) {
+            Button("ink.settings") { showingSettings = true }
+            Button("ink.close", role: .cancel) {}
+        }
+        .fullScreenCover(item: $openLesson) { lesson in
+            StrokePracticeView(lesson: lesson, duePreviews: history.preview(for: lesson.glyph, at: .now)) { score, rating in
+                var updated = history
+                updated.record(InkPracticeRecord(glyph: lesson.glyph, date: .now, score: score), rating: rating)
+                let data = try JSONEncoder().encode(updated)
+                history = updated
+                savedRecords = data
+            }
+        }
+    }
+
+    private struct ArchiveReviewRefresh: Equatable {
+        let isPro: Bool
+        let records: Data
+        let activation: Date
     }
 
     private func page<Content: View>(@ViewBuilder content: () -> Content) -> some View {
@@ -77,14 +149,20 @@ private struct InkHanziHome: View {
                 title("ink.today")
             }
 
-            ViewThatFits(in: .horizontal) {
-                HStack(alignment: .top, spacing: 30) {
-                    practicePlan.frame(minWidth: 288, idealWidth: 330)
-                    characterPreview.frame(minWidth: 285, idealWidth: 340)
-                }
-                VStack(alignment: .leading, spacing: 18) {
-                    practicePlan
-                    characterPreview
+            if plan.isEmpty {
+                Text("ink.plan.caughtUp").foregroundStyle(palette.secondary)
+                Button("ink.library") { tab = .library }
+                    .buttonStyle(InkPrimaryButtonStyle(palette: palette))
+            } else {
+                ViewThatFits(in: .horizontal) {
+                    HStack(alignment: .top, spacing: 30) {
+                        practicePlan.frame(minWidth: 288, idealWidth: 330)
+                        characterPreview.frame(minWidth: 285, idealWidth: 340)
+                    }
+                    VStack(alignment: .leading, spacing: 18) {
+                        practicePlan
+                        characterPreview
+                    }
                 }
             }
         }
@@ -101,7 +179,7 @@ private struct InkHanziHome: View {
                     .foregroundStyle(palette.cinnabar)
             }
             .accessibilityElement(children: .combine)
-            ProgressView(value: Double(practicedToday.count), total: Double(InkLesson.starter.count))
+            ProgressView(value: Double(completedInPlan), total: Double(max(1, plan.count)))
                 .tint(palette.cinnabar)
                 .accessibilityLabel(Text("ink.today.characters"))
             ViewThatFits(in: .horizontal) {
@@ -114,24 +192,26 @@ private struct InkHanziHome: View {
     private var characterPreview: some View {
         VStack(alignment: .leading, spacing: 12) {
             HStack(alignment: .firstTextBaseline, spacing: 10) {
-                Text(focus.pinyin).font(.headline)
-                Text("ink.strokes.count \(focus.strokes.count)")
+                Text(activeLesson.pinyin).font(.headline)
+                Text("ink.strokes.count \(activeLesson.strokes.count)")
                     .font(.subheadline)
                     .foregroundStyle(palette.secondary)
             }
-            InkBoard(palette: palette, diagonal: true, ghost: [], strokes: focus.strokes.map(\.median))
+            InkBoard(palette: palette, diagonal: true, ghost: [], strokes: activeLesson.strokes.map(\.median))
                 .frame(maxWidth: 340)
                 .frame(maxWidth: .infinity)
-                .accessibilityLabel(Text(focus.glyph))
-            Button { openLesson = focus } label: {
-                Label("ink.start \(focus.glyph)", systemImage: "pencil.tip")
+                .accessibilityLabel(Text(activeLesson.glyph))
+            Button { openLesson = activeLesson } label: {
+                Label("ink.start \(activeLesson.glyph)", systemImage: "pencil.tip")
             }
             .buttonStyle(InkPrimaryButtonStyle(palette: palette))
+            Button("ink.pdf.open", systemImage: "doc.text") { showingCopybook = true }
+                .frame(minHeight: 44)
         }
     }
 
     private var tiles: some View {
-        ForEach(InkLesson.starter) { entry in
+        ForEach(plan) { entry in
             Button {
                 focus = entry
             } label: {
@@ -140,7 +220,7 @@ private struct InkHanziHome: View {
                     Text(entry.pinyin).font(.caption)
                 }
                 .frame(minWidth: 53, maxWidth: .infinity, minHeight: 72)
-                .foregroundStyle(focus == entry ? palette.cinnabar : palette.ink)
+                .foregroundStyle(activeLesson == entry ? palette.cinnabar : palette.ink)
                 .background(palette.sheet, in: .rect(cornerRadius: 6))
                 .overlay(alignment: .topTrailing) {
                     if practicedToday.contains(entry.glyph) {
@@ -153,12 +233,12 @@ private struct InkHanziHome: View {
                 }
                 .overlay {
                     RoundedRectangle(cornerRadius: 6)
-                        .strokeBorder(focus == entry ? palette.cinnabar : palette.border, lineWidth: 1)
+                        .strokeBorder(activeLesson == entry ? palette.cinnabar : palette.border, lineWidth: 1)
                 }
             }
             .buttonStyle(.plain)
             .accessibilityLabel(Text("\(entry.glyph), \(entry.pinyin)"))
-            .accessibilityAddTraits(focus == entry ? .isSelected : [])
+            .accessibilityAddTraits(activeLesson == entry ? .isSelected : [])
             .accessibilityValue(practicedToday.contains(entry.glyph) ? Text("ink.complete") : Text(""))
         }
     }
@@ -174,8 +254,10 @@ private struct InkHanziHome: View {
             }
             .padding(12)
             .background(palette.sheet, in: .rect(cornerRadius: 6))
-            let matches = InkLesson.starter.filter { $0.matches(search) }
-            if matches.isEmpty {
+            let matches = (search.isEmpty ? InkLesson.starter : freeLessons.filter { $0.matches(search) })
+            let existing = Set(matches.map(\.glyph))
+            let extra = archiveMatches.filter { !existing.contains($0.glyph) }
+            if matches.isEmpty && extra.isEmpty {
                 Text("ink.search.empty")
                     .foregroundStyle(palette.secondary)
                     .padding(.vertical, 18)
@@ -204,18 +286,72 @@ private struct InkHanziHome: View {
                 .buttonStyle(.plain)
                 Divider()
             }
+            ForEach(extra) { entry in
+                let locked = !InkLesson.freeGlyphs.contains(entry.glyph) && !store.snapshot.isPro
+                Button {
+                    if locked {
+                        needsAccess = true
+                    } else {
+                        do { openLesson = try HanziArchive.bundled?.lesson(for: entry.glyph) }
+                        catch { archiveError = true }
+                    }
+                } label: {
+                    HStack(spacing: 14) {
+                        Text(entry.glyph).font(.system(.title, design: .serif)).frame(minWidth: 42)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(entry.pinyin).font(.headline)
+                            Text("ink.strokes.count \(entry.strokes)")
+                                .font(.subheadline)
+                                .foregroundStyle(palette.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: locked ? "lock" : "chevron.forward")
+                            .font(.footnote.weight(.semibold))
+                            .foregroundStyle(palette.secondary)
+                    }
+                    .padding(.vertical, 8)
+                    .contentShape(.rect)
+                }
+                .buttonStyle(.plain)
+                Divider()
+            }
+        }
+        .task(id: search) {
+            let term = search
+            let results = await Task.detached(priority: .userInitiated) {
+                (try? HanziArchive.bundled?.search(term)) ?? []
+            }.value
+            guard !Task.isCancelled else { return }
+            archiveMatches = results
+        }
+        .alert("ink.archive.error", isPresented: $archiveError) {
+            Button("ink.ok", role: .cancel) {}
         }
     }
 
     private var progress: some View {
         VStack(alignment: .leading, spacing: 16) {
-            title("ink.progress")
+            HStack {
+                title("ink.progress")
+                Spacer()
+                Button("ink.settings", systemImage: "gearshape") { showingSettings = true }
+                    .labelStyle(.iconOnly)
+                    .frame(minWidth: 44, minHeight: 44)
+            }
             if records.isEmpty {
                 Text("ink.progress.empty")
                     .foregroundStyle(palette.secondary)
                 Button("ink.today") { tab = .today }
                     .buttonStyle(InkPrimaryButtonStyle(palette: palette))
             } else {
+                let metrics = history.visitMetrics(now: .now)
+                HStack {
+                    Text("ink.progress.streak \(metrics.currentStreak)")
+                    Spacer()
+                    Text("ink.progress.due \(metrics.upcomingDueCounts.first ?? 0)")
+                }
+                .font(.subheadline.monospacedDigit())
+                .foregroundStyle(palette.secondary)
                 Text("ink.progress.recent").font(.headline)
                 ForEach(records.prefix(20)) { row in
                     HStack(alignment: .firstTextBaseline, spacing: 16) {

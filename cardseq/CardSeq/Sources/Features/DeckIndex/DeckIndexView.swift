@@ -6,9 +6,10 @@ struct DeckIndexView: View {
     @Environment(\.colorScheme) private var colorScheme
     @State private var adding = false
     @State private var reviewing = false
+    @State private var addingDeck = false
     @State private var reviewQueue: [StudyCard] = []
     @State private var showingSettings = false
-    @State private var selectedDeck: Int? = 0
+    @State private var selectedDeck: CardDeck? = .original
     @State private var cardToDelete: StudyCard?
     @State private var saveFailed = false
 
@@ -19,9 +20,17 @@ struct DeckIndexView: View {
             if sizeClass == .regular {
                 NavigationSplitView {
                     List(selection: $selectedDeck) {
-                        Text("cardseq.deck").tag(0)
+                        ForEach(store.library.decks, id: \.self) { option in
+                            CardDeckTitle(deck: option, finalComponentOnly: true)
+                                .padding(.leading, CGFloat(option.depth) * 12)
+                                .tag(option)
+                        }
                     }
                     .navigationTitle("app.name")
+                    .toolbar {
+                        Button("cardseq.decks.create", systemImage: "folder.badge.plus") { addingDeck = true }
+                            .disabled(store.loadFailed)
+                    }
                 } detail: {
                     NavigationStack {
                         if selectedDeck != nil {
@@ -35,7 +44,10 @@ struct DeckIndexView: View {
                 NavigationStack { deckContents }
             }
         }
-        .sheet(isPresented: $adding) { NewCardView(store: store) }
+        .sheet(isPresented: $adding) { NewCardView(deck: currentDeck, store: store) }
+        .sheet(isPresented: $addingDeck) {
+            DeckEditor(store: store) { selectedDeck = $0 }
+        }
         .sheet(isPresented: $showingSettings) { settings }
         .fullScreenCover(isPresented: $reviewing) {
             ReviewView(cards: reviewQueue, store: store)
@@ -58,9 +70,12 @@ struct DeckIndexView: View {
     }
 
     private var theme: SwissTheme { SwissTheme(isDark: colorScheme == .dark) }
+    private var currentDeck: CardDeck { selectedDeck ?? .original }
 
     private var deckContents: some View {
-        ScrollView {
+        let due = store.library.reviewQueue(at: .now, deck: currentDeck)
+        let cards = store.library.cards(in: currentDeck)
+        return ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 Text("cardseq.index")
                     .font(.largeTitle.bold())
@@ -71,28 +86,31 @@ struct DeckIndexView: View {
                         .foregroundStyle(theme.secondary)
                         .padding(.top, 16)
                 } else {
-                    Text("cardseq.deck")
-                        .font(.title3.weight(.medium))
+                    deckTitle
                         .padding(.top, 20)
-                        .accessibilityAddTraits(.isHeader)
-                    Text("cardseq.count \(store.library.cards.count)")
+                    Text("cardseq.count \(cards.count)")
                         .font(.system(.footnote, design: .monospaced))
                         .foregroundStyle(theme.secondary)
                         .padding(.top, 6)
                         .padding(.bottom, 20)
 
-                    if store.library.cards.isEmpty {
+                    if cards.isEmpty {
                         Text("cardseq.empty")
+                            .font(.callout)
+                            .foregroundStyle(theme.secondary)
+                            .padding(.bottom, 18)
+                    } else if due.isEmpty {
+                        Text("cardseq.caughtUp")
                             .font(.callout)
                             .foregroundStyle(theme.secondary)
                             .padding(.bottom, 18)
                     } else {
                         Button {
-                            reviewQueue = store.library.reviewOrder
+                            reviewQueue = due
                             reviewing = true
                         } label: {
                             HStack {
-                                Text("cardseq.start").font(.headline)
+                                Text("cardseq.startDue \(due.count)").font(.headline)
                                 Spacer()
                                 Image(systemName: "arrow.right").accessibilityHidden(true)
                             }
@@ -105,13 +123,13 @@ struct DeckIndexView: View {
                         .padding(.bottom, 25)
                     }
 
-                    ForEach(store.library.cards) { card in
+                    ForEach(cards) { card in
                         Rectangle().fill(theme.rule).frame(height: 1)
                         HStack(spacing: 14) {
                             VStack(alignment: .leading, spacing: 6) {
                                 Text(card.front).font(.body)
-                                if let review = card.lastReview {
-                                    Text("cardseq.last \(Date.FormatStyle(date: .abbreviated).format(review.date))")
+                                if let due = card.nextReview {
+                                    Text("cardseq.next \(due.formatted(date: .abbreviated, time: .shortened))")
                                         .font(.caption)
                                         .foregroundStyle(theme.secondary)
                                 }
@@ -149,9 +167,37 @@ struct DeckIndexView: View {
         .tint(theme.ink)
     }
 
+    @ViewBuilder private var deckTitle: some View {
+        if sizeClass == .regular {
+            CardDeckTitle(deck: currentDeck)
+                .font(.title3.weight(.medium))
+                .accessibilityAddTraits(.isHeader)
+        } else {
+            Menu {
+                Picker("cardseq.decks.selection", selection: $selectedDeck) {
+                    ForEach(store.library.decks, id: \.self) { option in
+                        CardDeckTitle(deck: option).tag(Optional(option))
+                    }
+                }
+                Button("cardseq.decks.create", systemImage: "folder.badge.plus") { addingDeck = true }
+            } label: {
+                HStack(spacing: 8) {
+                    CardDeckTitle(deck: currentDeck)
+                        .font(.title3.weight(.medium))
+                    Image(systemName: "chevron.up.chevron.down").font(.caption)
+                        .accessibilityHidden(true)
+                }
+                .frame(minHeight: 44)
+            }
+        }
+    }
+
     private var settings: some View {
         NavigationStack {
             List {
+                if !store.loadFailed {
+                    NavigationLink("cardseq.exchange") { CardExchangeView(store: store, theme: theme, deck: currentDeck) }
+                }
                 if let url = Bundle.main.url(forResource: "NOTICE", withExtension: "md"),
                    let notice = try? String(contentsOf: url, encoding: .utf8) {
                     NavigationLink("cardseq.notices") {
@@ -163,6 +209,68 @@ struct DeckIndexView: View {
             .navigationTitle("cardseq.settings")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { Button("cardseq.done") { showingSettings = false } }
+        }
+    }
+}
+
+struct CardDeckTitle: View {
+    let deck: CardDeck
+    var finalComponentOnly = false
+
+    var body: some View {
+        if case .named(let name) = deck {
+            let components = name.components(separatedBy: "::")
+            Text(finalComponentOnly ? components.last ?? name : components.joined(separator: " › "))
+        } else {
+            Text("cardseq.deck")
+        }
+    }
+}
+
+private extension CardDeck {
+    var depth: Int {
+        if case .named(let path) = self { return path.components(separatedBy: "::").count - 1 }
+        return 0
+    }
+}
+
+private struct DeckEditor: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var title = ""
+    @State private var error: LocalizedStringKey?
+    let store: IndexStore
+    let select: (CardDeck) -> Void
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                TextField("cardseq.decks.name", text: $title)
+                Text("cardseq.decks.example").foregroundStyle(.secondary)
+                if let error { Text(error).foregroundStyle(.red) }
+            }
+            .navigationTitle("cardseq.decks.create")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) { Button("cardseq.cancel") { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("cardseq.save") { save() }
+                        .disabled(title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+            }
+        }
+    }
+
+    private func save() {
+        do {
+            let deck = try store.createDeck(title)
+            select(deck)
+            dismiss()
+        } catch CardLibraryError.invalidDeckName {
+            error = "cardseq.decks.invalid"
+        } catch CardLibraryError.duplicateDeck {
+            error = "cardseq.decks.duplicate"
+        } catch {
+            self.error = "cardseq.saveError"
         }
     }
 }
