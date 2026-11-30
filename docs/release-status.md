@@ -1,23 +1,23 @@
 # EduApps 1.0.0 提审记录
 
-目标为 10 款 iOS App 的 1.0.0。用户已授权上传和提交审核。首次审核批次计划选择手动发布。现有产品计划面向中国大陆与美国，实际 App Store 销售地区、商品可用性和隐私资料在各应用记录中核对。
+目标为 10 款 iOS App 的 1.0.0。用户已授权上传、提交审核和正式发布。首次审核批次计划选择手动发布，按批准后的版本状态执行。现有产品计划面向中国大陆与美国，实际 App Store 销售地区、商品可用性和隐私资料在各应用记录中核对。
 
 ## App Store Connect
 
-2026-11-30 核对 Team QY29J9ZMPU。以下 10 个开发者 Bundle ID 注册均返回 HTTP 201，复查全部可见。App Store Connect 匹配应用记录为 0/10，上传与提审均为 0/10。每条记录需通过 App Store Connect 网页创建，随后才能关联构建。 [Apple 创建应用记录说明](https://developer.apple.com/help/app-store-connect/create-an-app-record/add-a-new-app/) · [Apple Apps API](https://developer.apple.com/documentation/appstoreconnectapi/apps)
+2026-11-30 22:54（北京时间）已核对 Apple Developer 的 10 个 Bundle ID。下表中的 Apple App ID 来自 App Store Connect 的正式应用记录。此时已验证 7 款建档，1 款提交审核，0 款公开上架。
 
-| App | Bundle ID / 可用 SKU | Apple Developer 标识 | 目标版本 |
+| App | Bundle ID / SKU | Apple App ID | 构建与审核进度 |
 | --- | --- | --- | --- |
-| 墨字 InkHanzi | com.hanwang.inkhanzi | 868VQXGMUL | 1.0.0 |
-| 元物质 Elementa | com.hanwang.elementa | XCGS6RW86Y | 1.0.0 |
-| 音标 Phonix | com.hanwang.phonix | SP398V6X85 | 1.0.0 |
-| 图行 AtlasGo | com.hanwang.atlasgo | WV3AXJV2FZ | 1.0.0 |
-| 耳界 Earscape | com.hanwang.earscape | ZUU27VXDHK | 1.0.0 |
-| 卡序 CardSeq | com.hanwang.cardseq | NCSBP8RY96 | 1.0.0 |
-| 诗芽 PoemSprout | com.hanwang.poemsprout | V7HQK9W6YP | 1.0.0 |
-| 解剖 Anatomia | com.hanwang.anatomia | F2G2Q6BF77 | 1.0.0 |
-| 疾读 Zipp | com.hanwang.zipp | 94835U64A4 | 1.0.0 |
-| 时序 Chrono | com.hanwang.chrono | 6D657K74V8 | 1.0.0 |
+| 墨字 InkHanzi | com.hanwang.inkhanzi | 6841003082 | 构建 2 已 VALID |
+| 元物质 Elementa | com.hanwang.elementa | 6841002350 | 构建 2 和首个买断商品已提交，Apple 返回 WAITING_FOR_REVIEW |
+| 音标 Phonix | com.hanwang.phonix | 6841008128 | 含 9 段真人示范的构建 3 已 VALID |
+| 图行 AtlasGo | com.hanwang.atlasgo | 6841010428 | 构建 2 已 VALID |
+| 耳界 Earscape | com.hanwang.earscape | 6841010104 | 构建 2 已送达 Apple；每组 10 题的构建 3 已签名 |
+| 卡序 CardSeq | com.hanwang.cardseq | 6841010107 | 构建 2 已 VALID |
+| 诗芽 PoemSprout | com.hanwang.poemsprout | 6841017633 | 构建 2 已 VALID，四张双语商店截图均已处理 |
+| 解剖 Anatomia | com.hanwang.anatomia | 待核验 | 已验证本地签名包 |
+| 疾读 Zipp | com.hanwang.zipp | 待核验 | 已验证本地签名包 |
+| 时序 Chrono | com.hanwang.chrono | 待核验 | 已验证本地签名包 |
 
 ## 工程与提审证据
 
@@ -31,11 +31,11 @@
 
 | App | 本轮完成 | 完整 1.0.0 待交付 |
 | --- | --- | --- |
-| 墨字 | 9,565 条可追溯离线笔顺、100 个免费基础字、到期复习、A4 字帖与家长门控 | 年级和 HSK 映射、定制字帖、Apple Pencil 与 AirPrint 真机验收 |
-| 元物质 | 118 个元素、118 条配平回归、历史与主题设置、溶解性、质量与物质的量换算、变式题和买断 | 解析报错的精确字符位置、多自由变量的全局最小解保证、正式内购与审核资料核对 |
-| 音标 | 48 音练习、双口音听辨、设备端录音和双轨波形回放 | 获许可的真人标准音、课堂扩展、录音真机验收 |
+| 墨字 | 9,565 条可追溯离线笔顺、100 个免费基础字、到期复习、A4 字帖、1 至 20 字姓名字帖与家长门控 | 年级和 HSK 映射、Apple Pencil 与 AirPrint 真机验收 |
+| 元物质 | 118 个元素、118 条配平回归、历史与主题设置、溶解性、质量与物质的量换算、变式题和买断 | 等待 Apple 审核，批准后手动发布并核验商店 |
+| 音标 | 48 音练习、双口音听辨、设备端录音和双轨波形回放、5 段通用美音单词与 4 段近 RP 英音例句录音 | 两种口音的完整真人示范、课堂扩展、录音真机验收 |
 | 图行 | 195 个国家、191 个首都点、34 个省级行政中心、国旗练习和到期错题 | 离线国界点选、完整题型、两个扩展包、付费入口和地区真机验收 |
-| 耳界 | 听辨、视唱、识谱、实时音高、练习档案和买断 | 固定题量训练、实体麦克风与 MIDI 验收 |
+| 耳界 | 听辨、视唱、识谱、实时音高、练习档案、10 题一组的训练与每日 3 组免费额度 | 实体麦克风与 MIDI 验收、商店商品核验 |
 | 卡序 | 嵌套牌组、FSRS 复习与撤销、CSV 交换、保留进度的 JSON 备份 | APKG、挖空卡、OCR、CloudKit、完整统计与付费入口 |
 | 诗芽 | 20 首可搜索古诗、设备端跟读、离线手动核对、春季飞花令与 PDF 周报 | 155 首课标诗库、真人范读、其余飞花令主题、离线语音真机验收 |
 | 解剖 | 7 个胸部结构的三语索引、正背侧视图、缩放和定位、测验与到期复习 | 8 大系统与 400 个结构的合规素材、多层图谱与局部 3D、扩展包 |
@@ -44,8 +44,13 @@
 
 ## 元物质候选包
 
-元物质 1.0.0 构建 1 已通过 Xcode 27.2 Release 签名归档与 App Store 分发导出。核对了 Bundle ID com.hanwang.elementa、iOS 17.0 最低系统、iPhone 与 iPad 设备族、图标和隐私清单。最新预检 IPA 的 SHA-256 为 d905bb0faac71b1f3e16da91f42891f1eb91edc4c989384f44b62ac59a948aa0，保存在工作区忽略目录 `.build/release-v1/elementa-distribution-check-qa/dist`。
+元物质 1.0.0（2）的源代码提交为 `43ae1fd`。Apple Distribution 签名归档使用 Team QY29J9ZMPU，支持 iOS 17.0 起的 iPhone 和 iPad。独立快照的源码清单、分发包及签名审计位于 `.build/release-v1/elementa-distribution-check-policy2/` 和 `.build/release-v1/elementa-policy2-audit.json`。IPA SHA-256 为 `ad093678ac69c96d093e82bfce2ef5b8efe46487da1ca911c84b9f24d9c43bed`。
 
-- SwiftPM 通过 11 项测试，包含 118 个课堂配平回归。iPhone UI 测试通过方程式、重启恢复配平历史、元素查询、计算器、溶解性和测验入口。真实 EduStore 后端在 Xcode 本地 StoreKit 配置中通过买断、重新读缓存和退款撤销权益。
-- 相同源码的 Release 模拟器构建已生成英文及简中截图。iPhone 为 1320 × 2868，iPad 为 2048 × 2732。商店文案和操作路径见 [元物质审核资料](../elementa/docs/app-store-metadata.md)。 [Apple 截图规格](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)
-- 20:55 与 21:16 使用 Apple altool 校验签名 IPA，均返回错误 19，明确无法找到 com.hanwang.elementa 的 Apple ID。正式上传、Sandbox 商品验收和审核提交待关联应用记录并核对上架资料。
+- 14 项 Core 测试通过，Core 源码行覆盖率为 97.4%，解析器为 95.5%，配平器为 99.1%。测试涵盖 118 条配平回归、原始输入字符的错误位置，以及多解情况下按系数和取最小值。若有界搜索未完成证明，界面提示搜索限制。三项 iPhone UI 测试通过，覆盖方程式、历史、周期表、计算器、溶解性、测验和设置中的支持与隐私入口。Xcode 本地 StoreKit 购买与权益测试通过。
+- 元物质隐私政策和支持页面已通过匿名 HTTPS 核验。App Store Connect 已读回两个本地化版本的网址、应用描述、审核联系信息和操作说明。公开页面使用开发者在 Daily Rope 公布的支持邮箱。 [隐私政策](https://elementa-support.pages.dev/privacy) · [技术支持](https://elementa-support.pages.dev/)
+- 已核对美国及中国大陆免费下载，年龄分级 4+。真实 iPhone 和 iPad 的简中及英文商店截图共四张，Apple 均返回 COMPLETE。 [商店资料](../elementa/docs/app-store-metadata.md)
+- 非消耗型买断商品 `com.hanwang.elementa.pro.lifetime`（Apple ID `6841005226`）在美国为 $6.99，在中国大陆为 ¥28。审核截图已通过处理。首次审核提交编号为 `571e06b9-bd6b-4c48-982b-36516c7e537f`。2026-11-30 22:48:49（北京时间），Apple 返回提交与版本状态 `WAITING_FOR_REVIEW`。此次提交包含构建 2 和首个买断商品。 [元物质 App Store Connect](https://appstoreconnect.apple.com/apps/6841002350/distribution)
+
+墨字、音标、图行、耳界、卡序、诗芽、解剖、疾读、时序的中英文支持页面按产品分别发布，18 个页面均经匿名 HTTP 200 校验。墨字的姓名字帖功能与购买权限位于提交 `59869b6`。其独立商品 Apple ID 为 `6841014471`，中国大陆为 ¥6、美国为 $1.99，Plus 已含该权益。
+
+耳界与音标的构建 3 源码位于 `5caa4c5`。耳界的 13 项 Core 测试及真实界面跨重启完成 10 题、查看成绩并进入下一组的回归通过。耳界终身买断在美国为 $49.99，在中国大陆为 ¥298；Apple 已处理真实购买界面的审核截图。音标已核验 IPA 内 9 个音频文件的签名包、来源与双语授权说明，商店文案列出 5 个通用美音单词和 4 个近 RP 英音例句。
