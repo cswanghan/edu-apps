@@ -14,6 +14,11 @@ public enum HanziArchiveError: Error, Equatable {
     case unavailable, invalidRow, invalidDigest
 }
 
+public enum CustomCopybookError: Error, Equatable {
+    case invalidLength
+    case missingCharacter(Character)
+}
+
 public struct HanziArchive: Sendable {
     public struct Manifest: Decodable, Sendable {
         public let schemaVersion: Int
@@ -126,6 +131,18 @@ public struct HanziArchive: Sendable {
                 glyph: glyph, pinyin: String(cString: pinyin), radical: "",
                 meaning: "ink.meaning.archive", words: [], strokes: paths
             )
+        }
+    }
+
+    public func customCopybook(_ text: String) throws -> [InkLesson] {
+        let glyphs = text.filter { !$0.isWhitespace }
+        guard (1...20).contains(glyphs.count) else { throw CustomCopybookError.invalidLength }
+        var cache: [Character: InkLesson] = [:]
+        return try glyphs.map { glyph in
+            if let cached = cache[glyph] { return cached }
+            guard let entry = try lesson(for: String(glyph)) else { throw CustomCopybookError.missingCharacter(glyph) }
+            cache[glyph] = entry
+            return entry
         }
     }
 

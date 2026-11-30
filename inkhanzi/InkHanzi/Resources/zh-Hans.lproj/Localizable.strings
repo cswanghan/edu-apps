@@ -50,12 +50,14 @@
 "ink.stroke.position %lld" = "第 %lld 笔";
 "ink.settings" = "设置";
 "ink.settings.licenses" = "开源许可";
+"ink.settings.privacy" = "隐私政策";
+"ink.settings.support" = "技术支持";
 "ink.settings.arphic" = "文鼎公众授权书";
 "ink.settings.purchases" = "购买";
 "ink.settings.data" = "分享已获许可的笔顺数据库";
 "ink.pro.title" = "墨字进阶";
 "ink.pro.description" = "练习离线字库中的全部汉字。";
-"ink.pro.required" = "该字的练习需要墨字进阶。";
+"ink.pro.required" = "请前往购买设置解锁这项练习。";
 "ink.pro.active" = "墨字进阶已启用。";
 "ink.pro.unavailable" = "暂时无法加载商品。";
 "ink.pro.restore" = "恢复购买";
@@ -77,3 +79,10 @@
 "ink.pdf.print" = "打印";
 "ink.pdf.dailyLimit" = "今日免费字帖已导出。";
 "ink.pdf.error" = "暂时无法制作字帖。";
+"ink.custom.title" = "姓名与自选字帖";
+"ink.custom.hint" = "输入 1 至 20 个汉字";
+"ink.custom.prepare" = "生成练习";
+"ink.custom.preview" = "预览定制字帖";
+"ink.custom.length" = "请输入 1 至 20 个字。";
+"ink.custom.missing %@" = "字库尚未收录「%@」。";
+"ink.pro.restored" = "已恢复购买。";

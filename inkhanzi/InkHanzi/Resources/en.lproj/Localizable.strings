@@ -50,12 +50,14 @@
 "ink.stroke.position %lld" = "Stroke %lld";
 "ink.settings" = "Settings";
 "ink.settings.licenses" = "Open-source licenses";
+"ink.settings.privacy" = "Privacy policy";
+"ink.settings.support" = "Technical support";
 "ink.settings.arphic" = "Arphic Public License";
 "ink.settings.purchases" = "Purchases";
 "ink.settings.data" = "Share the licensed stroke database";
 "ink.pro.title" = "InkHanzi Plus";
 "ink.pro.description" = "Practise every character in the offline stroke archive.";
-"ink.pro.required" = "This practice is available with InkHanzi Plus.";
+"ink.pro.required" = "Open Purchases for access to this practice.";
 "ink.pro.active" = "InkHanzi Plus is active.";
 "ink.pro.unavailable" = "The product is currently unavailable.";
 "ink.pro.restore" = "Restore purchases";
@@ -77,3 +79,10 @@
 "ink.pdf.print" = "Print";
 "ink.pdf.dailyLimit" = "Today's free copybook has already been exported.";
 "ink.pdf.error" = "Could not prepare the copybook.";
+"ink.custom.title" = "Custom copybook";
+"ink.custom.hint" = "Enter 1–20 Chinese characters";
+"ink.custom.prepare" = "Prepare practice";
+"ink.custom.preview" = "Preview custom PDF";
+"ink.custom.length" = "Enter between 1 and 20 characters.";
+"ink.custom.missing %@" = "The stroke archive does not contain %@.";
+"ink.pro.restored" = "Purchases restored.";

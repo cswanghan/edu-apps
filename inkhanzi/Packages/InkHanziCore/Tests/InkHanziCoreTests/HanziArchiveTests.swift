@@ -36,3 +36,13 @@ import Testing
     #expect(StrokeOutline.path("M infinity 3") == nil)
     #expect(StrokeOutline.path("") == nil)
 }
+
+@Test func customCopybookPreservesNameOrderAndRejectsPartialResults() throws {
+    let archive = try #require(HanziArchive.bundled)
+    #expect(try archive.customCopybook(" 王  明明 ").map(\.glyph) == ["王", "明", "明"])
+    #expect(throws: CustomCopybookError.missingCharacter("A")) { try archive.customCopybook("王A") }
+    #expect(throws: CustomCopybookError.invalidLength) { try archive.customCopybook("   ") }
+    #expect(throws: CustomCopybookError.invalidLength) {
+        try archive.customCopybook(String(repeating: "明", count: 21))
+    }
+}

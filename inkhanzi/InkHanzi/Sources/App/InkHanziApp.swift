@@ -9,8 +9,30 @@ struct InkHanziApp: App {
     }
 }
 
+enum InkProducts {
+    static let customNameID = "com.hanwang.inkhanzi.pack.custom_name"
+    static let catalog: [StoreProductDescriptor] = [
+        .init(id: "com.hanwang.inkhanzi.pro.lifetime", kind: .lifetime, grantsPro: true),
+        .init(id: customNameID, kind: .nonConsumablePack, grantsPro: false)
+    ]
+
+    static func allowsNames(_ access: EntitlementSnapshot) -> Bool {
+        access.isPro || access.activeProductIDs.contains(customNameID)
+    }
+}
+
 private struct InkHanziHome: View {
     private enum Tab { case today, library, progress }
+    private enum CopybookSelection: Identifiable {
+        case daily, custom([InkLesson])
+        var id: String {
+            switch self {
+            case .daily: "daily"
+            case .custom: "custom"
+            }
+        }
+    }
+
 
     @Environment(\.colorScheme) private var scheme
     @Environment(\.scenePhase) private var scenePhase
@@ -27,13 +49,17 @@ private struct InkHanziHome: View {
     @State private var activation = Date.now
     @State private var showingSettings = false
     @State private var needsAccess = false
-    @State private var showingCopybook = false
-    @State private var store = EntitlementManager(catalog: [
-        .init(id: "com.hanwang.inkhanzi.pro.lifetime", kind: .lifetime, grantsPro: true)
-    ])
+    @State private var copybookSelection: CopybookSelection?
+    @State private var customText = ""
+    @State private var customLessons: [InkLesson] = []
+    @State private var customError: LocalizedStringKey?
+    @State private var store = EntitlementManager(catalog: InkProducts.catalog)
 
     private var palette: InkPalette { InkPalette(colorScheme: scheme) }
     private var records: [InkPracticeRecord] { history.attempts }
+    private var canUseCustomCopybook: Bool {
+        InkProducts.allowsNames(store.snapshot)
+    }
     private var plan: [InkLesson] {
         let available = store.snapshot.isPro ? freeLessons + licensedLessons : freeLessons
         return history.dailyPlan(from: available, now: .now)
@@ -94,14 +120,12 @@ private struct InkHanziHome: View {
         .sheet(isPresented: $showingSettings) {
             InkSettingsSheet(store: store, palette: palette)
         }
-        .sheet(isPresented: $showingCopybook) {
-            CopybookSheet(lessons: plan, canExport: canExportCopybook) {
-                var updated = history
-                updated.markExport(at: .now)
-                if let data = try? JSONEncoder().encode(updated) {
-                    history = updated
-                    savedRecords = data
-                }
+        .sheet(item: $copybookSelection) { selection in
+            switch selection {
+            case .custom(let lessons):
+                CopybookSheet(lessons: lessons, canExport: canUseCustomCopybook, didExport: {})
+            case .daily:
+                CopybookSheet(lessons: plan, canExport: canExportCopybook, didExport: recordDailyExport)
             }
         }
         .alert("ink.pro.required", isPresented: $needsAccess) {
@@ -116,6 +140,15 @@ private struct InkHanziHome: View {
                 history = updated
                 savedRecords = data
             }
+        }
+    }
+
+    private func recordDailyExport() {
+        var updated = history
+        updated.markExport(at: .now)
+        if let data = try? JSONEncoder().encode(updated) {
+            history = updated
+            savedRecords = data
         }
     }
 
@@ -205,7 +238,7 @@ private struct InkHanziHome: View {
                 Label("ink.start \(activeLesson.glyph)", systemImage: "pencil.tip")
             }
             .buttonStyle(InkPrimaryButtonStyle(palette: palette))
-            Button("ink.pdf.open", systemImage: "doc.text") { showingCopybook = true }
+            Button("ink.pdf.open", systemImage: "doc.text") { copybookSelection = .daily }
                 .frame(minHeight: 44)
         }
     }
@@ -246,6 +279,34 @@ private struct InkHanziHome: View {
     private var library: some View {
         VStack(alignment: .leading, spacing: 14) {
             title("ink.library")
+            DisclosureGroup("ink.custom.title") {
+                VStack(alignment: .leading, spacing: 12) {
+                    TextField("ink.custom.hint", text: $customText)
+                        .textFieldStyle(.roundedBorder)
+                        .autocorrectionDisabled()
+                        .onChange(of: customText) { _, _ in
+                            customLessons = []
+                            customError = nil
+                        }
+                    Button("ink.custom.prepare") { prepareCustomCopybook() }
+                        .disabled(customText.isEmpty)
+                    if let customError { Text(customError).foregroundStyle(palette.cinnabar) }
+                    if canUseCustomCopybook && !customLessons.isEmpty {
+                        ScrollView(.horizontal) {
+                            HStack {
+                                ForEach(customLessons.indices, id: \.self) { index in
+                                    Button(customLessons[index].glyph) { openLesson = customLessons[index] }
+                                        .frame(minWidth: 44, minHeight: 44)
+                                }
+                            }
+                        }
+                        Button("ink.custom.preview", systemImage: "doc.text") {
+                            copybookSelection = .custom(customLessons)
+                        }
+                    }
+                }
+                .padding(.vertical, 8)
+            }
             HStack(spacing: 10) {
                 Image(systemName: "magnifyingglass").accessibilityHidden(true)
                 TextField("ink.search", text: $search)
@@ -326,6 +387,25 @@ private struct InkHanziHome: View {
         }
         .alert("ink.archive.error", isPresented: $archiveError) {
             Button("ink.ok", role: .cancel) {}
+        }
+    }
+
+    private func prepareCustomCopybook() {
+        customLessons = []
+        customError = nil
+        guard canUseCustomCopybook else {
+            needsAccess = true
+            return
+        }
+        do {
+            guard let archive = HanziArchive.bundled else { throw HanziArchiveError.unavailable }
+            customLessons = try archive.customCopybook(customText)
+        } catch CustomCopybookError.invalidLength {
+            customError = "ink.custom.length"
+        } catch CustomCopybookError.missingCharacter(let glyph) {
+            customError = "ink.custom.missing \(String(glyph))"
+        } catch {
+            customError = "ink.archive.error"
         }
     }
 

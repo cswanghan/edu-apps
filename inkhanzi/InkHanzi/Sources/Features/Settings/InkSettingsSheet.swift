@@ -10,6 +10,8 @@ struct InkSettingsSheet: View {
         case pro
         case restore
         case export
+        case privacy
+        case support
 
         var id: Self { self }
     }
@@ -18,6 +20,9 @@ struct InkSettingsSheet: View {
     @State private var showingPro = false
     @State private var message: LocalizedStringKey?
     @State private var archiveExport = false
+    @State private var approvedURL: URL?
+    @Environment(\.openURL) private var openURL
+    @Environment(\.locale) private var locale
 
     var body: some View {
         NavigationStack {
@@ -52,18 +57,31 @@ struct InkSettingsSheet: View {
                         Button("ink.pro.restore") { parentAction = .restore }
                             .disabled(store.isBusy)
                     }
+                    Section {
+                        Button("ink.settings.privacy") { parentAction = .privacy }
+                        Button("ink.settings.support") { parentAction = .support }
+                    }
                 }
                 .navigationTitle("ink.settings")
             }
         }
         .tint(palette.cinnabar)
-        .sheet(item: $parentAction) { action in
+        .sheet(item: $parentAction, onDismiss: {
+            if let url = approvedURL {
+                approvedURL = nil
+                openURL(url)
+            }
+        }) { action in
             InkParentGate {
                 parentAction = nil
                 switch action {
                 case .pro: showingPro = true
                 case .restore: Task { await restore() }
                 case .export: archiveExport = true
+                case .privacy, .support:
+                    let path = action == .privacy ? "privacy" : ""
+                    let fragment = locale.language.languageCode?.identifier == "zh" ? "" : "#english"
+                    approvedURL = URL(string: "https://eduapps-support.pages.dev/inkhanzi/" + path + fragment)
                 }
             }
             .presentationDetents([.medium, .large])
@@ -88,12 +106,15 @@ struct InkSettingsSheet: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 Text("ink.pro.description").foregroundStyle(palette.secondary)
-                ForEach(store.products) { product in
+                ForEach(store.products.filter { !store.snapshot.activeProductIDs.contains($0.id) }) { product in
                     Button {
                         Task { await purchase(product.id) }
                     } label: {
                         HStack {
-                            Text(product.name)
+                            VStack(alignment: .leading) {
+                                Text(product.name)
+                                Text(product.description).font(.footnote)
+                            }
                             Spacer()
                             Text(product.displayPrice).monospacedDigit()
                         }
@@ -140,7 +161,7 @@ struct InkSettingsSheet: View {
     private func restore() async {
         do {
             try await store.restorePurchases()
-            message = store.snapshot.isPro ? "ink.pro.active" : "ink.pro.noPurchase"
+            message = store.snapshot.activeProductIDs.isEmpty ? "ink.pro.noPurchase" : "ink.pro.restored"
         } catch {
             message = "ink.pro.error"
         }
