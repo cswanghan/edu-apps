@@ -19,6 +19,14 @@ public struct StudyCard: Identifiable, Codable, Equatable, Sendable {
     public let front: String
     public let back: String
     public let deckPath: String?
+    public let cloze: ClozeTarget?
+
+    public struct ClozeTarget: Codable, Equatable, Sendable {
+        public let noteID: UUID
+        public let source: String
+        public let group: Int
+    }
+
     public private(set) var lastReview: Review?
     private var fsrs: FSRSCard?
 
@@ -27,11 +35,12 @@ public struct StudyCard: Identifiable, Codable, Equatable, Sendable {
         public let date: Date
     }
 
-    public init(id: UUID = UUID(), front: String, back: String, deckPath: String? = nil) {
+    public init(id: UUID = UUID(), front: String, back: String, deckPath: String? = nil, cloze: ClozeTarget? = nil) {
         self.id = id
         self.front = front
         self.back = back
         self.deckPath = deckPath
+        self.cloze = cloze
     }
 
     var schedule: FSRSCard {
@@ -61,7 +70,7 @@ public struct StudyCard: Identifiable, Codable, Equatable, Sendable {
 
 public enum CardLibraryError: Error, Equatable {
     case missingText, capacityReached, missingCard, cannotUndo
-    case invalidDeckName, duplicateDeck, missingDeck
+    case invalidDeckName, duplicateDeck, missingDeck, invalidCloze
 }
 
 public enum CardDeck: Hashable, Sendable {
@@ -153,9 +162,26 @@ public struct CardLibrary: Codable, Equatable, Sendable {
                 first.schedule.due == second.schedule.due
                     ? first.offset < second.offset : first.schedule.due < second.schedule.due
             }
-        let learning = due.filter { $0.schedule.state == .learning || $0.schedule.state == .relearning }.map(\.card)
-        let review = due.filter { $0.schedule.state == .review }.prefix(remainingReview).map(\.card)
-        let fresh = byDue.filter { $0.schedule.state == .new }.prefix(remainingNew).map(\.card)
+        let reviewedIDs = Set(answeredToday.map(\.cardID))
+        let reviewedNotes = Set(candidates.compactMap { card in
+            reviewedIDs.contains(card.id.uuidString) ? card.cloze?.noteID : nil
+        })
+        var queuedNotes = Set<UUID>()
+        func withinLimit(_ ordered: [StudyCard], limit: Int) -> [StudyCard] {
+            var result: [StudyCard] = []
+            for card in ordered {
+                guard result.count < limit else { break }
+                if let note = card.cloze?.noteID {
+                    if reviewedNotes.contains(note), !reviewedIDs.contains(card.id.uuidString) { continue }
+                    if !queuedNotes.insert(note).inserted { continue }
+                }
+                result.append(card)
+            }
+            return result
+        }
+        let learning = withinLimit(due.filter { $0.schedule.state == .learning || $0.schedule.state == .relearning }.map(\.card), limit: .max)
+        let review = withinLimit(due.filter { $0.schedule.state == .review }.map(\.card), limit: remainingReview)
+        let fresh = withinLimit(byDue.filter { $0.schedule.state == .new }.map(\.card), limit: remainingNew)
         return learning + review + fresh
     }
 
@@ -168,14 +194,30 @@ public struct CardLibrary: Codable, Equatable, Sendable {
         let back = back.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !front.isEmpty, !back.isEmpty else { throw CardLibraryError.missingText }
         guard cards.count < Self.capacity else { throw CardLibraryError.capacityReached }
-        let path: String?
-        if case .named(let name) = deck {
-            guard namedDecks.contains(name) else { throw CardLibraryError.missingDeck }
-            path = name
-        } else {
-            path = nil
+        cards.append(StudyCard(front: front, back: back, deckPath: try path(for: deck)))
+    }
+
+    public mutating func addCloze(_ source: String, in deck: CardDeck = .original) throws {
+        let note = ClozeNote(source)
+        guard !note.groups.isEmpty, !note.hasEmptyAnswers else { throw CardLibraryError.invalidCloze }
+        guard note.groups.count <= Self.capacity - cards.count else { throw CardLibraryError.capacityReached }
+        let deckPath = try path(for: deck)
+        let noteID = UUID()
+        let newCards = note.groups.map { group in
+            let segments = note.segments(for: group)
+            return StudyCard(
+                front: segments.map { $0.display(revealed: false) }.joined(),
+                back: segments.map { $0.display(revealed: true) }.joined(),
+                deckPath: deckPath, cloze: .init(noteID: noteID, source: source, group: group)
+            )
         }
-        cards.append(StudyCard(front: front, back: back, deckPath: path))
+        cards.append(contentsOf: newCards)
+    }
+
+    private func path(for deck: CardDeck) throws -> String? {
+        guard case .named(let name) = deck else { return nil }
+        guard namedDecks.contains(name) else { throw CardLibraryError.missingDeck }
+        return name
     }
 
     @discardableResult

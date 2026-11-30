@@ -56,3 +56,14 @@
 "cardseq.decks.csv" = "CSV 对应牌组";
 "Privacy policy" = "隐私政策";
 "Technical support" = "技术支持";
+"cardseq.cardType" = "卡片类型";
+"cardseq.basic" = "基础卡";
+"cardseq.cloze" = "挖空卡";
+"cardseq.cloze.source" = "原文";
+"cardseq.cloze.wrap" = "将所选文字挖空";
+"cardseq.cloze.newGroup %lld" = "新建第 %lld 组";
+"cardseq.cloze.sameGroup %lld" = "加入第 %lld 组";
+"cardseq.cloze.empty" = "有一处答案为空，请补上文字。";
+"cardseq.cloze.count %lld" = "将生成 %lld 张复习卡";
+"cardseq.cloze.help" = "选中文字后挖空，也可直接输入 {{c1::答案::提示}}。同组的空会同时隐藏。";
+"cardseq.cloze.invalid" = "请至少标出一处挖空，并填写每处答案。";

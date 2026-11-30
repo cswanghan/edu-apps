@@ -56,3 +56,14 @@
 "cardseq.decks.csv" = "Deck for CSV";
 "Privacy policy" = "Privacy policy";
 "Technical support" = "Technical support";
+"cardseq.cardType" = "Card type";
+"cardseq.basic" = "Basic";
+"cardseq.cloze" = "Cloze";
+"cardseq.cloze.source" = "Passage";
+"cardseq.cloze.wrap" = "Make a blank from selection";
+"cardseq.cloze.newGroup %lld" = "New group c%lld";
+"cardseq.cloze.sameGroup %lld" = "Use group c%lld";
+"cardseq.cloze.empty" = "An answer is empty. Add the missing text.";
+"cardseq.cloze.count %lld" = "Review cards: %lld";
+"cardseq.cloze.help" = "Select a word and make a blank, or type {{c1::answer::hint}}. Blanks with the same number are hidden together.";
+"cardseq.cloze.invalid" = "Mark at least one nonempty answer before saving.";

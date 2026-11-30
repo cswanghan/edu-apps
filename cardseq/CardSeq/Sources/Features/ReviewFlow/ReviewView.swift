@@ -101,14 +101,14 @@ struct ReviewView: View {
                 Text("cardseq.front")
                     .font(.system(.caption, design: .monospaced))
                     .foregroundStyle(theme.secondary)
-                Text(card.front)
+                cardText(card, revealed: false)
                     .font(.title2.weight(.semibold))
                 if showingBack {
                     Divider()
                     Text("cardseq.back")
                         .font(.system(.caption, design: .monospaced))
                         .foregroundStyle(theme.secondary)
-                    Text(card.back).font(.title3)
+                    cardText(card, revealed: true).font(.title3)
                 }
             }
             .padding(23)
@@ -116,6 +116,21 @@ struct ReviewView: View {
         }
         .background(theme.paper)
         .overlay { Rectangle().strokeBorder(theme.rule) }
+    }
+
+    private func cardText(_ card: StudyCard, revealed: Bool) -> Text {
+        guard let target = card.cloze else { return Text(verbatim: revealed ? card.back : card.front) }
+        let segments = ClozeNote(target.source).segments(for: target.group)
+        var text = AttributedString()
+        for segment in segments {
+            var run = AttributedString(segment.display(revealed: revealed))
+            if case .blank = segment {
+                run.underlineStyle = .single
+                if revealed { run.foregroundColor = theme.accent } else { run.backgroundColor = theme.canvas }
+            }
+            text += run
+        }
+        return Text(text)
     }
 
     private static func intervalLabel(_ interval: TimeInterval) -> String {

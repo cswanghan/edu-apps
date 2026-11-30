@@ -21,6 +21,12 @@ final class IndexStore {
         }
     }
 
+    func addCloze(_ source: String, in deck: CardDeck) throws {
+        var updated = library
+        try updated.addCloze(source, in: deck)
+        try persist(updated)
+    }
+
     func add(front: String, back: String, in deck: CardDeck) throws {
         var updated = library
         try updated.add(front: front, back: back, in: deck)
