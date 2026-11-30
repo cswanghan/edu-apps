@@ -4,6 +4,15 @@ import UniformTypeIdentifiers
 import ZippCore
 
 struct BookshelfView: View {
+    private enum ShelfFilter: String, CaseIterable {
+        case all
+        case chinese
+        case english
+        case imported
+
+        var title: LocalizedStringKey { LocalizedStringKey("zipp.shelf.filter." + rawValue) }
+    }
+
     @State private var selection: ReadingPassage?
     @State private var theme: ReadingTheme = .paper
     @State private var presentsSettings = false
@@ -14,48 +23,70 @@ struct BookshelfView: View {
     @State private var showsTrends = false
     @State private var purchases = EntitlementManager(catalog: ReadingProView.catalog)
     @State private var bookToRemove: ImportedReadingBook?
+    @State private var shelfFilter = ShelfFilter.all
+    @State private var query = ""
 
     var body: some View {
         NavigationStack {
             ScrollView {
-                VStack(alignment: .leading, spacing: 0) {
+                LazyVStack(alignment: .leading, spacing: 0) {
                     Text("zipp.shelf")
                         .font(.largeTitle.bold())
                         .padding(.vertical, 24)
                         .accessibilityAddTraits(.isHeader)
 
-                    ForEach(BuiltinReadingBook.library) { book in
-                        rowSeparator
-                        NavigationLink {
-                            chapters(title: book.title, passages: book.chapters)
-                        } label: {
-                            row(title: book.title, subtitle: book.author, icon: "chevron.forward")
+                    Picker("zipp.shelf.filter", selection: $shelfFilter) {
+                        ForEach(ShelfFilter.allCases, id: \.self) { filter in
+                            Text(filter.title).tag(filter)
                         }
-                        .buttonStyle(.plain)
+                    }
+                    .pickerStyle(.segmented)
+                    .padding(.bottom, 18)
+
+                    ForEach(builtinBooks) { book in
+                        rowSeparator
+                        if book.isFreeTier || purchases.snapshot.isPro {
+                            NavigationLink {
+                                chapters(title: book.title, passages: book.chapters)
+                            } label: {
+                                row(title: book.title, subtitle: book.author, icon: "chevron.forward")
+                            }
+                            .buttonStyle(.plain)
+                        } else {
+                            Button {
+                                showsPro = true
+                            } label: {
+                                row(title: book.title, subtitle: book.author, icon: "lock")
+                            }
+                            .buttonStyle(.plain)
+                            .accessibilityHint("zipp.shelf.proBook")
+                        }
                     }
 
-                    Text("zipp.shelf.practice")
-                        .font(.title2.bold())
-                        .padding(.top, 28)
-                        .padding(.bottom, 12)
-                        .accessibilityAddTraits(.isHeader)
-                    ForEach(ReadingPassage.library) { passage in
-                        rowSeparator
-                        Button {
-                            selection = passage
-                        } label: {
-                            row(title: passage.title, subtitle: passage.attribution, icon: "arrow.up.right")
+                    if shelfFilter == .all && searchTerm.isEmpty {
+                        Text("zipp.shelf.practice")
+                            .font(.title2.bold())
+                            .padding(.top, 28)
+                            .padding(.bottom, 12)
+                            .accessibilityAddTraits(.isHeader)
+                        ForEach(ReadingPassage.library) { passage in
+                            rowSeparator
+                            Button {
+                                selection = passage
+                            } label: {
+                                row(title: passage.title, subtitle: passage.attribution, icon: "arrow.up.right")
+                            }
+                            .buttonStyle(.plain)
                         }
-                        .buttonStyle(.plain)
                     }
 
-                    if !library.books.isEmpty {
+                    if !importedBooks.isEmpty {
                         Text("zipp.import.section")
                             .font(.title2.bold())
                             .padding(.top, 28)
                             .padding(.bottom, 12)
                             .accessibilityAddTraits(.isHeader)
-                        ForEach(library.books) { book in
+                        ForEach(importedBooks) { book in
                             rowSeparator
                             NavigationLink {
                                 chapters(title: book.title, passages: book.chapters)
@@ -71,6 +102,11 @@ struct BookshelfView: View {
                         }
                     }
 
+                    if builtinBooks.isEmpty && importedBooks.isEmpty {
+                        Text(emptyShelfMessage)
+                            .foregroundStyle(theme.secondary)
+                            .padding(.vertical, 20)
+                    }
                     rowSeparator
                     if library.isImporting {
                         ProgressView("zipp.import.loading").padding(.top, 22)
@@ -84,6 +120,8 @@ struct BookshelfView: View {
             .foregroundStyle(theme.ink)
             .navigationTitle("app.name")
             .navigationBarTitleDisplayMode(.inline)
+            .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always),
+                        prompt: "zipp.shelf.search")
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     Button("zipp.import.add", systemImage: "plus") {
@@ -144,6 +182,35 @@ struct BookshelfView: View {
             try? await purchases.refresh()
             await purchases.watchTransactions()
         }
+    }
+
+    private var emptyShelfMessage: LocalizedStringKey {
+        shelfFilter == .imported && searchTerm.isEmpty ? "zipp.shelf.noImports" : "zipp.shelf.noResults"
+    }
+
+    private var searchTerm: String { query.trimmingCharacters(in: .whitespacesAndNewlines) }
+
+    private var builtinBooks: [BuiltinReadingBook] {
+        let matching = BuiltinReadingBook.library.filter { book in
+            let included: Bool
+            switch shelfFilter {
+            case .all: included = true
+            case .chinese: included = book.language == .chinese
+            case .english: included = book.language == .english
+            case .imported: included = false
+            }
+            return included && matches(book.title, author: book.author)
+        }
+        return matching.filter(\.isFreeTier) + matching.filter { !$0.isFreeTier }
+    }
+
+    private var importedBooks: [ImportedReadingBook] {
+        guard shelfFilter == .all || shelfFilter == .imported else { return [] }
+        return library.books.filter { matches($0.title, author: $0.author ?? "") }
+    }
+
+    private func matches(_ title: String, author: String) -> Bool {
+        searchTerm.isEmpty || title.localizedStandardContains(searchTerm) || author.localizedStandardContains(searchTerm)
     }
 
     private func chapters(title: String, passages: [ReadingPassage]) -> some View {

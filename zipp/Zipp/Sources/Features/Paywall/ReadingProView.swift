@@ -12,6 +12,7 @@ struct ReadingProView: View {
         NavigationStack {
             List {
                 Section("zipp.pro.benefits") {
+                    Label("zipp.pro.library", systemImage: "books.vertical")
                     Label("zipp.pro.import", systemImage: "doc.badge.plus")
                     Label("zipp.pro.speed", systemImage: "speedometer")
                     Label("zipp.pro.history", systemImage: "chart.line.uptrend.xyaxis")

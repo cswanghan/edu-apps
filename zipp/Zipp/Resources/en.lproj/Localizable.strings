@@ -1,6 +1,15 @@
 "app.name" = "Zipp";
 "zipp.shelf" = "Bookshelf";
 "zipp.shelf.practice" = "Short practice";
+"zipp.shelf.filter" = "Bookshelf filter";
+"zipp.shelf.filter.all" = "All";
+"zipp.shelf.filter.chinese" = "Chinese";
+"zipp.shelf.filter.english" = "English";
+"zipp.shelf.filter.imported" = "Imported";
+"zipp.shelf.search" = "Search books or authors";
+"zipp.shelf.noResults" = "No books found";
+"zipp.shelf.noImports" = "No imported books yet";
+"zipp.shelf.proBook" = "Requires Zipp Pro";
 "zipp.settings" = "Reading settings";
 "zipp.paper" = "White";
 "zipp.dark" = "Black";
@@ -37,6 +46,7 @@
 "zipp.import.deleteFailure" = "The book could not be removed.";
 "zipp.pro.title" = "Zipp Pro";
 "zipp.pro.benefits" = "Reading tools";
+"zipp.pro.library" = "Read all 20 books in the offline library";
 "zipp.pro.import" = "Import your own TXT and EPUB books";
 "zipp.pro.speed" = "Adjust the reading speed up to 1,000 WPM";
 "zipp.pro.options" = "Purchase options";

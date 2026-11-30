@@ -4,6 +4,7 @@ import ZippCore
 
 struct ReadingTrends: View {
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
     let journal: ReadingJournal
     let pro: Bool
     let theme: ReadingTheme
@@ -91,12 +92,13 @@ struct ReadingTrends: View {
     }
 
     @ViewBuilder private func metrics(_ record: ReadingJournalEntry) -> some View {
-        Text("zipp.stats.observed \(record.averageWPM, specifier: "%.0f")")
+        let wholeNumber = FloatingPointFormatStyle<Double>.number.precision(.fractionLength(0)).locale(locale)
+        Text("zipp.stats.observed \(record.averageWPM.formatted(wholeNumber))")
         if let score = record.comprehension {
-            Text("zipp.stats.understood \(score * 100, specifier: "%.0f")")
+            Text("zipp.stats.understood \((score * 100).formatted(wholeNumber))")
         }
         if let effective = record.effectiveWPM {
-            Text("zipp.stats.effective \(effective, specifier: "%.0f")")
+            Text("zipp.stats.effective \(effective.formatted(wholeNumber))")
         }
     }
 }

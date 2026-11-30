@@ -1,6 +1,15 @@
 "app.name" = "疾读";
 "zipp.shelf" = "书架";
 "zipp.shelf.practice" = "短篇训练";
+"zipp.shelf.filter" = "书架筛选";
+"zipp.shelf.filter.all" = "全部";
+"zipp.shelf.filter.chinese" = "中文";
+"zipp.shelf.filter.english" = "英文";
+"zipp.shelf.filter.imported" = "我的导入";
+"zipp.shelf.search" = "搜索书名或作者";
+"zipp.shelf.noResults" = "未找到相关书籍";
+"zipp.shelf.noImports" = "还没有导入的书籍";
+"zipp.shelf.proBook" = "需要疾读 Pro";
 "zipp.settings" = "阅读设置";
 "zipp.paper" = "纯白纸面";
 "zipp.dark" = "纯黑";
@@ -37,6 +46,7 @@
 "zipp.import.deleteFailure" = "无法移除书籍。";
 "zipp.pro.title" = "疾读 Pro";
 "zipp.pro.benefits" = "阅读工具";
+"zipp.pro.library" = "阅读离线书库的全部 20 本选集";
 "zipp.pro.import" = "导入自己的 TXT 与 EPUB 书籍";
 "zipp.pro.speed" = "阅读速度上限提升至每分钟 1000 词";
 "zipp.pro.options" = "购买选项";

@@ -1,9 +1,16 @@
 import Foundation
 
 public struct BuiltinReadingBook: Decodable, Identifiable, Sendable {
+    public enum Language: String, Decodable, Sendable {
+        case chinese
+        case english
+    }
+
     public let id: String
     public let title: String
     public let author: String
+    public let language: Language
+    public let isFreeTier: Bool
     public let chapters: [ReadingPassage]
 
     public static let library: [BuiltinReadingBook] = {

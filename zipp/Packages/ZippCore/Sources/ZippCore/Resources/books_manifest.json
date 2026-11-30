@@ -1,0 +1,758 @@
+{
+  "editionCutoff": 1930,
+  "rightsCheckedOn": "2026-11-30",
+  "sources": {
+    "CN": "https://wb.flk.npc.gov.cn/flfg/PDF/3d00c03d87cf4863878081a3e1b54638.pdf",
+    "US": "https://www.copyright.gov/circs/circ38b.pdf",
+    "sourceTerms": "https://www.gutenberg.org/policy/license.html"
+  },
+  "librarySHA256": "8f4234c78c893c759e10211f0f58a1e4a1942812b19c05445e48ff3bb1021ca0",
+  "books": [
+    {
+      "id": "henry-selected",
+      "title": "The Gift of the Magi & Selected Stories",
+      "author": "O. Henry",
+      "authorDeathYear": 1910,
+      "approximateDeathYear": false,
+      "edition": "1906",
+      "sourceTitle": "The Four Million",
+      "gutenbergEdition": 2776,
+      "catalog": "https://www.gutenberg.org/ebooks/2776",
+      "sourceText": "https://gutenberg.pglaf.org/2/7/7/2776/2776-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/2/7/7/2776/2776-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "oh-magi",
+          "title": "The Gift of the Magi",
+          "start": "The Gift of the Magi",
+          "end": "End of original story or chapter",
+          "textSHA256": "689ad134ef098cee18748a32815f05d9f58cb441536e86d303798e65f0d8009e"
+        },
+        {
+          "id": "oh-anthem",
+          "title": "The Cop and the Anthem",
+          "start": "The Cop and the Anthem",
+          "end": "End of original story or chapter",
+          "textSHA256": "859ca69434e46299e9c3910b65d0dcd0903f9bebdcbb696671da730409924449"
+        },
+        {
+          "id": "oh-years",
+          "title": "After Twenty Years",
+          "start": "After Twenty Years",
+          "end": "End of original story or chapter",
+          "textSHA256": "e443efc63219b04b4417382a2747db22413116635d7e3e2afdf1603dd116123f"
+        }
+      ]
+    },
+    {
+      "id": "alice-selected",
+      "title": "Alice’s Adventures in Wonderland",
+      "author": "Lewis Carroll",
+      "authorDeathYear": 1898,
+      "approximateDeathYear": false,
+      "edition": "1865",
+      "sourceTitle": "Alice's Adventures in Wonderland",
+      "gutenbergEdition": 11,
+      "catalog": "https://www.gutenberg.org/ebooks/11",
+      "sourceText": "https://gutenberg.pglaf.org/1/11/11-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/1/11/11-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "alice-rabbit-hole",
+          "title": "Down the Rabbit-Hole",
+          "start": "Down the Rabbit-Hole",
+          "end": "End of original story or chapter",
+          "textSHA256": "b6bac7f3ca50007488341be553afeaa2e0b79d6ca9d69bb3e63f8d5f11a60377"
+        },
+        {
+          "id": "alice-pool",
+          "title": "The Pool of Tears",
+          "start": "The Pool of Tears",
+          "end": "End of original story or chapter",
+          "textSHA256": "d4fbd1b7c427c745fce62f2a6af22194adc6c40fca7f3443e100be1f52f8bc73"
+        },
+        {
+          "id": "alice-caucus",
+          "title": "A Caucus-Race and a Long Tale",
+          "start": "A Caucus-Race and a Long Tale",
+          "end": "End of original story or chapter",
+          "textSHA256": "9ac122b445dcafd11e3298c8129079b3ae011170c560cee45608f031bcbec242"
+        }
+      ]
+    },
+    {
+      "id": "austen-pride",
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "authorDeathYear": 1817,
+      "approximateDeathYear": false,
+      "edition": "1813",
+      "sourceTitle": "Pride and Prejudice",
+      "gutenbergEdition": 1342,
+      "catalog": "https://www.gutenberg.org/ebooks/1342",
+      "sourceText": "https://gutenberg.pglaf.org/1/3/4/1342/1342-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/1/3/4/1342/1342-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "austen-pride-first-chapter",
+          "title": "Chapter I",
+          "start": "^It is a truth universally acknowledged, that a single man in possession",
+          "end": "^CHAPTER II\\.",
+          "textSHA256": "7f973056dde36493c6140889014efae0517974a9baafb7b6563c98e007b60497"
+        },
+        {
+          "id": "austen-pride-chapter-2",
+          "title": "Chapter II",
+          "start": "^CHAPTER II\\.[ \\t]*$",
+          "end": "^CHAPTER III\\.",
+          "textSHA256": "c7c345d3b432d5629f30754ccbcc3762a0a614c8870c5c0a17fe70c5009f1335"
+        },
+        {
+          "id": "austen-pride-chapter-3",
+          "title": "Chapter III",
+          "start": "^CHAPTER III\\.[ \\t]*$",
+          "end": "^CHAPTER IV\\.",
+          "textSHA256": "5cd3fa754fd40adb542a25d7049452344d3a9e3c3cb36e5a660ed148026670c6"
+        }
+      ]
+    },
+    {
+      "id": "doyle-holmes",
+      "title": "The Adventures of Sherlock Holmes",
+      "author": "Arthur Conan Doyle",
+      "authorDeathYear": 1930,
+      "approximateDeathYear": false,
+      "edition": "1892",
+      "sourceTitle": "The Adventures of Sherlock Holmes",
+      "gutenbergEdition": 1661,
+      "catalog": "https://www.gutenberg.org/ebooks/1661",
+      "sourceText": "https://gutenberg.pglaf.org/1/6/6/1661/1661-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/1/6/6/1661/1661-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "doyle-holmes-bohemia",
+          "title": "A Scandal in Bohemia",
+          "start": "^I\\. A SCANDAL IN BOHEMIA[ \\t]*$",
+          "end": "^II\\. THE RED-HEADED LEAGUE[ \\t]*$",
+          "textSHA256": "a5b88332747847c9d6f13d388fb886012b4528e450acde433aedbed5a3602b70"
+        },
+        {
+          "id": "doyle-holmes-red-headed-league",
+          "title": "The Red-Headed League",
+          "start": "^II\\. THE RED-HEADED LEAGUE[ \\t]*$",
+          "end": "^III\\. A CASE OF IDENTITY[ \\t]*$",
+          "textSHA256": "2c1aec29382ba3f1eb9dca23f37ec66fad34806264b221e183c38088db92524d"
+        },
+        {
+          "id": "doyle-holmes-case-of-identity",
+          "title": "A Case of Identity",
+          "start": "^III\\. A CASE OF IDENTITY[ \\t]*$",
+          "end": "^IV\\. THE BOSCOMBE VALLEY MYSTERY[ \\t]*$",
+          "textSHA256": "f388c3971ac9cb6fd6500e9e11f00cc1afebe0e3f11922bc8a733536df7db4fb"
+        }
+      ]
+    },
+    {
+      "id": "sunzi-giles",
+      "title": "The Art of War",
+      "author": "Sunzi",
+      "authorDeathYear": -496,
+      "approximateDeathYear": true,
+      "edition": "ancient original; 1910 English translation",
+      "sourceTitle": "The Art of War",
+      "gutenbergEdition": 132,
+      "catalog": "https://www.gutenberg.org/ebooks/132",
+      "sourceText": "https://gutenberg.pglaf.org/1/3/132/132-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/1/3/132/132-0.txt",
+      "translator": {
+        "name": "Lionel Giles",
+        "deathYear": 1958
+      },
+      "chapters": [
+        {
+          "id": "sunzi-giles-laying-plans",
+          "title": "Laying Plans",
+          "start": "^Chapter I\\. LAYING PLANS[ \\t]*$",
+          "end": "^Chapter II\\. WAGING WAR[ \\t]*$",
+          "textSHA256": "1649f047fa760d79d02c4abb8e6a9649aa035bfad20e1158f522c67104a17023"
+        },
+        {
+          "id": "sunzi-giles-waging-war",
+          "title": "Waging War",
+          "start": "^Chapter II\\. WAGING WAR[ \\t]*$",
+          "end": "^Chapter III\\. ATTACK BY STRATAGEM[ \\t]*$",
+          "textSHA256": "7c058d6169bb17cd09af72e461e4b151d63b4c338d61b2ba68d6943c443bd1d8"
+        },
+        {
+          "id": "sunzi-giles-attack-by-stratagem",
+          "title": "Attack by Stratagem",
+          "start": "^Chapter III\\. ATTACK BY STRATAGEM[ \\t]*$",
+          "end": "^Chapter IV\\. TACTICAL DISPOSITIONS[ \\t]*$",
+          "textSHA256": "bf76fd5591c2b0de5f7233e7e019effc6c896944fc678df6ab1485ab92249d56"
+        }
+      ]
+    },
+    {
+      "id": "aurelius-meditations",
+      "title": "Meditations",
+      "author": "Marcus Aurelius",
+      "authorDeathYear": 180,
+      "approximateDeathYear": false,
+      "edition": "ancient original; 1634 English translation",
+      "sourceTitle": "Meditations",
+      "gutenbergEdition": 2680,
+      "catalog": "https://www.gutenberg.org/ebooks/2680",
+      "sourceText": "https://gutenberg.pglaf.org/2/6/8/2680/2680-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/2/6/8/2680/2680-0.txt",
+      "translator": {
+        "name": "Meric Casaubon",
+        "deathYear": 1671
+      },
+      "chapters": [
+        {
+          "id": "aurelius-meditations-first-book",
+          "title": "The First Book",
+          "start": "^THE FIRST BOOK[ \\t]*$",
+          "end": "^THE SECOND BOOK[ \\t]*$",
+          "textSHA256": "4ba5f5bdbd9362fa2a1d92a32d2f0c45ae4e47d47a21d6db4c051f310cdfd3c4"
+        },
+        {
+          "id": "aurelius-meditations-second-book",
+          "title": "The Second Book",
+          "start": "^THE SECOND BOOK[ \\t]*$",
+          "end": "^THE THIRD BOOK[ \\t]*$",
+          "textSHA256": "82e9e5cec1a6b216d34287b5eb0d348013a43ae1442452803da807de9171a349"
+        },
+        {
+          "id": "aurelius-meditations-third-book",
+          "title": "The Third Book",
+          "start": "^THE THIRD BOOK[ \\t]*$",
+          "end": "^THE FOURTH BOOK[ \\t]*$",
+          "textSHA256": "10a363fadb38bbd162687518cd090e162faaa529a6d4ca290eb87ae2bec8495c"
+        }
+      ]
+    },
+    {
+      "id": "shelley-frankenstein",
+      "title": "Frankenstein",
+      "author": "Mary Wollstonecraft Shelley",
+      "authorDeathYear": 1851,
+      "approximateDeathYear": false,
+      "edition": "no later than the 1831 revised edition",
+      "sourceTitle": "Frankenstein",
+      "gutenbergEdition": 84,
+      "catalog": "https://www.gutenberg.org/ebooks/84",
+      "sourceText": "https://gutenberg.pglaf.org/8/84/84-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/8/84/84-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "shelley-frankenstein-first-chapter",
+          "title": "Chapter 1",
+          "start": "^I am by birth a Genevese",
+          "end": "^Chapter 2[ \\t]*$",
+          "textSHA256": "b6642b9aa4e8e2e53ab77315da0b9f6936e4ed641a524297a10c0d625bb76b75"
+        },
+        {
+          "id": "shelley-frankenstein-chapter-2",
+          "title": "Chapter 2",
+          "start": "^Chapter 2[ \\t]*$",
+          "end": "^Chapter 3[ \\t]*$",
+          "textSHA256": "0ff4f0a079d25eb020cb752cdb8401131ee91cd34aa1bf85eca21f9f6223c4e4"
+        },
+        {
+          "id": "shelley-frankenstein-chapter-3",
+          "title": "Chapter 3",
+          "start": "^Chapter 3[ \\t]*$",
+          "end": "^Chapter 4[ \\t]*$",
+          "textSHA256": "fe678aaa0c5ce06f0cea66d40c235ee19d9946fd7704368c9f84ef0955172b17"
+        }
+      ]
+    },
+    {
+      "id": "fitzgerald-gatsby",
+      "title": "The Great Gatsby",
+      "author": "F. Scott Fitzgerald",
+      "authorDeathYear": 1940,
+      "approximateDeathYear": false,
+      "edition": "1925",
+      "sourceTitle": "The Great Gatsby",
+      "gutenbergEdition": 64317,
+      "catalog": "https://www.gutenberg.org/ebooks/64317",
+      "sourceText": "https://gutenberg.pglaf.org/6/4/3/1/64317/64317-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/6/4/3/1/64317/64317-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "fitzgerald-gatsby-first-chapter",
+          "title": "Chapter I",
+          "start": "^In my younger and more vulnerable years",
+          "end": "^[ \\t]*II[ \\t]*$",
+          "textSHA256": "8a34197d14839893c78535d0b994b255d54eeb44a55ff750126ae84443a4cc62"
+        },
+        {
+          "id": "fitzgerald-gatsby-chapter-2",
+          "title": "Chapter II",
+          "start": "^[ \\t]*II[ \\t]*$\\n(?:[ \\t]*\\n)+(?=About halfway)",
+          "end": "^[ \\t]*III[ \\t]*$",
+          "textSHA256": "fb47c9cc193578ae32cfacc5b105486898e19bd3eefa32e82758386a5d4f06c8"
+        },
+        {
+          "id": "fitzgerald-gatsby-chapter-3",
+          "title": "Chapter III",
+          "start": "^[ \\t]*III[ \\t]*$\\n(?:[ \\t]*\\n)+(?=There was music)",
+          "end": "^[ \\t]*IV[ \\t]*$",
+          "textSHA256": "ebd07df7d2c3afbbb96025232a57a7d1d8510fd098edc840561cc99edb3fe136"
+        }
+      ]
+    },
+    {
+      "id": "dickens-carol",
+      "title": "A Christmas Carol",
+      "author": "Charles Dickens",
+      "authorDeathYear": 1870,
+      "approximateDeathYear": false,
+      "edition": "1843",
+      "sourceTitle": "A Christmas Carol",
+      "gutenbergEdition": 46,
+      "catalog": "https://www.gutenberg.org/ebooks/46",
+      "sourceText": "https://gutenberg.pglaf.org/4/46/46-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/4/46/46-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "dickens-carol-marley",
+          "title": "Marley's Ghost",
+          "start": "^STAVE I:[ \\t]+MARLEY'S GHOST[ \\t]*$",
+          "end": "^STAVE II:[ \\t]+THE FIRST OF THE THREE SPIRITS[ \\t]*$",
+          "textSHA256": "3ee5c8578b8fde7422d6267bc055872fc6c5cf2f9bc9ca0d0fb4c291f1d47674"
+        },
+        {
+          "id": "dickens-carol-past",
+          "title": "The First of the Three Spirits",
+          "start": "^STAVE II:[^\\n]*$",
+          "end": "^STAVE III:",
+          "textSHA256": "5e1f54321b7b5260ffd5759fa0391e755e706f71dc0aeb6eb7f3c32d1047f0aa"
+        },
+        {
+          "id": "dickens-carol-present",
+          "title": "The Second of the Three Spirits",
+          "start": "^STAVE III:[^\\n]*$",
+          "end": "^STAVE IV:",
+          "textSHA256": "29ed2a89f66cc3921154a9f861d825c15e7ca2e00f63cff03b706b10e5acda16"
+        }
+      ]
+    },
+    {
+      "id": "wells-time",
+      "title": "The Time Machine",
+      "author": "H. G. Wells",
+      "authorDeathYear": 1946,
+      "approximateDeathYear": false,
+      "edition": "1895",
+      "sourceTitle": "The Time Machine",
+      "gutenbergEdition": 35,
+      "catalog": "https://www.gutenberg.org/ebooks/35",
+      "sourceText": "https://gutenberg.pglaf.org/3/35/35-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/3/35/35-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "wells-time-introduction",
+          "title": "Introduction",
+          "start": "^The Time Traveller \\(for so it will be convenient to speak of him\\)",
+          "end": "^[ \\t]*II\\.[ \\t]*$",
+          "textSHA256": "ff1fa7efcb35d79e41b83f66ff52d18736e3af4d00b52def6588a9faf78ed47d"
+        },
+        {
+          "id": "wells-time-chapter-2",
+          "title": "The Machine",
+          "start": "^[ \\t]*II\\.[ \\t]*$",
+          "end": "^[ \\t]*III\\.[ \\t]*$",
+          "textSHA256": "49ae3d42dd35041c4cd5bb9bdebbf600dea2761b37ecbcae184c689b004ea1b0"
+        },
+        {
+          "id": "wells-time-chapter-3",
+          "title": "The Time Traveller Returns",
+          "start": "^[ \\t]*III\\.[ \\t]*$",
+          "end": "^[ \\t]*IV\\.[ \\t]*$",
+          "textSHA256": "9b282962d1fd6c70db70c87b913f10496f83b7ad0b79446c5427609004fc4906"
+        }
+      ]
+    },
+    {
+      "id": "luxun-dawn",
+      "title": "朝花夕拾",
+      "author": "鲁迅",
+      "authorDeathYear": 1936,
+      "approximateDeathYear": false,
+      "edition": "1928",
+      "sourceTitle": "朝花夕拾",
+      "gutenbergEdition": 25271,
+      "catalog": "https://www.gutenberg.org/ebooks/25271",
+      "sourceText": "https://gutenberg.pglaf.org/2/5/2/7/25271/25271-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/2/5/2/7/25271/25271-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "luxun-dawn-a-chang",
+          "title": "阿长与《山海经》",
+          "start": "^阿長與山海經[ \\t]*$",
+          "end": "^《二十四孝圖》[ \\t]*$",
+          "textSHA256": "d5e3dd1f30a26ffb236feb9efa55ccb72274a3c5bd0bcdf23b7dfc0f1436816f"
+        },
+        {
+          "id": "luxun-dawn-preface",
+          "title": "小引",
+          "start": "^小引[ \\t]*$",
+          "end": "^狗·貓·鼠[ \\t]*$",
+          "textSHA256": "d3fdcd3e1d6307cd03b8007688137322befaecbad203d1500b49c7e1837321d4"
+        },
+        {
+          "id": "luxun-dawn-five-festivities",
+          "title": "五猖会",
+          "start": "^五猖會[ \\t]*$",
+          "end": "^無常[ \\t]*$",
+          "textSHA256": "33ffa4ef2ce6ae107270971f6652e94c40fa027191ec461fd82f7ce53904176e"
+        }
+      ]
+    },
+    {
+      "id": "luxun-call",
+      "title": "呐喊",
+      "author": "鲁迅",
+      "authorDeathYear": 1936,
+      "approximateDeathYear": false,
+      "edition": "1923",
+      "sourceTitle": "呐喊",
+      "gutenbergEdition": 27166,
+      "catalog": "https://www.gutenberg.org/ebooks/27166",
+      "sourceText": "https://gutenberg.pglaf.org/2/7/1/6/27166/27166-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/2/7/1/6/27166/27166-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "luxun-call-kong-yiji",
+          "title": "孔乙己",
+          "start": "^[ \\t]+孔乙己[ \\t]*$",
+          "end": "^[ \\t]*我到現在終[於于]沒有見——大約孔乙己的確死了。[ \\t]*$",
+          "textSHA256": "aa62429a32ebbdf496cb8789015582191736a5908592b7b6268f419eb5010ebc"
+        },
+        {
+          "id": "luxun-call-small-incident",
+          "title": "一件小事",
+          "start": "^[ \\t]*一件小事[ \\t]*$",
+          "end": "^[ \\t]*一九二[○〇]年七月。",
+          "textSHA256": "ceb005bae91124864c4978b142172b6db867e20f2d48fd4b3d6f9132a80ff0a2"
+        },
+        {
+          "id": "luxun-call-comedy-of-ducks",
+          "title": "鸭的喜剧",
+          "start": "^[ \\t]*鴨的喜劇[ \\t]*$",
+          "end": "^[ \\t]*一九二[二三]年[一二三四五六七八九十]+月[^\\n]*",
+          "textSHA256": "4a21ce48d1179d1be7847fb34b68ef2ec1891021d41e10ef7b60db0b0241d16c"
+        }
+      ]
+    },
+    {
+      "id": "three-kingdoms",
+      "title": "三国演义",
+      "author": "罗贯中",
+      "authorDeathYear": 1400,
+      "approximateDeathYear": true,
+      "edition": "1522 surviving edition; traditionally attributed",
+      "sourceTitle": "三国演义",
+      "gutenbergEdition": 23950,
+      "catalog": "https://www.gutenberg.org/ebooks/23950",
+      "sourceText": "https://gutenberg.pglaf.org/2/3/9/5/23950/23950-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/2/3/9/5/23950/23950-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "three-kingdoms-peach-garden",
+          "title": "第一回 宴桃园豪杰三结义",
+          "start": "^第一回：宴桃園[^\\n]*$",
+          "end": "^第二回：張翼德",
+          "textSHA256": "c82b08d1b7dbd179e5d096c00899607914771bda2c4683978e073d7b8de24bc1"
+        },
+        {
+          "id": "three-kingdoms-chapter-2",
+          "title": "第二回 张翼德怒鞭督邮",
+          "start": "^第二回：張翼德[^\\n]*$",
+          "end": "^第三回：議溫明",
+          "textSHA256": "3bbcf46c670697bb00c9caf8d025a3c8aece5fbd980f6c16c3adccad665b8fb2"
+        },
+        {
+          "id": "three-kingdoms-chapter-3",
+          "title": "第三回 馈金珠李肃说吕布",
+          "start": "^第三回：議溫明[^\\n]*$",
+          "end": "^第四回：廢漢帝",
+          "textSHA256": "4d0562576b4fbb5bafc52a02dffd37de591d5c48281e7639090f004d4a1e687d"
+        }
+      ]
+    },
+    {
+      "id": "water-margin",
+      "title": "水浒传",
+      "author": "施耐庵",
+      "authorDeathYear": 1365,
+      "approximateDeathYear": true,
+      "edition": "Ming dynasty print; traditionally attributed",
+      "sourceTitle": "水浒传",
+      "gutenbergEdition": 23863,
+      "catalog": "https://www.gutenberg.org/ebooks/23863",
+      "sourceText": "https://gutenberg.pglaf.org/2/3/8/6/23863/23863-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/2/3/8/6/23863/23863-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "water-margin-demons",
+          "title": "楔子 洪太尉误走妖魔",
+          "start": "^楔子\\s+張天師[^\\n]*$",
+          "end": "^第一回\\s+王教頭",
+          "textSHA256": "aeecdcc635a85f50abf751e6b3c64250aba19242e4abd101ef17978a4edb3c87"
+        },
+        {
+          "id": "water-margin-chapter-1",
+          "title": "第一回 王教头私走延安府",
+          "start": "^第一回\\s+王教頭[^\\n]*$",
+          "end": "^第二回\\s+史大郎",
+          "textSHA256": "b91afbdedc05ab6a09a1c2b2a3f88cf2d63b4f69181c1678b534e942df3df3de"
+        },
+        {
+          "id": "water-margin-chapter-2",
+          "title": "第二回 鲁提辖拳打镇关西",
+          "start": "^第二回\\s+史大郎[^\\n]*$",
+          "end": "^第三回\\s+趙員外",
+          "textSHA256": "4e7f07391c005ca41bedf264adb4da5e0a3eaa13ebbf5a81f27861fc2603dade"
+        }
+      ]
+    },
+    {
+      "id": "journey-west",
+      "title": "西游记",
+      "author": "吴承恩",
+      "authorDeathYear": 1582,
+      "approximateDeathYear": true,
+      "edition": "1592 surviving printed edition; traditionally attributed",
+      "sourceTitle": "西游记",
+      "gutenbergEdition": 23962,
+      "catalog": "https://www.gutenberg.org/ebooks/23962",
+      "sourceText": "https://gutenberg.pglaf.org/2/3/9/6/23962/23962-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/2/3/9/6/23962/23962-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "journey-west-stone-monkey",
+          "title": "第一回 灵根育孕源流出",
+          "start": "^第一回\\s+靈根[^\\n]*$",
+          "end": "^第二回\\s+悟徹",
+          "textSHA256": "c9695c4e4169306550f9dca32bb5237d85055eb7e69731db00ae24fa656022c5"
+        },
+        {
+          "id": "journey-west-chapter-2",
+          "title": "第二回 悟彻菩提真妙理",
+          "start": "^第二回\\s+悟徹[^\\n]*$",
+          "end": "^第三回\\s+四海",
+          "textSHA256": "ccea281c59d3b4cfedacdd019aab572fbb6fbe1b3941c432d2a6ec79a5a5bd62"
+        },
+        {
+          "id": "journey-west-chapter-3",
+          "title": "第三回 四海千山皆拱伏",
+          "start": "^第三回\\s+四海[^\\n]*$",
+          "end": "^第四回\\s+官封",
+          "textSHA256": "989f3888c7660960d18edb536475efc2eee2de0f4866244e5d6cda3ec52badf3"
+        }
+      ]
+    },
+    {
+      "id": "liaozhai",
+      "title": "聊斋志异",
+      "author": "蒲松龄",
+      "authorDeathYear": 1715,
+      "approximateDeathYear": false,
+      "edition": "1766 earliest printed edition",
+      "sourceTitle": "聊斋志异",
+      "gutenbergEdition": 51828,
+      "catalog": "https://www.gutenberg.org/ebooks/51828",
+      "sourceText": "https://gutenberg.pglaf.org/5/1/8/2/51828/51828-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/5/1/8/2/51828/51828-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "liaozhai-city-god",
+          "title": "考城隍",
+          "start": "^〈考城隍〉[ \\t]*$",
+          "end": "^〈耳中人〉[ \\t]*$",
+          "textSHA256": "a8874d94f90c1f83a2e78101a421bfd426bd039319edb2401c85a9dddff1b94c"
+        },
+        {
+          "id": "liaozhai-ear-man",
+          "title": "耳中人",
+          "start": "^〈耳中人〉[ \\t]*$",
+          "end": "^〈屍變〉[ \\t]*$",
+          "textSHA256": "7d5ed37eb0734b7e0cfb8741343ae46bbc457a3bdea588dd4f2436166b0a965b"
+        },
+        {
+          "id": "liaozhai-painted-wall",
+          "title": "画壁",
+          "start": "^〈畫壁〉[ \\t]*$",
+          "end": "^〈山魈〉[ \\t]*$",
+          "textSHA256": "c5c8a3c7b8788946658e9d00371f9c2be6fcbb7a7322682227d6b693965d5d6d"
+        }
+      ]
+    },
+    {
+      "id": "historian-records",
+      "title": "史记",
+      "author": "司马迁",
+      "authorDeathYear": -87,
+      "approximateDeathYear": true,
+      "edition": "early first century BCE",
+      "sourceTitle": "史记",
+      "gutenbergEdition": 24226,
+      "catalog": "https://www.gutenberg.org/ebooks/24226",
+      "sourceText": "https://gutenberg.pglaf.org/2/4/2/2/24226/24226-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/2/4/2/2/24226/24226-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "historian-records-five-emperors",
+          "title": "五帝本纪",
+          "start": "^史記 五帝本紀[ \\t]*$",
+          "end": "^史記 夏本紀[ \\t]*$",
+          "textSHA256": "faa58baf55a4f012a876166cb366c8f63f89883e104f19e364088ee8255af65a"
+        },
+        {
+          "id": "historian-records-xia",
+          "title": "夏本纪",
+          "start": "^史記 夏本紀[ \\t]*$",
+          "end": "^史記 殷本紀[ \\t]*$",
+          "textSHA256": "21b7fa167470c24995e936a07d28369d11676a9b32be4585abfc324eae386f03"
+        },
+        {
+          "id": "historian-records-yin",
+          "title": "殷本纪",
+          "start": "^史記 殷本紀[ \\t]*$",
+          "end": "^史記 周本紀[ \\t]*$",
+          "textSHA256": "2a2c0e180c896ef61cf1a78f824fd45a2c4b26e38ef944b9cef42f6c497fbe84"
+        }
+      ]
+    },
+    {
+      "id": "world-tales",
+      "title": "世说新语",
+      "author": "刘义庆",
+      "authorDeathYear": 444,
+      "approximateDeathYear": false,
+      "edition": "fifth century",
+      "sourceTitle": "世说新语",
+      "gutenbergEdition": 24047,
+      "catalog": "https://www.gutenberg.org/ebooks/24047",
+      "sourceText": "https://gutenberg.pglaf.org/2/4/0/4/24047/24047-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/2/4/0/4/24047/24047-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "world-tales-virtuous-conduct",
+          "title": "德行第一",
+          "start": "^德行第一[ \\t]*$",
+          "end": "^言語第二[ \\t]*$",
+          "textSHA256": "4db90219c8644235a3413d4c25ee79bf44a906edaf545af16010c29fbb287179"
+        },
+        {
+          "id": "world-tales-speech",
+          "title": "言语第二",
+          "start": "^言語第二[ \\t]*$",
+          "end": "^政事第三[ \\t]*$",
+          "textSHA256": "646517afe1d0463ddf02fa1dbd0885929320b5d89d05043ed3b897dea161f2ac"
+        },
+        {
+          "id": "world-tales-governing",
+          "title": "政事第三",
+          "start": "^政事第三[ \\t]*$",
+          "end": "^文學第四[ \\t]*$",
+          "textSHA256": "c720d2f2d39e99b57823f4cde82275952ed5cd1469062bfee840b48abe2bfe39"
+        }
+      ]
+    },
+    {
+      "id": "red-chamber",
+      "title": "红楼梦",
+      "author": "曹雪芹",
+      "authorDeathYear": 1763,
+      "approximateDeathYear": true,
+      "edition": "1791 printed edition; chapter from first 80",
+      "sourceTitle": "红楼梦",
+      "gutenbergEdition": 24264,
+      "catalog": "https://www.gutenberg.org/ebooks/24264",
+      "sourceText": "https://gutenberg.pglaf.org/2/4/2/6/24264/24264-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/2/4/2/6/24264/24264-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "red-chamber-first-chapter",
+          "title": "第一回 甄士隐梦幻识通灵",
+          "start": "^第一回\\s+甄士隱[^\\n]*$",
+          "end": "^第二回\\s+賈夫人",
+          "textSHA256": "43435e5a718c05c2f0d0e9b01c0f0e388dfafe1f89b40e20d65b326d6d8f8b07"
+        },
+        {
+          "id": "red-chamber-chapter-2",
+          "title": "第二回 冷子兴演说荣国府",
+          "start": "^第二回\\s+賈夫人[^\\n]*$",
+          "end": "^第三回[ \\t]*$",
+          "textSHA256": "7aeff61d26810be4200c275e7f2e78bb1bb5dc5927d72545668bf5c83e76ab8c"
+        },
+        {
+          "id": "red-chamber-chapter-3",
+          "title": "第三回 林黛玉入贾府",
+          "start": "^第三回[ \\t]*$",
+          "end": "^第四回[ \\t]*$",
+          "textSHA256": "c7e5519735560738c35b24223a430d38f45ae9b277c3043008ad121c69530df7"
+        }
+      ]
+    },
+    {
+      "id": "scholars",
+      "title": "儒林外史",
+      "author": "吴敬梓",
+      "authorDeathYear": 1754,
+      "approximateDeathYear": false,
+      "edition": "1803 earliest surviving printed edition",
+      "sourceTitle": "儒林外史",
+      "gutenbergEdition": 24032,
+      "catalog": "https://www.gutenberg.org/ebooks/24032",
+      "sourceText": "https://gutenberg.pglaf.org/2/4/0/3/24032/24032-0.txt",
+      "sourceMirror": "https://www.mirrorservice.org/sites/ftp.ibiblio.org/pub/docs/books/gutenberg/2/4/0/3/24032/24032-0.txt",
+      "translator": null,
+      "chapters": [
+        {
+          "id": "scholars-wang-mian",
+          "title": "第一回 说楔子敷陈大义",
+          "start": "^第一回\\s+說楔子[^\\n]*$",
+          "end": "^第十二回\\s+名士",
+          "textSHA256": "4328cad9bdb0e56a5d9bd600390936225a1ae5046f56eb84412107426628e732"
+        },
+        {
+          "id": "scholars-chapter-12",
+          "title": "第十二回 侠客虚设人头会",
+          "start": "^第十二回\\s+名士[^\\n]*$",
+          "end": "第十三回\\s+蘧駪夫",
+          "textSHA256": "71ad31ee1e88eef1381c8502bc3ef0e5508084662446a82eac034bcae39ca062"
+        },
+        {
+          "id": "scholars-chapter-13",
+          "title": "第十三回 马纯上仗义疏财",
+          "start": "第十三回\\s+蘧駪夫求賢問業\\s+馬純上仗義疏財",
+          "end": "第十四回\\s+蘧公孫",
+          "textSHA256": "4cf2e73140b87d1f4d21a83c35f15606eda80bdd27cada31335be0f0de87832b"
+        }
+      ]
+    }
+  ]
+}

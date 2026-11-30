@@ -14,7 +14,7 @@ settings:
     SWIFT_STRICT_CONCURRENCY: complete
     TARGETED_DEVICE_FAMILY: "1,2"
     MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "2"
+    CURRENT_PROJECT_VERSION: "3"
     ENABLE_USER_SCRIPT_SANDBOXING: YES
 
 packages:
@@ -69,12 +69,25 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.hanwang.zipp.storekittests
         GENERATE_INFOPLIST_FILE: YES
 
+  ZippUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - Zipp/UITests
+    dependencies:
+      - target: Zipp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hanwang.zipp.uitests
+        GENERATE_INFOPLIST_FILE: YES
+
 schemes:
   Zipp:
     build:
       targets:
         Zipp: all
         ZippStoreKitTests: [test]
+        ZippUITests: [test]
     run:
       config: Debug
       storeKitConfiguration: Zipp/Resources/StoreKit/Zipp.storekit
@@ -82,3 +95,4 @@ schemes:
       config: Debug
       targets:
         - ZippStoreKitTests
+        - ZippUITests

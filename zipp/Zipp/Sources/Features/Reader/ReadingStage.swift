@@ -358,22 +358,29 @@ private struct ReadingQuiz: View {
 }
 
 private struct ReadingResultValues: View {
+    @Environment(\.locale) private var locale
+
     let entry: ReadingJournalEntry?
     let percentage: Double?
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             if let entry {
-                Text("zipp.stats.observed \(entry.averageWPM, specifier: "%.0f")")
-                Text("zipp.stats.seconds \(entry.seconds, specifier: "%.0f")")
+                Text("zipp.stats.observed \(wholeNumber(entry.averageWPM))")
+                Text("zipp.stats.seconds \(wholeNumber(entry.seconds))")
             }
             if let percentage {
-                Text("zipp.stats.understood \(percentage, specifier: "%.0f")")
+                Text("zipp.stats.understood \(wholeNumber(percentage))")
             }
             if let effective = entry?.effectiveWPM {
-                Text("zipp.stats.effective \(effective, specifier: "%.0f")")
+                Text("zipp.stats.effective \(wholeNumber(effective))")
+                    .accessibilityIdentifier("zipp.reading.effectiveWPM")
             }
         }
         .font(.subheadline.monospacedDigit())
+    }
+
+    private func wholeNumber(_ value: Double) -> String {
+        value.formatted(.number.precision(.fractionLength(0)).locale(locale))
     }
 }

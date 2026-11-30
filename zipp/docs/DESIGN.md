@@ -337,15 +337,15 @@ public struct ReadingSessionRecord: Codable, Sendable, Identifiable, Equatable {
 }
 ```
 
-### 6.2 内置 20 本精选公版书清单规划（10 英文 + 10 中文）
-每本精选 3–5 个代表性完整章节，总计约 60–80 章，**每章严格配备 3 道理解力检测题**：
+### 6.2 内置 20 本精选公版书（10 英文 + 10 中文）
+1.0.0 每本精选 3 个完整章节、散文或短篇，合计 60 个选章，每章 3 道理解力检测题。
 - **免费体验 3 本**（中英兼顾）：
   1. 英文：`The Gift of the Magi & Selected Stories` — O. Henry（1910 逝世，公版）
-  2. 中文：《背影与荷塘月色精选》— 朱自清（1948 逝世，公版）
+  2. 中文：《朝花夕拾》精选 — 鲁迅（1936 逝世）
   3. 英文：`Alice's Adventures in Wonderland`（精选章）— Lewis Carroll（1898 逝世，公版）
 - **Pro 解锁 17 本**：
-  - 英文（8 本，源自 Project Gutenberg 公版经典）：`Pride and Prejudice` (Jane Austen)、`The Adventures of Sherlock Holmes` (Arthur Conan Doyle)、`The Art of War` (Lionel Giles 1910 公版英译)、`Meditations` (Marcus Aurelius, George Long 译)、`Frankenstein` (Mary Shelley)、`The Great Gatsby` (F. Scott Fitzgerald, 1925 年出版已入 US/国际公版)、`A Christmas Carol` (Charles Dickens)、`The Time Machine` (H. G. Wells)。
-  - 中文（9 本，作者逝世满 50 年且公版通行本核验）：《呐喊》精选（鲁迅，1936 逝世）、《朝花夕拾》精选（鲁迅，1936 逝世）、《呼兰河传》精选（萧红，1942 逝世）、《郁达夫散文选》（郁达夫，1945 逝世）、《徐志摩散文与书信选》（徐志摩，1931 逝世）、《三国演义》精选回（罗贯中，古籍通行本）、《水浒传》精选回（施耐庵，古籍通行本）、《西游记》精选回（吴承恩，古籍通行本）、《聊斋志异》白话/浅文言精选（蒲松龄，古籍通行本）。
+  - 英文（8 本，源自 Project Gutenberg 公版经典）：`Pride and Prejudice` (Jane Austen)、`The Adventures of Sherlock Holmes` (Arthur Conan Doyle)、`The Art of War` (Lionel Giles 1910 公版英译)、`Meditations` (Marcus Aurelius, Meric Casaubon 1634 年英译)、`Frankenstein` (Mary Shelley)、`The Great Gatsby` (F. Scott Fitzgerald, 1925 年出版，核对中国大陆与美国财产权期限)、`A Christmas Carol` (Charles Dickens)、`The Time Machine` (H. G. Wells)。
+  - 中文（9 本，作者逝世满 50 年且公版通行本核验）：《呐喊》《三国演义》《水浒传》《西游记》《聊斋志异》《史记》《世说新语》《红楼梦》《儒林外史》。版本与公版依据见 [NOTICE.md](NOTICE.md)。
 - 校验脚本 `scripts/validate_books_pack.py` 校验 20 本书齐全、中英各 10 本、免费书 3 本、每本每章均有 3 道合法单选测验题且 `correctIndex ∈ 0...3`。
 
 ---

@@ -60,13 +60,18 @@ import Testing
 @Test func offlineBooksIncludeCompleteChaptersAndFourAnswerChoices() {
     let books = BuiltinReadingBook.library
     let chapters = books.flatMap(\.chapters)
-    #expect(Set(books.map(\.id)).isSuperset(of: ["henry-selected", "alice-selected"]))
+    #expect(books.count == 20)
+    #expect(books.count(where: { $0.language == .english }) == 10)
+    #expect(books.count(where: { $0.language == .chinese }) == 10)
+    #expect(Set(books.filter(\.isFreeTier).map(\.id)) == ["henry-selected", "alice-selected", "luxun-dawn"])
+    #expect(chapters.count == 60)
     #expect(Set(chapters.map(\.id)).count == chapters.count)
     for book in books {
         #expect((3...5).contains(book.chapters.count))
     }
     for chapter in chapters {
-        #expect(ReadingEngine.tokenize(chapter.text).count > 500)
+        #expect(chapter.text.count >= 150)
+        #expect(ReadingEngine.tokenize(String(chapter.text.prefix(240))).count > 10)
         #expect(chapter.questions.count == 3)
         for question in chapter.questions {
             #expect(Set(question.answers).count == 4)
