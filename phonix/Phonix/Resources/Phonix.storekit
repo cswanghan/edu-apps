@@ -1,0 +1,58 @@
+{
+  "identifier": "F96BB26D-183B-5944-84AC-C795DF99C27A",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "6.99",
+      "familyShareable": false,
+      "internalID": "3DE75C25-6C0C-5B42-8D57-C53C0B091A09",
+      "localizations": [
+        {
+          "description": "Unlock Lifetime features in Phonix.",
+          "displayName": "Phonix Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁音标永久解锁权益。",
+          "displayName": "音标永久解锁",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.phonix.pro.lifetime",
+      "referenceName": "Lifetime",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "F1BFBB81-1C04-5779-997F-E1FD265BA69B",
+      "localizations": [
+        {
+          "description": "Unlock Classroom Board features in Phonix.",
+          "displayName": "Phonix Classroom Board",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁音标教室大屏权益。",
+          "displayName": "音标教室大屏",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.phonix.pack.classroom",
+      "referenceName": "Classroom Board",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "0",
+    "_developerTeamID": "QY29J9ZMPU",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

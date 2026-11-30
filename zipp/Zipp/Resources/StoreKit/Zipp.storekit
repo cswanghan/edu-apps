@@ -1,0 +1,111 @@
+{
+  "identifier": "FFC24E1B-18FC-5FFE-B68F-33FDA0CAA222",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "14.99",
+      "familyShareable": false,
+      "internalID": "0E539CF7-54AB-5136-A0C6-A1E9F8A3A69D",
+      "localizations": [
+        {
+          "description": "Unlock Lifetime features in Zipp.",
+          "displayName": "Zipp Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁疾读永久解锁权益。",
+          "displayName": "疾读永久解锁",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.zipp.pro.lifetime",
+      "referenceName": "Lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "0",
+    "_developerTeamID": "QY29J9ZMPU",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "B66B13C6-5940-5ED1-9A47-90AAB639A8CB",
+      "localizations": [
+        {
+          "description": "Pro features in Zipp.",
+          "displayName": "Zipp Pro",
+          "locale": "en_US"
+        },
+        {
+          "description": "疾读 Pro 权益。",
+          "displayName": "疾读 Pro",
+          "locale": "zh_Hans"
+        }
+      ],
+      "name": "Zipp Pro",
+      "subscriptions": [
+        {
+          "displayPrice": "1.99",
+          "familyShareable": false,
+          "internalID": "D18CBB8F-72FB-5BEE-AFB0-D45303A94B54",
+          "localizations": [
+            {
+              "description": "Unlock Monthly features in Zipp.",
+              "displayName": "Zipp Monthly",
+              "locale": "en_US"
+            },
+            {
+              "description": "解锁疾读月度订阅权益。",
+              "displayName": "疾读月度订阅",
+              "locale": "zh_Hans"
+            }
+          ],
+          "productID": "com.hanwang.zipp.pro.monthly",
+          "referenceName": "Monthly",
+          "type": "RecurringSubscription",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 1,
+          "introductoryOffer": null,
+          "recurringSubscriptionPeriod": "P1M",
+          "subscriptionGroupID": "B66B13C6-5940-5ED1-9A47-90AAB639A8CB",
+          "winbackOffers": []
+        },
+        {
+          "displayPrice": "9.99",
+          "familyShareable": false,
+          "internalID": "19A34B07-B278-5FA5-9732-A599FD2058F9",
+          "localizations": [
+            {
+              "description": "Unlock Yearly features in Zipp.",
+              "displayName": "Zipp Yearly",
+              "locale": "en_US"
+            },
+            {
+              "description": "解锁疾读年度订阅权益。",
+              "displayName": "疾读年度订阅",
+              "locale": "zh_Hans"
+            }
+          ],
+          "productID": "com.hanwang.zipp.pro.yearly",
+          "referenceName": "Yearly",
+          "type": "RecurringSubscription",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 1,
+          "introductoryOffer": null,
+          "recurringSubscriptionPeriod": "P1Y",
+          "subscriptionGroupID": "B66B13C6-5940-5ED1-9A47-90AAB639A8CB",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

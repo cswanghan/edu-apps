@@ -1,0 +1,98 @@
+{
+  "identifier": "AEF43C43-BB9F-53A2-8A05-B38C26406AB4",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "982B3257-2DC0-557A-98EE-5B877576300E",
+      "localizations": [
+        {
+          "description": "Unlock Lifetime features in InkHanzi.",
+          "displayName": "InkHanzi Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁墨字永久解锁权益。",
+          "displayName": "墨字永久解锁",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.inkhanzi.pro.lifetime",
+      "referenceName": "Lifetime",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "8AF08106-AFFC-57C7-B516-B3FF8A2A1A88",
+      "localizations": [
+        {
+          "description": "Unlock Primary School Copybooks features in InkHanzi.",
+          "displayName": "InkHanzi Primary School Copybooks",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁墨字小学同步字帖权益。",
+          "displayName": "墨字小学同步字帖",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.inkhanzi.pack.primary_sync",
+      "referenceName": "Primary School Copybooks",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "BB6A3F95-53DB-59D2-8F7E-0A8DC2E872BB",
+      "localizations": [
+        {
+          "description": "Unlock HSK Copybooks features in InkHanzi.",
+          "displayName": "InkHanzi HSK Copybooks",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁墨字HSK 字帖权益。",
+          "displayName": "墨字HSK 字帖",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.inkhanzi.pack.hsk",
+      "referenceName": "HSK Copybooks",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "1.99",
+      "familyShareable": false,
+      "internalID": "B8E062B8-FB84-55DD-BF15-058DE76B7F67",
+      "localizations": [
+        {
+          "description": "Unlock Custom Name Copybooks features in InkHanzi.",
+          "displayName": "InkHanzi Custom Name Copybooks",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁墨字姓名定制字帖权益。",
+          "displayName": "墨字姓名定制字帖",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.inkhanzi.pack.custom_name",
+      "referenceName": "Custom Name Copybooks",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "0",
+    "_developerTeamID": "QY29J9ZMPU",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

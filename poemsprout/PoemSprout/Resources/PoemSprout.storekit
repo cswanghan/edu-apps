@@ -1,0 +1,111 @@
+{
+  "identifier": "48851556-374B-5D1F-A9F9-26F2BCDB64CD",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "7515F2A6-C85D-5122-8BD1-CCB71B04A101",
+      "localizations": [
+        {
+          "description": "Unlock Lifetime features in PoemSprout.",
+          "displayName": "PoemSprout Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁诗芽永久解锁权益。",
+          "displayName": "诗芽永久解锁",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.poemsprout.pro.lifetime",
+      "referenceName": "Lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "0",
+    "_developerTeamID": "QY29J9ZMPU",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "FFBE8876-8CB2-5A37-B011-F0573320804B",
+      "localizations": [
+        {
+          "description": "Pro features in PoemSprout.",
+          "displayName": "PoemSprout Pro",
+          "locale": "en_US"
+        },
+        {
+          "description": "诗芽 Pro 权益。",
+          "displayName": "诗芽 Pro",
+          "locale": "zh_Hans"
+        }
+      ],
+      "name": "PoemSprout Pro",
+      "subscriptions": [
+        {
+          "displayPrice": "2.99",
+          "familyShareable": false,
+          "internalID": "C369DB4C-7958-578D-BC04-46C3E6D1D706",
+          "localizations": [
+            {
+              "description": "Unlock Monthly features in PoemSprout.",
+              "displayName": "PoemSprout Monthly",
+              "locale": "en_US"
+            },
+            {
+              "description": "解锁诗芽月度订阅权益。",
+              "displayName": "诗芽月度订阅",
+              "locale": "zh_Hans"
+            }
+          ],
+          "productID": "com.hanwang.poemsprout.pro.monthly",
+          "referenceName": "Monthly",
+          "type": "RecurringSubscription",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 1,
+          "introductoryOffer": null,
+          "recurringSubscriptionPeriod": "P1M",
+          "subscriptionGroupID": "FFBE8876-8CB2-5A37-B011-F0573320804B",
+          "winbackOffers": []
+        },
+        {
+          "displayPrice": "14.99",
+          "familyShareable": false,
+          "internalID": "66EF5D05-DDDF-593C-98C3-0EF213AB1772",
+          "localizations": [
+            {
+              "description": "Unlock Yearly features in PoemSprout.",
+              "displayName": "PoemSprout Yearly",
+              "locale": "en_US"
+            },
+            {
+              "description": "解锁诗芽年度订阅权益。",
+              "displayName": "诗芽年度订阅",
+              "locale": "zh_Hans"
+            }
+          ],
+          "productID": "com.hanwang.poemsprout.pro.yearly",
+          "referenceName": "Yearly",
+          "type": "RecurringSubscription",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 1,
+          "introductoryOffer": null,
+          "recurringSubscriptionPeriod": "P1Y",
+          "subscriptionGroupID": "FFBE8876-8CB2-5A37-B011-F0573320804B",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

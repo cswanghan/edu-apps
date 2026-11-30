@@ -1,0 +1,80 @@
+name: Zipp
+
+options:
+  deploymentTarget:
+    iOS: "17.0"
+  minimumXcodeGenVersion: "2.42.0"
+  defaultConfig: Debug
+
+settings:
+  base:
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: QY29J9ZMPU
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    TARGETED_DEVICE_FAMILY: "1,2"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+
+packages:
+  EduCoreKit:
+    path: ../EduCoreKit
+  ZippCore:
+    path: Packages/ZippCore
+
+targets:
+  Zipp:
+    type: application
+    platform: iOS
+    sources:
+      - Zipp/Sources
+      - path: Zipp/Resources
+        excludes:
+          - "**/*.storekit"
+      - path: Zipp/Resources/StoreKit/Zipp.storekit
+        buildPhase: none
+    dependencies:
+      - package: ZippCore
+      - package: EduCoreKit
+        product: EduStore
+      - package: EduCoreKit
+        product: EduContent
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hanwang.zipp
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: "疾读"
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.books
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+
+  ZippStoreKitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - ../Support/Tests/StoreKitConfigurationTests.swift
+      - path: Zipp/Resources/StoreKit/Zipp.storekit
+        buildPhase: resources
+    dependencies:
+      - target: Zipp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hanwang.zipp.storekittests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  Zipp:
+    build:
+      targets:
+        Zipp: all
+        ZippStoreKitTests: [test]
+    run:
+      config: Debug
+      storeKitConfiguration: Zipp/Resources/StoreKit/Zipp.storekit
+    test:
+      config: Debug
+      targets:
+        - ZippStoreKitTests

@@ -1,0 +1,38 @@
+{
+  "identifier": "AB531B4B-B819-53CC-BFC7-A990B6F4C745",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "14.99",
+      "familyShareable": false,
+      "internalID": "05F44523-D008-5C16-A2A3-9969EAA8C435",
+      "localizations": [
+        {
+          "description": "Unlock Lifetime features in Anatomia.",
+          "displayName": "Anatomia Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁解剖永久解锁权益。",
+          "displayName": "解剖永久解锁",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.anatomia.pro.lifetime",
+      "referenceName": "Lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "0",
+    "_developerTeamID": "QY29J9ZMPU",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

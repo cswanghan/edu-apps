@@ -1,0 +1,78 @@
+{
+  "identifier": "0A4CF467-B840-586F-BB5C-2C0716FBD400",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "9.99",
+      "familyShareable": false,
+      "internalID": "FCB28A92-74EE-54CF-A81C-A5353177B2CF",
+      "localizations": [
+        {
+          "description": "Unlock Lifetime features in AtlasGo.",
+          "displayName": "AtlasGo Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁图行永久解锁权益。",
+          "displayName": "图行永久解锁",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.atlasgo.pro.lifetime",
+      "referenceName": "Lifetime",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "DB3CB2D0-EBD3-56D0-B03A-A5AC4E5751CE",
+      "localizations": [
+        {
+          "description": "Unlock Rivers and Mountains features in AtlasGo.",
+          "displayName": "AtlasGo Rivers and Mountains",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁图行河流与山脉权益。",
+          "displayName": "图行河流与山脉",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.atlasgo.pack.rivers_mountains",
+      "referenceName": "Rivers and Mountains",
+      "type": "NonConsumable"
+    },
+    {
+      "displayPrice": "2.99",
+      "familyShareable": false,
+      "internalID": "B37F2F8B-53A2-56BB-A82F-3C92DD5F0764",
+      "localizations": [
+        {
+          "description": "Unlock Historic Capitals features in AtlasGo.",
+          "displayName": "AtlasGo Historic Capitals",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁图行历史古都权益。",
+          "displayName": "图行历史古都",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.atlasgo.pack.historic_capitals",
+      "referenceName": "Historic Capitals",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "0",
+    "_developerTeamID": "QY29J9ZMPU",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

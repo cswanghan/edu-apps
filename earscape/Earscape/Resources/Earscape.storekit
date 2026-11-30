@@ -1,0 +1,111 @@
+{
+  "identifier": "47C8C2B3-F822-5D28-8553-46B8B8F2E0EB",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "49.99",
+      "familyShareable": false,
+      "internalID": "2480B508-DD81-5423-848D-A494C8A0E335",
+      "localizations": [
+        {
+          "description": "Unlock Lifetime features in Earscape.",
+          "displayName": "Earscape Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁耳界永久解锁权益。",
+          "displayName": "耳界永久解锁",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.earscape.pro.lifetime",
+      "referenceName": "Lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "0",
+    "_developerTeamID": "QY29J9ZMPU",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "0E035FA3-3D37-56F6-9EA7-2D3445F0A0CB",
+      "localizations": [
+        {
+          "description": "Pro features in Earscape.",
+          "displayName": "Earscape Pro",
+          "locale": "en_US"
+        },
+        {
+          "description": "耳界 Pro 权益。",
+          "displayName": "耳界 Pro",
+          "locale": "zh_Hans"
+        }
+      ],
+      "name": "Earscape Pro",
+      "subscriptions": [
+        {
+          "displayPrice": "4.99",
+          "familyShareable": false,
+          "internalID": "F1D01CB2-5FB7-576F-B605-CD7C7F9D5D23",
+          "localizations": [
+            {
+              "description": "Unlock Monthly features in Earscape.",
+              "displayName": "Earscape Monthly",
+              "locale": "en_US"
+            },
+            {
+              "description": "解锁耳界月度订阅权益。",
+              "displayName": "耳界月度订阅",
+              "locale": "zh_Hans"
+            }
+          ],
+          "productID": "com.hanwang.earscape.pro.monthly",
+          "referenceName": "Monthly",
+          "type": "RecurringSubscription",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 1,
+          "introductoryOffer": null,
+          "recurringSubscriptionPeriod": "P1M",
+          "subscriptionGroupID": "0E035FA3-3D37-56F6-9EA7-2D3445F0A0CB",
+          "winbackOffers": []
+        },
+        {
+          "displayPrice": "24.99",
+          "familyShareable": false,
+          "internalID": "9E551A2B-01FF-57D5-B1E8-8068F2B5A312",
+          "localizations": [
+            {
+              "description": "Unlock Yearly features in Earscape.",
+              "displayName": "Earscape Yearly",
+              "locale": "en_US"
+            },
+            {
+              "description": "解锁耳界年度订阅权益。",
+              "displayName": "耳界年度订阅",
+              "locale": "zh_Hans"
+            }
+          ],
+          "productID": "com.hanwang.earscape.pro.yearly",
+          "referenceName": "Yearly",
+          "type": "RecurringSubscription",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 1,
+          "introductoryOffer": null,
+          "recurringSubscriptionPeriod": "P1Y",
+          "subscriptionGroupID": "0E035FA3-3D37-56F6-9EA7-2D3445F0A0CB",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

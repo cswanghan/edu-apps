@@ -1,0 +1,21 @@
+# Finder and editor metadata
+.DS_Store
+.swiftpm/
+xcuserdata/
+*.xcuserstate
+
+# Generated XcodeGen projects and build outputs
+*.xcodeproj/
+DerivedData/
+.build/
+*.xcresult/
+*.xcarchive/
+*.ipa
+
+# Local credentials and signing material
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.mobileprovision

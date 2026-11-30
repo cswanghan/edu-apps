@@ -1,0 +1,38 @@
+# 开源许可与内容合规声明 — 音标 (Phonix)
+
+> 本文件所列第三方标准、数据来源与开源许可须完整展示于应用内「设置 → 开源许可与致谢」页面。
+
+---
+
+## 1. 国际音标标准（IPA）
+
+- **标准来源**：International Phonetic Alphabet (IPA)，由国际语音学会（International Phonetic Association）发布。
+- **使用说明**：本应用展示的 48 个英语国际音标符号（含英式 RP/DJ 与美式 GA/KK 对应表）属于公开学术语言学标准符号体系；所有口腔矢状剖面图与正面唇形动画均为本项目原创参数化矢量图形（SwiftUI `Path`）。
+
+---
+
+## 2. 音频资产合规策略
+
+1. **原创/自有录制音频**：
+   - 48 国际音标单音及核心最小对立对发音音频为本项目原创录制或获正式商用授权的音频资产（本地 AAC/M4A 打包）。
+2. **可选语音校对参考 — Mozilla Common Voice**：
+   - **项目主页**：https://commonvoice.mozilla.org/
+   - **许可证**：CC0 1.0 Universal (Public Domain Dedication)
+   - **用途**：仅用于开发/制作阶段的英美发音样本听感校对或符合 CC0 条件的无版权语料参考；不引入任何非 CC0 音频片段。
+3. **系统合成语音兜底**：
+   - 扩展示例词在离线无真人录音时，调用 Apple iOS 系统内置 `AVFoundation` (`AVSpeechSynthesizer`) 实时朗读，不涉及第三方音频分发授权。
+4. **版权红线声明**：
+   - 本项目**严禁**抓取、转码、打包或分发任何受版权保护的商业词典发音文件（包括但不限于 Oxford、Cambridge、Longman、Merriam-Webster、Collins、Youdao 等词典音频）。
+
+---
+
+## 3. 共享无头引擎
+
+- **`EduCoreKit`**（内部自研共享无头 Swift Package）：本应用仅链接 `EduStore`、`EduContent`、`EduAudio` 三个无头模块，遵循各自许可声明。
+
+---
+
+## 4. 禁止引入清单（开发自检）
+
+- 严禁引入 GPL / AGPL / CC-BY-NC 协议的代码、音频或插画资产。
+- 严禁未经授权复制商业教材（如《赖世雄》《新概念》《English Pronunciation in Use》）的整段图文或原声录音。

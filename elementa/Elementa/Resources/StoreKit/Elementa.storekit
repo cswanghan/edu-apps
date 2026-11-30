@@ -1,0 +1,38 @@
+{
+  "identifier": "8E853E7F-ADC3-56AB-8DCD-82669FAF1358",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "6.99",
+      "familyShareable": false,
+      "internalID": "675BC622-18BB-524B-8562-369CC3B440C2",
+      "localizations": [
+        {
+          "description": "Unlock Lifetime features in Elementa.",
+          "displayName": "Elementa Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁元物质永久解锁权益。",
+          "displayName": "元物质永久解锁",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.elementa.pro.lifetime",
+      "referenceName": "Lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "0",
+    "_developerTeamID": "QY29J9ZMPU",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}

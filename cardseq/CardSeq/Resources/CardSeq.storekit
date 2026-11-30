@@ -1,0 +1,111 @@
+{
+  "identifier": "1A4D2708-DEDD-53C7-96CB-92C0CBAECC7D",
+  "nonRenewingSubscriptions": [],
+  "products": [
+    {
+      "displayPrice": "29.99",
+      "familyShareable": false,
+      "internalID": "0CC70B79-C649-52C1-A9B1-BD28A77D8BFF",
+      "localizations": [
+        {
+          "description": "Unlock Lifetime features in CardSeq.",
+          "displayName": "CardSeq Lifetime",
+          "locale": "en_US"
+        },
+        {
+          "description": "解锁卡序永久解锁权益。",
+          "displayName": "卡序永久解锁",
+          "locale": "zh_Hans"
+        }
+      ],
+      "productID": "com.hanwang.cardseq.pro.lifetime",
+      "referenceName": "Lifetime",
+      "type": "NonConsumable"
+    }
+  ],
+  "settings": {
+    "_applicationInternalID": "0",
+    "_developerTeamID": "QY29J9ZMPU",
+    "_failTransactionsEnabled": false,
+    "_locale": "en_US",
+    "_storefront": "USA"
+  },
+  "subscriptionGroups": [
+    {
+      "id": "3C21DDF6-8416-59D9-BED9-3809FA0224B8",
+      "localizations": [
+        {
+          "description": "Pro features in CardSeq.",
+          "displayName": "CardSeq Pro",
+          "locale": "en_US"
+        },
+        {
+          "description": "卡序 Pro 权益。",
+          "displayName": "卡序 Pro",
+          "locale": "zh_Hans"
+        }
+      ],
+      "name": "CardSeq Pro",
+      "subscriptions": [
+        {
+          "displayPrice": "1.99",
+          "familyShareable": false,
+          "internalID": "DA909B52-6588-505D-BC53-67244C74466B",
+          "localizations": [
+            {
+              "description": "Unlock Monthly features in CardSeq.",
+              "displayName": "CardSeq Monthly",
+              "locale": "en_US"
+            },
+            {
+              "description": "解锁卡序月度订阅权益。",
+              "displayName": "卡序月度订阅",
+              "locale": "zh_Hans"
+            }
+          ],
+          "productID": "com.hanwang.cardseq.pro.monthly",
+          "referenceName": "Monthly",
+          "type": "RecurringSubscription",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 1,
+          "introductoryOffer": null,
+          "recurringSubscriptionPeriod": "P1M",
+          "subscriptionGroupID": "3C21DDF6-8416-59D9-BED9-3809FA0224B8",
+          "winbackOffers": []
+        },
+        {
+          "displayPrice": "9.99",
+          "familyShareable": false,
+          "internalID": "74B9516D-1652-5EF9-81FE-014119247F95",
+          "localizations": [
+            {
+              "description": "Unlock Yearly features in CardSeq.",
+              "displayName": "CardSeq Yearly",
+              "locale": "en_US"
+            },
+            {
+              "description": "解锁卡序年度订阅权益。",
+              "displayName": "卡序年度订阅",
+              "locale": "zh_Hans"
+            }
+          ],
+          "productID": "com.hanwang.cardseq.pro.yearly",
+          "referenceName": "Yearly",
+          "type": "RecurringSubscription",
+          "adHocOffers": [],
+          "codeOffers": [],
+          "groupNumber": 1,
+          "introductoryOffer": null,
+          "recurringSubscriptionPeriod": "P1Y",
+          "subscriptionGroupID": "3C21DDF6-8416-59D9-BED9-3809FA0224B8",
+          "winbackOffers": []
+        }
+      ]
+    }
+  ],
+  "version": {
+    "major": 4,
+    "minor": 0
+  }
+}
