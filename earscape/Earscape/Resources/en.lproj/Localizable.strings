@@ -104,8 +104,6 @@
 "ears.midi.sources %lld" = "Listening to %lld MIDI sources";
 "ears.midi.waiting" = "Connect a MIDI keyboard to continue.";
 "ears.midi.error" = "MIDI input could not be started.";
-"ears.practice.limit" = "You finished today's 30 free questions. You can still play reference notes and the keyboard.";
-"ears.practice.quota %lld / 30" = "Free questions today: %lld of 30";
 "ears.practice.streak %lld" = "%lld correct in a row";
 "ears.notices" = "Licenses";
 "ears.done" = "Done";
@@ -125,3 +123,8 @@
 "ears.pass.none" = "No active purchase was found.";
 "Privacy policy" = "Privacy policy";
 "Technical support" = "Technical support";
+"ears.set.position %lld %lld" = "Set %lld · Question %lld of 10";
+"ears.set.complete" = "Practice set complete";
+"ears.set.score %lld %lld" = "Set %lld finished. You answered %lld of 10 correctly.";
+"ears.set.daily %lld" = "Free sets completed today: %lld of 3";
+"ears.practice.limit" = "Today’s three free sets are complete. You can still play reference tones and use the keyboard.";

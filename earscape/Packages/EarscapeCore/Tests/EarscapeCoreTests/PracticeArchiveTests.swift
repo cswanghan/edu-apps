@@ -37,3 +37,28 @@ import Testing
     let beginner = HearingRound.make(.interval, advanced: false, assessing: minorSixth)
     #expect(!beginner.options.contains(minorSixth) && beginner.answer != minorSixth)
 }
+
+@Test func tenQuestionSetsResumeAcrossModesAndResetAtLocalMidnight() throws {
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.timeZone = try #require(TimeZone(secondsFromGMT: 28_800))
+    let midnight = calendar.startOfDay(for: .now)
+    func progress(_ attempts: [PracticeAttempt]) -> DailyPracticeSets {
+        DailyPracticeSets(attempts: attempts, now: midnight, calendar: calendar)
+    }
+    let graded = (1...31).map { index in
+        PracticeAttempt(isListening: index.isMultiple(of: 2), correct: index > 10,
+                        time: midnight.addingTimeInterval(Double(index)))
+    }
+    let other = [
+        PracticeAttempt(isListening: false, correct: true, isSinging: true, time: midnight),
+        PracticeAttempt(isListening: true, correct: true, time: midnight.addingTimeInterval(-1))
+    ]
+    #expect(progress(other).answered == 0)
+    #expect(progress(other + graded.prefix(9)).nextPosition == 10)
+    #expect(progress(other + graded.prefix(10)).latestSetCorrect == 0)
+    #expect(progress(other + graded.prefix(20).reversed()).latestSetCorrect == 10)
+    let limit = progress(other + graded.prefix(DailyPracticeSets.freeQuestionLimit))
+    #expect(limit.completed == DailyPracticeSets.freeSets)
+    #expect(limit.nextPosition == 1)
+    #expect(progress(other + graded).latestSetCorrect == nil)
+}

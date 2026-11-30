@@ -105,8 +105,6 @@
 "ears.midi.sources %lld" = "正在接收 %lld 个 MIDI 来源";
 "ears.midi.waiting" = "请连接 MIDI 键盘。";
 "ears.midi.error" = "无法启动 MIDI。";
-"ears.practice.limit" = "今日 30 道免费练习题已完成，仍可播放参考音和试弹键盘。";
-"ears.practice.quota %lld / 30" = "今日免费练习 %lld / 30 题";
 "ears.notices" = "开源许可";
 "ears.done" = "完成";
 "ears.pass.title" = "耳界 Pro";
@@ -125,3 +123,8 @@
 "ears.pass.none" = "未找到有效的购买。";
 "Privacy policy" = "隐私政策";
 "Technical support" = "技术支持";
+"ears.set.position %lld %lld" = "第 %lld 组 · 第 %lld 题，共 10 题";
+"ears.set.complete" = "本组练习完成";
+"ears.set.score %lld %lld" = "第 %lld 组共 10 题，你答对了 %lld 题。";
+"ears.set.daily %lld" = "今日已完成 %lld / 3 组免费练习";
+"ears.practice.limit" = "今天的 3 组免费练习已完成。你还可以播放参考音和试弹键盘。";

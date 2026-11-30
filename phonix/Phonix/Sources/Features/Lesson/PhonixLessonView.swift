@@ -103,6 +103,7 @@ struct PhonixLessonView: View {
                     .foregroundStyle(palette.secondary)
                 wordButton(lesson.words[0], spelling: false)
                 Toggle("phonix.slow", isOn: $slow)
+                recordedExamples
             }
         case 1:
             VStack(alignment: .leading, spacing: 12) {
@@ -150,6 +151,38 @@ struct PhonixLessonView: View {
             }
         default:
             quizContent
+        }
+    }
+
+    @ViewBuilder private var recordedExamples: some View {
+        let examples = PhonixRecordedExample.catalog.filter { $0.lesson == lesson.id && $0.accent == accent }
+        ForEach(examples) { example in
+            if let url = example.url {
+                VStack(alignment: .leading, spacing: 6) {
+                    Text(accent == .american ? "phonix.recorded.ga" : "phonix.recorded.nearRP")
+                        .font(.subheadline)
+                        .foregroundStyle(palette.secondary)
+                    Button {
+                        audio.playRecordedReference(url, slow: slow)
+                    } label: {
+                        Label {
+                            if example.isSentence {
+                                Text("phonix.recorded.inSentence \(example.label)")
+                            } else {
+                                Text(example.label)
+                            }
+                        } icon: {
+                            Image(systemName: "speaker.wave.2")
+                        }
+                        .font(.headline)
+                        .frame(minHeight: 44, alignment: .leading)
+                    }
+                    .buttonStyle(.bordered)
+                    if audio.status == .failed {
+                        Text("phonix.recorded.failure").font(.footnote).foregroundStyle(palette.coralInk)
+                    }
+                }
+            }
         }
     }
 

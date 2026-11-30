@@ -28,6 +28,10 @@
 "phonix.take" = "Play my recording";
 "phonix.audio.take" = "My recording";
 "phonix.reference.audio" = "Synthesized reference";
+"phonix.recorded.ga" = "General American recording";
+"phonix.recorded.nearRP" = "British recording, near Received Pronunciation";
+"phonix.recorded.inSentence %@" = "%@ in a sentence";
+"phonix.recorded.failure" = "The recording could not be played. Try again.";
 "phonix.compare.audio" = "Play reference, then my recording";
 "phonix.record.denied" = "Microphone access is off. You can continue without recording.";
 "phonix.settings" = "Open Settings";

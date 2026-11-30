@@ -68,3 +68,29 @@ public struct PracticeArchive: Sendable {
         }
     }
 }
+
+/// Listening and staff-reading answers share a daily sequence of ten-question sets.
+public struct DailyPracticeSets: Sendable {
+    public static let length = 10
+    public static let freeSets = 3
+    public static let freeQuestionLimit = length * freeSets
+
+    public let answered: Int
+    public let latestSetCorrect: Int?
+
+    public var completed: Int { answered / Self.length }
+    public var nextPosition: Int { answered % Self.length + 1 }
+
+    public init(attempts: [PracticeAttempt], now: Date = .now, calendar: Calendar = .current) {
+        let graded = attempts.filter {
+            $0.isSinging != true && calendar.isDate($0.time, inSameDayAs: now)
+        }
+        answered = graded.count
+        if answered > 0, answered.isMultiple(of: Self.length) {
+            let latest = graded.sorted { $0.time > $1.time }.prefix(Self.length)
+            latestSetCorrect = latest.filter(\.correct).count
+        } else {
+            latestSetCorrect = nil
+        }
+    }
+}

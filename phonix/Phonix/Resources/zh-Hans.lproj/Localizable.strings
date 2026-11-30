@@ -28,6 +28,10 @@
 "phonix.take" = "播放我的录音";
 "phonix.audio.take" = "我的录音";
 "phonix.reference.audio" = "系统合成示范";
+"phonix.recorded.ga" = "真人录音 · 通用美音";
+"phonix.recorded.nearRP" = "真人录音 · 近 RP 英音";
+"phonix.recorded.inSentence %@" = "听句子中的 %@";
+"phonix.recorded.failure" = "无法播放这段录音，请重试。";
 "phonix.compare.audio" = "依次播放示范和录音";
 "phonix.record.denied" = "麦克风权限未开启。你可以跳过录音继续。";
 "phonix.settings" = "打开系统设置";

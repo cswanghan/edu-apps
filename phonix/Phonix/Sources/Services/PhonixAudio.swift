@@ -33,6 +33,27 @@ final class PhonixAudio: NSObject, AVSpeechSynthesizerDelegate {
         playReference(word, accent: accent, slow: slow, compare: false)
     }
 
+    func playRecordedReference(_ url: URL, slow: Bool) {
+        guard status != .pending, status != .recording else { return }
+        stop()
+        if status == .failed { status = .idle }
+        do {
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playback)
+            try session.setActive(true)
+            let playback = try AVAudioPlayer(contentsOf: url)
+            playback.enableRate = true
+            playback.rate = slow ? 0.75 : 1
+            if playback.play() {
+                player = playback
+            } else {
+                status = .failed
+            }
+        } catch {
+            status = .failed
+        }
+    }
+
     func playComparison(_ word: String, accent: PhonixAccent, slow: Bool) {
         guard hasTake else { return }
         playReference(word, accent: accent, slow: slow, compare: true)

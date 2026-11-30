@@ -27,6 +27,8 @@ private struct EarscapeWorkspace: View {
     @State private var purchases = EntitlementManager(catalog: PracticePassView.catalog)
     @State private var showsPass = false
     @State private var showsNotices = false
+    @State private var setResult: DailyPracticeSets?
+    @State private var localDay = Calendar.current.startOfDay(for: .now)
     @State private var completedPitch = false
     @State private var hearingMode = HearingMode.interval
     @State private var focusSkill: HearingAnswer?
@@ -47,9 +49,9 @@ private struct EarscapeWorkspace: View {
     private var pro: Bool { purchases.snapshot.isPro }
     private var today: [PracticeAttempt] { attempts.filter { Calendar.current.isDateInToday($0.time) } }
     private var answerStreak: Int { today.prefix(while: \.correct).count }
-    private var freeQuestionsUsed: Int { today.filter { $0.isSinging != true }.count }
+    private var practiceSets: DailyPracticeSets { DailyPracticeSets(attempts: attempts, now: localDay) }
     private var canGrade: Bool {
-        QuotaGate.allowsUse(usage: freeQuestionsUsed, freeLimit: 30, entitlement: purchases.snapshot)
+        QuotaGate.allowsUse(usage: practiceSets.answered, freeLimit: DailyPracticeSets.freeQuestionLimit, entitlement: purchases.snapshot)
     }
     private var singingNotes: [PitchNote] { singingMode.notes(root: singingRoot) }
     private var sungNote: PitchNote { singingNotes[min(singingIndex, singingNotes.count - 1)] }
@@ -68,7 +70,11 @@ private struct EarscapeWorkspace: View {
             if next != .singing { pitch.stop() }
             if next != .reading { midi.stop() }
         }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            localDay = Calendar.current.startOfDay(for: .now)
+        }
         .onChange(of: scenePhase) { _, next in
+            if next == .active { localDay = Calendar.current.startOfDay(for: .now) }
             if next == .background {
                 questionStartedAt = nil
                 pitch.stop()
@@ -114,6 +120,14 @@ private struct EarscapeWorkspace: View {
         }
         .sheet(isPresented: $showsPass) { PracticePassView(purchases: purchases) }
         .sheet(isPresented: $showsNotices) { licenses }
+        .alert("ears.set.complete", isPresented: Binding(
+            get: { setResult != nil },
+            set: { if !$0 { setResult = nil } }
+        ), presenting: setResult) { _ in
+            Button("ears.done", role: .cancel) {}
+        } message: { result in
+            Text("ears.set.score \(result.completed) \(result.latestSetCorrect ?? 0)")
+        }
     }
 
     private func page<Content: View>(@ViewBuilder _ content: () -> Content) -> some View {
@@ -176,7 +190,7 @@ private struct EarscapeWorkspace: View {
                     wasPlayed = false
                 }
             }
-            if !canGrade { quotaNotice }
+            if !canGrade { quotaNotice } else { setPosition(answered: answer != nil) }
 
             VStack(alignment: .leading, spacing: 12) {
                 Label(audio.isPlaying ? "ears.playing" : "ears.listen.hint", systemImage: "speaker.wave.2")
@@ -308,7 +322,7 @@ private struct EarscapeWorkspace: View {
                 .pickerStyle(.segmented)
                 .onChange(of: clef) { _, _ in nextStaffRound() }
             }
-            if !canGrade { quotaNotice }
+            if !canGrade { quotaNotice } else { setPosition(answered: playedKey != nil) }
             StaffView(target: readNote, clef: clef)
             EarscapePiano(octave: readNote.midi / 12 - 1, showSharps: pro, highlight: playedKey, play: playKey)
             if pro { midiControl }
@@ -341,6 +355,16 @@ private struct EarscapeWorkspace: View {
             }
         }
         .foregroundStyle(EarscapeConsole.muted)
+    }
+
+    private func setPosition(answered: Bool) -> some View {
+        let progress = practiceSets
+        let index = max(0, progress.answered - (answered ? 1 : 0))
+        let set = index / DailyPracticeSets.length + 1
+        let position = index % DailyPracticeSets.length + 1
+        return Text("ears.set.position \(set) \(position)")
+            .font(.subheadline.monospacedDigit())
+            .foregroundStyle(EarscapeConsole.muted)
     }
 
     private var quotaNotice: some View {
@@ -393,7 +417,7 @@ private struct EarscapeWorkspace: View {
             .padding(14)
             .modifier(ConsolePanel())
             if !pro {
-                Text("ears.practice.quota \(min(30, freeQuestionsUsed)) / 30")
+                Text("ears.set.daily \(min(DailyPracticeSets.freeSets, practiceSets.completed))")
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(EarscapeConsole.muted)
             }
@@ -544,6 +568,12 @@ private struct EarscapeWorkspace: View {
     ) {
         let new = PracticeAttempt(isListening: isListening, correct: correct, isSinging: isSinging,
                                   seconds: seconds ?? practiceSeconds(), heardSkill: heardSkill)
-        if let updated = try? JSONEncoder().encode([new] + attempts) { stored = updated }
+        let updatedAttempts = [new] + attempts
+        guard let updated = try? JSONEncoder().encode(updatedAttempts) else { return }
+        stored = updated
+        if isSinging != true {
+            let result = DailyPracticeSets(attempts: updatedAttempts, now: new.time)
+            if result.latestSetCorrect != nil { setResult = result }
+        }
     }
 }
