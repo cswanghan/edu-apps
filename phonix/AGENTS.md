@@ -1,7 +1,7 @@
 # AGENTS.md — 音标 (Phonix)
 
 > 定位：以「可视图解口腔剖面 + 最小对立对 + 麦克风跟读 A/B 波形回放 + 自然拼读拆解」为核心的离线原生 iOS 英语国际音标与发音训练应用。
-> 请同时遵守父级通用规范 [`../AGENTS.md`](../AGENTS.md)，详细规格见 [`docs/DESIGN.md`](./docs/DESIGN.md)，开源与素材合规声明见 [`docs/NOTICE.md`](./docs/NOTICE.md)。
+> 请同时遵守父级通用规范 [`../AGENTS.md`](../AGENTS.md)，详细规格见 [`docs/DESIGN.md`](./docs/DESIGN.md)，竞品研究与行业标杆方案见 [`docs/COMPETITOR_RESEARCH.md`](./docs/COMPETITOR_RESEARCH.md)，高保真交互设计稿与设计规范见 [`docs/design-mockup.html`](./docs/design-mockup.html)，开源与素材合规声明见 [`docs/NOTICE.md`](./docs/NOTICE.md)。
 
 ## 1. 工程基线
 
@@ -23,6 +23,7 @@
 2. **视觉与导航差异化（防 4.3）**：
    - 严禁使用传统 4-Tab 底部导航栏！主入口必须是 **「48 音标分类矩阵主页 + 顶部口音/体系切换与进度胶囊 + 点击进入沉浸式 6 步跟读卡片流」**。
    - 配色严格锚定：暖象牙画布 `#FBF9F5`、珊瑚红舌位与唇形强调 `#E85D4A`、声带振动靛蓝 `#2B4C7E`、暖炭墨主文字 `#1E1B18`、线稿描边 `#2C2825`。
+   - UI 实现与动效细节必须对照 [`docs/design-mockup.html`](./docs/design-mockup.html)（含 5 屏 393×852pt 原型与 Design System Spec Sheet），核心工程取舍对照 [`docs/COMPETITOR_RESEARCH.md`](./docs/COMPETITOR_RESEARCH.md)。
 3. **音频版权与权限红线**：
    - 严禁抓取或打包任何牛津/剑桥/朗文/有道等受版权保护词典的发音音频。
    - 音频策略：48 音标 + 核心最小对立对使用自制/真人录制的本地 AAC/M4A（总音频包体 `< 25 MB`），扩展示例词可用 `AVSpeechSynthesizer`（`en-GB` / `en-US`）兜底，禁止在未拿到音频文件前用网络 URL 拉取。

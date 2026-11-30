@@ -1,7 +1,7 @@
 # AGENTS.md — 图行 (AtlasGo)
 
 > 定位：以「全屏可缩放复古地图集 + 丝滑跟手点图作答 + 方位距离引导 + FSRS 错题本」为核心的原生 iOS 地理地图问答游戏。
-> 请同时遵守父级通用规范 [`../AGENTS.md`](../AGENTS.md)，详细规格见 [`docs/DESIGN.md`](./docs/DESIGN.md)，开源与地图合规声明见 [`docs/NOTICE.md`](./docs/NOTICE.md)。
+> 请同时遵守父级通用规范 [`../AGENTS.md`](../AGENTS.md)，详细规格见 [`docs/DESIGN.md`](./docs/DESIGN.md)，竞品研究与行业标杆方案见 [`docs/COMPETITOR_RESEARCH.md`](./docs/COMPETITOR_RESEARCH.md)，高保真交互设计稿与设计规范见 [`docs/design-mockup.html`](./docs/design-mockup.html)，开源与地图合规声明见 [`docs/NOTICE.md`](./docs/NOTICE.md)。
 
 ## 1. 工程基线
 
@@ -35,6 +35,7 @@
 2. **视觉与导航差异化（防 4.3）**：
    - 严禁使用传统列表首页或 4-Tab 底栏！主界面就是 **「全屏可缩放地图画布 + 顶部极简出题/连击浮条 + 底部可滑动模式/成绩抽屉」**。
    - 配色严格锚定：羊皮纸米色 `#EFE7D6`、等高线森林暗绿 `#2F5249`、海洋浅靛灰 `#CBD8DE`、黄铜高亮 `#C48B28`、正确翠绿 `#2E7D5B`、错误砖红 `#B84336`。
+   - UI 实现与双底图交互对照 [`docs/design-mockup.html`](./docs/design-mockup.html)（含 5 屏 393×852pt 原型与 Design System Spec Sheet），地图手势/容差/合规工程标杆对照 [`docs/COMPETITOR_RESEARCH.md`](./docs/COMPETITOR_RESEARCH.md)。
 
 ## 4. 范围纪律（v1 边界）
 

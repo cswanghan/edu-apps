@@ -65,12 +65,25 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.hanwang.elementa.storekittests
         GENERATE_INFOPLIST_FILE: YES
 
+  ElementaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - Elementa/Tests
+    dependencies:
+      - target: Elementa
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.hanwang.elementa.uitests
+        GENERATE_INFOPLIST_FILE: YES
+
 schemes:
   Elementa:
     build:
       targets:
         Elementa: all
         ElementaStoreKitTests: [test]
+        ElementaUITests: [test]
     run:
       config: Debug
       storeKitConfiguration: Elementa/Resources/StoreKit/Elementa.storekit
@@ -78,3 +91,4 @@ schemes:
       config: Debug
       targets:
         - ElementaStoreKitTests
+        - ElementaUITests

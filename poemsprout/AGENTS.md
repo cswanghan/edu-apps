@@ -1,6 +1,6 @@
 # AGENTS.md — 诗芽 (PoemSprout) · 小学古诗词背诵
 
-> 请先阅读工作区总规范 [`../AGENTS.md`](../AGENTS.md) 与共享引擎设计 [`../EduCoreKit/docs/DESIGN.md`](../EduCoreKit/docs/DESIGN.md)，再结合本项目 [`docs/DESIGN.md`](./docs/DESIGN.md) 与 [`docs/NOTICE.md`](./docs/NOTICE.md) 推进开发。
+> 请先阅读工作区总规范 [`../AGENTS.md`](../AGENTS.md) 与共享引擎设计 [`../EduCoreKit/docs/DESIGN.md`](../EduCoreKit/docs/DESIGN.md)，再结合本项目 [`docs/DESIGN.md`](./docs/DESIGN.md)、竞品与行业方案 [`docs/COMPETITOR_RESEARCH.md`](./docs/COMPETITOR_RESEARCH.md)、高保真视觉交互原型 [`docs/design-mockup.html`](./docs/design-mockup.html) 与 [`docs/NOTICE.md`](./docs/NOTICE.md) 推进开发。
 
 ## 1. 项目身份与工程基线
 
@@ -21,6 +21,8 @@ poemsprout/
 ├── project.yml
 ├── docs/
 │   ├── DESIGN.md
+│   ├── COMPETITOR_RESEARCH.md       # CN+US 竞品深度拆解与童声跟读/双排版/多音字/周报行业方案
+│   ├── design-mockup.html           # 宋画青绿山水 5 屏 iOS 高保真交互原型（支持竖排/横排切换）与设计规范
 │   └── NOTICE.md
 ├── Scripts/
 │   └── build_poem_corpus.py         # 离线内容管线：从 chinese-poetry 筛选 155 首 + 校对多音字与元数据

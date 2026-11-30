@@ -10,7 +10,13 @@
 - **Bundle ID**：`com.hanwang.<slug>`；Team ID：`QY29J9ZMPU`；`CODE_SIGN_STYLE: Automatic`。
 - **双端适配**：除特别声明仅 iPhone 的 App 外，均设置 `TARGETED_DEVICE_FAMILY: "1,2"`（iPhone + iPad），确保 iPad 布局优雅不拉伸变形。
 
-## 2. 分层架构（强约束）
+## 2. 分层架构与设计真源（强约束）
+
+进入任意 App 开发 UI 与交互前，Codex 必须先读取该项目的：
+- `docs/design-mockup.html`（唯一前端像素、色板、SVG 图形、字号、圆角与状态机真源）
+- `docs/COMPETITOR_RESEARCH.md`（CN/US 同类竞品标杆方案与避坑红线）
+- `docs/DESIGN.md`（数据模型、核心算法、StoreKit 2 与 `project.yml`）
+- `docs/NOTICE.md`（开源许可与禁用红线）
 
 每个 App 必须遵循三层解耦：
 

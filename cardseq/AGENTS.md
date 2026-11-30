@@ -1,6 +1,6 @@
 # AGENTS.md — 卡序 (CardSeq) · FSRS 记忆卡
 
-> 请先阅读工作区总规范 [`../AGENTS.md`](../AGENTS.md) 与共享引擎设计 [`../EduCoreKit/docs/DESIGN.md`](../EduCoreKit/docs/DESIGN.md)，再结合本项目 [`docs/DESIGN.md`](./docs/DESIGN.md) 与 [`docs/NOTICE.md`](./docs/NOTICE.md) 推进开发。
+> 请先阅读工作区总规范 [`../AGENTS.md`](../AGENTS.md) 与共享引擎设计 [`../EduCoreKit/docs/DESIGN.md`](../EduCoreKit/docs/DESIGN.md)，再结合本项目 [`docs/DESIGN.md`](./docs/DESIGN.md)、[`docs/COMPETITOR_RESEARCH.md`](./docs/COMPETITOR_RESEARCH.md)（竞品与行业标杆方案）、[`docs/design-mockup.html`](./docs/design-mockup.html)（瑞士网格高保真视觉与交互原型）与 [`docs/NOTICE.md`](./docs/NOTICE.md) 推进开发。
 
 ## 1. 项目身份与工程基线
 
@@ -23,6 +23,8 @@ cardseq/
 ├── project.yml
 ├── docs/
 │   ├── DESIGN.md
+│   ├── COMPETITOR_RESEARCH.md
+│   ├── design-mockup.html
 │   └── NOTICE.md
 ├── Packages/
 │   └── CardSeqCore/

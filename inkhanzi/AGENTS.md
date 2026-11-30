@@ -1,6 +1,10 @@
 # AGENTS.md — 墨字 (InkHanzi) · 汉字笔顺与练字
 
-> 本项目隶属 `edu-apps` Wave 1，开始任何改动前必须同时遵守父级 [`../AGENTS.md`](../AGENTS.md) 与本文件，并严格对照 [`docs/DESIGN.md`](./docs/DESIGN.md) 与 [`docs/NOTICE.md`](./docs/NOTICE.md) 实现。
+> 本项目隶属 `edu-apps` Wave 1，开始任何改动前必须同时遵守父级 [`../AGENTS.md`](../AGENTS.md) 与本文件，并严格对照 [`docs/DESIGN.md`](./docs/DESIGN.md)、[`docs/design-mockup.html`](./docs/design-mockup.html)、[`docs/COMPETITOR_RESEARCH.md`](./docs/COMPETITOR_RESEARCH.md) 与 [`docs/NOTICE.md`](./docs/NOTICE.md) 实现。
+>
+> **视觉与竞品事实来源（Codex 必读）**：
+> - [`docs/design-mockup.html`](./docs/design-mockup.html)：**前端像素、布局层级、色彩 HEX、矢量汉字笔画与 SwiftUI 组件映射的唯一视觉事实来源**，实现 `DesignSystem/` 与 `Features/` 视图时须逐屏对齐。
+> - [`docs/COMPETITOR_RESEARCH.md`](./docs/COMPETITOR_RESEARCH.md)：**行业标杆 UX 与工程防踩坑指南**（笔顺双层蒙版、DTW 反倒笔、字帖打印与家长门控闭环），严格落实其中的「借鉴 / 避坑 / 差异化破局」矩阵。
 
 ## 1. 应用身份与工程基线
 
@@ -26,6 +30,8 @@ inkhanzi/
 ├── project.yml                         # XcodeGen 工程描述（唯一事实来源）
 ├── docs/
 │   ├── DESIGN.md                       # 完整架构、视觉、算法与数据规格
+│   ├── COMPETITOR_RESEARCH.md          # 竞品深度拆解与行业标杆工程/UX 方案
+│   ├── design-mockup.html              # 5 屏 iPhone 16 Pro 高保真交互视觉原型与 Design Token 规范
 │   └── NOTICE.md                       # 开源许可署名与 Arphic/LGPL/OFL 合规声明
 ├── Scripts/
 │   └── build_hanzi_db.py               # 离线内容管线：编译 9,000 字 SQLite + Manifest

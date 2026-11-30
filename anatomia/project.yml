@@ -34,6 +34,8 @@ targets:
           - "**/*.storekit"
       - path: Anatomia/Resources/StoreKit/Anatomia.storekit
         buildPhase: none
+      - path: docs/NOTICE.md
+        buildPhase: resources
     dependencies:
       - package: AnatomiaCore
       - package: EduCoreKit

@@ -1,0 +1,2867 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>音标 (Phonix) · iOS 高保真设计稿与设计规范</title>
+<style>
+  :root {
+    /* Studio Showcase Backdrop */
+    --studio-bg: #EBE6DD;
+    --studio-grid: rgba(44, 40, 37, 0.065);
+    --studio-surface: #F7F4EE;
+    --studio-border: #D9D0C2;
+    --studio-ink: #1E1B18;
+    --studio-muted: #665E55;
+
+    /* PhonixTokens.Colors (Light Default — Exact match to DESIGN.md §2.2) */
+    --canvas: #FBF9F5;
+    --surface: #F4EFE6;
+    --surface-elevated: #FFFFFF;
+    --ink-primary: #1E1B18;
+    --ink-secondary: #665E55;
+    --diagram-stroke: #2C2825;
+    --coral: #E85D4A;
+    --coral-soft: rgba(232, 93, 74, 0.14);
+    --indigo: #2B4C7E;
+    --indigo-soft: rgba(43, 76, 126, 0.12);
+    --unvoiced-slate: #7A8694;
+    --unvoiced-soft: rgba(122, 134, 148, 0.14);
+    --jade: #2E8B67;
+    --jade-soft: rgba(46, 139, 103, 0.13);
+    --amber: #C9862A;
+    --hairline: #E5DDD0;
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    --font-rounded: "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--studio-bg);
+    background-image: radial-gradient(var(--studio-grid) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--studio-ink);
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 88px;
+  }
+
+  /* Studio Top Bar (Figma Dev Mode / Apple Showcase Style) */
+  .studio-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247, 244, 238, 0.88);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--studio-border);
+    padding: 14px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .studio-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .app-icon-mini {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--canvas);
+    border: 1.5px solid var(--diagram-stroke);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 6px rgba(30, 27, 24, 0.08);
+  }
+
+  .studio-title h1 {
+    font-family: var(--font-rounded);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .studio-title .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 99px;
+    background: var(--coral-soft);
+    color: var(--coral);
+    font-family: var(--font-mono);
+  }
+
+  .studio-title p {
+    font-size: 12px;
+    color: var(--studio-muted);
+    margin-top: 2px;
+  }
+
+  .studio-controls {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .accent-switcher {
+    display: inline-flex;
+    background: #E4DDD1;
+    padding: 3px;
+    border-radius: 99px;
+    border: 1px solid var(--studio-border);
+  }
+
+  .accent-btn {
+    border: none;
+    background: transparent;
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--studio-muted);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .accent-btn.active {
+    background: #FFFFFF;
+    color: var(--ink-primary);
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.09);
+  }
+
+  .quick-nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .quick-nav a {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--studio-muted);
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .quick-nav a:hover {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: var(--studio-border);
+    color: var(--ink-primary);
+  }
+
+  /* Showcase Intro Strip */
+  .showcase-intro {
+    max-width: 1520px;
+    margin: 28px auto 12px;
+    padding: 0 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .showcase-intro h2 {
+    font-family: var(--font-rounded);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .showcase-intro p {
+    font-size: 13px;
+    color: var(--studio-muted);
+    margin-top: 4px;
+    max-width: 720px;
+    line-height: 1.55;
+  }
+
+  .spec-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .spec-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid var(--studio-border);
+    padding: 4px 10px;
+    border-radius: 99px;
+    color: var(--ink-secondary);
+  }
+
+  /* Screens Gallery Grid */
+  .screens-grid {
+    max-width: 1540px;
+    margin: 22px auto 0;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 36px 28px;
+  }
+
+  .screen-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .frame-meta {
+    width: 393px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 6px;
+  }
+
+  .frame-meta .label {
+    font-family: var(--font-rounded);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .frame-meta .code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--studio-muted);
+  }
+
+  /* iPhone 16 Pro 393x852pt Device Frame */
+  .iphone-bezel {
+    width: 413px;
+    padding: 10px;
+    border-radius: 56px;
+    background: linear-gradient(145deg, #3A3733 0%, #201E1C 48%, #2E2B28 100%);
+    box-shadow:
+      0 26px 60px rgba(30, 27, 24, 0.22),
+      0 6px 18px rgba(30, 27, 24, 0.12),
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+    position: relative;
+  }
+
+  .iphone-screen {
+    width: 393px;
+    height: 852px;
+    border-radius: 47px;
+    background: var(--canvas);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink-primary);
+  }
+
+  /* iOS Status Bar + Dynamic Island */
+  .ios-status-bar {
+    height: 54px;
+    padding: 14px 26px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    flex-shrink: 0;
+    z-index: 10;
+  }
+
+  .ios-time {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink-primary);
+  }
+
+  .dynamic-island {
+    position: absolute;
+    left: 50%;
+    top: 11px;
+    transform: translateX(-50%);
+    width: 122px;
+    height: 34px;
+    background: #0F0E0D;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+  }
+
+  .dynamic-island::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2B3B55, #0B0D12 70%);
+    box-shadow: inset 0 0 1px rgba(255, 255, 255, 0.2);
+  }
+
+  .ios-indicators {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--ink-primary);
+    margin-top: 2px;
+  }
+
+  .home-indicator-wrap {
+    height: 24px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+    flex-shrink: 0;
+  }
+
+  .home-indicator {
+    width: 134px;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(30, 27, 24, 0.25);
+  }
+
+  .screen-body {
+    flex: 1;
+    padding: 4px 18px 8px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* ==================== SCREEN 1: MATRIX HOME ==================== */
+  .s1-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 11px;
+  }
+
+  .s1-wordmark {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .s1-wordmark .cn {
+    font-family: var(--font-rounded);
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .s1-wordmark .en {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .s1-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .mini-seg {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 99px;
+    padding: 2px;
+  }
+
+  .mini-seg span {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 99px;
+    color: var(--ink-secondary);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .mini-seg span.active {
+    background: var(--surface-elevated);
+    color: var(--ink-primary);
+    box-shadow: 0 1px 3px rgba(30, 27, 24, 0.1);
+  }
+
+  .icon-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    display: grid;
+    place-items: center;
+    color: var(--ink-primary);
+  }
+
+  .mastery-banner {
+    background: var(--surface-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 11px;
+    box-shadow: 0 2px 8px rgba(30, 27, 24, 0.035);
+  }
+
+  .mastery-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .ring-wrap {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .ring-wrap .ring-text {
+    position: absolute;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--jade);
+  }
+
+  .mastery-info .t1 {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .mastery-info .t2 {
+    font-size: 11px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .resume-pill {
+    background: var(--coral-soft);
+    color: var(--coral);
+    border: 1px solid rgba(232, 93, 74, 0.25);
+    border-radius: 99px;
+    padding: 6px 10px;
+    font-size: 11.5px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+  .fpill {
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 5px 11px;
+    border-radius: 99px;
+    background: var(--surface);
+    color: var(--ink-secondary);
+    border: 1px solid var(--hairline);
+  }
+
+  .fpill.active {
+    background: var(--ink-primary);
+    color: var(--canvas);
+    border-color: var(--ink-primary);
+  }
+
+  .cat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 2px 0 7px;
+  }
+
+  .cat-header h3 {
+    font-family: var(--font-rounded);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .cat-header span {
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+  }
+
+  .vowel-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 7px;
+    margin-bottom: 11px;
+  }
+
+  .ipa-tile {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 8px 6px 7px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .ipa-tile.elevated {
+    background: var(--surface-elevated);
+    box-shadow: 0 1px 4px rgba(30, 27, 24, 0.04);
+  }
+
+  .ipa-tile.focused {
+    background: var(--surface-elevated);
+    border: 1.5px solid var(--coral);
+    box-shadow: 0 3px 10px rgba(232, 93, 74, 0.14);
+  }
+
+  .ipa-tile .sym {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--ink-primary);
+  }
+
+  .ipa-tile .ex {
+    font-size: 10px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .status-dot {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+  }
+
+  .dot-jade { background: var(--jade); }
+  .dot-indigo { background: var(--indigo); }
+  .dot-amber { background: var(--amber); }
+
+  .lock-mini {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    opacity: 0.48;
+    color: var(--ink-secondary);
+  }
+
+  /* Paired Consonants Grid */
+  .pair-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+
+  .pair-card {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    overflow: hidden;
+  }
+
+  .pair-card.active-pair {
+    background: var(--surface-elevated);
+    border: 1.5px solid var(--coral);
+    box-shadow: 0 3px 10px rgba(232, 93, 74, 0.13);
+  }
+
+  .pair-divider {
+    background: var(--hairline);
+    margin: 8px 0;
+  }
+
+  .pair-half {
+    padding: 7px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+
+  .pair-half .sym {
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.15;
+  }
+
+  .pair-half .voice-tag {
+    font-size: 9.5px;
+    font-weight: 600;
+    margin-top: 2px;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+
+  .v-unvoiced { background: var(--unvoiced-soft); color: var(--unvoiced-slate); }
+  .v-voiced { background: var(--indigo-soft); color: var(--indigo); }
+
+  /* Floating Preview Dock (Explicitly NOT a 4-Tab Bar) */
+  .quick-preview-dock {
+    margin-top: auto;
+    background: var(--surface-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 18px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 6px 20px rgba(30, 27, 24, 0.08);
+  }
+
+  .dock-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .dock-ipa {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: var(--coral-soft);
+    color: var(--coral);
+    font-size: 20px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+
+  .dock-meta .name {
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .dock-meta .hint {
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    margin-top: 1px;
+  }
+
+  .btn-coral-sm {
+    background: var(--coral);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 99px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 3px 10px rgba(232, 93, 74, 0.28);
+  }
+
+  /* ==================== SHARED LESSON HEADER ==================== */
+  .lesson-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .close-circle {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    color: var(--ink-secondary);
+    flex-shrink: 0;
+  }
+
+  .step-bars {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 4px;
+  }
+
+  .step-seg {
+    height: 4px;
+    border-radius: 99px;
+    background: var(--hairline);
+  }
+
+  .step-seg.done { background: var(--coral); }
+  .step-seg.current { background: var(--coral); box-shadow: 0 0 0 2px var(--coral-soft); }
+
+  .step-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    padding: 4px 8px;
+    border-radius: 99px;
+    flex-shrink: 0;
+  }
+
+  /* ==================== SCREEN 2: SAGITTAL VOCAL TRACT ==================== */
+  .s2-hero-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+
+  .s2-ipa-block {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .ipa-hero {
+    font-family: var(--font-rounded);
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--ink-primary);
+  }
+
+  .s2-ipa-meta .cn-name {
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .s2-badges {
+    display: flex;
+    gap: 5px;
+    margin-top: 4px;
+  }
+
+  .micro-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+
+  .badge-slate { background: var(--unvoiced-soft); color: var(--unvoiced-slate); }
+  .badge-indigo { background: var(--indigo-soft); color: var(--indigo); }
+  .badge-coral { background: var(--coral-soft); color: var(--coral); }
+  .badge-jade { background: var(--jade-soft); color: var(--jade); }
+
+  .mistake-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 9px;
+    border-radius: 99px;
+    background: var(--surface-elevated);
+    border: 1px solid var(--hairline);
+    color: var(--ink-secondary);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .mistake-toggle.on {
+    border-color: var(--indigo);
+    color: var(--indigo);
+    background: var(--indigo-soft);
+  }
+
+  .diagram-card {
+    background: var(--surface-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 20px;
+    padding: 10px 10px 8px;
+    position: relative;
+    box-shadow: 0 4px 16px rgba(30, 27, 24, 0.045);
+    margin-bottom: 11px;
+  }
+
+  .diagram-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px 4px;
+  }
+
+  .diagram-card-header span {
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    letter-spacing: 0.02em;
+  }
+
+  .diagram-legend {
+    display: flex;
+    gap: 8px;
+    font-size: 10px;
+    color: var(--ink-secondary);
+  }
+
+  .legend-dot {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .legend-dot i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  .lip-inset {
+    position: absolute;
+    right: 11px;
+    bottom: 11px;
+    width: 84px;
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 5px 5px 4px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(30, 27, 24, 0.06);
+  }
+
+  .lip-inset span {
+    display: block;
+    font-size: 9px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    margin-top: 1px;
+  }
+
+  .tips-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 12px;
+  }
+
+  .tip-row {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 8px 11px;
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+  }
+
+  .tip-key {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .tip-text {
+    font-size: 12px;
+    line-height: 1.4;
+    color: var(--ink-primary);
+  }
+
+  .s2-footer {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .speed-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .audio-pill {
+    background: var(--surface-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 9px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .audio-pill.primary-audio {
+    border-color: rgba(43, 76, 126, 0.35);
+    background: var(--indigo-soft);
+    color: var(--indigo);
+  }
+
+  .btn-primary-full {
+    width: 100%;
+    background: var(--coral);
+    color: #FFFFFF;
+    border: none;
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(232, 93, 74, 0.28);
+  }
+
+  /* ==================== SCREEN 3: MINIMAL PAIRS & DUAL WAVEFORM ==================== */
+  .section-eyebrow {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ink-secondary);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mp-pair-row {
+    display: grid;
+    grid-template-columns: 1fr 24px 1fr;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 8px;
+  }
+
+  .mp-word-card {
+    background: var(--surface-elevated);
+    border: 1.5px solid var(--hairline);
+    border-radius: 16px;
+    padding: 12px 10px;
+    text-align: center;
+    position: relative;
+  }
+
+  .mp-word-card.active-a {
+    border-color: var(--indigo);
+    background: linear-gradient(180deg, #FFFFFF 0%, rgba(43, 76, 126, 0.05) 100%);
+  }
+
+  .mp-word-card.active-b {
+    border-color: var(--coral);
+    background: linear-gradient(180deg, #FFFFFF 0%, rgba(232, 93, 74, 0.05) 100%);
+  }
+
+  .mp-phoneme {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+    margin-bottom: 5px;
+  }
+
+  .mp-word {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--ink-primary);
+  }
+
+  .mp-ipa {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .mp-cn {
+    font-size: 11px;
+    color: var(--ink-secondary);
+    margin-top: 4px;
+  }
+
+  .vs-circle {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--ink-secondary);
+    display: grid;
+    place-items: center;
+  }
+
+  .contrast-note {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 11px;
+    padding: 8px 11px;
+    font-size: 11.5px;
+    color: var(--ink-secondary);
+    line-height: 1.4;
+    margin-bottom: 13px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .contrast-note strong { color: var(--ink-primary); }
+
+  /* Dual Waveform Panel */
+  .waveform-panel {
+    background: var(--surface-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 20px;
+    padding: 13px 13px 12px;
+    box-shadow: 0 4px 16px rgba(30, 27, 24, 0.045);
+    margin-bottom: 14px;
+  }
+
+  .wave-track {
+    margin-bottom: 11px;
+  }
+
+  .wave-track:last-of-type {
+    margin-bottom: 12px;
+  }
+
+  .wave-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .wave-label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  .wave-duration {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+  }
+
+  .wave-box {
+    background: var(--canvas);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 8px 9px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+  }
+
+  .ab-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.25fr;
+    gap: 7px;
+  }
+
+  .ab-btn {
+    border-radius: 10px;
+    padding: 8px 6px;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--ink-primary);
+    cursor: pointer;
+  }
+
+  .ab-btn.indigo-btn { color: var(--indigo); background: var(--indigo-soft); border-color: rgba(43, 76, 126, 0.25); }
+  .ab-btn.coral-btn { color: var(--coral); background: var(--coral-soft); border-color: rgba(232, 93, 74, 0.25); }
+  .ab-btn.loop-btn { background: var(--ink-primary); color: var(--canvas); border-color: var(--ink-primary); }
+
+  /* Record Dock */
+  .record-dock {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-bottom: 4px;
+  }
+
+  .mic-ring-outer {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: rgba(232, 93, 74, 0.09);
+    display: grid;
+    place-items: center;
+    margin-bottom: 9px;
+  }
+
+  .mic-ring-mid {
+    width: 74px;
+    height: 74px;
+    border-radius: 50%;
+    background: rgba(232, 93, 74, 0.16);
+    display: grid;
+    place-items: center;
+  }
+
+  .mic-btn-core {
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    background: var(--coral);
+    color: #FFFFFF;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 18px rgba(232, 93, 74, 0.36);
+  }
+
+  .record-hint-main {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .record-hint-sub {
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    margin-top: 3px;
+  }
+
+  /* ==================== SCREEN 4: PHONICS & LISTENING QUIZ ==================== */
+  .phonics-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .phonics-card {
+    background: var(--surface-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 15px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 6px rgba(30, 27, 24, 0.03);
+  }
+
+  .phonics-word-line {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: var(--ink-primary);
+  }
+
+  .grapheme-hl {
+    color: var(--coral);
+    background: var(--coral-soft);
+    padding: 0 4px;
+    border-radius: 6px;
+  }
+
+  .syl-dot {
+    color: var(--ink-secondary);
+    opacity: 0.5;
+    margin: 0 2px;
+    font-weight: 400;
+  }
+
+  .phonics-sub {
+    font-size: 11.5px;
+    color: var(--ink-secondary);
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .phonics-sub .ipa-mono {
+    font-family: var(--font-mono);
+    color: var(--indigo);
+    font-weight: 600;
+  }
+
+  .play-circle-sm {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    display: grid;
+    place-items: center;
+    color: var(--indigo);
+    flex-shrink: 0;
+  }
+
+  .quiz-box {
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 20px;
+    padding: 13px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .quiz-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .quiz-head h4 {
+    font-family: var(--font-rounded);
+    font-size: 14px;
+    font-weight: 700;
+  }
+
+  .blind-audio-btn {
+    background: var(--indigo);
+    color: #FFFFFF;
+    border-radius: 14px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 11px;
+    box-shadow: 0 4px 12px rgba(43, 76, 126, 0.24);
+  }
+
+  .blind-audio-btn span {
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .quiz-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 11px;
+  }
+
+  .quiz-opt {
+    background: var(--surface-elevated);
+    border: 1.5px solid var(--hairline);
+    border-radius: 15px;
+    padding: 13px 10px;
+    text-align: center;
+    position: relative;
+  }
+
+  .quiz-opt.correct {
+    border-color: var(--jade);
+    background: linear-gradient(180deg, #FFFFFF 0%, rgba(46, 139, 103, 0.09) 100%);
+    box-shadow: 0 4px 12px rgba(46, 139, 103, 0.14);
+  }
+
+  .quiz-opt .w {
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .quiz-opt .p {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .quiz-opt .res {
+    margin-top: 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--jade);
+  }
+
+  .quiz-opt.muted {
+    opacity: 0.62;
+  }
+
+  .feedback-strip {
+    margin-top: auto;
+    background: var(--jade-soft);
+    border: 1px solid rgba(46, 139, 103, 0.28);
+    border-radius: 12px;
+    padding: 9px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--jade);
+  }
+
+  /* ==================== SCREEN 5: PAYWALL ==================== */
+  .pw-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .pw-hero {
+    text-align: center;
+    padding: 4px 4px 12px;
+  }
+
+  .pw-emblem {
+    width: 68px;
+    height: 68px;
+    margin: 0 auto 10px;
+    border-radius: 20px;
+    background: var(--surface-elevated);
+    border: 1.5px solid var(--diagram-stroke);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 16px rgba(30, 27, 24, 0.08);
+  }
+
+  .pw-hero h2 {
+    font-family: var(--font-rounded);
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .pw-hero p {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    margin-top: 4px;
+  }
+
+  .compare-table {
+    background: var(--surface-elevated);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 12px;
+  }
+
+  .ct-row {
+    display: grid;
+    grid-template-columns: 1.35fr 0.95fr 1.15fr;
+    align-items: center;
+    padding: 8.5px 11px;
+    font-size: 11.5px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .ct-row:last-child { border-bottom: none; }
+
+  .ct-row.ct-head {
+    background: var(--surface);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    padding: 7px 11px;
+  }
+
+  .ct-row .pro-col {
+    color: var(--coral);
+    font-weight: 700;
+    text-align: right;
+  }
+
+  .ct-row .free-col {
+    color: var(--ink-secondary);
+    text-align: center;
+  }
+
+  .pro-offer-card {
+    background: var(--surface-elevated);
+    border: 2px solid var(--coral);
+    border-radius: 18px;
+    padding: 13px 14px;
+    margin-bottom: 10px;
+    position: relative;
+    box-shadow: 0 6px 20px rgba(232, 93, 74, 0.14);
+  }
+
+  .offer-ribbon {
+    position: absolute;
+    top: -10px;
+    right: 14px;
+    background: var(--coral);
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 99px;
+  }
+
+  .offer-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+
+  .offer-name {
+    font-family: var(--font-rounded);
+    font-size: 15px;
+    font-weight: 800;
+  }
+
+  .offer-sub {
+    font-size: 11px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .offer-price {
+    text-align: right;
+  }
+
+  .offer-price .cny {
+    font-family: var(--font-rounded);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--coral);
+    line-height: 1;
+  }
+
+  .offer-price .usd {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .addon-card {
+    background: var(--surface);
+    border: 1px dashed #CFC4B2;
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .addon-card .at {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .addon-card .as {
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .addon-price {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--indigo);
+    white-space: nowrap;
+    background: var(--indigo-soft);
+    padding: 4px 8px;
+    border-radius: 8px;
+  }
+
+  .pw-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--ink-secondary);
+    padding-top: 4px;
+  }
+
+  /* ==================== DESIGN SYSTEM SPEC SHEET ==================== */
+  .spec-sheet {
+    max-width: 1360px;
+    margin: 56px auto 0;
+    padding: 0 28px;
+  }
+
+  .spec-card {
+    background: var(--studio-surface);
+    border: 1px solid var(--studio-border);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 10px 30px rgba(30, 27, 24, 0.06);
+  }
+
+  .spec-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--studio-border);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .spec-card-header h2 {
+    font-family: var(--font-rounded);
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  .spec-card-header p {
+    font-size: 13px;
+    color: var(--studio-muted);
+    margin-top: 4px;
+  }
+
+  .spec-section {
+    margin-bottom: 30px;
+  }
+
+  .spec-section:last-child { margin-bottom: 0; }
+
+  .spec-section h3 {
+    font-family: var(--font-rounded);
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .swatch {
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .swatch-color {
+    height: 54px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.86);
+    color: #1E1B18;
+  }
+
+  .swatch-dark-chip {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+
+  .swatch-body {
+    padding: 9px 11px;
+  }
+
+  .swatch-token {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .swatch-desc {
+    font-size: 11px;
+    color: var(--ink-secondary);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+
+  .typo-table, .mapping-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    font-size: 12.5px;
+  }
+
+  .typo-table th, .typo-table td,
+  .mapping-table th, .mapping-table td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--hairline);
+    vertical-align: middle;
+  }
+
+  .typo-table th, .mapping-table th {
+    background: var(--surface);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .typo-table tr:last-child td, .mapping-table tr:last-child td { border-bottom: none; }
+
+  .token-code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--surface);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: var(--indigo);
+  }
+
+  .tokens-3col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .token-box {
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  .token-box h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: var(--ink-primary);
+  }
+
+  .token-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  .token-box li strong { color: var(--ink-primary); font-family: var(--font-mono); font-size: 11.5px; }
+</style>
+</head>
+<body>
+
+  <!-- STUDIO TOP BAR -->
+  <header class="studio-header">
+    <div class="studio-brand">
+      <div class="app-icon-mini">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M5 12C7.5 6.5 16.5 6.5 19 12C16.5 17.5 7.5 17.5 5 12Z" stroke="#2C2825" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M8.5 12.2C10.5 14.2 13.5 14.2 15.5 12.2" stroke="#E85D4A" stroke-width="2.1" stroke-linecap="round"/>
+          <circle cx="12" cy="12" r="1.4" fill="#2B4C7E"/>
+        </svg>
+      </div>
+      <div class="studio-title">
+        <h1>音标 · Phonix <span class="tag">iOS 17+ · 393×852pt</span></h1>
+        <p>com.hanwang.phonix · 语音学手绘线稿图鉴 · 无传统 4-Tab 底栏 · Design Spec v1.0</p>
+      </div>
+    </div>
+
+    <div class="studio-controls">
+      <div class="accent-switcher" role="group" aria-label="口音体系预览切换">
+        <button class="accent-btn active" data-accent="rp" onclick="setAccent('rp')">英式 RP (DJ)</button>
+        <button class="accent-btn" data-accent="ga" onclick="setAccent('ga')">美式 GA (KK)</button>
+      </div>
+      <nav class="quick-nav">
+        <a href="#screen-1">01 矩阵主页</a>
+        <a href="#screen-2">02 口腔剖面</a>
+        <a href="#screen-3">03 对立与波形</a>
+        <a href="#screen-4">04 拼读测验</a>
+        <a href="#screen-5">05 买断墙</a>
+        <a href="#spec-sheet">设计规范</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="showcase-intro">
+    <div>
+      <h2>高保真核心界面全览（5 屏交互原型）</h2>
+      <p>严格遵循暖象牙纸底 <code>#FBF9F5</code>、珊瑚红主动发音器官 <code>#E85D4A</code> 与声带振动靛蓝 <code>#2B4C7E</code> 双色套印语音学图鉴美学。顶部可一键实时切换 <strong>英式 RP (DJ)</strong> 与 <strong>美式 GA (KK)</strong> 预览界面符号联动；Screen 2 可点击切换常见误区 <code>/s/</code> 虚线舌位叠层。</p>
+    </div>
+    <div class="spec-pills">
+      <span class="spec-pill">48 IPA · 12 Free</span>
+      <span class="spec-pill">60+ Minimal Pairs</span>
+      <span class="spec-pill">¥28 / $6.99 Lifetime</span>
+      <span class="spec-pill">Zero External Deps</span>
+    </div>
+  </section>
+
+  <!-- 5 IPHONE 16 PRO FRAMES -->
+  <main class="screens-grid">
+
+    <!-- ==================== SCREEN 1: 48 音标分类矩阵主页 ==================== -->
+    <article class="screen-unit" id="screen-1">
+      <div class="frame-meta">
+        <span class="label">01 · 48 音标分类矩阵主页</span>
+        <span class="code">PhonemeMatrixHomeView</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status-bar">
+            <span class="ios-time">9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-indicators">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="0.8"/><rect x="4" y="5" width="2.6" height="6" rx="0.8"/><rect x="8" y="2.5" width="2.6" height="8.5" rx="0.8"/><rect x="12" y="0" width="2.6" height="11" rx="0.8"/></svg>
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 3.6C4.8 0.6 10.2 0.6 13.5 3.6"/><path d="M3.8 6.2C5.9 4.2 9.1 4.2 11.2 6.2"/><circle cx="7.5" cy="9.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.7" y="0.7" width="19.6" height="9.6" rx="2.6" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.2" height="6.2" rx="1.2" fill="currentColor"/><path d="M21.8 3.6V7.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-body">
+            <!-- Top bar -->
+            <div class="s1-topbar">
+              <div class="s1-wordmark">
+                <span class="cn">音标</span>
+                <span class="en">Phonix</span>
+              </div>
+              <div class="s1-actions">
+                <div class="mini-seg">
+                  <span class="active" data-mini-accent="rp" onclick="setAccent('rp')">RP</span>
+                  <span data-mini-accent="ga" onclick="setAccent('ga')">GA</span>
+                </div>
+                <div class="icon-btn" title="最小对立对实验室">
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 7H16M13 4L16 7L13 10M16 13H4M7 10L4 13L7 16"/></svg>
+                </div>
+                <div class="icon-btn" title="设置">
+                  <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="2.6"/><path d="M10 3.2V5M10 15V16.8M3.2 10H5M15 10H16.8M5.2 5.2L6.5 6.5M13.5 13.5L14.8 14.8M14.8 5.2L13.5 6.5M6.5 13.5L5.2 14.8" stroke-linecap="round"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mastery Capsule -->
+            <div class="mastery-banner">
+              <div class="mastery-left">
+                <div class="ring-wrap">
+                  <svg width="44" height="44" viewBox="0 0 44 44">
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="#E5DDD0" stroke-width="4"/>
+                    <circle cx="22" cy="22" r="18" fill="none" stroke="#2E8B67" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="84.8" stroke-linecap="round" transform="rotate(-90 22 22)"/>
+                  </svg>
+                  <span class="ring-text">12/48</span>
+                </div>
+                <div class="mastery-info">
+                  <div class="t1">已练习 12 / 48</div>
+                  <div class="t2"><span data-rp="英式 RP (DJ) 体系" data-ga="美式 GA (KK) 体系">英式 RP (DJ) 体系</span></div>
+                </div>
+              </div>
+              <div class="resume-pill">继续 /θ/ →</div>
+            </div>
+
+            <!-- Category Filter -->
+            <div class="filter-pills">
+              <span class="fpill active">全部 48</span>
+              <span class="fpill">元音 20</span>
+              <span class="fpill">辅音 28</span>
+              <span class="fpill">易混重点</span>
+            </div>
+
+            <!-- Section 1: Monophthongs -->
+            <div class="cat-header">
+              <h3>单元音 · 前 / 中 / 后</h3>
+              <span>12 音 · 绿色已掌握</span>
+            </div>
+            <div class="vowel-grid">
+              <div class="ipa-tile elevated">
+                <span class="status-dot dot-jade"></span>
+                <span class="sym" data-rp="iː" data-ga="i">iː</span>
+                <span class="ex">sheep</span>
+              </div>
+              <div class="ipa-tile elevated">
+                <span class="status-dot dot-jade"></span>
+                <span class="sym">ɪ</span>
+                <span class="ex">ship</span>
+              </div>
+              <div class="ipa-tile elevated">
+                <span class="status-dot dot-indigo"></span>
+                <span class="sym" data-rp="e" data-ga="ɛ">e</span>
+                <span class="ex">bed</span>
+              </div>
+              <div class="ipa-tile elevated">
+                <span class="status-dot dot-amber"></span>
+                <span class="sym">æ</span>
+                <span class="ex">bad</span>
+              </div>
+              <div class="ipa-tile elevated">
+                <span class="status-dot dot-jade"></span>
+                <span class="sym" data-rp="uː" data-ga="u">uː</span>
+                <span class="ex">food</span>
+              </div>
+              <div class="ipa-tile">
+                <span class="sym">ʊ</span>
+                <span class="ex">book</span>
+                <svg class="lock-mini" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2"/><path d="M4.2 5.5V4C4.2 2.9 5 2 6 2C7 2 7.8 2.9 7.8 4V5.5"/></svg>
+              </div>
+              <div class="ipa-tile">
+                <span class="sym" data-rp="ɑː" data-ga="ɑ">ɑː</span>
+                <span class="ex">car</span>
+                <svg class="lock-mini" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2"/><path d="M4.2 5.5V4C4.2 2.9 5 2 6 2C7 2 7.8 2.9 7.8 4V5.5"/></svg>
+              </div>
+              <div class="ipa-tile">
+                <span class="sym" data-rp="ɒ" data-ga="ɑː">ɒ</span>
+                <span class="ex">hot</span>
+                <svg class="lock-mini" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2"/><path d="M4.2 5.5V4C4.2 2.9 5 2 6 2C7 2 7.8 2.9 7.8 4V5.5"/></svg>
+              </div>
+            </div>
+
+            <!-- Section 2: Diphthongs -->
+            <div class="cat-header">
+              <h3>双元音 · 滑动过渡</h3>
+              <span>8 音 · 舌位连贯插值</span>
+            </div>
+            <div class="vowel-grid">
+              <div class="ipa-tile elevated">
+                <span class="status-dot dot-jade"></span>
+                <span class="sym">aɪ</span>
+                <span class="ex">time</span>
+              </div>
+              <div class="ipa-tile">
+                <span class="sym" data-rp="eɪ" data-ga="e">eɪ</span>
+                <span class="ex">day</span>
+                <svg class="lock-mini" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2"/><path d="M4.2 5.5V4C4.2 2.9 5 2 6 2C7 2 7.8 2.9 7.8 4V5.5"/></svg>
+              </div>
+              <div class="ipa-tile">
+                <span class="sym" data-rp="əʊ" data-ga="oʊ">əʊ</span>
+                <span class="ex">go</span>
+                <svg class="lock-mini" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2"/><path d="M4.2 5.5V4C4.2 2.9 5 2 6 2C7 2 7.8 2.9 7.8 4V5.5"/></svg>
+              </div>
+              <div class="ipa-tile">
+                <span class="sym" data-rp="eə" data-ga="er">eə</span>
+                <span class="ex">hair</span>
+                <svg class="lock-mini" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2"/><path d="M4.2 5.5V4C4.2 2.9 5 2 6 2C7 2 7.8 2.9 7.8 4V5.5"/></svg>
+              </div>
+            </div>
+
+            <!-- Section 3: Consonants Voiceless/Voiced Pairs -->
+            <div class="cat-header">
+              <h3>辅音 · 摩擦 / 爆破清浊对</h3>
+              <span>左清右浊 · 靛蓝为浊音</span>
+            </div>
+            <div class="pair-grid">
+              <div class="pair-card active-pair">
+                <div class="pair-half">
+                  <span class="status-dot dot-amber"></span>
+                  <span class="sym" style="color:var(--coral);">θ</span>
+                  <span class="voice-tag v-unvoiced">清 · think</span>
+                </div>
+                <div class="pair-divider"></div>
+                <div class="pair-half">
+                  <span class="status-dot dot-jade"></span>
+                  <span class="sym">ð</span>
+                  <span class="voice-tag v-voiced">浊 · this</span>
+                </div>
+              </div>
+              <div class="pair-card">
+                <div class="pair-half">
+                  <span class="status-dot dot-jade"></span>
+                  <span class="sym">s</span>
+                  <span class="voice-tag v-unvoiced">清 · sink</span>
+                </div>
+                <div class="pair-divider"></div>
+                <div class="pair-half">
+                  <span class="status-dot dot-jade"></span>
+                  <span class="sym">z</span>
+                  <span class="voice-tag v-voiced">浊 · zoo</span>
+                </div>
+              </div>
+              <div class="pair-card">
+                <div class="pair-half">
+                  <span class="sym">f</span>
+                  <span class="voice-tag v-unvoiced">清 · fine</span>
+                </div>
+                <div class="pair-divider"></div>
+                <div class="pair-half">
+                  <span class="status-dot dot-indigo"></span>
+                  <span class="sym">v</span>
+                  <span class="voice-tag v-voiced">浊 · vine</span>
+                </div>
+              </div>
+              <div class="pair-card">
+                <div class="pair-half">
+                  <span class="sym">p</span>
+                  <span class="voice-tag v-unvoiced">清 · pen</span>
+                </div>
+                <div class="pair-divider"></div>
+                <div class="pair-half">
+                  <span class="sym">b</span>
+                  <span class="voice-tag v-voiced">浊 · ben</span>
+                  <svg class="lock-mini" width="9" height="9" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="2.5" y="5.5" width="7" height="5" rx="1.2"/><path d="M4.2 5.5V4C4.2 2.9 5 2 6 2C7 2 7.8 2.9 7.8 4V5.5"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating Quick Preview Dock (No 4-Tab bar!) -->
+            <div class="quick-preview-dock">
+              <div class="dock-info">
+                <div class="dock-ipa">/θ/</div>
+                <div class="dock-meta">
+                  <div class="name">清齿间摩擦音 · 高频难音</div>
+                  <div class="hint">舌尖轻抵上门齿背 · 气流窄缝摩擦</div>
+                </div>
+              </div>
+              <button class="btn-coral-sm">6 步跟读 →</button>
+            </div>
+          </div>
+
+          <div class="home-indicator-wrap"><div class="home-indicator"></div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== SCREEN 2: 口腔矢状剖面与舌位图解 ==================== -->
+    <article class="screen-unit" id="screen-2">
+      <div class="frame-meta">
+        <span class="label">02 · 口腔矢状剖面与舌位图解</span>
+        <span class="code">VocalTractDiagramView (Step 2/6)</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status-bar">
+            <span class="ios-time">9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-indicators">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="0.8"/><rect x="4" y="5" width="2.6" height="6" rx="0.8"/><rect x="8" y="2.5" width="2.6" height="8.5" rx="0.8"/><rect x="12" y="0" width="2.6" height="11" rx="0.8"/></svg>
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 3.6C4.8 0.6 10.2 0.6 13.5 3.6"/><path d="M3.8 6.2C5.9 4.2 9.1 4.2 11.2 6.2"/><circle cx="7.5" cy="9.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.7" y="0.7" width="19.6" height="9.6" rx="2.6" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.2" height="6.2" rx="1.2" fill="currentColor"/><path d="M21.8 3.6V7.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-body">
+            <!-- 6-Step Progress Bar -->
+            <div class="lesson-nav">
+              <div class="close-circle">×</div>
+              <div class="step-bars">
+                <div class="step-seg done"></div>
+                <div class="step-seg current"></div>
+                <div class="step-seg"></div>
+                <div class="step-seg"></div>
+                <div class="step-seg"></div>
+                <div class="step-seg"></div>
+              </div>
+              <span class="step-badge">2 / 6</span>
+            </div>
+
+            <!-- Phoneme Hero -->
+            <div class="s2-hero-row">
+              <div class="s2-ipa-block">
+                <span class="ipa-hero">/θ/</span>
+                <div class="s2-ipa-meta">
+                  <div class="cn-name">清齿间摩擦音</div>
+                  <div class="s2-badges">
+                    <span class="micro-badge badge-slate">清音 · 无振动</span>
+                    <span class="micro-badge badge-coral" data-rp="英式 RP" data-ga="美式 GA">英式 RP</span>
+                  </div>
+                </div>
+              </div>
+              <button class="mistake-toggle on" id="mistakeToggleBtn" onclick="toggleMistakeOverlay()">
+                <svg width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 6H10" stroke-dasharray="2.5 2"/></svg>
+                误区 /s/
+              </button>
+            </div>
+
+            <!-- CENTERPIECE: HAND-CRAFTED ANATOMICAL SAGITTAL VOCAL TRACT SVG -->
+            <div class="diagram-card">
+              <div class="diagram-card-header">
+                <span>口腔矢状剖面图解 · Sagittal Cross-Section</span>
+                <div class="diagram-legend">
+                  <span class="legend-dot"><i style="background:#E85D4A"></i>舌位</span>
+                  <span class="legend-dot"><i style="background:#2B4C7E"></i>气流/声带</span>
+                </div>
+              </div>
+
+              <svg viewBox="0 0 336 244" width="100%" height="232" style="display:block;">
+                <defs>
+                  <marker id="airArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                    <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#2B4C7E"/>
+                  </marker>
+                  <pattern id="nasalHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                    <line x1="0" y1="0" x2="0" y2="6" stroke="#D8CFC0" stroke-width="1"/>
+                  </pattern>
+                  <linearGradient id="tongueFill" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#E85D4A" stop-opacity="0.26"/>
+                    <stop offset="100%" stop-color="#E85D4A" stop-opacity="0.09"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- Subtle technical drafting grid inside diagram -->
+                <g stroke="#EDE7DC" stroke-width="0.7">
+                  <line x1="20" y1="60" x2="316" y2="60"/>
+                  <line x1="20" y1="120" x2="316" y2="120"/>
+                  <line x1="20" y1="180" x2="316" y2="180"/>
+                  <line x1="80" y1="14" x2="80" y2="232"/>
+                  <line x1="168" y1="14" x2="168" y2="232"/>
+                  <line x1="256" y1="14" x2="256" y2="232"/>
+                </g>
+
+                <!-- Head & Facial Outer Anatomical Profile (facing left, classic IPA orientation) -->
+                <path d="M 118 14
+                         C 90 18, 72 34, 65 56
+                         L 44 88
+                         C 38 97, 42 103, 53 104
+                         L 60 105
+                         C 56 109, 51 112, 47 115
+                         C 44 118, 48 122, 57 122"
+                      fill="none" stroke="#2C2825" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Lower Lip, Chin & Anterior Neck Profile -->
+                <path d="M 56 138
+                         C 48 139, 46 144, 53 148
+                         C 57 151, 58 158, 55 166
+                         C 52 176, 61 187, 77 190
+                         C 94 193, 107 198, 111 212
+                         L 113 236"
+                      fill="none" stroke="#2C2825" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Nasal Cavity Chamber (hatched softly) -->
+                <path d="M 74 92
+                         C 78 66, 102 45, 146 43
+                         C 182 41, 208 55, 214 78
+                         C 216 86, 213 94, 206 98
+                         C 194 94, 179 86, 160 85
+                         C 129 83, 102 89, 86 96 Z"
+                      fill="url(#nasalHatch)" stroke="#2C2825" stroke-width="1.5" stroke-linejoin="round"/>
+
+                <!-- Hard Palate (Bone/Roof) + Alveolar Ridge + Soft Palate (Velum RAISED to close nasal port) -->
+                <path d="M 81 106
+                         C 88 100, 96 96, 105 92
+                         C 124 84, 152 82, 175 86
+                         C 190 89, 202 95, 210 104
+                         C 208 109, 202 108, 197 104
+                         C 188 97, 175 94, 158 93
+                         C 132 92, 109 98, 94 108"
+                      fill="#F4EFE6" stroke="#2C2825" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Posterior Pharyngeal Wall & Cervical Spine Contour -->
+                <path d="M 214 78
+                         C 220 96, 222 126, 221 164
+                         L 220 236"
+                      fill="none" stroke="#2C2825" stroke-width="1.85" stroke-linecap="round"/>
+
+                <!-- Cranial Back Contour hint -->
+                <path d="M 205 16 C 232 24, 248 48, 250 86" fill="none" stroke="#2C2825" stroke-width="1.1" stroke-opacity="0.32" stroke-linecap="round"/>
+
+                <!-- Upper Incisor Tooth (Crisp White Enamel) -->
+                <path d="M 73 107 L 82 108 L 79 127 C 78 130, 72 130, 71 126 Z"
+                      fill="#FFFFFF" stroke="#2C2825" stroke-width="1.6" stroke-linejoin="round"/>
+
+                <!-- Lower Incisor Tooth & Mandible Cross-Section -->
+                <path d="M 76 139 L 84 139 L 85 154 L 76 154 Z"
+                      fill="#FFFFFF" stroke="#2C2825" stroke-width="1.5" stroke-linejoin="round"/>
+                <path d="M 72 154 C 71 166, 77 176, 87 175 C 94 174, 96 164, 90 154 Z"
+                      fill="#EFE9DE" stroke="#2C2825" stroke-width="1.2" stroke-opacity="0.7"/>
+
+                <!-- Epiglottis & Trachea / Larynx Canal -->
+                <path d="M 185 186 C 190 175, 196 172, 198 179 C 199 187, 195 198, 194 236"
+                      fill="none" stroke="#2C2825" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M 164 205 L 164 236" fill="none" stroke="#2C2825" stroke-width="1.5" stroke-linecap="round"/>
+
+                <!-- COMMON MISTAKE OVERLAY (/s/ retracted behind alveolar ridge) -->
+                <g id="mistakeOverlay" style="transition: opacity 0.25s ease;">
+                  <path d="M 183 186 C 180 156, 166 130, 140 120 C 117 111, 100 107, 92 112 C 88 115, 95 123, 108 130"
+                        fill="none" stroke="#2B4C7E" stroke-width="1.8" stroke-dasharray="4.5 3.5" stroke-linecap="round"/>
+                  <circle cx="92" cy="112" r="3.2" fill="#2B4C7E"/>
+                  <rect x="96" y="102" width="54" height="16" rx="5" fill="#FFFFFF" stroke="#2B4C7E" stroke-width="0.9"/>
+                  <text x="123" y="113" text-anchor="middle" font-size="9" font-weight="700" fill="#2B4C7E">误区 /s/</text>
+                </g>
+
+                <!-- ACTIVE CORAL TONGUE BODY (/θ/: Tip protruding cleanly between upper & lower incisors!) -->
+                <path d="M 102 178
+                         C 98 164, 97 148, 90 140
+                         C 81 136, 70 135, 62 133
+                         C 57 132, 57 128, 63 127
+                         C 74 126, 92 126, 114 124
+                         C 141 122, 169 128, 182 146
+                         C 192 160, 192 180, 184 196
+                         C 168 202, 126 196, 102 178 Z"
+                      fill="url(#tongueFill)" stroke="#E85D4A" stroke-width="2.4" stroke-linejoin="round"/>
+
+                <!-- Tongue Tip Contact Highlight Halo at Upper Tooth Edge -->
+                <circle cx="71" cy="128" r="7.5" fill="rgba(232,93,74,0.22)" stroke="#E85D4A" stroke-width="1.2" stroke-dasharray="2.5 2"/>
+                <circle cx="71" cy="128" r="2.6" fill="#E85D4A"/>
+
+                <!-- AIRFLOW STREAM PATH (Oral Fricative Stream escaping narrow dental gap) -->
+                <path d="M 184 226
+                         C 202 198, 206 164, 200 138
+                         C 194 114, 174 104, 144 106
+                         C 116 108, 95 117, 74 126
+                         L 26 128"
+                      fill="none" stroke="#2B4C7E" stroke-width="1.85" stroke-dasharray="5 3.5" stroke-linecap="round" marker-end="url(#airArrow)"/>
+
+                <!-- Secondary friction turbulence puffs outside lips -->
+                <path d="M 41 122 C 35 120, 30 120, 24 121" fill="none" stroke="#7A8694" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round"/>
+                <path d="M 41 134 C 35 136, 30 136, 24 135" fill="none" stroke="#7A8694" stroke-width="1.2" stroke-dasharray="2 2" stroke-linecap="round"/>
+
+                <!-- Vocal Folds / Larynx Status Indicator (Unvoiced flat wave) -->
+                <g transform="translate(157, 206)">
+                  <rect x="0" y="0" width="44" height="22" rx="11" fill="#F4EFE6" stroke="#7A8694" stroke-width="1.3"/>
+                  <line x1="9" y1="11" x2="35" y2="11" stroke="#7A8694" stroke-width="1.8" stroke-linecap="round"/>
+                  <circle cx="22" cy="11" r="2.2" fill="#7A8694"/>
+                </g>
+
+                <!-- Crisp Editorial Anatomical Callouts -->
+                <g font-family="-apple-system, PingFang SC, sans-serif" font-size="9.5" font-weight="600">
+                  <!-- Nasal / Velum -->
+                  <line x1="205" y1="98" x2="246" y2="70" stroke="#665E55" stroke-width="0.9"/>
+                  <circle cx="205" cy="98" r="2" fill="#665E55"/>
+                  <text x="250" y="68" fill="#1E1B18">软腭闭合</text>
+                  <text x="250" y="79" fill="#665E55" font-size="8.5" font-weight="500">气流仅走口腔</text>
+
+                  <!-- Hard Palate -->
+                  <line x1="146" y1="86" x2="174" y2="30" stroke="#665E55" stroke-width="0.9"/>
+                  <circle cx="146" cy="86" r="2" fill="#665E55"/>
+                  <text x="178" y="29" fill="#1E1B18">硬腭</text>
+
+                  <!-- Tongue Tip Dental Contact -->
+                  <line x1="69" y1="131" x2="26" y2="164" stroke="#E85D4A" stroke-width="1.1"/>
+                  <text x="10" y="177" fill="#E85D4A" font-weight="700">舌尖轻抵</text>
+                  <text x="10" y="188" fill="#E85D4A" font-weight="700">上门齿背</text>
+
+                  <!-- Airflow -->
+                  <text x="10" y="114" fill="#2B4C7E" font-size="9" font-weight="700">清摩擦气流</text>
+
+                  <!-- Larynx label -->
+                  <text x="120" y="220" text-anchor="end" fill="#7A8694" font-size="9" font-weight="700">声带静止</text>
+                </g>
+              </svg>
+
+              <!-- Frontal Lip Shape Inset (LipShapeDiagramView) -->
+              <div class="lip-inset">
+                <svg viewBox="0 0 80 48" width="72" height="42">
+                  <!-- Outer lips -->
+                  <path d="M 10 24 C 20 13, 33 14, 40 16 C 47 14, 60 13, 70 24 C 60 36, 48 38, 40 38 C 32 38, 20 36, 10 24 Z"
+                        fill="#F4EFE6" stroke="#2C2825" stroke-width="1.6" stroke-linejoin="round"/>
+                  <!-- Inner mouth opening -->
+                  <path d="M 18 24 C 28 19, 52 19, 62 24 C 52 31, 28 31, 18 24 Z"
+                        fill="#2C2825" fill-opacity="0.12" stroke="#2C2825" stroke-width="1.1"/>
+                  <!-- Upper teeth strip -->
+                  <path d="M 24 22.5 L 56 22.5 L 54 25.5 L 26 25.5 Z" fill="#FFFFFF" stroke="#2C2825" stroke-width="0.9"/>
+                  <!-- Coral tongue tip peeking slightly between teeth -->
+                  <path d="M 31 25.5 C 35 28.8, 45 28.8, 49 25.5 Z" fill="#E85D4A" stroke="#E85D4A" stroke-width="0.8"/>
+                </svg>
+                <span>正面唇形 · 微露舌尖</span>
+              </div>
+            </div>
+
+            <!-- 3 Articulation Tip Rows -->
+            <div class="tips-stack">
+              <div class="tip-row">
+                <span class="tip-key badge-coral">舌位</span>
+                <span class="tip-text">舌尖极轻地抵住上门齿下缘（略露 1–2mm），切忌用力咬死。</span>
+              </div>
+              <div class="tip-row">
+                <span class="tip-key badge-slate">唇形</span>
+                <span class="tip-text">双唇自然放松微张，嘴角不刻意拉扯或前突。</span>
+              </div>
+              <div class="tip-row">
+                <span class="tip-key badge-indigo">气流</span>
+                <span class="tip-text">声带不振动，让连续气流从舌尖与上齿间的窄缝摩擦送出。</span>
+              </div>
+            </div>
+
+            <!-- Audio Speed + Next CTA -->
+            <div class="s2-footer">
+              <div class="speed-row">
+                <div class="audio-pill">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 6.2H5.6L9.5 3V13L5.6 9.8H3V6.2Z"/><path d="M11.6 5.6C12.5 6.8 12.5 9.2 11.6 10.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                  0.75× 慢速拆解
+                </div>
+                <div class="audio-pill primary-audio">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 6.2H5.6L9.5 3V13L5.6 9.8H3V6.2Z"/><path d="M11.5 5C12.8 6.6 12.8 9.4 11.5 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M13.6 3.5C15.5 6 15.5 10 13.6 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+                  1.0× 标准示范
+                </div>
+              </div>
+              <div class="btn-primary-full">下一步：最小对立对耳训 →</div>
+            </div>
+          </div>
+
+          <div class="home-indicator-wrap"><div class="home-indicator"></div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== SCREEN 3: 最小对立对与双轨录音对比 ==================== -->
+    <article class="screen-unit" id="screen-3">
+      <div class="frame-meta">
+        <span class="label">03 · 最小对立对与双轨录音对比</span>
+        <span class="code">DualWaveformCompareBar (Step 3–4/6)</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status-bar">
+            <span class="ios-time">9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-indicators">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="0.8"/><rect x="4" y="5" width="2.6" height="6" rx="0.8"/><rect x="8" y="2.5" width="2.6" height="8.5" rx="0.8"/><rect x="12" y="0" width="2.6" height="11" rx="0.8"/></svg>
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 3.6C4.8 0.6 10.2 0.6 13.5 3.6"/><path d="M3.8 6.2C5.9 4.2 9.1 4.2 11.2 6.2"/><circle cx="7.5" cy="9.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.7" y="0.7" width="19.6" height="9.6" rx="2.6" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.2" height="6.2" rx="1.2" fill="currentColor"/><path d="M21.8 3.6V7.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-body">
+            <div class="lesson-nav">
+              <div class="close-circle">×</div>
+              <div class="step-bars">
+                <div class="step-seg done"></div>
+                <div class="step-seg done"></div>
+                <div class="step-seg done"></div>
+                <div class="step-seg current"></div>
+                <div class="step-seg"></div>
+                <div class="step-seg"></div>
+              </div>
+              <span class="step-badge">4 / 6</span>
+            </div>
+
+            <!-- Minimal Pair Contrast Section -->
+            <div class="section-eyebrow">
+              <span>Step 3 · 最小对立对耳训</span>
+              <span style="color:var(--indigo);font-weight:700;">长短元音 · 1/3</span>
+            </div>
+
+            <div class="mp-pair-row">
+              <div class="mp-word-card active-a">
+                <span class="mp-phoneme badge-indigo">/ɪ/ · 短松</span>
+                <div class="mp-word">ship</div>
+                <div class="mp-ipa">/ʃɪp/</div>
+                <div class="mp-cn">轮船 · 舌位略降</div>
+              </div>
+              <div class="vs-circle">VS</div>
+              <div class="mp-word-card active-b">
+                <span class="mp-phoneme badge-coral" data-rp="/iː/ · 长紧" data-ga="/i/ · 长紧">/iː/ · 长紧</span>
+                <div class="mp-word">sheep</div>
+                <div class="mp-ipa" data-rp="/ʃiːp/" data-ga="/ʃip/">/ʃiːp/</div>
+                <div class="mp-cn">绵羊 · 嘴角展紧</div>
+              </div>
+            </div>
+
+            <div class="contrast-note">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#E85D4A" stroke-width="1.6" style="flex-shrink:0;"><circle cx="8" cy="8" r="6.5"/><path d="M8 5V8.5M8 11H8.01" stroke-linecap="round"/></svg>
+              <span>对比要领：不仅差时长，<strong>sheep</strong> 的前舌面更贴近硬腭、肌肉更紧张。</span>
+            </div>
+
+            <!-- Dual-Track RMS Waveform Comparison Panel -->
+            <div class="section-eyebrow">
+              <span>Step 4 · 双轨波形对齐对比（sheep）</span>
+              <span style="color:var(--jade);font-weight:700;">静音已自动裁剪</span>
+            </div>
+
+            <div class="waveform-panel">
+              <!-- Track A: Standard Reference Audio (Indigo #2B4C7E) -->
+              <div class="wave-track">
+                <div class="wave-meta">
+                  <span class="wave-label" style="color:var(--indigo);">
+                    <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#2B4C7E"/></svg>
+                    标准真人示范 (A · <span data-rp="RP" data-ga="GA">RP</span>)
+                  </span>
+                  <span class="wave-duration">0.46s · 48 柱 RMS</span>
+                </div>
+                <div class="wave-box">
+                  <svg id="waveRefSvg" viewBox="0 0 310 38" width="100%" height="38"></svg>
+                </div>
+              </div>
+
+              <!-- Track B: User Recording Normalized (Coral #E85D4A) -->
+              <div class="wave-track">
+                <div class="wave-meta">
+                  <span class="wave-label" style="color:var(--coral);">
+                    <svg width="10" height="10" viewBox="0 0 10 10"><circle cx="5" cy="5" r="4" fill="#E85D4A"/></svg>
+                    我的跟读波形 (B · 峰值归一化)
+                  </span>
+                  <span class="wave-duration">0.43s · 时长吻合 93%</span>
+                </div>
+                <div class="wave-box">
+                  <svg id="waveUserSvg" viewBox="0 0 310 38" width="100%" height="38"></svg>
+                </div>
+              </div>
+
+              <!-- A/B Controls -->
+              <div class="ab-controls">
+                <button class="ab-btn indigo-btn" onclick="sweepWave('ref')">▶ 标准 (A)</button>
+                <button class="ab-btn coral-btn" onclick="sweepWave('user')">▶ 我的 (B)</button>
+                <button class="ab-btn loop-btn" onclick="sweepWave('both')">⇄ A→B 轮播</button>
+              </div>
+            </div>
+
+            <!-- Hold-to-Record Tactile Mic Dock -->
+            <div class="record-dock">
+              <div class="mic-ring-outer">
+                <div class="mic-ring-mid">
+                  <div class="mic-btn-core">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="3" width="6" height="11" rx="3"/>
+                      <path d="M5.5 11.5C5.5 15.1 8.4 18 12 18C15.6 18 18.5 15.1 18.5 11.5"/>
+                      <path d="M12 18V21M9 21H15"/>
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="record-hint-main">按住麦克风重新跟读 · 最长 4 秒</div>
+              <div class="record-hint-sub">纯设备本地 PCM 波形提取 · 离开本页即刻删除零上传</div>
+            </div>
+          </div>
+
+          <div class="home-indicator-wrap"><div class="home-indicator"></div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== SCREEN 4: 拼读拆解与辨音测验 ==================== -->
+    <article class="screen-unit" id="screen-4">
+      <div class="frame-meta">
+        <span class="label">04 · 拼读拆解与辨音测验</span>
+        <span class="code">LessonFlow (Step 5–6/6)</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status-bar">
+            <span class="ios-time">9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-indicators">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="0.8"/><rect x="4" y="5" width="2.6" height="6" rx="0.8"/><rect x="8" y="2.5" width="2.6" height="8.5" rx="0.8"/><rect x="12" y="0" width="2.6" height="11" rx="0.8"/></svg>
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 3.6C4.8 0.6 10.2 0.6 13.5 3.6"/><path d="M3.8 6.2C5.9 4.2 9.1 4.2 11.2 6.2"/><circle cx="7.5" cy="9.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.7" y="0.7" width="19.6" height="9.6" rx="2.6" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.2" height="6.2" rx="1.2" fill="currentColor"/><path d="M21.8 3.6V7.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-body">
+            <div class="lesson-nav">
+              <div class="close-circle">×</div>
+              <div class="step-bars">
+                <div class="step-seg done"></div>
+                <div class="step-seg done"></div>
+                <div class="step-seg done"></div>
+                <div class="step-seg done"></div>
+                <div class="step-seg done"></div>
+                <div class="step-seg current"></div>
+              </div>
+              <span class="step-badge">6 / 6</span>
+            </div>
+
+            <!-- Step 5: Phonics Breakdown -->
+            <div class="section-eyebrow">
+              <span>Step 5 · 自然拼读拆解（/θ/ → th）</span>
+              <span>点击例词听音</span>
+            </div>
+
+            <div class="phonics-list">
+              <div class="phonics-card">
+                <div>
+                  <div class="phonics-word-line">ˈ<span class="grapheme-hl">th</span><span class="syl-dot">·</span>ink</div>
+                  <div class="phonics-sub">
+                    <span class="ipa-mono">/θɪŋk/</span>
+                    <span>思考 · 词首清齿间音</span>
+                  </div>
+                </div>
+                <div class="play-circle-sm">
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor"><path d="M3.5 2.3L11.5 7L3.5 11.7V2.3Z"/></svg>
+                </div>
+              </div>
+
+              <div class="phonics-card">
+                <div>
+                  <div class="phonics-word-line">ba<span class="syl-dot">·</span><span class="grapheme-hl">th</span></div>
+                  <div class="phonics-sub">
+                    <span class="ipa-mono" data-rp="/bɑːθ/" data-ga="/bæθ/">/bɑːθ/</span>
+                    <span>沐浴 · 词尾清晰送气</span>
+                  </div>
+                </div>
+                <div class="play-circle-sm">
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor"><path d="M3.5 2.3L11.5 7L3.5 11.7V2.3Z"/></svg>
+                </div>
+              </div>
+
+              <div class="phonics-card">
+                <div>
+                  <div class="phonics-word-line"><span class="grapheme-hl">th</span><span class="syl-dot">·</span>ree</div>
+                  <div class="phonics-sub">
+                    <span class="ipa-mono" data-rp="/θriː/" data-ga="/θri/">/θriː/</span>
+                    <span>三 · 咬舌后自然回卷</span>
+                  </div>
+                </div>
+                <div class="play-circle-sm">
+                  <svg width="13" height="13" viewBox="0 0 14 14" fill="currentColor"><path d="M3.5 2.3L11.5 7L3.5 11.7V2.3Z"/></svg>
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 6: Listening Minimal Pair Quiz -->
+            <div class="quiz-box">
+              <div class="quiz-head">
+                <h4>Step 6 · 听音辨音挑战</h4>
+                <span class="micro-badge badge-indigo">第 3 / 4 题</span>
+              </div>
+
+              <div class="blind-audio-btn">
+                <svg width="26" height="18" viewBox="0 0 26 18" fill="none">
+                  <rect x="1" y="6" width="2.6" height="6" rx="1.3" fill="#FFFFFF" opacity="0.65"/>
+                  <rect x="6" y="3" width="2.6" height="12" rx="1.3" fill="#FFFFFF"/>
+                  <rect x="11" y="1" width="2.6" height="16" rx="1.3" fill="#FFFFFF"/>
+                  <rect x="16" y="4" width="2.6" height="10" rx="1.3" fill="#FFFFFF"/>
+                  <rect x="21" y="6" width="2.6" height="6" rx="1.3" fill="#FFFFFF" opacity="0.65"/>
+                </svg>
+                <span>正在播放盲听音频 · 点击重播</span>
+              </div>
+
+              <div class="quiz-options">
+                <div class="quiz-opt correct">
+                  <div class="w">think</div>
+                  <div class="p">/θɪŋk/</div>
+                  <div class="res">✓ 辨音准确！</div>
+                </div>
+                <div class="quiz-opt muted">
+                  <div class="w">sink</div>
+                  <div class="p">/sɪŋk/</div>
+                  <div class="res" style="color:var(--ink-secondary);font-weight:500;">齿龈摩擦干扰项</div>
+                </div>
+              </div>
+
+              <div class="feedback-strip">
+                <span>🎯 连对 3 题！再答对 1 题点亮「已掌握」</span>
+                <span style="font-weight:800;">下一题 →</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-indicator-wrap"><div class="home-indicator"></div></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== SCREEN 5: PHONIX PRO 买断墙 ==================== -->
+    <article class="screen-unit" id="screen-5">
+      <div class="frame-meta">
+        <span class="label">05 · Phonix Pro 买断墙</span>
+        <span class="code">PhonixPaywallView (StoreKit 2)</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status-bar">
+            <span class="ios-time">9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-indicators">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="0.8"/><rect x="4" y="5" width="2.6" height="6" rx="0.8"/><rect x="8" y="2.5" width="2.6" height="8.5" rx="0.8"/><rect x="12" y="0" width="2.6" height="11" rx="0.8"/></svg>
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 3.6C4.8 0.6 10.2 0.6 13.5 3.6"/><path d="M3.8 6.2C5.9 4.2 9.1 4.2 11.2 6.2"/><circle cx="7.5" cy="9.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.7" y="0.7" width="19.6" height="9.6" rx="2.6" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.2" height="6.2" rx="1.2" fill="currentColor"/><path d="M21.8 3.6V7.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="screen-body">
+            <div class="pw-top">
+              <span class="micro-badge badge-indigo">离线纯净工具 · 无广告</span>
+              <div class="close-circle">×</div>
+            </div>
+
+            <!-- Editorial Textbook Emblem -->
+            <div class="pw-hero">
+              <div class="pw-emblem">
+                <svg width="42" height="42" viewBox="0 0 42 42" fill="none">
+                  <circle cx="21" cy="21" r="17" stroke="#E5DDD0" stroke-width="1.4" stroke-dasharray="3 2.5"/>
+                  <path d="M9 21C13 12 29 12 33 21C29 30 13 30 9 21Z" stroke="#2C2825" stroke-width="1.9" stroke-linejoin="round"/>
+                  <path d="M14 21.5C17.5 25.5 24.5 25.5 28 21.5" stroke="#E85D4A" stroke-width="2.5" stroke-linecap="round"/>
+                  <path d="M16 16.5H26" stroke="#2B4C7E" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.5 2.5"/>
+                </svg>
+              </div>
+              <h2>48 个音标，一次学对</h2>
+              <p>一次买断永久解锁全部口腔图解、易混对与跟读对比</p>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="compare-table">
+              <div class="ct-row ct-head">
+                <span>核心能力</span>
+                <span style="text-align:center;">免费体验</span>
+                <span style="text-align:right;color:var(--coral);">Phonix Pro</span>
+              </div>
+              <div class="ct-row">
+                <span>国际音标完整 6 步流</span>
+                <span class="free-col">12 个核心音</span>
+                <span class="pro-col">全部 48 音标</span>
+              </div>
+              <div class="ct-row">
+                <span>英式 RP / 美式 GA 双体系</span>
+                <span class="free-col">12 音双轨</span>
+                <span class="pro-col">全 48 音双轨</span>
+              </div>
+              <div class="ct-row">
+                <span>最小对立对专项实验室</span>
+                <span class="free-col">前 10 组</span>
+                <span class="pro-col">60+ 组完整库</span>
+              </div>
+              <div class="ct-row">
+                <span>双轨 RMS 波形录音对比</span>
+                <span class="free-col">12 音无限次</span>
+                <span class="pro-col">全库无限对比</span>
+              </div>
+              <div class="ct-row">
+                <span>拼读例词拆解与辨音小测</span>
+                <span class="free-col">基础解锁</span>
+                <span class="pro-col">完整进度环</span>
+              </div>
+            </div>
+
+            <!-- Main Lifetime Offer Card -->
+            <div class="pro-offer-card">
+              <span class="offer-ribbon">一次买断 · 永不续费</span>
+              <div class="offer-main">
+                <div>
+                  <div class="offer-name">Phonix Pro 永久版</div>
+                  <div class="offer-sub">全 48 音标 + 60+ 最小对立对</div>
+                </div>
+                <div class="offer-price">
+                  <div class="cny">¥28</div>
+                  <div class="usd">US $6.99</div>
+                </div>
+              </div>
+              <div class="btn-primary-full" style="padding:11px;">立即买断解锁 · ¥28</div>
+            </div>
+
+            <!-- Optional Classroom Board Expansion -->
+            <div class="addon-card">
+              <div>
+                <div class="at">可选扩展 · 教师大屏展示模式</div>
+                <div class="as">iPad 横屏 / AirPlay 投屏 · 双音标口腔并排板书</div>
+              </div>
+              <span class="addon-price">¥38 / $9.99</span>
+            </div>
+
+            <div class="pw-footer">
+              <span>恢复购买</span>
+              <span>·</span>
+              <span>离线可用零上传</span>
+              <span>·</span>
+              <span>隐私声明</span>
+            </div>
+          </div>
+
+          <div class="home-indicator-wrap"><div class="home-indicator"></div></div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- ==================== DESIGN SYSTEM SPEC SHEET ==================== -->
+  <section class="spec-sheet" id="spec-sheet">
+    <div class="spec-card">
+      <div class="spec-card-header">
+        <div>
+          <h2>Phonix Design System Spec Sheet（SwiftUI 交付规格）</h2>
+          <p>严格对齐 <code>docs/DESIGN.md §2</code> 与 <code>PhonixTokens.swift</code>，供 Codex 工程实现直接映射。</p>
+        </div>
+        <span class="spec-pill">Editorial Phonetics Diagram · No 4-Tab Bar</span>
+      </div>
+
+      <!-- 1. Color Palette -->
+      <div class="spec-section">
+        <h3>1. 色彩系统（<code>PhonixTokens.Colors</code> · 浅色默认 + 深色圆点参考）</h3>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch-color" style="background:#FBF9F5;"><span class="swatch-hex">#FBF9F5</span><span class="swatch-dark-chip" style="background:#191715;" title="Dark: #191715"></span></div>
+            <div class="swatch-body"><div class="swatch-token">canvas</div><div class="swatch-desc">主画布（暖象牙纸底）；深色 #191715</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#F4EFE6;"><span class="swatch-hex">#F4EFE6</span><span class="swatch-dark-chip" style="background:#24211E;" title="Dark: #24211E"></span></div>
+            <div class="swatch-body"><div class="swatch-token">surface</div><div class="swatch-desc">音标矩阵格、步骤卡片容器；深色 #24211E</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#FFFFFF;"><span class="swatch-hex">#FFFFFF</span><span class="swatch-dark-chip" style="background:#2E2A26;" title="Dark: #2E2A26"></span></div>
+            <div class="swatch-body"><div class="swatch-token">surfaceElevated</div><div class="swatch-desc">浮层卡片、剖面容器、聚焦格；深色 #2E2A26</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#E85D4A;"><span class="swatch-hex">#E85D4A</span><span class="swatch-dark-chip" style="background:#F27462;" title="Dark: #F27462"></span></div>
+            <div class="swatch-body"><div class="swatch-token">coralArticulator</div><div class="swatch-desc">核心强调：舌体轮廓、拼读高亮、用户波形、录音态</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#2B4C7E;"><span class="swatch-hex">#2B4C7E</span><span class="swatch-dark-chip" style="background:#6B93D6;" title="Dark: #6B93D6"></span></div>
+            <div class="swatch-body"><div class="swatch-token">indigoVoicing</div><div class="swatch-desc">第二强调：浊音声带脉冲、气流箭头、标准音波形</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#2E8B67;"><span class="swatch-hex">#2E8B67</span><span class="swatch-dark-chip" style="background:#47B087;" title="Dark: #47B087"></span></div>
+            <div class="swatch-body"><div class="swatch-token">masteryJade</div><div class="swatch-desc">已掌握进度环、辨音测验正确反馈</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#7A8694;"><span class="swatch-hex">#7A8694</span><span class="swatch-dark-chip" style="background:#94A0AE;" title="Dark: #94A0AE"></span></div>
+            <div class="swatch-body"><div class="swatch-token">unvoicedSlate</div><div class="swatch-desc">清音标识（无声带振动）、弱气流辅助线</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#2C2825;"><span class="swatch-hex">#2C2825</span><span class="swatch-dark-chip" style="background:#DDD6CC;" title="Dark: #DDD6CC"></span></div>
+            <div class="swatch-body"><div class="swatch-token">diagramStroke / inkPrimary</div><div class="swatch-desc">口腔线稿描边 #2C2825；主文字暖炭墨 #1E1B18</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Typography Scale -->
+      <div class="spec-section">
+        <h3>2. 字体与 IPA Unicode 排版规格（<code>PhonixTokens.Typography</code>）</h3>
+        <table class="typo-table">
+          <thead>
+            <tr>
+              <th>Token 角色</th>
+              <th>SwiftUI 字体规格</th>
+              <th>实渲染样本（含 IPA 扩展区校验）</th>
+              <th>适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="token-code">ipaHero</span></td>
+              <td><code>.system(size: 44, weight: .semibold, design: .rounded)</code></td>
+              <td style="font-family:var(--font-rounded);font-size:28px;font-weight:700;">/θ/ /ð/ /iː/ /æ/ /ɜː/ /ŋ/</td>
+              <td>跟读卡片顶部超大音标（统一 <code>U+02D0</code> <code>ː</code> 与 <code>U+0261</code> <code>ɡ</code>）</td>
+            </tr>
+            <tr>
+              <td><span class="token-code">ipaTile</span></td>
+              <td><code>.system(size: 22, weight: .medium)</code></td>
+              <td style="font-size:20px;font-weight:600;">ʃ &nbsp; ʒ &nbsp; tʃ &nbsp; dʒ &nbsp; ɒ &nbsp; ʌ &nbsp; ʊ</td>
+              <td>48 音标分类矩阵格主符号</td>
+            </tr>
+            <tr>
+              <td><span class="token-code">wordDisplay</span></td>
+              <td><code>.system(size: 26, weight: .semibold)</code>, tracking +0.5</td>
+              <td style="font-size:21px;font-weight:700;letter-spacing:0.5px;">ship · sheep · <span style="color:var(--coral);">th</span>ink</td>
+              <td>最小对立对大词、自然拼读拆解例词</td>
+            </tr>
+            <tr>
+              <td><span class="token-code">phoneticCaption</span></td>
+              <td><code>.system(size: 14, weight: .regular, design: .monospaced)</code></td>
+              <td style="font-family:var(--font-mono);font-size:13.5px;color:var(--indigo);">/ʃɪp/ vs /ʃiːp/ · /bɑːθ/</td>
+              <td>单词完整音标标注、录音有效时长</td>
+            </tr>
+            <tr>
+              <td><span class="token-code">microBadge</span></td>
+              <td><code>.system(size: 11, weight: .semibold)</code></td>
+              <td><span class="micro-badge badge-slate">清音</span> <span class="micro-badge badge-indigo">浊音</span> <span class="micro-badge badge-coral">RP/GA</span></td>
+              <td>清浊状态胶囊、口音标识、免费徽标</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3. Spacing / Radius / Haptics -->
+      <div class="spec-section">
+        <h3>3. 间距、圆角、线宽与触感规范</h3>
+        <div class="tokens-3col">
+          <div class="token-box">
+            <h4>布局间距与圆角</h4>
+            <ul>
+              <li><strong>pageMarginH: 18pt</strong>（iPhone 两侧安全内边距）</li>
+              <li><strong>gridGap: 7–8pt</strong>（音标 4 列矩阵格间距）</li>
+              <li><strong>tileRadius: 12pt</strong>（音标矩阵格、要领卡片）</li>
+              <li><strong>cardRadius: 18–20pt</strong>（剖面容器、波形面板、买断卡）</li>
+              <li><strong>diagramCanvas: 280×220pt</strong>（逻辑坐标系等比缩放）</li>
+            </ul>
+          </div>
+          <div class="token-box">
+            <h4>线稿描边与波形参数</h4>
+            <ul>
+              <li><strong>diagramStroke: 1.75pt</strong>（解剖外轮廓、腭部与牙齿）</li>
+              <li><strong>tongueStroke: 2.2–2.4pt</strong>（珊瑚红主动舌体轮廓）</li>
+              <li><strong>hairline: 1.0pt</strong>（矩阵细边框、分割线 #E5DDD0）</li>
+              <li><strong>waveformBars: 48</strong>（最小高度 0.08，指数压缩 x^0.72）</li>
+              <li><strong>diphthongAnim: 0.65s</strong>（Hermite 3t²−2t³ 插值）</li>
+            </ul>
+          </div>
+          <div class="token-box">
+            <h4>触感反馈（Haptics）</h4>
+            <ul>
+              <li><strong>浊音声带振动</strong>：<code>UIImpactFeedbackGenerator(.light)</code> 双脉轻震</li>
+              <li><strong>录音按下/松开</strong>：<code>UIImpactFeedbackGenerator(.medium)</code></li>
+              <li><strong>辨音测验答对</strong>：<code>UINotificationFeedbackGenerator(.success)</code></li>
+              <li><strong>辨音测验答错</strong>：<code>UINotificationFeedbackGenerator(.warning)</code></li>
+              <li><strong>权限策略</strong>：麦克风仅在首次点 Step 4 录音钮时请求</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Codex SwiftUI Mapping Notes -->
+      <div class="spec-section">
+        <h3>4. Codex SwiftUI 工程映射清单</h3>
+        <table class="mapping-table">
+          <thead>
+            <tr>
+              <th>设计屏 / 组件</th>
+              <th>SwiftUI View 路径</th>
+              <th>PhonixCore 纯逻辑依赖</th>
+              <th>红线验收点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Screen 01 · 48 音标矩阵主页</td>
+              <td><span class="token-code">Features/MatrixHome/PhonemeMatrixHomeView.swift</span></td>
+              <td><code>PhonixContentRepository</code>, <code>AccentSystem</code>, <code>PhonixQuotaPolicy</code></td>
+              <td>严禁 4-Tab 底部栏；iPad 65%/35% 分栏；未解锁用极细锁无灰罩</td>
+            </tr>
+            <tr>
+              <td>Screen 02 · 口腔剖面 + 唇形</td>
+              <td><span class="token-code">Components/VocalTractDiagramView.swift</span><br><span class="token-code">Components/LipShapeDiagramView.swift</span></td>
+              <td><code>VocalTractGeometry</code>, <code>LipShapeGeometry</code>, <code>ArticulationPose</code></td>
+              <td>100% 参数化 <code>Path</code> 绘图；支持双元音插值与误区虚线叠画</td>
+            </tr>
+            <tr>
+              <td>Screen 03 · 双轨波形对比</td>
+              <td><span class="token-code">Components/DualWaveformCompareBar.swift</span><br><span class="token-code">Audio/PhonixAudioEngine.swift</span></td>
+              <td><code>WaveformEnvelopeExtractor</code></td>
+              <td><code>.playAndRecord</code> 必须带 <code>.defaultToSpeaker</code>；离开即删临时 WAV</td>
+            </tr>
+            <tr>
+              <td>Screen 04 · 拼读拆解与辨音</td>
+              <td><span class="token-code">Features/LessonFlow/PhonemeLessonFlowView.swift</span></td>
+              <td><code>MinimalPairQuizEngine</code>, <code>MasteryEvaluator</code></td>
+              <td>每音 4 题可注入 RNG 确定性生成；例词 <code>highlightRanges</code> 珊瑚高亮</td>
+            </tr>
+            <tr>
+              <td>Screen 05 · 买断墙与大屏</td>
+              <td><span class="token-code">Features/Paywall/PhonixPaywallView.swift</span><br><span class="token-code">Features/Classroom/ClassroomBoardView.swift</span></td>
+              <td><code>EduStore</code> (<code>pro.lifetime</code> ¥28 / <code>pack.classroom</code> ¥38)</td>
+              <td>12 核心音 100% 完整体验免费；独立门控教室扩展包；含恢复购买</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+<script>
+  // Interactive RP (DJ) <-> GA (KK) accent preview switcher across all iPhone frames
+  function setAccent(mode) {
+    document.querySelectorAll('.accent-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.accent === mode);
+    });
+    document.querySelectorAll('[data-mini-accent]').forEach(s => {
+      s.classList.toggle('active', s.dataset.miniAccent === mode);
+    });
+    document.querySelectorAll('[data-rp][data-ga]').forEach(el => {
+      el.textContent = mode === 'rp' ? el.dataset.rp : el.dataset.ga;
+    });
+  }
+
+  // Toggle /s/ mistake dashed tongue overlay on Screen 2
+  let showMistake = true;
+  function toggleMistakeOverlay() {
+    showMistake = !showMistake;
+    const g = document.getElementById('mistakeOverlay');
+    const btn = document.getElementById('mistakeToggleBtn');
+    g.style.opacity = showMistake ? '1' : '0';
+    btn.classList.toggle('on', showMistake);
+  }
+
+  // Render 48-bar RMS normalized dual waveforms for "sheep" (/ʃiːp/)
+  const refEnvelope = [
+    0.14,0.22,0.34,0.44,0.48,0.46,0.42,0.38,0.35,0.40,
+    0.58,0.74,0.88,0.96,1.00,0.98,0.95,0.93,0.90,0.88,
+    0.85,0.84,0.80,0.76,0.72,0.68,0.63,0.58,0.52,0.45,
+    0.36,0.24,0.12,0.09,0.08,0.08,0.10,0.16,0.54,0.70,
+    0.52,0.34,0.22,0.16,0.13,0.11,0.09,0.08
+  ];
+
+  const userEnvelope = [
+    0.12,0.20,0.32,0.40,0.45,0.42,0.36,0.34,0.38,0.52,
+    0.68,0.82,0.92,0.98,1.00,0.96,0.92,0.89,0.86,0.82,
+    0.79,0.74,0.70,0.64,0.58,0.52,0.45,0.38,0.30,0.20,
+    0.11,0.08,0.08,0.09,0.12,0.48,0.64,0.46,0.30,0.20,
+    0.15,0.12,0.10,0.09,0.08,0.08,0.08,0.08
+  ];
+
+  function renderWaveform(svgId, bars, color, highlightIdx = 48) {
+    const svg = document.getElementById(svgId);
+    const w = 310, h = 38, count = bars.length;
+    const step = w / count;
+    const barW = 3.8;
+    let html = '';
+    bars.forEach((v, i) => {
+      const bh = Math.max(4, v * 34);
+      const x = (i * step + (step - barW) / 2).toFixed(1);
+      const y = ((h - bh) / 2).toFixed(1);
+      const op = i <= highlightIdx ? '1' : '0.32';
+      html += `<rect x="${x}" y="${y}" width="${barW}" height="${bh.toFixed(1)}" rx="1.9" fill="${color}" opacity="${op}"/>`;
+    });
+    svg.innerHTML = html;
+  }
+
+  renderWaveform('waveRefSvg', refEnvelope, '#2B4C7E', 48);
+  renderWaveform('waveUserSvg', userEnvelope, '#E85D4A', 48);
+
+  let sweepTimer = null;
+  function sweepWave(which) {
+    if (sweepTimer) clearInterval(sweepTimer);
+    let step = 0;
+    const runOne = (target, done) => {
+      step = 0;
+      sweepTimer = setInterval(() => {
+        if (target === 'ref') renderWaveform('waveRefSvg', refEnvelope, '#2B4C7E', step);
+        if (target === 'user') renderWaveform('waveUserSvg', userEnvelope, '#E85D4A', step);
+        step += 2;
+        if (step > 48) {
+          clearInterval(sweepTimer);
+          if (done) done();
+        }
+      }, 24);
+    };
+    if (which === 'ref') {
+      renderWaveform('waveUserSvg', userEnvelope, '#E85D4A', 48);
+      runOne('ref');
+    } else if (which === 'user') {
+      renderWaveform('waveRefSvg', refEnvelope, '#2B4C7E', 48);
+      runOne('user');
+    } else {
+      renderWaveform('waveUserSvg', userEnvelope, '#E85D4A', 0);
+      runOne('ref', () => runOne('user'));
+    }
+  }
+</script>
+</body>
+</html>

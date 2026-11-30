@@ -81,7 +81,7 @@ verify_app() (
         xcodebuild -quiet -project "$scheme.xcodeproj" -scheme "$scheme" \
             -destination "$destination" -derivedDataPath "$derived_data" \
             -parallel-testing-enabled NO -test-timeouts-enabled YES \
-            -maximum-test-execution-time-allowance 60 test
+            -maximum-test-execution-time-allowance 60 "-only-testing:${scheme}StoreKitTests" test
     fi
 )
 

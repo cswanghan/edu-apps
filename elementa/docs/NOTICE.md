@@ -12,6 +12,9 @@
 | **Periodic-Table-JSON** | `https://github.com/Bowserinator/Periodic-Table-JSON` | **CC-BY-SA-3.0**（数据集整理） / 客观科学事实 | 仅用作 118 元素周期表坐标映射与数值交叉比对参考；**严禁复制其 `summary` 文学性英文简介文本或其他非事实性衍生描述**，所有最终字段以 IUPAC / PubChem 公开事实数据独立二次校对重建 | 保留来源署名与 CC-BY-SA 说明，严格隔离纯事实数值字段，杜绝受 ShareAlike 约束的文学性描述进入闭源安装包。 |
 | **Periodum (`cagrimertbakirci/periodum`)** | `https://github.com/cagrimertbakirci/periodum` | **Open Software License 3.0 (OSL-3.0)** | **仅在前期调研中了解周期表信息架构概念；本项目 0 代码、0 数据、0 素材源自该仓库** | **严禁复制任何源码、JSON 数据、图标或 UI 代码！**（见下方红色警示） |
 
+
+首轮工程的 118 元素数据取自 2026-11-30 的 PubChem 事实字段快照，收录原子序数、符号、英文名称、PubChem 原子量与元素分类。周期表位置独立整理。 [PubChem 周期表](https://pubchem.ncbi.nlm.nih.gov/ptable/) · [IUPAC 周期表](https://iupac.org/what-we-do/periodic-table-of-elements/)
+
 ---
 
 ## 二、严禁复制与红线警示（DO NOT COPY）

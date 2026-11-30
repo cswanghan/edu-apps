@@ -1,7 +1,7 @@
 # AGENTS.md — 时序 (Chrono) · 历史时间线
 
 > 必须同时遵守上级总规范 [`../AGENTS.md`](../AGENTS.md) 与本文件。
-> 完整设计规格见 [`docs/DESIGN.md`](./docs/DESIGN.md)，GPL 严禁警告与史学数据来源见 [`docs/NOTICE.md`](./docs/NOTICE.md)。
+> 完整设计规格见 [`docs/DESIGN.md`](./docs/DESIGN.md)，竞品深度调研与行业技术方案见 [`docs/COMPETITOR_RESEARCH.md`](./docs/COMPETITOR_RESEARCH.md)，高保真视觉与交互设计稿见 [`docs/design-mockup.html`](./docs/design-mockup.html)，GPL 严禁警告与史学数据来源见 [`docs/NOTICE.md`](./docs/NOTICE.md)。
 
 ## 1. 项目身份与红线
 
@@ -28,6 +28,8 @@ chrono/
 ├── project.yml
 ├── docs/
 │   ├── DESIGN.md
+│   ├── COMPETITOR_RESEARCH.md
+│   ├── design-mockup.html
 │   └── NOTICE.md
 ├── Packages/
 │   └── ChronoCore/

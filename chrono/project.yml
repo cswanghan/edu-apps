@@ -32,8 +32,11 @@ targets:
       - path: Chrono/Resources
         excludes:
           - "**/*.storekit"
+          - Content/NaturalEarthLand.json
       - path: Chrono/Resources/StoreKit/Chrono.storekit
         buildPhase: none
+      - path: Chrono/Resources/Content/NaturalEarthLand.json
+        buildPhase: resources
     dependencies:
       - package: ChronoCore
       - package: EduCoreKit

@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>耳界 Earscape · iOS 17 高保真设计规范与交互原型 (393×852pt)</title>
+<style>
+  :root {
+    --walnut-chassis: #1A1613;
+    --console-panel: #26211D;
+    --panel-bevel: #3A332D;
+    --amber-led: #F5A623;
+    --amber-glow: rgba(245, 166, 35, 0.22);
+    --mint-intune: #34D399;
+    --mint-glow: rgba(52, 211, 153, 0.22);
+    --crimson-peak: #EF4444;
+    --ivory-key: #F4EFE6;
+    --ebony-key: #161412;
+    --ebony-bevel: #2E2A26;
+    --muted-legend: #9C9288;
+    --screen-recess: #120F0D;
+    --page-bg: #100D0B;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    --font-rounded: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background:
+      radial-gradient(circle at 20% 0%, rgba(245, 166, 35, 0.08), transparent 45%),
+      radial-gradient(circle at 85% 15%, rgba(52, 211, 153, 0.05), transparent 40%),
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.012) 0 1px, transparent 1px 28px),
+      var(--page-bg);
+    color: var(--ivory-key);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding-bottom: 96px;
+  }
+
+  /* Showcase Top Studio Header */
+  .studio-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: rgba(20, 17, 14, 0.88);
+    border-bottom: 1px solid var(--panel-bevel);
+    padding: 16px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-emblem {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #2C2621, #191512);
+    border: 1px solid var(--panel-bevel);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 4px 12px rgba(0,0,0,0.5);
+    display: grid;
+    place-items: center;
+  }
+
+  .brand-title {
+    font-family: var(--font-rounded);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-badge {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--amber-led);
+    background: var(--amber-glow);
+    border: 1px solid rgba(245, 166, 35, 0.45);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted-legend);
+    margin-top: 2px;
+  }
+
+  .nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .nav-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted-legend);
+    background: var(--console-panel);
+    border: 1px solid var(--panel-bevel);
+    padding: 6px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.16s ease;
+  }
+
+  .nav-pill:hover, .nav-pill.active {
+    color: var(--amber-led);
+    border-color: var(--amber-led);
+    background: rgba(245, 166, 35, 0.12);
+  }
+
+  /* Section Banner */
+  .section-intro {
+    max-width: 1480px;
+    margin: 28px auto 12px;
+    padding: 0 32px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .section-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: var(--amber-led);
+    text-transform: uppercase;
+  }
+
+  .section-h1 {
+    font-family: var(--font-rounded);
+    font-size: 26px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  .section-hint {
+    font-size: 13px;
+    color: var(--muted-legend);
+    max-width: 620px;
+    line-height: 1.5;
+  }
+
+  /* Gallery Layout */
+  .screens-stage {
+    max-width: 1680px;
+    margin: 20px auto 56px;
+    padding: 0 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 36px 28px;
+  }
+
+  .screens-stage.focus-mode .screen-column { display: none; }
+  .screens-stage.focus-mode .screen-column.is-focused { display: flex; }
+
+  .screen-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .screen-caption {
+    width: 393px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 6px;
+  }
+
+  .screen-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--amber-led);
+    letter-spacing: 0.1em;
+  }
+
+  .screen-name {
+    font-family: var(--font-rounded);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ivory-key);
+  }
+
+  .screen-swift {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted-legend);
+  }
+
+  /* iPhone 16 Pro Shell — Exact 393x852pt Viewport */
+  .iphone-bezel {
+    width: 417px;
+    padding: 12px;
+    border-radius: 58px;
+    background: linear-gradient(155deg, #3D352E 0%, #1F1B17 42%, #14110F 100%);
+    box-shadow:
+      0 32px 68px rgba(0, 0, 0, 0.72),
+      0 0 0 1px rgba(255, 240, 220, 0.12),
+      inset 0 1px 1px rgba(255, 255, 255, 0.14);
+    position: relative;
+  }
+
+  .iphone-screen {
+    width: 393px;
+    height: 852px;
+    border-radius: 47px;
+    background: var(--walnut-chassis);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+  }
+
+  /* Subtle studio walnut texture overlay inside phone */
+  .iphone-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(245, 166, 35, 0.06), transparent 55%),
+      repeating-linear-gradient(180deg, rgba(255,255,255,0.008) 0 1px, transparent 1px 4px);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Status Bar & Dynamic Island */
+  .ios-status {
+    height: 54px;
+    padding: 14px 26px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 5;
+    flex-shrink: 0;
+  }
+
+  .ios-time {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ivory-key);
+  }
+
+  .dynamic-island {
+    position: absolute;
+    left: 50%;
+    top: 11px;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 34px;
+    border-radius: 20px;
+    background: #060504;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.05);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+  }
+
+  .di-lens {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2A3548, #0A0D12 70%);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .ios-indicators {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Inner Content Container */
+  .screen-body {
+    flex: 1;
+    padding: 8px 16px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  /* Silkscreen & Console Chrome */
+  .silkscreen {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted-legend);
+  }
+
+  .console-card {
+    background: linear-gradient(180deg, #2A241F 0%, var(--console-panel) 100%);
+    border: 1px solid var(--panel-bevel);
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 8px 20px rgba(0, 0, 0, 0.35);
+    position: relative;
+  }
+
+  .recessed-display {
+    background: var(--screen-recess);
+    border: 1px solid #302923;
+    border-radius: 12px;
+    box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.78), 0 1px 0 rgba(255, 255, 255, 0.04);
+  }
+
+  .topbar-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .console-heading {
+    font-family: var(--font-rounded);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ivory-key);
+    letter-spacing: -0.01em;
+  }
+
+  .led-chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    padding: 4px 9px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--console-panel);
+    border: 1px solid var(--panel-bevel);
+    color: var(--ivory-key);
+  }
+
+  .led-chip.amber {
+    color: var(--amber-led);
+    background: var(--amber-glow);
+    border-color: rgba(245, 166, 35, 0.45);
+  }
+
+  .led-chip.mint {
+    color: var(--mint-intune);
+    background: var(--mint-glow);
+    border-color: rgba(52, 211, 153, 0.45);
+  }
+
+  .led-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--muted-legend);
+  }
+
+  .led-dot.amber {
+    background: var(--amber-led);
+    box-shadow: 0 0 8px var(--amber-led);
+  }
+
+  .led-dot.mint {
+    background: var(--mint-intune);
+    box-shadow: 0 0 8px var(--mint-intune);
+  }
+
+  .led-dot.crimson {
+    background: var(--crimson-peak);
+    box-shadow: 0 0 8px var(--crimson-peak);
+  }
+
+  /* Segmented Switch */
+  .seg-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    background: var(--screen-recess);
+    border: 1px solid var(--panel-bevel);
+    border-radius: 11px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .seg-btn {
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted-legend);
+    padding: 7px 0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .seg-btn.active {
+    background: linear-gradient(180deg, #352E28, #27221E);
+    color: var(--amber-led);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(0,0,0,0.45);
+    border: 1px solid rgba(245, 166, 35, 0.35);
+  }
+
+  .pill-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .pill-group {
+    display: flex;
+    gap: 6px;
+  }
+
+  .mini-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--console-panel);
+    border: 1px solid var(--panel-bevel);
+    color: var(--muted-legend);
+  }
+
+  .mini-pill.active {
+    color: var(--ivory-key);
+    border-color: rgba(245, 166, 35, 0.5);
+    background: rgba(245, 166, 35, 0.16);
+  }
+
+  /* Hardware Rotary / Tactile Controls */
+  .synth-controls-row {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 10px;
+  }
+
+  .tactile-replay {
+    background: linear-gradient(180deg, #F8B53E 0%, #DF8E11 100%);
+    color: #1A140E;
+    border: 1px solid #FFCA6B;
+    border-radius: 14px;
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-family: var(--font-rounded);
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(245, 166, 35, 0.3), inset 0 1px 0 rgba(255,255,255,0.45);
+    transition: transform 0.1s ease;
+  }
+
+  .tactile-replay:active { transform: scale(0.97); }
+
+  .tactile-knob-btn {
+    background: linear-gradient(180deg, #2D2722 0%, #201C18 100%);
+    border: 1px solid var(--panel-bevel);
+    border-radius: 14px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: var(--ivory-key);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 4px 10px rgba(0,0,0,0.35);
+  }
+
+  .knob-dial {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #4A423A, #191512);
+    border: 1.5px solid #594F46;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  .knob-dial::after {
+    content: "";
+    position: absolute;
+    width: 2px;
+    height: 7px;
+    background: var(--amber-led);
+    top: 3px;
+    left: 50%;
+    transform: translateX(-50%) rotate(28deg);
+    transform-origin: center 9px;
+    border-radius: 2px;
+    box-shadow: 0 0 5px var(--amber-led);
+  }
+
+  /* 2x2 Hardware Drum Pads */
+  .pad-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    flex: 1;
+  }
+
+  .hw-pad {
+    color: var(--ivory-key);
+    font-family: inherit;
+    text-align: start;
+    background: linear-gradient(180deg, #2D2722 0%, #211D19 100%);
+    border: 1.5px solid var(--panel-bevel);
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 5px 0 #13100E, 0 8px 16px rgba(0,0,0,0.35);
+    transition: all 0.14s ease;
+    user-select: none;
+  }
+
+  .hw-pad:focus-visible {
+    outline: 2px solid var(--amber-led);
+    outline-offset: 3px;
+  }
+
+  .hw-pad:active {
+    transform: translateY(3px);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.04), 0 2px 0 #13100E;
+  }
+
+  .hw-pad.is-correct {
+    background: linear-gradient(180deg, rgba(52, 211, 153, 0.20) 0%, rgba(28, 42, 35, 0.92) 100%);
+    border-color: var(--mint-intune);
+    box-shadow: 0 0 22px rgba(52, 211, 153, 0.24), inset 0 1px 0 rgba(52, 211, 153, 0.35), 0 5px 0 #0F231B;
+  }
+
+  .hw-pad.is-wrong {
+    background: linear-gradient(180deg, rgba(239, 68, 68, 0.20) 0%, rgba(44, 24, 24, 0.92) 100%);
+    border-color: var(--crimson-peak);
+  }
+
+  .pad-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pad-code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted-legend);
+    letter-spacing: 0.05em;
+  }
+
+  .hw-pad.is-correct .pad-code { color: var(--mint-intune); }
+
+  .pad-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--ivory-key);
+    margin-top: 10px;
+  }
+
+  .pad-sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted-legend);
+    margin-top: 3px;
+  }
+
+  .hw-pad.is-correct .pad-sub { color: var(--mint-intune); }
+
+  /* 4-Tab Analog Console Bottom Bar */
+  .console-tabbar {
+    height: 82px;
+    padding: 8px 10px 22px;
+    background: linear-gradient(180deg, #211C18 0%, #171311 100%);
+    border-top: 1px solid var(--panel-bevel);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    position: relative;
+    z-index: 5;
+    flex-shrink: 0;
+  }
+
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--muted-legend);
+    font-size: 10px;
+    font-weight: 600;
+    position: relative;
+  }
+
+  .tab-item.active {
+    color: var(--amber-led);
+  }
+
+  .tab-pip {
+    width: 14px;
+    height: 3px;
+    border-radius: 99px;
+    background: transparent;
+    margin-bottom: 1px;
+  }
+
+  .tab-item.active .tab-pip {
+    background: var(--amber-led);
+    box-shadow: 0 0 8px var(--amber-led);
+  }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(244, 239, 230, 0.28);
+    z-index: 10;
+  }
+
+  /* Screen 2 — Sight Singing Elements */
+  .target-seq {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr auto 1fr;
+    align-items: center;
+    gap: 6px;
+    padding: 10px 12px;
+  }
+
+  .seq-node {
+    background: var(--screen-recess);
+    border: 1px solid var(--panel-bevel);
+    border-radius: 10px;
+    padding: 7px 6px;
+    text-align: center;
+    font-family: var(--font-mono);
+  }
+
+  .seq-node.done {
+    border-color: rgba(52, 211, 153, 0.5);
+    background: rgba(52, 211, 153, 0.1);
+  }
+
+  .seq-node.active {
+    border-color: var(--amber-led);
+    background: var(--amber-glow);
+    box-shadow: 0 0 14px rgba(245, 166, 35, 0.22);
+  }
+
+  .seq-note {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ivory-key);
+  }
+
+  .seq-node.done .seq-note { color: var(--mint-intune); }
+  .seq-node.active .seq-note { color: var(--amber-led); }
+
+  .seq-hz {
+    font-size: 9px;
+    color: var(--muted-legend);
+    margin-top: 1px;
+  }
+
+  .led-meter-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 4px;
+  }
+
+  .led-bar-16 {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(16, 1fr);
+    gap: 3px;
+    height: 9px;
+  }
+
+  .led-seg {
+    border-radius: 2px;
+    background: #2C2621;
+  }
+
+  .led-seg.on-mint { background: var(--mint-intune); box-shadow: 0 0 5px rgba(52,211,153,0.55); }
+  .led-seg.on-amber { background: var(--amber-led); box-shadow: 0 0 5px rgba(245,166,35,0.65); }
+  .led-seg.on-red { background: var(--crimson-peak); box-shadow: 0 0 5px rgba(239,68,68,0.65); }
+
+  /* Screen 3 — Touch Piano Keyboard */
+  .piano-chassis {
+    background: #14110F;
+    border: 1px solid var(--panel-bevel);
+    border-radius: 16px;
+    padding: 10px 8px 8px;
+    box-shadow: inset 0 3px 10px rgba(0,0,0,0.7);
+  }
+
+  .piano-top-strip {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px 7px;
+  }
+
+  .piano-bed {
+    position: relative;
+    height: 158px;
+    display: flex;
+    gap: 2px;
+    user-select: none;
+  }
+
+  .white-key {
+    flex: 1;
+    background: linear-gradient(180deg, #EAE3D7 0%, var(--ivory-key) 14%, #E6DFD2 94%, #CFC6B7 100%);
+    border-radius: 0 0 7px 7px;
+    border: 1px solid #C8BFAF;
+    border-top: 2px solid #998F82;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 8px;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    color: #7E756B;
+    cursor: pointer;
+    box-shadow: inset 0 -4px 0 rgba(0,0,0,0.08);
+    transition: all 0.08s ease;
+  }
+
+  .white-key.is-lit, .white-key:active {
+    background: linear-gradient(180deg, #F8D48B 0%, #F5A623 100%);
+    color: #1A140E;
+    transform: translateY(2px);
+    box-shadow: 0 0 14px rgba(245, 166, 35, 0.55);
+  }
+
+  .black-key {
+    position: absolute;
+    top: 0;
+    width: 24px;
+    height: 94px;
+    background: linear-gradient(180deg, var(--ebony-bevel) 0%, var(--ebony-key) 18%, #0E0C0B 90%, #24201C 100%);
+    border: 1px solid #090807;
+    border-radius: 0 0 5px 5px;
+    z-index: 3;
+    cursor: pointer;
+    box-shadow: 0 4px 7px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.16);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding-bottom: 7px;
+  }
+
+  .black-key.is-lit {
+    background: linear-gradient(180deg, #F5A623 0%, #B87108 100%);
+    border-color: #FFD17A;
+    box-shadow: 0 0 18px rgba(245, 166, 35, 0.78), inset 0 1px 0 rgba(255,255,255,0.45);
+  }
+
+  .black-key-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #1A140E;
+  }
+
+  /* Screen 4 — Archive Meters */
+  .dim-row {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .dim-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 12px;
+  }
+
+  .dim-segs {
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    gap: 2.5px;
+    height: 8px;
+  }
+
+  .dim-seg {
+    border-radius: 1.5px;
+    background: #2C2621;
+  }
+
+  .dim-seg.amber { background: var(--amber-led); box-shadow: 0 0 4px rgba(245,166,35,0.45); }
+  .dim-seg.mint { background: var(--mint-intune); box-shadow: 0 0 4px rgba(52,211,153,0.45); }
+
+  .weak-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 11px;
+    background: var(--screen-recess);
+    border: 1px solid #2F2822;
+    border-radius: 10px;
+  }
+
+  .drill-pill {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--amber-led);
+    background: var(--amber-glow);
+    border: 1px solid rgba(245,166,35,0.42);
+    padding: 4px 8px;
+    border-radius: 7px;
+  }
+
+  /* Screen 5 — Paywall Cards */
+  .plan-card {
+    background: var(--console-panel);
+    border: 1.5px solid var(--panel-bevel);
+    border-radius: 14px;
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.15s ease;
+  }
+
+  .plan-card.selected {
+    background: linear-gradient(135deg, rgba(245, 166, 35, 0.16), #251F1A);
+    border-color: var(--amber-led);
+    box-shadow: 0 0 22px rgba(245, 166, 35, 0.2);
+  }
+
+  .rec-tag {
+    position: absolute;
+    top: -9px;
+    right: 12px;
+    background: var(--amber-led);
+    color: #1A140E;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    padding: 2px 7px;
+    border-radius: 99px;
+  }
+
+  /* Bottom Design System Spec Sheet */
+  .spec-sheet {
+    max-width: 1480px;
+    margin: 48px auto 0;
+    padding: 0 32px;
+  }
+
+  .spec-panel {
+    background: var(--walnut-chassis);
+    border: 1px solid var(--panel-bevel);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 24px;
+    margin-top: 24px;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .swatch-card {
+    background: var(--console-panel);
+    border: 1px solid var(--panel-bevel);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .swatch-color {
+    height: 54px;
+    border-bottom: 1px solid var(--panel-bevel);
+  }
+
+  .swatch-meta {
+    padding: 10px 12px;
+  }
+
+  .swatch-name {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ivory-key);
+  }
+
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--amber-led);
+    margin-top: 2px;
+  }
+
+  .swatch-desc {
+    font-size: 11px;
+    color: var(--muted-legend);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .spec-box {
+    background: var(--console-panel);
+    border: 1px solid var(--panel-bevel);
+    border-radius: 16px;
+    padding: 20px;
+  }
+
+  .spec-box h3 {
+    font-family: var(--font-rounded);
+    font-size: 16px;
+    color: var(--amber-led);
+    margin-bottom: 12px;
+  }
+
+  .spec-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: #DDD5CA;
+  }
+
+  .spec-list code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--amber-led);
+    background: var(--screen-recess);
+    padding: 1px 6px;
+    border-radius: 5px;
+    border: 1px solid #302923;
+  }
+
+  @keyframes wavePulse {
+    0% { opacity: 0.72; filter: drop-shadow(0 0 4px #F5A623); }
+    50% { opacity: 1; filter: drop-shadow(0 0 12px #F5A623); }
+    100% { opacity: 0.72; filter: drop-shadow(0 0 4px #F5A623); }
+  }
+
+  .pulse-active { animation: wavePulse 0.65s ease-in-out 2; }
+</style>
+</head>
+<body>
+
+<header class="studio-header">
+  <div class="brand-block">
+    <div class="brand-emblem">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <rect x="2" y="4" width="20" height="16" rx="3.5" stroke="#F5A623" stroke-width="1.6"/>
+        <path d="M5 13.5C6.5 8.2 8.2 8.2 9.5 13.5C10.8 18.2 12.4 6.5 14 12C15.3 16.2 16.8 10 19 12" stroke="#34D399" stroke-width="1.7" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      <div class="brand-title">耳界 · Earscape <span class="brand-badge">ANALOG STUDIO CONSOLE</span></div>
+      <div class="brand-sub">iOS 17+ · iPhone 16 Pro (393×852pt) · Bundle com.hanwang.earscape · Music / Education</div>
+    </div>
+  </div>
+  <nav class="nav-controls">
+    <button class="nav-pill active" data-mode="all" onclick="setViewMode('all', this)">全部 5 屏总览</button>
+    <button class="nav-pill" data-mode="focus" data-screen="s1" onclick="setViewMode('focus', this, 's1')">01 听辨台</button>
+    <button class="nav-pill" data-mode="focus" data-screen="s2" onclick="setViewMode('focus', this, 's2')">02 视唱调音台</button>
+    <button class="nav-pill" data-mode="focus" data-screen="s3" onclick="setViewMode('focus', this, 's3')">03 五线谱识谱</button>
+    <button class="nav-pill" data-mode="focus" data-screen="s4" onclick="setViewMode('focus', this, 's4')">04 训练档案</button>
+    <button class="nav-pill" data-mode="focus" data-screen="s5" onclick="setViewMode('focus', this, 's5')">05 Pro 付费墙</button>
+    <a class="nav-pill" href="#spec-sheet">设计系统 Spec ↓</a>
+  </nav>
+</header>
+
+<section class="section-intro">
+  <div>
+    <div class="section-kicker">WAVE 2 · HIGH-FIDELITY UI SPECIFICATION &amp; INTERACTIVE PROTOTYPE</div>
+    <h1 class="section-h1">模拟硬件合成器 4-Tab 控制台全流程设计稿</h1>
+  </div>
+  <p class="section-hint">
+    致敬 Moog / Teenage Engineering 精密音频仪表美学：暖胡桃木机箱底色 <code>#1A1613</code>、面板炭黑 <code>#26211D</code>、琥珀 LED <code>#F5A623</code>、薄荷精准绿 <code>#34D399</code> 与象牙白琴键 <code>#F4EFE6</code>。支持直接点击画布中的打击垫、重播键、虚拟琴键与订阅档位体验微交互。
+  </p>
+</section>
+
+<main id="screens-stage" class="screens-stage">
+
+  <!-- ==================== SCREEN 1: 听辨控制台 ==================== -->
+  <article class="screen-column is-focused" id="s1">
+    <div class="screen-caption">
+      <div>
+        <span class="screen-num">SCREEN 01</span>
+        <div class="screen-name">音程 / 和弦听辨控制台</div>
+      </div>
+      <span class="screen-swift">EarTrainingConsoleView</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <!-- Status Bar -->
+        <div class="ios-status">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"><span class="di-lens"></span></div>
+          <div class="ios-indicators">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="#F4EFE6"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#F4EFE6" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.8C4.8 0.6 10.2 0.6 14 3.8"/><path d="M3.5 6.6C5.8 4.6 9.2 4.6 11.5 6.6"/><circle cx="7.5" cy="9.5" r="1.1" fill="#F4EFE6" stroke="none"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="1" width="21" height="10" rx="2.8" fill="none" stroke="#F4EFE6" stroke-opacity="0.45"/><rect x="2.2" y="2.6" width="16.2" height="6.8" rx="1.6" fill="#F4EFE6"/><path d="M23 4.2V7.8C24 7.5 24 4.5 23 4.2Z" fill="#F4EFE6" fill-opacity="0.5"/></svg>
+          </div>
+        </div>
+
+        <div class="screen-body">
+          <!-- Header -->
+          <div class="topbar-row">
+            <div>
+              <div class="silkscreen">EAR TRAINING CONSOLE</div>
+              <div class="console-heading">听辨控制台</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="led-chip amber"><span class="led-dot amber"></span>3/3 FREE</span>
+              <span class="led-chip">🔥 08</span>
+            </div>
+          </div>
+
+          <!-- Mode Segmented Control -->
+          <div class="seg-bar">
+            <div class="seg-btn active">音程 INTERVAL</div>
+            <div class="seg-btn">和弦 CHORD</div>
+            <div class="seg-btn">音阶 SCALE</div>
+          </div>
+
+          <!-- Direction + Set Counter -->
+          <div class="pill-row">
+            <div class="pill-group">
+              <span class="mini-pill active">↗ 上行</span>
+              <span class="mini-pill">↘ 下行</span>
+              <span class="mini-pill">‖ 和声</span>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--muted-legend);">SET 07 / 10</span>
+          </div>
+
+          <!-- Analog Synth Oscilloscope Panel -->
+          <div class="console-card" style="padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="silkscreen">HARMONIC SYNTH · 440.0 HZ</span>
+              <span style="font-family:var(--font-mono); font-size:10px; color:var(--mint-intune);">● PIANO POLY-6</span>
+            </div>
+
+            <div class="recessed-display" style="padding:8px 10px 6px; position:relative; overflow:hidden;">
+              <svg id="s1-osc" viewBox="0 0 326 116" width="100%" height="116" style="display:block;">
+                <defs>
+                  <filter id="amberGlow" x="-20%" y="-20%" width="140%" height="140%">
+                    <feGaussianBlur stdDeviation="2.6" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                  <linearGradient id="oscFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F5A623" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#F5A623" stop-opacity="0.0"/>
+                  </linearGradient>
+                  <linearGradient id="decayEnv" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#F5A623" stop-opacity="0.95"/>
+                    <stop offset="55%" stop-color="#F5A623" stop-opacity="0.88"/>
+                    <stop offset="100%" stop-color="#34D399" stop-opacity="0.72"/>
+                  </linearGradient>
+                </defs>
+                <!-- Graticule Grid -->
+                <g stroke="#28221D" stroke-width="0.8">
+                  <line x1="0" y1="22" x2="326" y2="22"/>
+                  <line x1="0" y1="40" x2="326" y2="40"/>
+                  <line x1="0" y1="58" x2="326" y2="58" stroke="#3A312A" stroke-dasharray="3 3"/>
+                  <line x1="0" y1="76" x2="326" y2="76"/>
+                  <line x1="0" y1="94" x2="326" y2="94"/>
+                  <line x1="40" y1="0" x2="40" y2="116"/>
+                  <line x1="82" y1="0" x2="82" y2="116"/>
+                  <line x1="124" y1="0" x2="124" y2="116"/>
+                  <line x1="163" y1="0" x2="163" y2="116" stroke="#3A312A"/>
+                  <line x1="204" y1="0" x2="204" y2="116"/>
+                  <line x1="246" y1="0" x2="246" y2="116"/>
+                  <line x1="286" y1="0" x2="286" y2="116"/>
+                </g>
+                <!-- Faint Harmonic Envelope Shadow -->
+                <path d="M 8 58 Q 22 14 36 58 T 64 58 T 92 58 T 120 58 T 148 58 T 176 58 T 204 58 T 232 58 T 260 58 T 288 58 T 318 58"
+                      fill="none" stroke="#F5A623" stroke-opacity="0.18" stroke-width="1"/>
+                <!-- Main Damped Multi-Harmonic Sine Wave -->
+                <path d="M 6 58
+                         C 12 18, 19 12, 26 58
+                         C 33 102, 40 96, 48 58
+                         C 56 22, 63 24, 71 58
+                         C 79 92, 86 88, 95 58
+                         C 103 28, 111 31, 120 58
+                         C 129 85, 137 82, 146 58
+                         C 155 34, 163 36, 173 58
+                         C 182 79, 190 77, 200 58
+                         C 210 39, 218 41, 228 58
+                         C 237 74, 246 72, 256 58
+                         C 265 45, 274 46, 284 58
+                         C 293 69, 302 67, 312 58
+                         L 322 58"
+                      fill="none" stroke="url(#decayEnv)" stroke-width="2.3" stroke-linecap="round" filter="url(#amberGlow)"/>
+                <!-- Axis Labels -->
+                <text x="6" y="13" fill="#9C9288" font-family="SF Mono, monospace" font-size="8.5">待播放</text>
+                <text x="234" y="13" fill="#F5A623" font-family="SF Mono, monospace" font-size="8.5" font-weight="600">音程听辨</text>
+                <text x="6" y="110" fill="#34D399" font-family="SF Mono, monospace" font-size="8.5"></text>
+                <text x="255" y="110" fill="#9C9288" font-family="SF Mono, monospace" font-size="8.5"></text>
+              </svg>
+            </div>
+
+            <!-- Tactile Controls -->
+            <div class="synth-controls-row" style="margin-top:11px;">
+              <button class="tactile-replay" onclick="triggerOscPulse()">
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="#1A140E"><path d="M3.5 2.5L13 8L3.5 13.5V2.5Z"/></svg>
+                重播音程 REPLAY
+              </button>
+              <button class="tactile-knob-btn" onclick="triggerOscPulse()">
+                <span class="knob-dial"></span>
+                <div style="text-align:left; line-height:1.2;">
+                  <div style="font-size:12px;">拆解弹奏</div>
+                  <div style="font-family:var(--font-mono); font-size:9px; color:var(--muted-legend);">SPLIT ARP</div>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Status Banner -->
+          <div style="display:flex; align-items:center; justify-content:space-between; padding:0 2px;">
+            <span class="silkscreen">选择音程</span>
+            <span id="s1-feedback" role="status" style="font-family:var(--font-mono); font-size:11px; color:var(--mint-intune); font-weight:700;">播放后作答</span>
+          </div>
+
+          <!-- 2x2 Hardware Pads -->
+          <div class="pad-grid" id="s1-pads">
+            <button type="button" class="hw-pad" data-correct="true" onclick="selectPad(this, 'M3')">
+              <span class="pad-top">
+                <span class="pad-code">PAD 01 · M3</span>
+                <span class="led-dot"></span>
+              </span>
+              <span>
+                <span class="pad-title" style="display:block;">大三度</span>
+                <span class="pad-sub" style="display:block;">4 半音 · Major 3rd</span>
+              </span>
+            </button>
+            <button type="button" class="hw-pad" data-correct="false" onclick="selectPad(this, 'P4')">
+              <span class="pad-top">
+                <span class="pad-code">PAD 02 · P4</span>
+                <span class="led-dot"></span>
+              </span>
+              <span>
+                <span class="pad-title" style="display:block;">纯四度</span>
+                <span class="pad-sub" style="display:block;">5 半音 · Perfect 4th</span>
+              </span>
+            </button>
+            <button type="button" class="hw-pad" data-correct="false" onclick="selectPad(this, 'P5')">
+              <span class="pad-top">
+                <span class="pad-code">PAD 03 · P5</span>
+                <span class="led-dot"></span>
+              </span>
+              <span>
+                <span class="pad-title" style="display:block;">纯五度</span>
+                <span class="pad-sub" style="display:block;">7 半音 · Perfect 5th</span>
+              </span>
+            </button>
+            <button type="button" class="hw-pad" data-correct="false" onclick="selectPad(this, 'M6')">
+              <span class="pad-top">
+                <span class="pad-code">PAD 04 · M6</span>
+                <span class="led-dot"></span>
+              </span>
+              <span>
+                <span class="pad-title" style="display:block;">大六度</span>
+                <span class="pad-sub" style="display:block;">9 半音 · Major 6th</span>
+              </span>
+            </button>
+          </div>
+
+          <!-- Next Prompt Strip -->
+          <div style="display:flex; justify-content:space-between; align-items:center; background:var(--console-panel); border:1px solid var(--panel-bevel); border-radius:11px; padding:8px 12px;">
+            <span style="font-size:11px; color:var(--muted-legend);">对比回放：点击任意错项即可听觉对照</span>
+            <span style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:var(--amber-led);">下一题 →</span>
+          </div>
+        </div>
+
+        <!-- 4-Tab Analog Console -->
+        <div class="console-tabbar">
+          <div class="tab-item active">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 13h3l2-6 4 12 3-8 2 2h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>听辨</span>
+          </div>
+          <div class="tab-item">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" stroke-linecap="round"/></svg>
+            <span>视唱</span>
+          </div>
+          <div class="tab-item">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/><circle cx="14" cy="14" r="2.6" fill="currentColor"/></svg>
+            <span>识谱</span>
+          </div>
+          <div class="tab-item">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+            <span>档案</span>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== SCREEN 2: 视唱实时音高调音台 ==================== -->
+  <article class="screen-column" id="s2">
+    <div class="screen-caption">
+      <div>
+        <span class="screen-num">SCREEN 02 · CORE CANVAS</span>
+        <div class="screen-name">视唱实时音高调音台</div>
+      </div>
+      <span class="screen-swift">SightSingingView</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <div class="ios-status">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"><span class="di-lens"></span></div>
+          <div class="ios-indicators">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="#F4EFE6"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#F4EFE6" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.8C4.8 0.6 10.2 0.6 14 3.8"/><path d="M3.5 6.6C5.8 4.6 9.2 4.6 11.5 6.6"/><circle cx="7.5" cy="9.5" r="1.1" fill="#F4EFE6" stroke="none"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="1" width="21" height="10" rx="2.8" fill="none" stroke="#F4EFE6" stroke-opacity="0.45"/><rect x="2.2" y="2.6" width="16.2" height="6.8" rx="1.6" fill="#F4EFE6"/><path d="M23 4.2V7.8C24 7.5 24 4.5 23 4.2Z" fill="#F4EFE6" fill-opacity="0.5"/></svg>
+          </div>
+        </div>
+
+        <div class="screen-body" style="gap:10px;">
+          <div class="topbar-row">
+            <div>
+              <div class="silkscreen">YIN PITCH TUNER · ±15¢ LOCK</div>
+              <div class="console-heading">视唱调音台</div>
+            </div>
+            <span class="led-chip mint"><span class="led-dot mint"></span>YIN 48kHz</span>
+          </div>
+
+          <div class="pill-row">
+            <div class="pill-group">
+              <span class="mini-pill active">三音模唱</span>
+              <span class="mini-pill">音程模唱</span>
+              <span class="mini-pill">音阶跟唱</span>
+            </div>
+            <span class="mini-pill">音域 C3–G4</span>
+          </div>
+
+          <!-- Target Sequence C4 -> E4 -> G4 -->
+          <div class="console-card target-seq">
+            <div class="seq-node done">
+              <div class="seq-note">C4 ✓</div>
+              <div class="seq-hz">261.6 Hz</div>
+            </div>
+            <span style="color:var(--mint-intune); font-family:var(--font-mono); font-size:12px;">→</span>
+            <div class="seq-node active">
+              <div class="seq-note">E4 ●</div>
+              <div class="seq-hz" style="color:var(--amber-led);">329.6 Hz</div>
+            </div>
+            <span style="color:var(--muted-legend); font-family:var(--font-mono); font-size:12px;">→</span>
+            <div class="seq-node">
+              <div class="seq-note">G4</div>
+              <div class="seq-hz">392.0 Hz</div>
+            </div>
+          </div>
+
+          <!-- Analog Arc Cents Needle Meter SVG -->
+          <div class="console-card" style="padding:12px 12px 10px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2px;">
+              <span class="silkscreen">ANALOG CENTS METER</span>
+              <span style="font-family:var(--font-mono); font-size:10px; color:var(--mint-intune);">HOLD 0.8s / 0.6s</span>
+            </div>
+
+            <svg viewBox="0 0 336 186" width="100%" height="186" style="display:block;">
+              <defs>
+                <filter id="mintGlow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3.2" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <filter id="needleGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="2.5" result="blur"/>
+                  <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                </filter>
+                <radialGradient id="dialBg" cx="50%" cy="88%" r="72%">
+                  <stop offset="0%" stop-color="#24201B"/>
+                  <stop offset="100%" stop-color="#120F0D"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Recessed Semicircular Instrument Face -->
+              <path d="M 24 166 A 144 144 0 0 1 312 166 Z" fill="url(#dialBg)" stroke="#3A332D" stroke-width="1.2"/>
+
+              <!-- Outer Lock Progress Arc (Mint Glowing) -->
+              <path d="M 38 160 A 130 130 0 0 1 298 160" fill="none" stroke="#28221D" stroke-width="6" stroke-linecap="round"/>
+              <path d="M 38 160 A 130 130 0 0 1 298 160" fill="none" stroke="#34D399" stroke-width="4.5" stroke-linecap="round" stroke-dasharray="360 420" filter="url(#mintGlow)"/>
+
+              <!-- Scale Zone Arcs: Crimson -> Amber -> Mint Sweet Spot (±15¢) -> Amber -> Crimson -->
+              <!-- Center is (168, 166), Radius 110. Angle -50c = -75deg from top (195deg), +50c = +75deg from top (345deg) -->
+              <!-- Left Crimson (-50 to -35) -->
+              <path d="M 61.7 137.5 A 110 110 0 0 1 82.8 96.4" fill="none" stroke="#EF4444" stroke-width="5" stroke-opacity="0.72"/>
+              <!-- Left Amber (-35 to -15) -->
+              <path d="M 82.8 96.4 A 110 110 0 0 1 125.9 64.4" fill="none" stroke="#F5A623" stroke-width="5" stroke-opacity="0.82"/>
+              <!-- Center Mint Sweet Spot (-15 to +15) -->
+              <path d="M 125.9 64.4 A 110 110 0 0 1 210.1 64.4" fill="none" stroke="#34D399" stroke-width="7.5" filter="url(#mintGlow)"/>
+              <!-- Right Amber (+15 to +35) -->
+              <path d="M 210.1 64.4 A 110 110 0 0 1 253.2 96.4" fill="none" stroke="#F5A623" stroke-width="5" stroke-opacity="0.82"/>
+              <!-- Right Crimson (+35 to +50) -->
+              <path d="M 253.2 96.4 A 110 110 0 0 1 274.3 137.5" fill="none" stroke="#EF4444" stroke-width="5" stroke-opacity="0.72"/>
+
+              <!-- Precision Radial Ticks (from -50c to +50c) -->
+              <g stroke-linecap="round">
+                <!-- Major Ticks at -50, -40, -30, -20, -10, 0, +10, +20, +30, +40, +50 -->
+                <line x1="168" y1="56" x2="168" y2="73" stroke="#34D399" stroke-width="2.2"/>
+                <line x1="168" y1="56" x2="168" y2="70" stroke="#9C9288" stroke-width="1.5" transform="rotate(-75 168 166)"/>
+                <line x1="168" y1="56" x2="168" y2="69" stroke="#9C9288" stroke-width="1.4" transform="rotate(-60 168 166)"/>
+                <line x1="168" y1="56" x2="168" y2="69" stroke="#9C9288" stroke-width="1.4" transform="rotate(-45 168 166)"/>
+                <line x1="168" y1="56" x2="168" y2="69" stroke="#F5A623" stroke-width="1.4" transform="rotate(-30 168 166)"/>
+                <line x1="168" y1="56" x2="168" y2="69" stroke="#34D399" stroke-width="1.5" transform="rotate(-15 168 166)"/>
+                <line x1="168" y1="56" x2="168" y2="69" stroke="#34D399" stroke-width="1.5" transform="rotate(15 168 166)"/>
+                <line x1="168" y1="56" x2="168" y2="69" stroke="#F5A623" stroke-width="1.4" transform="rotate(30 168 166)"/>
+                <line x1="168" y1="56" x2="168" y2="69" stroke="#9C9288" stroke-width="1.4" transform="rotate(45 168 166)"/>
+                <line x1="168" y1="56" x2="168" y2="69" stroke="#9C9288" stroke-width="1.4" transform="rotate(60 168 166)"/>
+                <line x1="168" y1="56" x2="168" y2="70" stroke="#9C9288" stroke-width="1.5" transform="rotate(75 168 166)"/>
+                <!-- Fine Minor Ticks -->
+                <line x1="168" y1="58" x2="168" y2="64" stroke="#5A5047" stroke-width="1" transform="rotate(-67.5 168 166)"/>
+                <line x1="168" y1="58" x2="168" y2="64" stroke="#5A5047" stroke-width="1" transform="rotate(-52.5 168 166)"/>
+                <line x1="168" y1="58" x2="168" y2="64" stroke="#5A5047" stroke-width="1" transform="rotate(-37.5 168 166)"/>
+                <line x1="168" y1="58" x2="168" y2="64" stroke="#5A5047" stroke-width="1" transform="rotate(-22.5 168 166)"/>
+                <line x1="168" y1="58" x2="168" y2="64" stroke="#34D399" stroke-width="1" stroke-opacity="0.7" transform="rotate(-7.5 168 166)"/>
+                <line x1="168" y1="58" x2="168" y2="64" stroke="#34D399" stroke-width="1" stroke-opacity="0.7" transform="rotate(7.5 168 166)"/>
+                <line x1="168" y1="58" x2="168" y2="64" stroke="#5A5047" stroke-width="1" transform="rotate(22.5 168 166)"/>
+                <line x1="168" y1="58" x2="168" y2="64" stroke="#5A5047" stroke-width="1" transform="rotate(37.5 168 166)"/>
+                <line x1="168" y1="58" x2="168" y2="64" stroke="#5A5047" stroke-width="1" transform="rotate(52.5 168 166)"/>
+                <line x1="168" y1="58" x2="168" y2="64" stroke="#5A5047" stroke-width="1" transform="rotate(67.5 168 166)"/>
+              </g>
+
+              <!-- Dial Numeric Legends -->
+              <g font-family="SF Mono, monospace" font-size="9.5" fill="#9C9288" text-anchor="middle">
+                <text x="54" y="148">-50¢</text>
+                <text x="90" y="96">-25¢</text>
+                <text x="168" y="47" fill="#34D399" font-weight="700">0¢</text>
+                <text x="246" y="96">+25¢</text>
+                <text x="282" y="148">+50¢</text>
+                <text x="115" y="145" font-size="8.5" fill="#6F665E">FLAT ♭</text>
+                <text x="221" y="145" font-size="8.5" fill="#6F665E">SHARP ♯</text>
+              </g>
+
+              <!-- Glowing Precision Needle pointing to +2¢ (rotation = +3deg) -->
+              <g transform="rotate(3 168 166)" filter="url(#needleGlow)">
+                <polygon points="165.8,166 168,54 170.2,166" fill="#34D399"/>
+                <circle cx="168" cy="58" r="3" fill="#F4EFE6"/>
+              </g>
+
+              <!-- Brushed Metallic Pivot Cap -->
+              <circle cx="168" cy="166" r="11" fill="#2A241F" stroke="#564C43" stroke-width="1.5"/>
+              <circle cx="168" cy="166" r="4.5" fill="#34D399"/>
+            </svg>
+
+            <!-- Monospace LED Digital Screen -->
+            <div class="recessed-display" style="padding:10px 12px; display:flex; align-items:center; justify-content:space-between; margin-top:4px;">
+              <div>
+                <div style="font-family:var(--font-mono); font-size:21px; font-weight:700; color:var(--ivory-key); letter-spacing:-0.02em;">
+                  329.6 Hz <span style="color:var(--mint-intune);">· E4</span>
+                </div>
+                <div style="font-family:var(--font-mono); font-size:11px; color:var(--mint-intune); margin-top:2px;">
+                  +2¢ · 稳定锁定 0.8s
+                </div>
+              </div>
+              <span class="led-chip mint" style="padding:6px 10px; font-size:11px;">✓ IN TUNE</span>
+            </div>
+          </div>
+
+          <!-- Real-Time Rolling Pitch Curve Strip SVG -->
+          <div class="console-card" style="padding:10px 12px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <span class="silkscreen">REAL-TIME PITCH TRACK · MEDIAN-5</span>
+              <span style="font-family:var(--font-mono); font-size:10px; color:var(--muted-legend);">CONF 0.96</span>
+            </div>
+            <div class="recessed-display" style="padding:4px 6px;">
+              <svg viewBox="0 0 326 68" width="100%" height="68" style="display:block;">
+                <!-- Sweet Spot ±15c Band -->
+                <rect x="0" y="21" width="326" height="26" fill="#34D399" fill-opacity="0.11"/>
+                <line x1="0" y1="34" x2="326" y2="34" stroke="#34D399" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 3"/>
+                <line x1="0" y1="21" x2="326" y2="21" stroke="#34D399" stroke-opacity="0.2" stroke-width="0.7"/>
+                <line x1="0" y1="47" x2="326" y2="47" stroke="#34D399" stroke-opacity="0.2" stroke-width="0.7"/>
+                <!-- Smoothed Pitch Curve entering sweet spot and locking -->
+                <path d="M 8 54 C 34 51, 52 44, 78 39 C 102 34, 126 30, 152 33 C 178 35, 206 32, 236 33 C 266 34, 290 32, 314 32"
+                      fill="none" stroke="#F5A623" stroke-width="2" stroke-dasharray="92 300"/>
+                <path d="M 96 36 C 122 31, 146 33, 174 34 C 204 33, 234 32, 268 33 C 292 33, 304 32, 314 32"
+                      fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" filter="url(#mintGlow)"/>
+                <circle cx="314" cy="32" r="4" fill="#34D399"/>
+                <circle cx="314" cy="32" r="8" fill="#34D399" fill-opacity="0.25"/>
+                <text x="6" y="13" fill="#9C9288" font-family="SF Mono, monospace" font-size="8">+25¢</text>
+                <text x="6" y="63" fill="#9C9288" font-family="SF Mono, monospace" font-size="8">-25¢</text>
+                <text x="278" y="13" fill="#34D399" font-family="SF Mono, monospace" font-size="8">LOCKED</text>
+              </svg>
+            </div>
+
+            <!-- 16-Segment Mic Input RMS Bar -->
+            <div class="led-meter-row" style="margin-top:8px;">
+              <span class="silkscreen" style="font-size:9px;">MIC RMS</span>
+              <div class="led-bar-16">
+                <span class="led-seg on-mint"></span><span class="led-seg on-mint"></span><span class="led-seg on-mint"></span><span class="led-seg on-mint"></span>
+                <span class="led-seg on-mint"></span><span class="led-seg on-mint"></span><span class="led-seg on-mint"></span><span class="led-seg on-mint"></span>
+                <span class="led-seg on-mint"></span><span class="led-seg on-mint"></span><span class="led-seg on-amber"></span><span class="led-seg on-amber"></span>
+                <span class="led-seg"></span><span class="led-seg"></span><span class="led-seg"></span><span class="led-seg"></span>
+              </div>
+              <span style="font-family:var(--font-mono); font-size:9.5px; color:var(--muted-legend);">-16 dB</span>
+            </div>
+          </div>
+
+          <!-- Bottom Controls -->
+          <div style="display:grid; grid-template-columns: 1fr 1.35fr; gap:10px;">
+            <button class="tactile-knob-btn" style="padding:12px 10px;">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F5A623" stroke-width="2"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7" stroke-linecap="round"/></svg>
+              <span>播放基准音</span>
+            </button>
+            <button style="background:linear-gradient(180deg, rgba(239,68,68,0.22), rgba(145,28,28,0.38)); border:1.5px solid #EF4444; border-radius:14px; color:#F4EFE6; font-family:var(--font-rounded); font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 0 18px rgba(239,68,68,0.24);">
+              <span class="led-dot crimson"></span>
+              <span>停止视唱监听</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="console-tabbar">
+          <div class="tab-item">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 13h3l2-6 4 12 3-8 2 2h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>听辨</span>
+          </div>
+          <div class="tab-item active">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" stroke-linecap="round"/></svg>
+            <span>视唱</span>
+          </div>
+          <div class="tab-item">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/><circle cx="14" cy="14" r="2.6" fill="currentColor"/></svg>
+            <span>识谱</span>
+          </div>
+          <div class="tab-item">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+            <span>档案</span>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== SCREEN 3: 五线谱识谱与虚拟/MIDI 琴键 ==================== -->
+  <article class="screen-column" id="s3">
+    <div class="screen-caption">
+      <div>
+        <span class="screen-num">SCREEN 03</span>
+        <div class="screen-name">五线谱识谱与虚拟 / MIDI 琴键</div>
+      </div>
+      <span class="screen-swift">SightReadingView</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <div class="ios-status">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"><span class="di-lens"></span></div>
+          <div class="ios-indicators">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="#F4EFE6"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#F4EFE6" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.8C4.8 0.6 10.2 0.6 14 3.8"/><path d="M3.5 6.6C5.8 4.6 9.2 4.6 11.5 6.6"/><circle cx="7.5" cy="9.5" r="1.1" fill="#F4EFE6" stroke="none"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="1" width="21" height="10" rx="2.8" fill="none" stroke="#F4EFE6" stroke-opacity="0.45"/><rect x="2.2" y="2.6" width="16.2" height="6.8" rx="1.6" fill="#F4EFE6"/><path d="M23 4.2V7.8C24 7.5 24 4.5 23 4.2Z" fill="#F4EFE6" fill-opacity="0.5"/></svg>
+          </div>
+        </div>
+
+        <div class="screen-body" style="gap:11px;">
+          <div class="topbar-row">
+            <div>
+              <div class="silkscreen">VECTOR STAFF · CORE MIDI</div>
+              <div class="console-heading">五线谱识谱</div>
+            </div>
+            <span class="led-chip mint"><span class="led-dot mint"></span>MIDI Ready</span>
+          </div>
+
+          <!-- Clef Selector -->
+          <div class="seg-bar">
+            <div class="seg-btn">高音 TREBLE</div>
+            <div class="seg-btn">低音 BASS</div>
+            <div class="seg-btn active">大谱表 GRAND</div>
+          </div>
+
+          <div class="pill-row">
+            <div class="pill-group">
+              <span class="mini-pill active">含升降 ♯♭</span>
+              <span class="mini-pill">速度 720ms</span>
+            </div>
+            <span style="font-family:var(--font-mono); font-size:11px; color:var(--amber-led); font-weight:700;">14 / 20</span>
+          </div>
+
+          <!-- Museum-Grade Vector Grand Staff SVG -->
+          <div class="console-card" style="padding:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+              <span class="silkscreen">GRAND STAFF · KEY OF C / ACCIDENTALS</span>
+              <span id="s3-readout" style="font-family:var(--font-mono); font-size:11px; color:var(--amber-led); font-weight:700;">TARGET: F♯4 (MIDI 66)</span>
+            </div>
+
+            <div class="recessed-display" style="padding:10px 6px;">
+              <svg viewBox="0 0 338 232" width="100%" height="232" style="display:block;">
+                <defs>
+                  <linearGradient id="cursorCol" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F5A623" stop-opacity="0.03"/>
+                    <stop offset="35%" stop-color="#F5A623" stop-opacity="0.18"/>
+                    <stop offset="100%" stop-color="#F5A623" stop-opacity="0.03"/>
+                  </linearGradient>
+                  <filter id="noteAmber" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="3.5" result="blur"/>
+                    <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+                  </filter>
+                </defs>
+
+                <!-- Active Target Note Column Highlight -->
+                <rect x="164" y="10" width="46" height="212" rx="8" fill="url(#cursorCol)" stroke="#F5A623" stroke-opacity="0.32" stroke-width="1"/>
+
+                <!-- Left Vertical Barline & Grand Staff Brace -->
+                <line x1="28" y1="30" x2="28" y2="202" stroke="#9C9288" stroke-width="1.6"/>
+                <path d="M 24 30 C 12 36, 18 96, 10 116 C 18 136, 12 196, 24 202" fill="none" stroke="#F4EFE6" stroke-width="2.2" stroke-linecap="round"/>
+
+                <!-- Treble Staff 5 Lines (y = 30, 44, 58, 72, 86; spacing = 14px, half-step = 7px) -->
+                <g stroke="#6C6259" stroke-width="1.15">
+                  <line x1="28" y1="30" x2="328" y2="30"/>
+                  <line x1="28" y1="44" x2="328" y2="44"/>
+                  <line x1="28" y1="58" x2="328" y2="58"/>
+                  <line x1="28" y1="72" x2="328" y2="72"/>
+                  <line x1="28" y1="86" x2="328" y2="86"/>
+                </g>
+
+                <!-- Bass Staff 5 Lines (y = 146, 160, 174, 188, 202) -->
+                <g stroke="#6C6259" stroke-width="1.15">
+                  <line x1="28" y1="146" x2="328" y2="146"/>
+                  <line x1="28" y1="160" x2="328" y2="160"/>
+                  <line x1="28" y1="174" x2="328" y2="174"/>
+                  <line x1="28" y1="188" x2="328" y2="188"/>
+                  <line x1="28" y1="202" x2="328" y2="202"/>
+                </g>
+
+                <!-- Vector Treble Clef (G-Clef) -->
+                <g fill="none" stroke="#F4EFE6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M 55 78 C 46 78, 43 66, 51 61 C 60 56, 67 66, 62 76 C 56 87, 41 82, 41 68 C 41 52, 60 40, 60 22 C 60 12, 52 10, 50 18 C 48 28, 53 74, 54 96 C 54 104, 48 108, 44 104" stroke-width="2.3"/>
+                  <circle cx="44" cy="103" r="2.6" fill="#F4EFE6" stroke="none"/>
+                </g>
+
+                <!-- Vector Bass Clef (F-Clef) -->
+                <g fill="none" stroke="#F4EFE6" stroke-linecap="round">
+                  <path d="M 43 160 C 43 148, 59 146, 62 158 C 65 170, 54 185, 40 194" stroke-width="2.5"/>
+                  <circle cx="45" cy="160" r="3.4" fill="#F4EFE6" stroke="none"/>
+                  <circle cx="69" cy="154" r="2.2" fill="#F4EFE6" stroke="none"/>
+                  <circle cx="69" cy="167" r="2.2" fill="#F4EFE6" stroke="none"/>
+                </g>
+
+                <!-- Measure Barline -->
+                <line x1="327" y1="30" x2="327" y2="202" stroke="#6C6259" stroke-width="1.4"/>
+
+                <!-- Note 1 (Completed): Middle C4 (y = 100, Ledger line at y = 100) -->
+                <g opacity="0.92">
+                  <line x1="104" y1="100" x2="132" y2="100" stroke="#34D399" stroke-width="1.5"/>
+                  <ellipse cx="118" cy="100" rx="8.2" ry="6.2" transform="rotate(-18 118 100)" fill="#34D399"/>
+                  <line x1="125.4" y1="98" x2="125.4" y2="58" stroke="#34D399" stroke-width="2"/>
+                  <text x="118" y="121" text-anchor="middle" fill="#34D399" font-family="SF Mono, monospace" font-size="9" font-weight="700">C4 ✓</text>
+                </g>
+
+                <!-- Note 2 (ACTIVE TARGET): F#4 in Treble first space (y = 79) -->
+                <g filter="url(#noteAmber)">
+                  <!-- Crisp Sharp Symbol (#) -->
+                  <g stroke="#F5A623" stroke-width="1.6" stroke-linecap="round">
+                    <line x1="170" y1="69" x2="170" y2="89"/>
+                    <line x1="176" y1="67" x2="176" y2="87"/>
+                    <line x1="167" y1="75" x2="179" y2="73" stroke-width="2.1"/>
+                    <line x1="167" y1="83" x2="179" y2="81" stroke-width="2.1"/>
+                  </g>
+                  <ellipse cx="192" cy="79" rx="8.6" ry="6.5" transform="rotate(-18 192 79)" fill="#F5A623"/>
+                  <line x1="199.8" y1="77" x2="199.8" y2="36" stroke="#F5A623" stroke-width="2.2"/>
+                </g>
+                <text x="187" y="19" text-anchor="middle" fill="#F5A623" font-family="SF Mono, monospace" font-size="9" font-weight="700">NOW</text>
+
+                <!-- Note 3 (Preview): A4 in Treble second space (y = 65) -->
+                <g opacity="0.65">
+                  <ellipse cx="248" cy="65" rx="8" ry="6" transform="rotate(-18 248 65)" fill="#F4EFE6"/>
+                  <line x1="255.2" y1="63" x2="255.2" y2="24" stroke="#F4EFE6" stroke-width="1.9"/>
+                </g>
+
+                <!-- Note 4 (Preview on Bass Staff): D3 on Bass 3rd line (y = 174), stem down -->
+                <g opacity="0.48">
+                  <ellipse cx="296" cy="174" rx="8" ry="6" transform="rotate(-18 296 174)" fill="#F4EFE6"/>
+                  <line x1="288.6" y1="176" x2="288.6" y2="216" stroke="#F4EFE6" stroke-width="1.9"/>
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Virtual Piano Keyboard (1.5 Octave C4–E5, Ivory & Ebony) -->
+          <div class="piano-chassis">
+            <div class="piano-top-strip">
+              <span class="silkscreen" style="font-size:9.5px;">TOUCH / MIDI KEYBOARD · OCTAVE C4–E5</span>
+              <span style="font-family:var(--font-mono); font-size:10px; color:var(--amber-led);">◀ OCT ▶</span>
+            </div>
+            <div class="piano-bed" id="s3-piano">
+              <div class="white-key" onclick="pressKey(this, 'C4', 60)">C4</div>
+              <div class="white-key" onclick="pressKey(this, 'D4', 62)">D</div>
+              <div class="white-key" onclick="pressKey(this, 'E4', 64)">E</div>
+              <div class="white-key" onclick="pressKey(this, 'F4', 65)">F</div>
+              <div class="white-key" onclick="pressKey(this, 'G4', 67)">G</div>
+              <div class="white-key" onclick="pressKey(this, 'A4', 69)">A</div>
+              <div class="white-key" onclick="pressKey(this, 'B4', 71)">B</div>
+              <div class="white-key" onclick="pressKey(this, 'C5', 72)">C5</div>
+              <div class="white-key" onclick="pressKey(this, 'D5', 74)">D</div>
+              <div class="white-key" onclick="pressKey(this, 'E5', 76)">E</div>
+
+              <!-- 7 Ebony Black Keys Positioned Precisely Between White Keys (10 white keys = 10% each) -->
+              <div class="black-key" style="left:calc(10% - 12px);" onclick="pressKey(this, 'C♯4', 61)"></div>
+              <div class="black-key" style="left:calc(20% - 12px);" onclick="pressKey(this, 'D♯4', 63)"></div>
+              <div class="black-key is-lit" style="left:calc(40% - 12px);" onclick="pressKey(this, 'F♯4', 66)"><span class="black-key-dot"></span></div>
+              <div class="black-key" style="left:calc(50% - 12px);" onclick="pressKey(this, 'G♯4', 68)"></div>
+              <div class="black-key" style="left:calc(60% - 12px);" onclick="pressKey(this, 'A♯4', 70)"></div>
+              <div class="black-key" style="left:calc(80% - 12px);" onclick="pressKey(this, 'C♯5', 73)"></div>
+              <div class="black-key" style="left:calc(90% - 12px);" onclick="pressKey(this, 'D♯5', 75)"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="console-tabbar">
+          <div class="tab-item">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 13h3l2-6 4 12 3-8 2 2h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>听辨</span>
+          </div>
+          <div class="tab-item">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" stroke-linecap="round"/></svg>
+            <span>视唱</span>
+          </div>
+          <div class="tab-item active">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/><circle cx="14" cy="14" r="2.6" fill="currentColor"/></svg>
+            <span>识谱</span>
+          </div>
+          <div class="tab-item">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+            <span>档案</span>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== SCREEN 4: 训练档案与段位雷达 ==================== -->
+  <article class="screen-column" id="s4">
+    <div class="screen-caption">
+      <div>
+        <span class="screen-num">SCREEN 04</span>
+        <div class="screen-name">训练档案与四维仪表</div>
+      </div>
+      <span class="screen-swift">StudioArchiveView</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <div class="ios-status">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"><span class="di-lens"></span></div>
+          <div class="ios-indicators">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="#F4EFE6"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#F4EFE6" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.8C4.8 0.6 10.2 0.6 14 3.8"/><path d="M3.5 6.6C5.8 4.6 9.2 4.6 11.5 6.6"/><circle cx="7.5" cy="9.5" r="1.1" fill="#F4EFE6" stroke="none"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="1" width="21" height="10" rx="2.8" fill="none" stroke="#F4EFE6" stroke-opacity="0.45"/><rect x="2.2" y="2.6" width="16.2" height="6.8" rx="1.6" fill="#F4EFE6"/><path d="M23 4.2V7.8C24 7.5 24 4.5 23 4.2Z" fill="#F4EFE6" fill-opacity="0.5"/></svg>
+          </div>
+        </div>
+
+        <div class="screen-body" style="gap:11px;">
+          <div class="topbar-row">
+            <div>
+              <div class="silkscreen">STUDIO ARCHIVE · RANK LV.6</div>
+              <div class="console-heading">训练档案</div>
+            </div>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <span class="led-chip amber">室乐手 · 2,480 XP</span>
+              <span class="led-chip" style="padding:5px 7px;">⚙</span>
+            </div>
+          </div>
+
+          <!-- Daily 5-Minute Ring + Streak Console -->
+          <div class="console-card" style="padding:14px; display:flex; align-items:center; gap:14px;">
+            <svg viewBox="0 0 112 112" width="106" height="106" style="flex-shrink:0;">
+              <defs>
+                <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#F5A623"/>
+                  <stop offset="100%" stop-color="#34D399"/>
+                </linearGradient>
+              </defs>
+              <circle cx="56" cy="56" r="46" fill="#120F0D" stroke="#302923" stroke-width="1"/>
+              <circle cx="56" cy="56" r="39" fill="none" stroke="#2D2621" stroke-width="8"/>
+              <circle cx="56" cy="56" r="39" fill="none" stroke="url(#ringGrad)" stroke-width="8" stroke-linecap="round"
+                      stroke-dasharray="245" stroke-dashoffset="14" transform="rotate(-90 56 56)"/>
+              <text x="56" y="51" text-anchor="middle" fill="#F4EFE6" font-family="SF Mono, monospace" font-size="14" font-weight="700">05:00</text>
+              <text x="56" y="66" text-anchor="middle" fill="#34D399" font-family="SF Mono, monospace" font-size="9" font-weight="700">DAILY GOAL ✓</text>
+            </svg>
+
+            <div style="flex:1; display:flex; flex-direction:column; gap:8px;">
+              <div>
+                <div class="silkscreen">CONSECUTIVE STREAK</div>
+                <div style="font-family:var(--font-mono); font-size:24px; font-weight:700; color:var(--amber-led); line-height:1.15; margin-top:2px;">14 DAYS</div>
+              </div>
+              <div style="display:flex; gap:5px; align-items:center;">
+                <span style="width:16px; height:16px; border-radius:4px; background:var(--mint-intune); color:#120F0D; font-family:var(--font-mono); font-size:9px; font-weight:800; display:grid; place-items:center;">一</span>
+                <span style="width:16px; height:16px; border-radius:4px; background:var(--mint-intune); color:#120F0D; font-family:var(--font-mono); font-size:9px; font-weight:800; display:grid; place-items:center;">二</span>
+                <span style="width:16px; height:16px; border-radius:4px; background:var(--mint-intune); color:#120F0D; font-family:var(--font-mono); font-size:9px; font-weight:800; display:grid; place-items:center;">三</span>
+                <span style="width:16px; height:16px; border-radius:4px; background:var(--mint-intune); color:#120F0D; font-family:var(--font-mono); font-size:9px; font-weight:800; display:grid; place-items:center;">四</span>
+                <span style="width:16px; height:16px; border-radius:4px; background:var(--mint-intune); color:#120F0D; font-family:var(--font-mono); font-size:9px; font-weight:800; display:grid; place-items:center;">五</span>
+                <span style="width:16px; height:16px; border-radius:4px; background:var(--amber-led); color:#120F0D; font-family:var(--font-mono); font-size:9px; font-weight:800; display:grid; place-items:center;">六</span>
+                <span style="width:16px; height:16px; border-radius:4px; background:#2B2520; border:1px solid #3A332D; color:var(--muted-legend); font-family:var(--font-mono); font-size:9px; display:grid; place-items:center;">日</span>
+              </div>
+              <div style="font-family:var(--font-mono); font-size:10px; color:var(--muted-legend);">A4 基准 440.0 Hz</div>
+            </div>
+          </div>
+
+          <!-- 4-Dimension Segmented LED Accuracy Meters -->
+          <div class="console-card" style="padding:13px 14px; display:flex; flex-direction:column; gap:11px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="silkscreen">4-AXIS ACCURACY METERS</span>
+              <span style="font-family:var(--font-mono); font-size:10px; color:var(--muted-legend);">LAST 30 DAYS</span>
+            </div>
+
+            <div class="dim-row">
+              <div class="dim-head">
+                <span style="font-weight:600;">音程听辨 INTERVALS</span>
+                <span style="font-family:var(--font-mono); color:var(--mint-intune); font-weight:700;">92%</span>
+              </div>
+              <div class="dim-segs">
+                <span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span>
+                <span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span>
+                <span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg mint"></span>
+                <span class="dim-seg mint"></span><span class="dim-seg mint"></span><span class="dim-seg mint"></span><span class="dim-seg"></span><span class="dim-seg"></span>
+              </div>
+            </div>
+
+            <div class="dim-row">
+              <div class="dim-head">
+                <span style="font-weight:600;">和弦听辨 CHORDS</span>
+                <span style="font-family:var(--font-mono); color:var(--amber-led); font-weight:700;">84%</span>
+              </div>
+              <div class="dim-segs">
+                <span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span>
+                <span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span>
+                <span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span>
+                <span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg"></span><span class="dim-seg"></span><span class="dim-seg"></span>
+              </div>
+            </div>
+
+            <div class="dim-row">
+              <div class="dim-head">
+                <span style="font-weight:600;">视唱音准 SIGHT-SINGING</span>
+                <span style="font-family:var(--font-mono); color:var(--amber-led); font-weight:700;">88%</span>
+              </div>
+              <div class="dim-segs">
+                <span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span>
+                <span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span>
+                <span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg mint"></span>
+                <span class="dim-seg mint"></span><span class="dim-seg mint"></span><span class="dim-seg"></span><span class="dim-seg"></span><span class="dim-seg"></span>
+              </div>
+            </div>
+
+            <div class="dim-row">
+              <div class="dim-head">
+                <span style="font-weight:600;">五线谱识谱 SIGHT-READING</span>
+                <span style="font-family:var(--font-mono); color:var(--mint-intune); font-weight:700;">95%</span>
+              </div>
+              <div class="dim-segs">
+                <span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span>
+                <span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span>
+                <span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg amber"></span><span class="dim-seg mint"></span>
+                <span class="dim-seg mint"></span><span class="dim-seg mint"></span><span class="dim-seg mint"></span><span class="dim-seg mint"></span><span class="dim-seg"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Weakest Intervals Ranking -->
+          <div class="console-card" style="padding:12px 14px; display:flex; flex-direction:column; gap:8px; flex:1;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="silkscreen">WEAK INTERVALS · 薄弱项特训</span>
+              <span style="font-family:var(--font-mono); font-size:10px; color:var(--crimson-peak);">3 ITEMS</span>
+            </div>
+
+            <div class="weak-row">
+              <div>
+                <div style="font-size:13px; font-weight:700;">小六度 <span style="font-family:var(--font-mono); color:var(--muted-legend);">m6 · 8 ST</span></div>
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--crimson-peak); margin-top:2px;">正确率 61% · 易混纯五度</div>
+              </div>
+              <span class="drill-pill">专项特训 →</span>
+            </div>
+
+            <div class="weak-row">
+              <div>
+                <div style="font-size:13px; font-weight:700;">三全音 <span style="font-family:var(--font-mono); color:var(--muted-legend);">TT · 6 ST</span></div>
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--amber-led); margin-top:2px;">正确率 68% · 下行偏弱</div>
+              </div>
+              <span class="drill-pill">专项特训 →</span>
+            </div>
+
+            <div class="weak-row">
+              <div>
+                <div style="font-size:13px; font-weight:700;">小七度 <span style="font-family:var(--font-mono); color:var(--muted-legend);">m7 · 10 ST</span></div>
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--amber-led); margin-top:2px;">正确率 73% · 建议和声听辨</div>
+              </div>
+              <span class="drill-pill">专项特训 →</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="console-tabbar">
+          <div class="tab-item">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 13h3l2-6 4 12 3-8 2 2h4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>听辨</span>
+          </div>
+          <div class="tab-item">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8" stroke-linecap="round"/></svg>
+            <span>视唱</span>
+          </div>
+          <div class="tab-item">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 6h16M4 10h16M4 14h16M4 18h16"/><circle cx="14" cy="14" r="2.6" fill="currentColor"/></svg>
+            <span>识谱</span>
+          </div>
+          <div class="tab-item active">
+            <span class="tab-pip"></span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2" stroke-linecap="round"/></svg>
+            <span>档案</span>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== SCREEN 5: Earscape Pro 订阅与买断页 ==================== -->
+  <article class="screen-column" id="s5">
+    <div class="screen-caption">
+      <div>
+        <span class="screen-num">SCREEN 05</span>
+        <div class="screen-name">Earscape Pro 订阅与买断页</div>
+      </div>
+      <span class="screen-swift">EarscapePaywallView</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <div class="ios-status">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"><span class="di-lens"></span></div>
+          <div class="ios-indicators">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="#F4EFE6"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#F4EFE6" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.8C4.8 0.6 10.2 0.6 14 3.8"/><path d="M3.5 6.6C5.8 4.6 9.2 4.6 11.5 6.6"/><circle cx="7.5" cy="9.5" r="1.1" fill="#F4EFE6" stroke="none"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="1" width="21" height="10" rx="2.8" fill="none" stroke="#F4EFE6" stroke-opacity="0.45"/><rect x="2.2" y="2.6" width="16.2" height="6.8" rx="1.6" fill="#F4EFE6"/><path d="M23 4.2V7.8C24 7.5 24 4.5 23 4.2Z" fill="#F4EFE6" fill-opacity="0.5"/></svg>
+          </div>
+        </div>
+
+        <div class="screen-body" style="padding-bottom:26px; justify-content:space-between;">
+          <!-- Header -->
+          <div>
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="led-chip amber"><span class="led-dot amber"></span>STUDIO PRO</span>
+              <span style="width:28px; height:28px; border-radius:50%; background:var(--console-panel); border:1px solid var(--panel-bevel); display:grid; place-items:center; color:var(--muted-legend); font-size:13px;">✕</span>
+            </div>
+            <div style="margin-top:12px;">
+              <div style="font-family:var(--font-rounded); font-size:25px; font-weight:800; line-height:1.18;">解锁完整录音棚<br/><span style="color:var(--amber-led);">耳界 Earscape Pro</span></div>
+              <div style="font-size:12px; color:var(--muted-legend); margin-top:5px;">听辨 · 视唱麦判 · 大谱表 &amp; Core MIDI 全套无限制</div>
+            </div>
+          </div>
+
+          <!-- Comparison Matrix -->
+          <div class="console-card" style="padding:12px 13px;">
+            <div style="display:grid; grid-template-columns:1.5fr 0.7fr 0.75fr; padding-bottom:7px; border-bottom:1px solid var(--panel-bevel); font-family:var(--font-mono); font-size:10px; color:var(--muted-legend);">
+              <span>CAPABILITY</span>
+              <span style="text-align:center;">免费 FREE</span>
+              <span style="text-align:center; color:var(--amber-led); font-weight:700;">PRO</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:7px; margin-top:8px; font-size:11.5px;">
+              <div style="display:grid; grid-template-columns:1.5fr 0.7fr 0.75fr; align-items:center;">
+                <span>每日训练组数</span>
+                <span style="text-align:center; font-family:var(--font-mono); color:var(--muted-legend);">3 组/日</span>
+                <span style="text-align:center; font-family:var(--font-mono); color:var(--mint-intune); font-weight:700;">无限</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1.5fr 0.7fr 0.75fr; align-items:center;">
+                <span>13 音程 · 7 和弦 · 8 调式</span>
+                <span style="text-align:center; font-family:var(--font-mono); color:var(--muted-legend);">基础音程</span>
+                <span style="text-align:center; color:var(--mint-intune); font-weight:700;">✓ 全部</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1.5fr 0.7fr 0.75fr; align-items:center;">
+                <span>YIN 视唱实时麦判</span>
+                <span style="text-align:center; color:#5C5249;">—</span>
+                <span style="text-align:center; color:var(--mint-intune); font-weight:700;">✓ 解锁</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1.5fr 0.7fr 0.75fr; align-items:center;">
+                <span>低音 / 大谱表 + Core MIDI</span>
+                <span style="text-align:center; font-family:var(--font-mono); color:var(--muted-legend);">高音谱</span>
+                <span style="text-align:center; color:var(--mint-intune); font-weight:700;">✓ 全谱表</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1.5fr 0.7fr 0.75fr; align-items:center;">
+                <span>虚拟钢琴自由试音</span>
+                <span style="text-align:center; color:var(--mint-intune);">✓</span>
+                <span style="text-align:center; color:var(--mint-intune); font-weight:700;">✓</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Pricing Tiers -->
+          <div style="display:flex; flex-direction:column; gap:10px;" id="s5-plans">
+            <div class="plan-card selected" onclick="selectPlan(this, '¥128 / 年')">
+              <span class="rec-tag">推荐 · 省 57%</span>
+              <div>
+                <div style="font-size:14px; font-weight:700;">年度会员 Pro</div>
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--muted-legend); margin-top:2px;">折合 ¥10.7 / 月 · US $24.99/yr</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--font-mono); font-size:18px; font-weight:800; color:var(--amber-led);">¥128</div>
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--muted-legend);">/ 年</div>
+              </div>
+            </div>
+
+            <div class="plan-card" onclick="selectPlan(this, '¥25 / 月')">
+              <div>
+                <div style="font-size:14px; font-weight:700;">月度会员 Pro</div>
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--muted-legend); margin-top:2px;">灵活按月续费 · US $4.99/mo</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--font-mono); font-size:18px; font-weight:800; color:var(--ivory-key);">¥25</div>
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--muted-legend);">/ 月</div>
+              </div>
+            </div>
+
+            <div class="plan-card" onclick="selectPlan(this, '¥298 终身买断')">
+              <div>
+                <div style="font-size:14px; font-weight:700;">终身买断 Lifetime</div>
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--mint-intune); margin-top:2px;">一次付费永久拥有 · US $49.99</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-family:var(--font-mono); font-size:18px; font-weight:800; color:var(--ivory-key);">¥298</div>
+                <div style="font-family:var(--font-mono); font-size:10px; color:var(--muted-legend);">永久买断</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA + Guideline 3.1.2 Compliance Footer -->
+          <div>
+            <button id="s5-cta" class="tactile-replay" style="width:100%; padding:14px; font-size:15px;">
+              立即解锁 Earscape Pro · ¥128 / 年
+            </button>
+            <div style="display:flex; justify-content:center; gap:14px; margin-top:10px; font-size:11px; color:var(--muted-legend);">
+              <span>恢复购买</span><span>·</span><span>隐私政策</span><span>·</span><span>使用条款 (EULA)</span>
+            </div>
+            <div style="text-align:center; font-size:9.5px; color:#776E65; margin-top:6px; line-height:1.45;">
+              确认订阅后将由您的 Apple ID 扣款，到期前 24 小时自动续期，可随时在「设置 → 订阅」取消。买断项为一次性收费，无续费。
+            </div>
+          </div>
+        </div>
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<!-- ==================== BOTTOM DESIGN SYSTEM SPEC SHEET ==================== -->
+<section id="spec-sheet" class="spec-sheet">
+  <div class="spec-panel">
+    <div class="section-kicker">DESIGN SYSTEM SPECIFICATION · EARSCAPETOKENS.SWIFT</div>
+    <h2 style="font-family:var(--font-rounded); font-size:24px; margin-top:4px;">耳界 (Earscape) 视觉规范与 Codex SwiftUI 映射表</h2>
+
+    <!-- Color Swatches -->
+    <div class="swatch-grid">
+      <div class="swatch-card"><div class="swatch-color" style="background:#1A1613;"></div><div class="swatch-meta"><div class="swatch-name">walnutChassis</div><div class="swatch-hex">#1A1613</div><div class="swatch-desc">全局暖胡桃木深底机箱</div></div></div>
+      <div class="swatch-card"><div class="swatch-color" style="background:#26211D;"></div><div class="swatch-meta"><div class="swatch-name">consolePanel</div><div class="swatch-hex">#26211D</div><div class="swatch-desc">模块卡片、音准表外壳、垫片底座</div></div></div>
+      <div class="swatch-card"><div class="swatch-color" style="background:#3A332D;"></div><div class="swatch-meta"><div class="swatch-name">panelBevel</div><div class="swatch-hex">#3A332D</div><div class="swatch-desc">1pt 硬件面板微高光边框</div></div></div>
+      <div class="swatch-card"><div class="swatch-color" style="background:#F5A623;"></div><div class="swatch-meta"><div class="swatch-name">amberLED</div><div class="swatch-hex">#F5A623</div><div class="swatch-desc">主强调色：电平表、指针、激活 Tab</div></div></div>
+      <div class="swatch-card"><div class="swatch-color" style="background:rgba(245,166,35,0.22); border-bottom-color:#F5A623;"></div><div class="swatch-meta"><div class="swatch-name">amberGlow</div><div class="swatch-hex">#F5A623 @ 22%</div><div class="swatch-desc">激活按键与光晕背底</div></div></div>
+      <div class="swatch-card"><div class="swatch-color" style="background:#34D399;"></div><div class="swatch-meta"><div class="swatch-name">mintInTune</div><div class="swatch-hex">#34D399</div><div class="swatch-desc">精准音准区、答对指示灯、锁定通过</div></div></div>
+      <div class="swatch-card"><div class="swatch-color" style="background:#EF4444;"></div><div class="swatch-meta"><div class="swatch-name">crimsonPeak</div><div class="swatch-hex">#EF4444</div><div class="swatch-desc">严重跑调警戒、答错警示、麦活灯</div></div></div>
+      <div class="swatch-card"><div class="swatch-color" style="background:#F4EFE6;"></div><div class="swatch-meta"><div class="swatch-name">ivoryKey</div><div class="swatch-hex">#F4EFE6</div><div class="swatch-desc">虚拟白键、五线谱明亮音符、主文字</div></div></div>
+      <div class="swatch-card"><div class="swatch-color" style="background:#161412;"></div><div class="swatch-meta"><div class="swatch-name">ebonyKey</div><div class="swatch-hex">#161412 / #2E2A26</div><div class="swatch-desc">虚拟黑键及顶面微斜切高光</div></div></div>
+      <div class="swatch-card"><div class="swatch-color" style="background:#9C9288;"></div><div class="swatch-meta"><div class="swatch-name">mutedLegend</div><div class="swatch-hex">#9C9288</div><div class="swatch-desc">面板丝印标签、次要说明与未亮刻度</div></div></div>
+    </div>
+
+    <div class="spec-grid">
+      <div class="spec-box">
+        <h3>字体排版阶梯 (EarscapeTokens.Typography)</h3>
+        <ul class="spec-list">
+          <li><code>ledReadout</code> — Monospaced <code>28pt Bold .monospacedDigit()</code>：主音名与频率/音分读数（<code>329.6 Hz · E4 · +2¢</code>）。</li>
+          <li><code>ledSmall</code> — Monospaced <code>13pt Semibold .monospacedDigit()</code>：连击 <code>STREAK 08</code>、每日计时 <code>05:00</code>、MIDI 状态灯。</li>
+          <li><code>consoleHeading</code> — System Rounded <code>20pt Bold</code>：4-Tab 模块大标题与 Paywall 标题。</li>
+          <li><code>silkscreenLabel</code> — System Default <code>11pt Semibold UPPERCASE tracking +1.2</code>：硬件丝印标签。</li>
+          <li><code>padButtonTitle</code> — System Default <code>15pt–17pt Semibold</code>：四选一硬件打击垫答案。</li>
+        </ul>
+      </div>
+
+      <div class="spec-box">
+        <h3>间距 · 圆角 · 触感反馈规范</h3>
+        <ul class="spec-list">
+          <li><strong>容器圆角</strong>：主模块卡片 <code>16pt</code>，凹陷显示屏 <code>12pt</code>，硬件打击垫 <code>16pt</code>，迷你胶囊 <code>999pt</code>。</li>
+          <li><strong>边框与景深</strong>：1pt <code>panelBevel</code> 描边 + 顶部 <code>rgba(255,255,255,0.06)</code> 硬件高光；凹陷屏采用内阴影 <code>#120F0D</code>。</li>
+          <li><strong>间距网格</strong>：屏幕左右安全边距 <code>16pt</code>，模块纵向间距 <code>12pt</code>，垫片网格槽距 <code>10pt</code>。</li>
+          <li><strong>触感反馈 (Haptics)</strong>：答对/视唱锁定触发 <code>UINotificationFeedbackGenerator(.success)</code>；琴键按压触发 <code>.light</code>；跑调错答触发 <code>.rigid</code>。</li>
+        </ul>
+      </div>
+
+      <div class="spec-box">
+        <h3>Codex SwiftUI 工程映射指引</h3>
+        <ul class="spec-list">
+          <li><code>PitchMeterDialView.swift</code>：使用 SwiftUI <code>Canvas</code> 绘制 <code>-50¢…+50¢</code> 弧形刻度与薄荷绿甜点区，指针绑定阻尼弹簧 <code>.spring(response: 0.18, dampingFraction: 0.82)</code>。</li>
+          <li><code>VectorStaffView.swift</code>：直接消费 <code>EarscapeCore.StaffLayoutEngine</code> 的 <code>diatonicStep</code> 与 <code>ledgerLineSteps</code>，<code>Canvas</code> 绘制 <code>-18°</code> 椭圆符头与升降号。</li>
+          <li><code>TouchPianoKeyboardView.swift</code>：iPhone 展示 <code>C4–E5</code>，iPad 横屏扩展 <code>C3–G5</code>；绑定 <code>CoreMIDIInputAdapter</code> 实时高亮按下的键。</li>
+          <li><code>EarscapeAudioEngine.swift</code>：零采样 <code>AVAudioEngine</code> 6 声部多谐波合成 + 轻混响；播音时自动静默 YIN Tap 120ms 防声漏。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setViewMode(mode, btn, screenId) {
+    document.querySelectorAll('.nav-controls .nav-pill').forEach(el => el.classList.remove('active'));
+    btn.classList.add('active');
+    const stage = document.getElementById('screens-stage');
+    if (mode === 'all') {
+      stage.classList.remove('focus-mode');
+      document.querySelectorAll('.screen-column').forEach(c => c.classList.add('is-focused'));
+    } else {
+      stage.classList.add('focus-mode');
+      document.querySelectorAll('.screen-column').forEach(c => c.classList.toggle('is-focused', c.id === screenId));
+    }
+  }
+
+  function triggerOscPulse() {
+    const osc = document.getElementById('s1-osc');
+    osc.classList.remove('pulse-active');
+    void osc.offsetWidth;
+    osc.classList.add('pulse-active');
+  }
+
+  function selectPad(el, code) {
+    const pads = document.querySelectorAll('#s1-pads .hw-pad');
+    pads.forEach(p => {
+      p.classList.remove('is-correct', 'is-wrong');
+      const dot = p.querySelector('.led-dot');
+      dot.className = 'led-dot';
+    });
+    const fb = document.getElementById('s1-feedback');
+    if (el.dataset.correct === 'true') {
+      el.classList.add('is-correct');
+      el.querySelector('.led-dot').classList.add('mint');
+      fb.style.color = '#34D399';
+      fb.textContent = '✓ ' + code + ' · 答对了';
+    } else {
+      el.classList.add('is-wrong');
+      el.querySelector('.led-dot').classList.add('crimson');
+      fb.style.color = '#EF4444';
+      fb.textContent = '✕ 实为 M3 · 点击重播对比';
+    }
+    triggerOscPulse();
+  }
+
+  function pressKey(el, noteName, midi) {
+    document.querySelectorAll('#s3-piano .white-key, #s3-piano .black-key').forEach(k => k.classList.remove('is-lit'));
+    el.classList.add('is-lit');
+    const out = document.getElementById('s3-readout');
+    if (midi === 66) {
+      out.style.color = '#34D399';
+      out.textContent = '✓ HIT: ' + noteName + ' (MIDI ' + midi + ')';
+    } else {
+      out.style.color = '#F5A623';
+      out.textContent = 'PLAYED: ' + noteName + ' (MIDI ' + midi + ')';
+    }
+  }
+
+  function selectPlan(card, label) {
+    document.querySelectorAll('#s5-plans .plan-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    document.getElementById('s5-cta').textContent = '立即解锁 Earscape Pro · ' + label;
+  }
+</script>
+</body>
+</html>

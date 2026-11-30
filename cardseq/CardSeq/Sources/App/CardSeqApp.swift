@@ -1,12 +1,10 @@
 import SwiftUI
-import CardSeqCore
 
 @main
 struct CardSeqApp: App {
+    @State private var store = IndexStore()
+
     var body: some Scene {
-        WindowGroup {
-            Text("app.name")
-                .font(.largeTitle)
-        }
+        WindowGroup { DeckIndexView(store: store) }
     }
 }

@@ -28,7 +28,7 @@ targets:
     type: application
     platform: iOS
     sources:
-      - Earscape/Sources
+      - path: Earscape/Sources
       - path: Earscape/Resources
         excludes:
           - "**/*.storekit"

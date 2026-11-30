@@ -1,7 +1,7 @@
 # AGENTS.md — 解剖 (Anatomia) · 人体解剖图谱
 
 > 必须同时遵守上级总规范 [`../AGENTS.md`](../AGENTS.md) 与本文件。
-> 完整设计规格见 [`docs/DESIGN.md`](./docs/DESIGN.md)，开源合规与 CC-BY-SA 署名见 [`docs/NOTICE.md`](./docs/NOTICE.md)。
+> 完整设计规格见 [`docs/DESIGN.md`](./docs/DESIGN.md)，竞品拆解与行业标杆方案见 [`docs/COMPETITOR_RESEARCH.md`](./docs/COMPETITOR_RESEARCH.md)，临床暗室 5 屏高保真交互原型与视觉规范见 [`docs/design-mockup.html`](./docs/design-mockup.html)，开源合规与 CC-BY-SA 署名见 [`docs/NOTICE.md`](./docs/NOTICE.md)。
 
 ## 1. 项目身份与红线
 
@@ -28,6 +28,8 @@ anatomia/
 ├── project.yml
 ├── docs/
 │   ├── DESIGN.md
+│   ├── COMPETITOR_RESEARCH.md     # CN+US 竞品拆解与医考复习/2D渐进3D/X-Ray交互/医疗审核方案
+│   ├── design-mockup.html         # 临床影像暗室 5 屏 iOS 高保真交互原型（支持 5 层剥离与 X-Ray）与设计规范
 │   └── NOTICE.md
 ├── Packages/
 │   └── AnatomiaCore/

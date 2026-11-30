@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduApps 设计稿</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper: #f5f4ef;
+    --surface: #fffefa;
+    --ink: #202820;
+    --muted: #4e5b50;
+    --line: #d4d9d0;
+    --action: #244735;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  a { color: var(--action); text-underline-offset: .22em; }
+  :focus-visible { outline: 2px solid var(--action); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  main {
+    max-width: 1120px;
+    margin-inline: auto;
+    padding: clamp(24px, 5vw, 56px) clamp(16px, 4vw, 44px) 60px;
+  }
+  .masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 16px;
+  }
+  h1, h2, p { margin: 0; }
+  h1 {
+    font: 600 clamp(28px, 4.5vw, 44px)/1.2 ui-serif, "Songti SC", Georgia, serif;
+    letter-spacing: -.025em;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding-block: 12px;
+  }
+  .filter {
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    padding: 0 5px;
+    min-block-size: 44px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .filter:hover, .filter[aria-pressed="true"] { color: var(--ink); }
+  .filter[aria-pressed="true"] {
+    border-color: var(--action);
+    font-weight: 650;
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+  }
+  article {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  article header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 4px 12px;
+  }
+  article h2 { font-size: 22px; font-weight: 680; }
+  .app-en { margin-inline-start: 8px; color: var(--muted); font-size: 14px; font-weight: 500; }
+  .wave { color: var(--muted); font-size: 13px; }
+  .description { margin-top: 7px; }
+  .swatches { display: flex; gap: 4px; margin-block: 15px; }
+  .swatch {
+    width: 28px;
+    height: 9px;
+    border: 1px solid #20282033;
+  }
+
+  .actions, .references {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 14px;
+  }
+  .actions { margin-top: auto; }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    border: 1px solid var(--action);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--action);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    padding: 6px 12px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .button-primary { background: var(--action); color: white; }
+  .button-primary:hover { background: #183627; }
+  .actions a:not(.button), .references a, .masthead a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    font-size: 14px;
+  }
+  .references { margin-top: 8px; border-top: 1px solid var(--line); }
+
+  dialog {
+    position: fixed;
+    inset: 0;
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+    max-width: none;
+    max-height: none;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--ink);
+  }
+  dialog[open] { display: flex; flex-direction: column; }
+  dialog::backdrop { background: #182019bc; }
+  .dialog-bar {
+    padding: 10px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 16px;
+    border-bottom: 1px solid var(--line);
+  }
+  .dialog-bar h2 { font-size: 17px; }
+  .dialog-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  iframe { width: 100%; flex: 1; min-height: 0; border: 0; background: var(--surface); }
+
+  @media (max-width: 675px) {
+    .gallery { grid-template-columns: minmax(0, 1fr); }
+    .filters { column-gap: 7px; }
+    .filter { padding-inline: 3px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <h1>EduApps 设计稿</h1>
+    <a href="./docs/DEVELOPMENT_PLAN.md">执行与开发计划</a>
+  </header>
+  <nav class="filters" aria-label="按开发波次筛选">
+    <button class="filter" type="button" data-wave="all" aria-pressed="true">全部</button>
+    <button class="filter" type="button" data-wave="1" aria-pressed="false">第 1 波</button>
+    <button class="filter" type="button" data-wave="2" aria-pressed="false">第 2 波</button>
+    <button class="filter" type="button" data-wave="3" aria-pressed="false">第 3 波</button>
+    <button class="filter" type="button" data-wave="4" aria-pressed="false">第 4 波</button>
+  </nav>
+  <section class="gallery" aria-label="应用设计稿" id="gallery"></section>
+</main>
+
+<dialog aria-labelledby="preview-title" id="preview">
+  <header class="dialog-bar">
+    <h2 id="preview-title">设计稿预览</h2>
+    <div class="dialog-actions">
+      <a class="button" id="preview-link" href="#" target="_blank" rel="noopener">在新窗口打开</a>
+      <form method="dialog"><button class="button button-primary" autofocus>关闭</button></form>
+    </div>
+  </header>
+  <iframe src="about:blank" title="应用设计稿"></iframe>
+</dialog>
+
+<script>
+const apps = [
+  { slug: "inkhanzi", name: "墨字", en: "InkHanzi", wave: 1,
+    description: "今日练字、笔顺演示与单字跟写。",
+    colors: ["#F5EFE3", "#FCF8F0", "#17130E", "#B03A2B", "#C7D2CC"] },
+  { slug: "elementa", name: "元物质", en: "Elementa", wave: 1,
+    description: "配平方程式、校验守恒与查阅元素。",
+    colors: ["#0B192C", "#132743", "#2E8BC0", "#38BDF8", "#F59E0B"] },
+  { slug: "phonix", name: "音标", en: "Phonix", wave: 2,
+    description: "国际音标、发音示例与跟读听辨。",
+    colors: ["#FBF9F5", "#FFFFFF", "#E85D4A", "#2B4C7E", "#2E8B67"] },
+  { slug: "atlasgo", name: "图行", en: "AtlasGo", wave: 2,
+    description: "在全屏地图上定位和回答地理问题。",
+    colors: ["#EFE7D6", "#2F5249", "#CBD8DE", "#C48B28", "#2E7D5B"] },
+  { slug: "earscape", name: "耳界", en: "Earscape", wave: 2,
+    description: "听辨音程、视唱与五线谱识读。",
+    colors: ["#1A1613", "#26211D", "#F5A623", "#34D399", "#F4EFE6"] },
+  { slug: "cardseq", name: "卡序", en: "CardSeq", wave: 3,
+    description: "管理牌组、制作闪卡与间隔复习。",
+    colors: ["#FFFFFF", "#F7F7F5", "#111111", "#D92B2B", "#E2E2DD"] },
+  { slug: "poemsprout", name: "诗芽", en: "PoemSprout", wave: 3,
+    description: "今日一诗、范读与逐句背诵。",
+    colors: ["#F2F5F0", "#2C5E5A", "#6D9B6E", "#2B302E", "#B94135"] },
+  { slug: "anatomia", name: "解剖", en: "Anatomia", wave: 4,
+    description: "查看分层人体图谱并识别解剖结构。",
+    colors: ["#0E1116", "#1B212B", "#22D3EE", "#EF4444", "#FBBF24"] },
+  { slug: "zipp", name: "疾读", en: "Zipp", wave: 4,
+    description: "从书架进入逐词阅读，调节阅读节奏。",
+    colors: ["#FFFFFF", "#000000", "#F4F1EA", "#E11D48", "#6B7280"] },
+  { slug: "chrono", name: "时序", en: "Chrono", wave: 4,
+    description: "在地图上查看世界史与中国史的对照时间轴。",
+    colors: ["#1C1713", "#F3ECE0", "#B08D57", "#8B3A2B", "#3A5A60"] },
+];
+
+const gallery = document.getElementById("gallery");
+const dialog = document.getElementById("preview");
+const frame = dialog.querySelector("iframe");
+const previewTitle = document.getElementById("preview-title");
+const previewLink = document.getElementById("preview-link");
+const previewPath = app => "./" + app.slug + "/docs/design-mockup.html";
+
+gallery.innerHTML = apps.map(app => [
+  '<article data-wave="' + app.wave + '">',
+  '<header><h2>' + app.name + '<span class="app-en" lang="en">' + app.en + '</span></h2>',
+  '<span class="wave">第 ' + app.wave + ' 波</span></header>',
+  '<p class="description">' + app.description + '</p>',
+  '<div class="swatches" role="img" aria-label="色板 ' + app.colors.join("、") + '">',
+  app.colors.map(color => '<span class="swatch" style="background:' + color + '" title="' + color + '"></span>').join(""),
+  '</div>',
+  '<div class="actions">',
+  '<button class="button button-primary" type="button" data-preview="' + app.slug + '" aria-label="预览' + app.name + '设计稿">预览设计稿</button>',
+  '<a href="' + previewPath(app) + '" target="_blank" rel="noopener" aria-label="在新窗口打开' + app.name + '设计稿">在新窗口打开</a>',
+  '</div>',
+  '<nav class="references" aria-label="' + app.name + '开发资料">',
+  '<a href="./' + app.slug + '/docs/COMPETITOR_RESEARCH.md">竞品调研</a>',
+  '<a href="./' + app.slug + '/docs/DESIGN.md">技术设计</a>',
+  '<a href="./' + app.slug + '/AGENTS.md">开发规范</a>',
+  '<a href="./' + app.slug + '/docs/NOTICE.md">许可</a>',
+  '</nav></article>',
+].join("")).join("");
+
+const filters = document.querySelectorAll(".filter");
+const cards = gallery.querySelectorAll("article");
+filters.forEach(button => {
+  button.addEventListener("click", () => {
+    filters.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+    cards.forEach(card => {
+      card.hidden = button.dataset.wave !== "all" && button.dataset.wave !== card.dataset.wave;
+    });
+  });
+});
+
+let opener;
+gallery.addEventListener("click", event => {
+  const button = event.target.closest("[data-preview]");
+  if (!button) return;
+  const app = apps.find(item => item.slug === button.dataset.preview);
+  if (!app) return;
+
+  opener = button;
+  const title = app.name + " · " + app.en;
+  previewTitle.textContent = title;
+  previewLink.href = previewPath(app);
+  frame.title = title + "设计稿";
+  frame.src = previewPath(app);
+  dialog.showModal();
+});
+
+dialog.addEventListener("close", () => {
+  frame.src = "about:blank";
+  opener?.focus();
+});
+</script>
+</body>
+</html>

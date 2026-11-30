@@ -3,7 +3,9 @@
 > 来源选品报告：[`index.html`](file:///Users/hanwang/Documents/deepseek-harness/default-workspace/report/index.html)（2026-11-30）
 > 开发模式：单人 + Codex / AI 代理 · 原生 SwiftUI + Swift 6 + XcodeGen · 零后端优先（10 款中 9 款零后端）
 
-本仓库包含 10 款独立 iOS 教育应用与共享无头引擎 `EduCoreKit`。每个 App 有独立的 XcodeGen 工程、SwiftPM Core、设计文档和许可说明。开发顺序、依赖与验收标准见 [执行与开发计划](./docs/DEVELOPMENT_PLAN.md)。
+本仓库包含 10 款独立 iOS 教育应用与共享无头引擎 `EduCoreKit`。每个 App 有独立的 XcodeGen 工程、SwiftPM Core、技术设计文档（`docs/DESIGN.md`）、同类竞品调研与行业方案（`docs/COMPETITOR_RESEARCH.md`）、5 屏 iPhone 16 Pro 高保真交互设计稿（`docs/design-mockup.html`）和许可说明（`docs/NOTICE.md`）。开发顺序、依赖与验收标准见 [执行与开发计划](./docs/DEVELOPMENT_PLAN.md)。
+
+- **10 款 App 统一高保真视觉画廊（可直接浏览器打开横向对比 4.3 差异化并预览全 50 屏）**：[`design-gallery.html`](./design-gallery.html)
 
 ## 本地启动
 

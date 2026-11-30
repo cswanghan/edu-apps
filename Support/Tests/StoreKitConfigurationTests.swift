@@ -31,15 +31,20 @@ final class StoreKitConfigurationTests: XCTestCase {
         XCTAssertEqual(Set(products.filter { $0.type == .nonConsumable }.map(\.id)), purchaseIDs)
         XCTAssertEqual(Set(products.filter { $0.type == .autoRenewable }.map(\.id)), subscriptionIDs)
 
-        _ = try await session.buyProduct(identifier: lifetimeID)
+        let purchase = try await session.buyProduct(identifier: lifetimeID)
+        XCTAssertEqual(purchase.productID, lifetimeID)
+        XCTAssertEqual(purchase.environment, .xcode)
 
-        guard case .verified(let entitlement) = await Transaction.currentEntitlement(for: lifetimeID) else {
-            XCTFail("Expected the purchased lifetime entitlement to be available.")
-            return
+        // The simulator may publish the entitlement after the test purchase returns.
+        for _ in 0..<30 {
+            if case .verified(let entitlement) = await Transaction.currentEntitlement(for: lifetimeID),
+               entitlement.id == purchase.id {
+                await entitlement.finish()
+                return
+            }
+            try await Task.sleep(for: .milliseconds(100))
         }
-        XCTAssertEqual(entitlement.productID, lifetimeID)
-        XCTAssertEqual(entitlement.environment, .xcode)
-        await entitlement.finish()
+        XCTFail("Expected the purchased lifetime entitlement to be available.")
     }
 
     private struct Configuration: Decodable {

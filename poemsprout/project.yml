@@ -29,6 +29,8 @@ targets:
     platform: iOS
     sources:
       - PoemSprout/Sources
+      - path: docs/NOTICE.md
+        buildPhase: resources
       - path: PoemSprout/Resources
         excludes:
           - "**/*.storekit"

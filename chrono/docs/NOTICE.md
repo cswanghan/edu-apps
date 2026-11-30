@@ -18,6 +18,7 @@
 
 ### 2.1 Natural Earth（Public Domain）
 - **数据用途**：本应用离线地图的全球陆地与主要岛屿海岸线底图（110m 比例尺简化矢量）。
+- **首批展陈底图**：取自 [Natural Earth Land v5.1.2](https://github.com/nvkelso/natural-earth-vector/blob/v5.1.2/geojson/ne_110m_land.geojson) 的 1:110m 陆地轮廓，已转为应用内只读坐标资源。
 - **版权状态**：[Public Domain](https://www.naturalearthdata.com/about/terms-of-use/)（Natural Earth 明确声明其公有领域地图数据可免费用于任何个人、教育或商业作品，无需特殊授权，在此致谢）。
 - **历史疆域多边形**：24 个历史年份断面的帝国与文明势力范围多边形，均为本应用基于公认历史地理学术地图轮廓原创绘制的简化矢量轮廓（标注为教育示意图，非精确现代国界测绘数据）。
 

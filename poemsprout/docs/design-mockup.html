@@ -1,0 +1,2771 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>诗芽 (PoemSprout) — iOS 高保真交互原型与宋画青绿设计系统规范</title>
+<style>
+  :root {
+    --silk-canvas: #F2F5F0;
+    --letter-paper: #FAFCF9;
+    --mineral-cyan: #2C5E5A;
+    --mineral-cyan-soft: #3B7671;
+    --sprout-moss: #6D9B6E;
+    --inscription-ink: #2B302E;
+    --ink-muted: #636B67;
+    --seal-vermilion: #B94135;
+    --silk-rule: #DCE3DA;
+    --mist-highlight: #E3ECE7;
+
+    --page-bg: #E9EFE7;
+    --card-surface: #FFFFFF;
+    --font-serif: "Songti SC", "STSong", "Source Han Serif CN", "Noto Serif CJK SC", Georgia, serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+    --font-rounded: "SF Pro Rounded", ui-rounded, -apple-system, "PingFang SC", sans-serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(circle at 12% 8%, rgba(44, 94, 90, 0.08), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(109, 155, 110, 0.09), transparent 40%),
+      linear-gradient(180deg, #EDF2EB 0%, #E5ECE3 100%);
+    color: var(--inscription-ink);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Studio Top Bar */
+  .studio-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(242, 245, 240, 0.88);
+    border-bottom: 1px solid var(--silk-rule);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-seal {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #2C5E5A 0%, #3E7B74 100%);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 16px rgba(44, 94, 90, 0.22);
+    position: relative;
+  }
+
+  .brand-title {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .brand-title h1 {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--mineral-cyan);
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .badge-pill {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--mist-highlight);
+    color: var(--mineral-cyan);
+    border: 1px solid var(--silk-rule);
+    letter-spacing: 0.3px;
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .studio-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--silk-rule);
+    background: var(--letter-paper);
+    color: var(--inscription-ink);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 6px rgba(43, 48, 46, 0.04);
+  }
+
+  .ctrl-btn:hover {
+    border-color: var(--mineral-cyan);
+    transform: translateY(-1px);
+  }
+
+  .ctrl-btn.primary-toggle {
+    background: var(--mineral-cyan);
+    color: #F8FBF8;
+    border-color: var(--mineral-cyan);
+    box-shadow: 0 4px 14px rgba(44, 94, 90, 0.26);
+  }
+
+  .ctrl-btn.active-soft {
+    background: var(--mist-highlight);
+    border-color: var(--mineral-cyan);
+    color: var(--mineral-cyan);
+  }
+
+  /* Showcase Canvas */
+  .showcase-intro {
+    max-width: 1480px;
+    margin: 26px auto 10px;
+    padding: 0 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .intro-text h2 {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    color: var(--mineral-cyan);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .intro-text p {
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    max-width: 780px;
+    line-height: 1.6;
+  }
+
+  .meta-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .meta-chip {
+    font-size: 11.5px;
+    color: var(--mineral-cyan);
+    background: rgba(250, 252, 249, 0.8);
+    border: 1px solid var(--silk-rule);
+    padding: 5px 11px;
+    border-radius: 8px;
+    font-family: var(--font-mono);
+  }
+
+  /* Screens Grid */
+  .screens-grid {
+    max-width: 1560px;
+    margin: 22px auto 48px;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 34px 28px;
+  }
+
+  .screen-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .screen-caption {
+    width: 393px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px;
+  }
+
+  .screen-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--seal-vermilion);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .screen-name {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--inscription-ink);
+  }
+
+  .screen-tag {
+    font-size: 11px;
+    color: var(--ink-muted);
+    background: rgba(250, 252, 249, 0.85);
+    border: 1px solid var(--silk-rule);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+
+  /* iPhone 16 Pro 393x852 Frame */
+  .iphone-bezel {
+    width: 413px;
+    height: 872px;
+    padding: 10px;
+    border-radius: 56px;
+    background: linear-gradient(145deg, #3A423E 0%, #1F2523 48%, #2E3633 100%);
+    box-shadow:
+      0 28px 64px rgba(26, 42, 38, 0.22),
+      0 6px 18px rgba(26, 42, 38, 0.12),
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.18),
+      inset 0 0 0 3px rgba(0, 0, 0, 0.55);
+    position: relative;
+  }
+
+  .iphone-screen {
+    width: 393px;
+    height: 852px;
+    border-radius: 47px;
+    background: var(--silk-canvas);
+    color: var(--inscription-ink);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s ease, color 0.3s ease;
+  }
+
+  /* Night reading mode preview */
+  body.night-preview .iphone-screen {
+    --silk-canvas: #181F1D;
+    --letter-paper: #202926;
+    --mineral-cyan: #5FA39C;
+    --sprout-moss: #85B886;
+    --inscription-ink: #ECF0EC;
+    --ink-muted: #9EA8A3;
+    --seal-vermilion: #D45B4F;
+    --silk-rule: #2F3B37;
+    --mist-highlight: #283834;
+    background: #181F1D;
+    color: #ECF0EC;
+  }
+
+  /* Dynamic Island + Status Bar */
+  .ios-statusbar {
+    height: 54px;
+    padding: 14px 26px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    z-index: 20;
+    flex-shrink: 0;
+  }
+
+  .ios-time {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.2px;
+    color: var(--inscription-ink);
+    padding-top: 2px;
+  }
+
+  .dynamic-island {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 122px;
+    height: 35px;
+    background: #0B0D0C;
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+  }
+
+  .dynamic-island::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #244058, #0A1016 70%);
+  }
+
+  .ios-status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 4px;
+    color: var(--inscription-ink);
+  }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(43, 48, 46, 0.25);
+    z-index: 35;
+  }
+  body.night-preview .home-indicator {
+    background: rgba(236, 240, 236, 0.3);
+  }
+
+  /* Song Landscape SVG Backdrop */
+  .song-bg-art {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Shared App Topbar */
+  .app-topbar {
+    position: relative;
+    z-index: 10;
+    padding: 4px 18px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .grade-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(250, 252, 249, 0.85);
+    border: 1px solid var(--silk-rule);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mineral-cyan);
+  }
+  body.night-preview .grade-pill {
+    background: rgba(32, 41, 38, 0.88);
+  }
+
+  .grade-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--sprout-moss);
+  }
+
+  .icon-pill-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mini-pill-btn {
+    height: 29px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--silk-rule);
+    background: var(--letter-paper);
+    color: var(--mineral-cyan);
+    font-size: 11.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  .mini-pill-btn.active {
+    background: var(--mineral-cyan);
+    color: #FAFCF9;
+    border-color: var(--mineral-cyan);
+  }
+
+  /* ================= SCREEN 1: TODAY POEM ================= */
+  .review-strip {
+    position: relative;
+    z-index: 10;
+    margin: 2px 18px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow: hidden;
+  }
+
+  .review-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+
+  .bookmark-chip {
+    font-family: var(--font-serif);
+    font-size: 11.5px;
+    color: var(--mineral-cyan);
+    background: rgba(227, 236, 231, 0.78);
+    border: 1px solid var(--silk-rule);
+    border-left: 3px solid var(--sprout-moss);
+    border-radius: 6px;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+
+  .poem-paper-card {
+    position: relative;
+    z-index: 10;
+    margin: 0 18px;
+    flex: 1;
+    background: var(--letter-paper);
+    border: 1px solid var(--silk-rule);
+    border-radius: 22px;
+    box-shadow: 0 10px 28px rgba(44, 94, 90, 0.08);
+    padding: 20px 18px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  .paper-texture-corner {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.75;
+  }
+
+  /* Vertical Poem Scroll */
+  .vertical-poem-wrap {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 0;
+    padding: 10px 6px 4px;
+  }
+
+  .v-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6px 13px 10px;
+    border-left: 0.75px solid var(--silk-rule);
+    min-height: 318px;
+    position: relative;
+  }
+
+  .v-col:last-child {
+    border-left: none;
+  }
+
+  .v-col.title-col {
+    padding: 6px 10px 10px 14px;
+    border-left: 1px solid rgba(44, 94, 90, 0.28);
+  }
+
+  .v-title-char {
+    font-family: var(--font-serif);
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--mineral-cyan);
+    line-height: 1.38;
+  }
+
+  .v-author-col {
+    padding: 44px 10px 10px 12px;
+    border-left: 0.75px solid var(--silk-rule);
+  }
+
+  .v-author-char {
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+  }
+
+  .v-line-char {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    color: var(--inscription-ink);
+    line-height: 1.48;
+    position: relative;
+  }
+
+  .v-line-char.exam-dot::after {
+    content: "";
+    position: absolute;
+    right: -7px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--seal-vermilion);
+    opacity: 0.85;
+  }
+
+  .v-poly-dot {
+    color: var(--mineral-cyan);
+    position: relative;
+  }
+
+  .v-poly-dot::before {
+    content: "xié";
+    position: absolute;
+    left: -24px;
+    top: 7px;
+    font-family: var(--font-rounded);
+    font-size: 9.5px;
+    color: var(--seal-vermilion);
+    background: rgba(185, 65, 53, 0.09);
+    padding: 1px 4px;
+    border-radius: 4px;
+    letter-spacing: 0;
+  }
+
+  .vermilion-seal-corner {
+    position: absolute;
+    left: 18px;
+    bottom: 62px;
+    z-index: 6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* Horizontal Pinyin View (toggled in Screen 1) */
+  .horizontal-poem-wrap {
+    display: none;
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    padding: 6px 2px;
+  }
+
+  .poem-paper-card.mode-horizontal .vertical-poem-wrap,
+  .poem-paper-card.mode-horizontal .vermilion-seal-corner {
+    display: none;
+  }
+
+  .poem-paper-card.mode-horizontal .horizontal-poem-wrap {
+    display: flex;
+  }
+
+  .h-poem-header {
+    text-align: center;
+    margin-bottom: 2px;
+  }
+
+  .h-poem-title {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--mineral-cyan);
+    letter-spacing: 4px;
+  }
+
+  .h-poem-author {
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-top: 2px;
+  }
+
+  .ruby-line {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    padding: 5px 10px;
+    border-radius: 12px;
+    transition: background 0.2s ease;
+  }
+
+  .ruby-line.exam-line {
+    background: rgba(227, 236, 231, 0.55);
+  }
+
+  .ruby-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 34px;
+  }
+
+  .ruby-py {
+    font-family: var(--font-rounded);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--ink-muted);
+    line-height: 1.2;
+    margin-bottom: 1px;
+    transition: opacity 0.2s ease;
+  }
+
+  body.hide-pinyin .ruby-py {
+    opacity: 0;
+  }
+
+  .ruby-py.poly {
+    color: var(--seal-vermilion);
+    font-weight: 700;
+  }
+
+  .ruby-hz {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    color: var(--inscription-ink);
+    line-height: 1.15;
+  }
+
+  .ruby-punc {
+    font-family: var(--font-serif);
+    font-size: 21px;
+    color: var(--ink-muted);
+    margin-left: -2px;
+    margin-bottom: 1px;
+  }
+
+  .poem-mini-tip {
+    position: relative;
+    z-index: 6;
+    background: var(--mist-highlight);
+    border-radius: 12px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: var(--ink-muted);
+  }
+
+  .tip-badge {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--mineral-cyan);
+    background: var(--letter-paper);
+    border: 1px solid var(--silk-rule);
+    padding: 1px 6px;
+    border-radius: 6px;
+    white-space: nowrap;
+    margin-top: 1px;
+  }
+
+  /* Bottom Action Dock (Screen 1) */
+  .today-dock {
+    position: relative;
+    z-index: 10;
+    padding: 12px 18px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mode-switch-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: rgba(227, 236, 231, 0.85);
+    border: 1px solid var(--silk-rule);
+    border-radius: 12px;
+    padding: 3px;
+    gap: 3px;
+  }
+
+  .mode-tab {
+    border: none;
+    background: transparent;
+    color: var(--ink-muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 6px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mode-tab.active {
+    background: var(--letter-paper);
+    color: var(--mineral-cyan);
+    box-shadow: 0 2px 6px rgba(44, 94, 90, 0.12);
+  }
+
+  .primary-cta {
+    width: 100%;
+    border: none;
+    border-radius: 16px;
+    padding: 14px 18px;
+    background: linear-gradient(135deg, #2C5E5A 0%, #37706B 100%);
+    color: #FAFCF9;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 8px 20px rgba(44, 94, 90, 0.26);
+  }
+
+  /* Translucent Bottom Capsule Tab Bar */
+  .capsule-tabbar {
+    position: relative;
+    z-index: 15;
+    margin: 2px 18px 22px;
+    padding: 7px 10px;
+    border-radius: 999px;
+    background: rgba(250, 252, 249, 0.88);
+    border: 1px solid var(--silk-rule);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 4px;
+    box-shadow: 0 6px 18px rgba(43, 48, 46, 0.06);
+  }
+  body.night-preview .capsule-tabbar {
+    background: rgba(32, 41, 38, 0.92);
+  }
+
+  .ctab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 5px 4px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .ctab.active {
+    background: var(--mist-highlight);
+    color: var(--mineral-cyan);
+  }
+
+  /* ================= SCREEN 2: RECITATION STUDIO ================= */
+  .studio-subbar {
+    position: relative;
+    z-index: 10;
+    padding: 4px 18px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .back-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--mineral-cyan);
+  }
+
+  .karaoke-card {
+    position: relative;
+    z-index: 10;
+    margin: 0 16px 10px;
+    background: var(--letter-paper);
+    border: 1px solid var(--silk-rule);
+    border-radius: 20px;
+    padding: 14px 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 6px 20px rgba(44, 94, 90, 0.06);
+  }
+
+  .poly-alert-banner {
+    margin: 0 6px 2px;
+    padding: 6px 10px;
+    border-radius: 10px;
+    background: rgba(185, 65, 53, 0.07);
+    border: 1px solid rgba(185, 65, 53, 0.22);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--seal-vermilion);
+    font-weight: 600;
+  }
+
+  .k-line {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 8px;
+    border-radius: 12px;
+    position: relative;
+  }
+
+  .k-line.active-karaoke {
+    background: var(--mist-highlight);
+    box-shadow: inset 3px 0 0 var(--mineral-cyan);
+  }
+
+  .k-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 36px;
+  }
+
+  .k-py {
+    font-family: var(--font-rounded);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    margin-bottom: 1px;
+  }
+
+  .k-py.poly-hi {
+    color: var(--seal-vermilion);
+    background: rgba(185, 65, 53, 0.12);
+    padding: 0 5px;
+    border-radius: 999px;
+  }
+
+  .k-hz {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    line-height: 1.15;
+    color: var(--inscription-ink);
+  }
+
+  .k-hz.done {
+    color: var(--sprout-moss);
+  }
+
+  .k-hz.speaking {
+    color: var(--mineral-cyan);
+    font-weight: 700;
+  }
+
+  .k-hz.poly-char {
+    color: var(--seal-vermilion);
+    text-decoration: underline dotted var(--seal-vermilion);
+    text-underline-offset: 4px;
+  }
+
+  /* Recognition Bubble + Seal Card */
+  .asr-bubble {
+    position: relative;
+    z-index: 10;
+    margin: 0 16px 10px;
+    padding: 10px 13px;
+    border-radius: 14px;
+    background: rgba(250, 252, 249, 0.92);
+    border: 1px solid var(--silk-rule);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  body.night-preview .asr-bubble {
+    background: rgba(32, 41, 38, 0.94);
+  }
+
+  .asr-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    color: var(--sprout-moss);
+    font-weight: 600;
+  }
+
+  .asr-text {
+    font-size: 12px;
+    color: var(--inscription-ink);
+    line-height: 1.45;
+  }
+
+  .seal-reward-card {
+    position: relative;
+    z-index: 10;
+    margin: 0 16px 12px;
+    padding: 12px 14px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, rgba(185, 65, 53, 0.07) 0%, rgba(250, 252, 249, 0.95) 65%);
+    border: 1px solid rgba(185, 65, 53, 0.25);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .seal-stamp-box {
+    width: 56px;
+    height: 56px;
+    border-radius: 12px;
+    border: 2.5px solid var(--seal-vermilion);
+    background: rgba(185, 65, 53, 0.08);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transform: rotate(-5deg);
+    box-shadow: 0 4px 12px rgba(185, 65, 53, 0.16);
+  }
+
+  .seal-stamp-text {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--seal-vermilion);
+    letter-spacing: 2px;
+    text-align: center;
+  }
+
+  .seal-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .seal-headline {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--seal-vermilion);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .seal-sub {
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.4;
+  }
+
+  .mic-stage {
+    position: relative;
+    z-index: 10;
+    margin-top: auto;
+    padding: 4px 18px 26px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wave-mic-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .wave-bars {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 36px;
+  }
+
+  .wbar {
+    width: 3.5px;
+    border-radius: 999px;
+    background: var(--sprout-moss);
+    animation: wavePulse 1.4s ease-in-out infinite;
+  }
+
+  .wbar:nth-child(1) { height: 12px; animation-delay: 0s; }
+  .wbar:nth-child(2) { height: 24px; animation-delay: 0.15s; background: var(--mineral-cyan); }
+  .wbar:nth-child(3) { height: 32px; animation-delay: 0.3s; }
+  .wbar:nth-child(4) { height: 18px; animation-delay: 0.45s; background: var(--mineral-cyan); }
+  .wbar:nth-child(5) { height: 26px; animation-delay: 0.6s; }
+  .wbar:nth-child(6) { height: 14px; animation-delay: 0.75s; }
+
+  @keyframes wavePulse {
+    0%, 100% { transform: scaleY(0.55); opacity: 0.65; }
+    50% { transform: scaleY(1.1); opacity: 1; }
+  }
+
+  .mic-circle-btn {
+    width: 66px;
+    height: 66px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #2C5E5A 0%, #3E7B75 100%);
+    display: grid;
+    place-items: center;
+    color: #FAFCF9;
+    box-shadow:
+      0 0 0 8px rgba(44, 94, 90, 0.12),
+      0 0 0 16px rgba(109, 155, 110, 0.08),
+      0 10px 22px rgba(44, 94, 90, 0.32);
+    cursor: pointer;
+  }
+
+  .mic-caption {
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* ================= SCREEN 3: CLOZE & FLYING FLOWER ================= */
+  .section-card {
+    position: relative;
+    z-index: 10;
+    margin: 0 16px 12px;
+    background: var(--letter-paper);
+    border: 1px solid var(--silk-rule);
+    border-radius: 20px;
+    padding: 15px 15px 14px;
+    box-shadow: 0 6px 18px rgba(44, 94, 90, 0.06);
+  }
+
+  .card-kicker-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .card-kicker {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--mineral-cyan);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cloze-verse {
+    background: var(--silk-canvas);
+    border: 1px solid var(--silk-rule);
+    border-radius: 14px;
+    padding: 14px 10px;
+    text-align: center;
+    font-family: var(--font-serif);
+    font-size: 21px;
+    line-height: 2.05;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+  }
+
+  .blank-slot {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    vertical-align: middle;
+    margin: 0 2px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .blank-slot.filled {
+    background: rgba(109, 155, 110, 0.16);
+    border: 1.5px solid var(--sprout-moss);
+    color: var(--sprout-moss);
+  }
+
+  .blank-slot.active-blank {
+    background: var(--mist-highlight);
+    border: 1.5px dashed var(--mineral-cyan);
+    color: var(--mineral-cyan);
+  }
+
+  .tile-bank {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 7px;
+  }
+
+  .char-tile {
+    height: 42px;
+    border-radius: 10px;
+    border: 1px solid var(--silk-rule);
+    background: var(--silk-canvas);
+    font-family: var(--font-serif);
+    font-size: 19px;
+    color: var(--inscription-ink);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    box-shadow: 0 2px 4px rgba(43, 48, 46, 0.05);
+  }
+
+  .char-tile:hover {
+    border-color: var(--mineral-cyan);
+    transform: translateY(-1px);
+  }
+
+  .char-tile.correct-hit {
+    background: var(--sprout-moss);
+    color: #FAFCF9;
+    border-color: var(--sprout-moss);
+  }
+
+  /* Flying Flower Arena */
+  .ff-arena {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: linear-gradient(180deg, var(--letter-paper) 0%, #F4F8F2 100%);
+  }
+  body.night-preview .ff-arena {
+    background: linear-gradient(180deg, #202926 0%, #1B2320 100%);
+  }
+
+  .ff-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .ff-token-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #B94135 0%, #9E3329 100%);
+    color: #FAFCF9;
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 6px 14px rgba(185, 65, 53, 0.3);
+    border: 2px solid rgba(250, 252, 249, 0.65);
+  }
+
+  .ff-history {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 10px;
+  }
+
+  .ff-turn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--silk-canvas);
+    border: 1px solid var(--silk-rule);
+    font-size: 12.5px;
+  }
+
+  .ff-role {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin-right: 7px;
+  }
+
+  .ff-role.kid { background: rgba(109, 155, 110, 0.16); color: var(--sprout-moss); }
+  .ff-role.dad { background: rgba(44, 94, 90, 0.14); color: var(--mineral-cyan); }
+
+  .ff-highlight-key {
+    color: var(--seal-vermilion);
+    font-weight: 700;
+  }
+
+  .ff-action-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .ff-speak-btn {
+    flex: 1;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: var(--mineral-cyan);
+    color: #FAFCF9;
+    font-size: 12.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .ff-hint-btn {
+    border: 1px solid var(--silk-rule);
+    border-radius: 12px;
+    padding: 10px 12px;
+    background: var(--letter-paper);
+    color: var(--mineral-cyan);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* ================= SCREEN 4: WEEKLY REPORT PDF ================= */
+  .pdf-stage {
+    position: relative;
+    z-index: 10;
+    margin: 4px 18px 12px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .a4-sheet {
+    background: #FDFEFB;
+    color: #2B302E;
+    border: 1px solid #CFD9CC;
+    border-radius: 10px;
+    padding: 14px 14px 12px;
+    box-shadow:
+      0 14px 32px rgba(44, 94, 90, 0.14),
+      0 2px 6px rgba(43, 48, 46, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .a4-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1.5px solid #2C5E5A;
+    padding-bottom: 8px;
+  }
+
+  .a4-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .a4-kpi {
+    background: #F2F5F0;
+    border: 1px solid #DCE3DA;
+    border-radius: 8px;
+    padding: 7px 4px;
+    text-align: center;
+  }
+
+  .a4-kpi-val {
+    font-family: var(--font-rounded);
+    font-size: 16px;
+    font-weight: 700;
+    color: #2C5E5A;
+  }
+
+  .a4-kpi-lbl {
+    font-size: 9.5px;
+    color: #636B67;
+    margin-top: 1px;
+  }
+
+  .a4-mid-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .a4-box {
+    background: #F7FAF5;
+    border: 1px solid #DCE3DA;
+    border-radius: 8px;
+    padding: 8px 9px;
+  }
+
+  .a4-box-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: #2C5E5A;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .a4-poem-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    padding: 3.5px 0;
+    border-bottom: 0.5px dashed #DCE3DA;
+  }
+
+  .a4-poem-row:last-child { border-bottom: none; }
+
+  .a4-err-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .err-chip {
+    font-size: 10px;
+    background: rgba(185, 65, 53, 0.08);
+    border: 1px solid rgba(185, 65, 53, 0.22);
+    color: #B94135;
+    border-radius: 6px;
+    padding: 2px 6px;
+    font-weight: 600;
+  }
+
+  .fridge-cut-zone {
+    border: 1px dashed #6D9B6E;
+    border-radius: 8px;
+    padding: 7px 9px;
+    background: rgba(227, 236, 231, 0.4);
+  }
+
+  .fridge-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 5px;
+  }
+
+  .f-card {
+    background: #FFFFFF;
+    border: 0.75px solid #DCE3DA;
+    border-radius: 6px;
+    padding: 5px 6px;
+    font-family: var(--font-serif);
+    font-size: 10px;
+    color: #2B302E;
+  }
+
+  .report-actions {
+    position: relative;
+    z-index: 10;
+    padding: 0 18px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .secondary-outline-btn {
+    width: 100%;
+    border: 1.2px solid var(--mineral-cyan);
+    border-radius: 14px;
+    padding: 11px 14px;
+    background: var(--letter-paper);
+    color: var(--mineral-cyan);
+    font-size: 13.5px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+
+  /* ================= SCREEN 5: PAYWALL + PARENTAL GATE ================= */
+  .paywall-content {
+    position: relative;
+    z-index: 5;
+    padding: 6px 18px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .pw-hero {
+    text-align: center;
+    padding: 8px 6px 6px;
+  }
+
+  .pw-hero h3 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    color: var(--mineral-cyan);
+    margin-bottom: 4px;
+  }
+
+  .pw-hero p {
+    font-size: 12px;
+    color: var(--ink-muted);
+  }
+
+  .compare-box {
+    background: var(--letter-paper);
+    border: 1px solid var(--silk-rule);
+    border-radius: 16px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .cmp-row {
+    display: grid;
+    grid-template-columns: 1.5fr 0.75fr 0.85fr;
+    align-items: center;
+    font-size: 11.5px;
+    padding: 4px 0;
+    border-bottom: 0.5px solid var(--silk-rule);
+  }
+
+  .cmp-row:last-child { border-bottom: none; }
+
+  .tier-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .tier-card {
+    background: var(--letter-paper);
+    border: 1.2px solid var(--silk-rule);
+    border-radius: 14px;
+    padding: 12px 6px 10px;
+    text-align: center;
+    position: relative;
+  }
+
+  .tier-card.featured {
+    border: 2px solid var(--mineral-cyan);
+    background: linear-gradient(180deg, #F5FAF6 0%, #FFFFFF 100%);
+    box-shadow: 0 8px 18px rgba(44, 94, 90, 0.14);
+  }
+  body.night-preview .tier-card.featured {
+    background: linear-gradient(180deg, #24332F 0%, #202926 100%);
+  }
+
+  .tier-seal-tag {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--seal-vermilion);
+    color: #FAFCF9;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+
+  .tier-price {
+    font-family: var(--font-rounded);
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--mineral-cyan);
+    margin: 4px 0 2px;
+  }
+
+  .tier-note {
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  /* Parental Gate Overlay */
+  .gate-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 25;
+    background: rgba(24, 31, 29, 0.44);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+    transition: opacity 0.25s ease;
+  }
+
+  .gate-overlay.dismissed {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .gate-modal {
+    width: 100%;
+    background: var(--letter-paper);
+    border: 1px solid var(--silk-rule);
+    border-radius: 24px;
+    padding: 20px 18px 18px;
+    box-shadow: 0 24px 48px rgba(18, 28, 25, 0.28);
+    text-align: center;
+  }
+
+  .gate-shield {
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    margin: 0 auto 10px;
+    background: var(--mist-highlight);
+    color: var(--mineral-cyan);
+    display: grid;
+    place-items: center;
+  }
+
+  .gate-eq {
+    font-family: var(--font-rounded);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--mineral-cyan);
+    letter-spacing: 2px;
+    margin: 12px 0 14px;
+    background: var(--silk-canvas);
+    border: 1px solid var(--silk-rule);
+    border-radius: 14px;
+    padding: 12px;
+  }
+
+  .gate-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-bottom: 10px;
+  }
+
+  .gate-opt-btn {
+    border: 1.2px solid var(--silk-rule);
+    background: var(--silk-canvas);
+    color: var(--inscription-ink);
+    font-family: var(--font-rounded);
+    font-size: 19px;
+    font-weight: 700;
+    padding: 12px 0;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .gate-opt-btn:hover {
+    border-color: var(--mineral-cyan);
+    background: var(--mist-highlight);
+  }
+
+  .gate-reopen-chip {
+    position: absolute;
+    top: 62px;
+    right: 16px;
+    z-index: 20;
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(185, 65, 53, 0.12);
+    color: var(--seal-vermilion);
+    border: 1px solid rgba(185, 65, 53, 0.28);
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* ================= DESIGN SYSTEM SPEC SHEET ================= */
+  .spec-wrapper {
+    max-width: 1440px;
+    margin: 12px auto 72px;
+    padding: 0 28px;
+  }
+
+  .spec-panel {
+    background: var(--letter-paper);
+    border: 1px solid var(--silk-rule);
+    border-radius: 26px;
+    padding: 34px 36px;
+    box-shadow: 0 18px 44px rgba(44, 94, 90, 0.07);
+  }
+
+  .spec-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--silk-rule);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .spec-header h2 {
+    font-family: var(--font-serif);
+    font-size: 24px;
+    color: var(--mineral-cyan);
+  }
+
+  .spec-section-title {
+    font-size: 13px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--mineral-cyan);
+    margin: 26px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .spec-section-title::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--seal-vermilion);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+  }
+
+  .swatch-card {
+    border: 1px solid var(--silk-rule);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+
+  .swatch-color {
+    height: 62px;
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  .swatch-meta {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+
+  .swatch-name {
+    font-weight: 700;
+    color: var(--inscription-ink);
+    margin-bottom: 2px;
+  }
+
+  .swatch-desc {
+    font-size: 11px;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+
+  .spec-two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 20px;
+  }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    background: #FFFFFF;
+    border: 1px solid var(--silk-rule);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .spec-table th {
+    background: var(--silk-canvas);
+    color: var(--mineral-cyan);
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--silk-rule);
+  }
+
+  .spec-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #EEF2EC;
+    vertical-align: top;
+    line-height: 1.5;
+  }
+
+  .code-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    background: var(--silk-canvas);
+    border: 1px solid var(--silk-rule);
+    color: var(--mineral-cyan);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  .stamp-spec-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+
+  .stamp-spec-card {
+    background: #FFFFFF;
+    border: 1px solid var(--silk-rule);
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== STUDIO TOP BAR ==================== -->
+<header class="studio-header">
+  <div class="brand-block">
+    <div class="brand-seal" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M4 17C7.5 11.5 10.5 9.5 13 13C15 10 17.5 8.5 20 14.5" stroke="#FAFCF9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M12 11C12 7.2 14.2 5 17.2 4.8C17 7.8 15 10.2 12 11Z" fill="#85B886"/>
+        <circle cx="7" cy="7.5" r="2" fill="#D45B4F"/>
+      </svg>
+    </div>
+    <div class="brand-title">
+      <h1>诗芽 · PoemSprout</h1>
+    </div>
+  </div>
+  <div class="studio-controls">
+    <button id="globalLayoutToggle" class="ctrl-btn primary-toggle" onclick="togglePoemLayout()">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="9" y1="4" x2="9" y2="20"/><line x1="15" y1="4" x2="15" y2="20"/></svg>
+      <span id="globalLayoutLabel">切换预览：当前「竖排笺纸」→ 横排注音</span>
+    </button>
+    <button id="pinyinToggleBtn" class="ctrl-btn active-soft" onclick="togglePinyin()">
+      <span>拼</span> 拼音显示：开
+    </button>
+    <button id="nightToggleBtn" class="ctrl-btn" onclick="toggleNightMode()">
+      护眼夜读预览
+    </button>
+  </div>
+</header>
+
+<!-- ==================== INTRO ==================== -->
+<section class="showcase-intro">
+  <div class="intro-text">
+    <h2>诗笺与练习预览</h2>
+    <p>切换竖排或横排注音，看看诗句怎样呈现。练习页可以试做挖空填字。</p>
+  </div>
+</section>
+
+<!-- ==================== 5 IPHONE FRAMES ==================== -->
+<main class="screens-grid">
+
+  <!-- ==================== SCREEN 1: 今日一诗笺纸主页 ==================== -->
+  <div class="screen-column">
+    <div class="screen-caption">
+      <div>
+        <div class="screen-num">Screen 01 · Core Home</div>
+        <div class="screen-name">今日一诗笺纸主页</div>
+      </div>
+      <span class="screen-tag" id="s1ModeTag">竖排笺纸模式</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <!-- Song Dynasty Blue-Green Ink-Wash Landscape SVG Backdrop -->
+        <svg class="song-bg-art" viewBox="0 0 393 852" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="skyWash" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#DCE7DF" stop-opacity="0.55"/>
+              <stop offset="32%" stop-color="#F2F5F0" stop-opacity="0"/>
+            </linearGradient>
+            <linearGradient id="mtFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2C5E5A" stop-opacity="0.16"/>
+              <stop offset="100%" stop-color="#6D9B6E" stop-opacity="0.02"/>
+            </linearGradient>
+            <linearGradient id="mtNear" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6D9B6E" stop-opacity="0.18"/>
+              <stop offset="100%" stop-color="#2C5E5A" stop-opacity="0.03"/>
+            </linearGradient>
+          </defs>
+          <rect width="393" height="852" fill="url(#skyWash)"/>
+          <!-- Distant Song mountains at upper background -->
+          <path d="M-10,168 C45,112 95,105 148,142 C195,102 252,88 308,128 C345,108 378,118 405,148 L405,220 L-10,220 Z" fill="url(#mtFar)"/>
+          <path d="M-10,192 C60,152 128,166 188,136 C250,104 316,144 405,172 L405,235 L-10,235 Z" fill="url(#mtNear)"/>
+          <!-- Subtle mist cloud line -->
+          <path d="M24,148 Q90,136 160,150 T330,144" stroke="#2C5E5A" stroke-opacity="0.12" stroke-width="1" fill="none"/>
+          <!-- Lower soft mountain ridge -->
+          <path d="M-10,795 C80,745 170,775 268,735 C330,710 370,740 405,765 L405,852 L-10,852 Z" fill="url(#mtFar)"/>
+        </svg>
+
+        <!-- Status Bar -->
+        <div class="ios-statusbar">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="ios-status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="4.5" y="4" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 8.8a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm-3.2-2.2a5 5 0 0 1 6.4 0l-1 1.2a3.5 3.5 0 0 0-4.4 0l-1-1.2zm-2.6-2.5a8.6 8.6 0 0 1 11.6 0l-1 1.2a7 7 0 0 0-9.6 0l-1-1.2z"/></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="3" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.8" width="15.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M22.2 4.2v3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <!-- Top Bar -->
+        <div class="app-topbar">
+          <div class="grade-pill">
+            <span class="grade-dot"></span>
+            <span>三年级上</span>
+          </div>
+          <div class="icon-pill-group">
+            <button class="mini-pill-btn active" id="s1TopSwitch" onclick="togglePoemLayout()">竖排</button>
+            <button class="mini-pill-btn" onclick="togglePinyin()">拼</button>
+          </div>
+        </div>
+
+        <!-- SRS Due Bookmark Strip -->
+        <div class="review-strip">
+          <span class="review-tag">待复习</span>
+          <span class="bookmark-chip">望天门山 · 今日</span>
+        </div>
+
+        <!-- Main Poem Letter Paper Card -->
+        <div class="poem-paper-card" id="screen1Paper">
+          <!-- Subtle ink corner bamboo/mist watermark -->
+          <svg class="paper-texture-corner" viewBox="0 0 357 440" fill="none" aria-hidden="true">
+            <path d="M295 16 C318 44 335 76 346 112" stroke="#6D9B6E" stroke-opacity="0.18" stroke-width="1.2"/>
+            <path d="M324 58 C340 50 350 42 355 32 C340 34 328 43 324 58Z" fill="#6D9B6E" fill-opacity="0.14"/>
+            <path d="M312 38 C323 26 334 18 345 14 C330 14 318 22 312 38Z" fill="#2C5E5A" fill-opacity="0.12"/>
+            <path d="M0 390 Q80 356 175 376 T357 360 L357 440 L0 440 Z" fill="#E3ECE7" fill-opacity="0.35"/>
+          </svg>
+
+          <!-- Mode A: Traditional Vertical Scroll (Right-to-Left) -->
+          <div class="vertical-poem-wrap">
+            <!-- Rightmost: Title -->
+            <div class="v-col title-col">
+              <span class="v-title-char">山</span>
+              <span class="v-title-char">行</span>
+            </div>
+            <!-- Second right: Dynasty & Author -->
+            <div class="v-col v-author-col">
+              <span class="v-author-char">唐</span>
+              <span class="v-author-char">·</span>
+              <span class="v-author-char">杜</span>
+              <span class="v-author-char">牧</span>
+            </div>
+            <!-- Line 1 -->
+            <div class="v-col">
+              <span class="v-line-char">远</span>
+              <span class="v-line-char">上</span>
+              <span class="v-line-char">寒</span>
+              <span class="v-line-char">山</span>
+              <span class="v-line-char">石</span>
+              <span class="v-line-char">径</span>
+              <span class="v-line-char v-poly-dot">斜</span>
+            </div>
+            <!-- Line 2 -->
+            <div class="v-col">
+              <span class="v-line-char">白</span>
+              <span class="v-line-char">云</span>
+              <span class="v-line-char">生</span>
+              <span class="v-line-char">处</span>
+              <span class="v-line-char">有</span>
+              <span class="v-line-char">人</span>
+              <span class="v-line-char">家</span>
+            </div>
+            <!-- Line 3 (Exam Highlight) -->
+            <div class="v-col">
+              <span class="v-line-char exam-dot">停</span>
+              <span class="v-line-char exam-dot">车</span>
+              <span class="v-line-char exam-dot">坐</span>
+              <span class="v-line-char exam-dot">爱</span>
+              <span class="v-line-char exam-dot">枫</span>
+              <span class="v-line-char exam-dot">林</span>
+              <span class="v-line-char exam-dot">晚</span>
+            </div>
+            <!-- Line 4 (Exam Highlight) -->
+            <div class="v-col">
+              <span class="v-line-char exam-dot">霜</span>
+              <span class="v-line-char exam-dot">叶</span>
+              <span class="v-line-char exam-dot">红</span>
+              <span class="v-line-char exam-dot">于</span>
+              <span class="v-line-char exam-dot">二</span>
+              <span class="v-line-char exam-dot">月</span>
+              <span class="v-line-char exam-dot">花</span>
+            </div>
+          </div>
+
+          <!-- Mode B: Horizontal Pinyin View (Interactive Toggle Target) -->
+          <div class="horizontal-poem-wrap">
+            <div class="h-poem-header">
+              <div class="h-poem-title">山 行</div>
+              <div class="h-poem-author">[唐] 杜牧 · 七言绝句</div>
+            </div>
+            <div class="ruby-line">
+              <div class="ruby-cell"><span class="ruby-py">yuǎn</span><span class="ruby-hz">远</span></div>
+              <div class="ruby-cell"><span class="ruby-py">shàng</span><span class="ruby-hz">上</span></div>
+              <div class="ruby-cell"><span class="ruby-py">hán</span><span class="ruby-hz">寒</span></div>
+              <div class="ruby-cell"><span class="ruby-py">shān</span><span class="ruby-hz">山</span></div>
+              <div class="ruby-cell"><span class="ruby-py">shí</span><span class="ruby-hz">石</span></div>
+              <div class="ruby-cell"><span class="ruby-py">jìng</span><span class="ruby-hz">径</span></div>
+              <div class="ruby-cell"><span class="ruby-py poly">xié</span><span class="ruby-hz" style="color:var(--seal-vermilion)">斜</span></div>
+              <span class="ruby-punc">，</span>
+            </div>
+            <div class="ruby-line">
+              <div class="ruby-cell"><span class="ruby-py">bái</span><span class="ruby-hz">白</span></div>
+              <div class="ruby-cell"><span class="ruby-py">yún</span><span class="ruby-hz">云</span></div>
+              <div class="ruby-cell"><span class="ruby-py">shēng</span><span class="ruby-hz">生</span></div>
+              <div class="ruby-cell"><span class="ruby-py">chù</span><span class="ruby-hz">处</span></div>
+              <div class="ruby-cell"><span class="ruby-py">yǒu</span><span class="ruby-hz">有</span></div>
+              <div class="ruby-cell"><span class="ruby-py">rén</span><span class="ruby-hz">人</span></div>
+              <div class="ruby-cell"><span class="ruby-py">jiā</span><span class="ruby-hz">家</span></div>
+              <span class="ruby-punc">。</span>
+            </div>
+            <div class="ruby-line exam-line">
+              <div class="ruby-cell"><span class="ruby-py">tíng</span><span class="ruby-hz">停</span></div>
+              <div class="ruby-cell"><span class="ruby-py">chē</span><span class="ruby-hz">车</span></div>
+              <div class="ruby-cell"><span class="ruby-py">zuò</span><span class="ruby-hz">坐</span></div>
+              <div class="ruby-cell"><span class="ruby-py">ài</span><span class="ruby-hz">爱</span></div>
+              <div class="ruby-cell"><span class="ruby-py">fēng</span><span class="ruby-hz">枫</span></div>
+              <div class="ruby-cell"><span class="ruby-py">lín</span><span class="ruby-hz">林</span></div>
+              <div class="ruby-cell"><span class="ruby-py">wǎn</span><span class="ruby-hz">晚</span></div>
+              <span class="ruby-punc">，</span>
+            </div>
+            <div class="ruby-line exam-line">
+              <div class="ruby-cell"><span class="ruby-py">shuāng</span><span class="ruby-hz">霜</span></div>
+              <div class="ruby-cell"><span class="ruby-py">yè</span><span class="ruby-hz">叶</span></div>
+              <div class="ruby-cell"><span class="ruby-py">hóng</span><span class="ruby-hz">红</span></div>
+              <div class="ruby-cell"><span class="ruby-py">yú</span><span class="ruby-hz">于</span></div>
+              <div class="ruby-cell"><span class="ruby-py">èr</span><span class="ruby-hz">二</span></div>
+              <div class="ruby-cell"><span class="ruby-py">yuè</span><span class="ruby-hz">月</span></div>
+              <div class="ruby-cell"><span class="ruby-py">huā</span><span class="ruby-hz">花</span></div>
+              <span class="ruby-punc">。</span>
+            </div>
+          </div>
+
+          <!-- Child-friendly Brief Tip -->
+          <div class="poem-mini-tip">
+            <span class="tip-badge">白话小译</span>
+            <span>深秋时节坐马车上山，被夕阳下比二月春花还红的枫叶迷住，忍不住停下细赏。</span>
+          </div>
+        </div>
+
+        <!-- Bottom Action Controls -->
+        <div class="today-dock">
+          <button class="primary-cta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor"/></svg>
+            <span>听范读</span>
+          </button>
+        </div>
+
+        <!-- 4-Capsule Tab Bar -->
+        <nav class="capsule-tabbar" aria-label="主导航">
+          <div class="ctab active">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            <span>今日诗笺</span>
+          </div>
+          <div class="ctab">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V12"/><path d="M12 12C12 7 15.5 4 20 4c0 4.5-3 8-8 8z"/><path d="M12 15C12 11 9 8.5 5 8.5c0 4 2.5 6.5 7 6.5z"/></svg>
+            <span>诗芽库</span>
+          </div>
+          <div class="ctab">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <span>飞花令</span>
+          </div>
+          <div class="ctab">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span>周报</span>
+          </div>
+        </nav>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 2: 范读高亮与童声跟读台 ==================== -->
+  <div class="screen-column">
+    <div class="screen-caption">
+      <div>
+        <div class="screen-num">Screen 02 · Core Canvas</div>
+        <div class="screen-name">范读高亮与童声跟读台</div>
+      </div>
+      <span class="screen-tag">离线端侧 · 宽容打分</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <!-- Status Bar -->
+        <div class="ios-statusbar">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="ios-status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="4.5" y="4" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 8.8a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm-3.2-2.2a5 5 0 0 1 6.4 0l-1 1.2a3.5 3.5 0 0 0-4.4 0l-1-1.2zm-2.6-2.5a8.6 8.6 0 0 1 11.6 0l-1 1.2a7 7 0 0 0-9.6 0l-1-1.2z"/></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="3" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.8" width="15.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M22.2 4.2v3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <!-- Subbar -->
+        <div class="studio-subbar">
+          <div class="back-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+            <span>山行 · 童声跟读</span>
+          </div>
+          <div class="icon-pill-group">
+            <span class="mini-pill-btn">0.8x 慢速</span>
+            <span class="mini-pill-btn">遮字盲背</span>
+          </div>
+        </div>
+
+        <!-- Karaoke Pinyin Canvas -->
+        <div class="karaoke-card">
+          <div class="poly-alert-banner">
+            <span>● 多音字校对：「斜」部编教材审定读 xié</span>
+            <span style="font-size:10px;opacity:0.8">点字听音</span>
+          </div>
+
+          <!-- Line 1 (Completed) -->
+          <div class="k-line">
+            <div class="k-cell"><span class="k-py">yuǎn</span><span class="k-hz done">远</span></div>
+            <div class="k-cell"><span class="k-py">shàng</span><span class="k-hz done">上</span></div>
+            <div class="k-cell"><span class="k-py">hán</span><span class="k-hz done">寒</span></div>
+            <div class="k-cell"><span class="k-py">shān</span><span class="k-hz done">山</span></div>
+            <div class="k-cell"><span class="k-py">shí</span><span class="k-hz done">石</span></div>
+            <div class="k-cell"><span class="k-py">jìng</span><span class="k-hz done">径</span></div>
+            <div class="k-cell"><span class="k-py poly-hi">xié</span><span class="k-hz poly-char">斜</span></div>
+            <span class="ruby-punc">，</span>
+          </div>
+
+          <!-- Line 2 (Completed) -->
+          <div class="k-line">
+            <div class="k-cell"><span class="k-py">bái</span><span class="k-hz done">白</span></div>
+            <div class="k-cell"><span class="k-py">yún</span><span class="k-hz done">云</span></div>
+            <div class="k-cell"><span class="k-py">shēng</span><span class="k-hz done">生</span></div>
+            <div class="k-cell"><span class="k-py">chù</span><span class="k-hz done">处</span></div>
+            <div class="k-cell"><span class="k-py">yǒu</span><span class="k-hz done">有</span></div>
+            <div class="k-cell"><span class="k-py">rén</span><span class="k-hz done">人</span></div>
+            <div class="k-cell"><span class="k-py">jiā</span><span class="k-hz done">家</span></div>
+            <span class="ruby-punc">。</span>
+          </div>
+
+          <!-- Line 3 (Active Karaoke Mineral Cyan Highlight) -->
+          <div class="k-line active-karaoke">
+            <div class="k-cell"><span class="k-py" style="color:var(--mineral-cyan)">tíng</span><span class="k-hz speaking">停</span></div>
+            <div class="k-cell"><span class="k-py" style="color:var(--mineral-cyan)">chē</span><span class="k-hz speaking">车</span></div>
+            <div class="k-cell"><span class="k-py" style="color:var(--mineral-cyan)">zuò</span><span class="k-hz speaking">坐</span></div>
+            <div class="k-cell"><span class="k-py" style="color:var(--mineral-cyan)">ài</span><span class="k-hz speaking">爱</span></div>
+            <div class="k-cell"><span class="k-py" style="color:var(--mineral-cyan)">fēng</span><span class="k-hz speaking">枫</span></div>
+            <div class="k-cell"><span class="k-py" style="color:var(--mineral-cyan)">lín</span><span class="k-hz speaking">林</span></div>
+            <div class="k-cell"><span class="k-py" style="color:var(--mineral-cyan)">wǎn</span><span class="k-hz speaking">晚</span></div>
+            <span class="ruby-punc">，</span>
+          </div>
+
+          <!-- Line 4 -->
+          <div class="k-line">
+            <div class="k-cell"><span class="k-py">shuāng</span><span class="k-hz">霜</span></div>
+            <div class="k-cell"><span class="k-py">yè</span><span class="k-hz">叶</span></div>
+            <div class="k-cell"><span class="k-py">hóng</span><span class="k-hz">红</span></div>
+            <div class="k-cell"><span class="k-py">yú</span><span class="k-hz">于</span></div>
+            <div class="k-cell"><span class="k-py">èr</span><span class="k-hz">二</span></div>
+            <div class="k-cell"><span class="k-py">yuè</span><span class="k-hz">月</span></div>
+            <div class="k-cell"><span class="k-py">huā</span><span class="k-hz">花</span></div>
+            <span class="ruby-punc">。</span>
+          </div>
+        </div>
+
+        <!-- Live On-Device ASR Feedback Bubble -->
+        <div class="asr-bubble">
+          <div class="asr-meta">
+            <span>● SFSpeechRecognizer 端侧离线实时识别</span>
+            <span>录音永不上传</span>
+          </div>
+          <div class="asr-text">
+            “远上寒山石径斜，白云生处有人家，停车坐爱枫林晚，霜叶红于二月花”
+            <span style="color:var(--sprout-moss);font-size:11px;font-weight:600"> · 同音与平翘舌宽容匹配通过</span>
+          </div>
+        </div>
+
+        <!-- Positive Three-Tier Vermilion Stamp Reward (Zero Harsh Red X) -->
+        <div class="seal-reward-card">
+          <div class="seal-stamp-box">
+            <div class="seal-stamp-text">朗朗<br/>上口</div>
+          </div>
+          <div class="seal-info">
+            <div class="seal-headline">
+              <span>朗朗上口 · 96%</span>
+              <span style="font-size:10px;background:rgba(109,155,110,0.16);color:var(--sprout-moss);padding:2px 7px;border-radius:999px;">朱砂满印</span>
+            </div>
+            <div class="seal-sub">完整度 100% · 字准率 96% · 节奏清晰！已排入 FSRS 记忆计划，<strong>4 天后</strong>再来巩固。</div>
+          </div>
+        </div>
+
+        <!-- Breathing Waveform Mic Dock -->
+        <div class="mic-stage">
+          <div class="wave-mic-row">
+            <div class="wave-bars" aria-hidden="true">
+              <div class="wbar"></div><div class="wbar"></div><div class="wbar"></div><div class="wbar"></div><div class="wbar"></div><div class="wbar"></div>
+            </div>
+            <div class="mic-circle-btn" role="button" aria-label="开始或停止童声跟读">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+                <rect x="9" y="2" width="6" height="12" rx="3"/>
+                <path d="M5 10a7 7 0 0 0 14 0"/>
+                <line x1="12" y1="17" x2="12" y2="22"/>
+                <line x1="8" y1="22" x2="16" y2="22"/>
+              </svg>
+            </div>
+            <div class="wave-bars" aria-hidden="true">
+              <div class="wbar"></div><div class="wbar"></div><div class="wbar"></div><div class="wbar"></div><div class="wbar"></div><div class="wbar"></div>
+            </div>
+          </div>
+          <div class="mic-caption">
+            <span>轻触重新跟读</span>
+            <span>·</span>
+            <span style="color:var(--mineral-cyan);font-weight:600">切换家长听背模式</span>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 3: 挖空背诵与周末飞花令 ==================== -->
+  <div class="screen-column">
+    <div class="screen-caption">
+      <div>
+        <div class="screen-num">Screen 03 · Recall &amp; Family Game</div>
+        <div class="screen-name">挖空背诵与周末飞花令</div>
+      </div>
+      <span class="screen-tag">可点击填字互动</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <!-- Status Bar -->
+        <div class="ios-statusbar">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="ios-status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="4.5" y="4" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 8.8a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm-3.2-2.2a5 5 0 0 1 6.4 0l-1 1.2a3.5 3.5 0 0 0-4.4 0l-1-1.2zm-2.6-2.5a8.6 8.6 0 0 1 11.6 0l-1 1.2a7 7 0 0 0-9.6 0l-1-1.2z"/></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="3" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.8" width="15.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M22.2 4.2v3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <div class="studio-subbar">
+          <div class="back-title"><span>巩固与亲子擂台</span></div>
+          <span class="grade-pill" style="font-size:11px;padding:3px 9px;">考点连对 3/4</span>
+        </div>
+
+        <!-- Top Card: Smart Cloze Recitation -->
+        <div class="section-card">
+          <div class="card-kicker-row">
+            <div class="card-kicker">
+              <span style="width:7px;height:7px;border-radius:50%;background:var(--sprout-moss)"></span>
+              <span>今日巩固 · 名句挖空</span>
+            </div>
+            <span style="font-size:11px;color:var(--ink-muted)">《山行》· 考点句</span>
+          </div>
+
+          <div class="cloze-verse">
+            <div>停车坐爱<span class="blank-slot filled">枫</span>林晚，</div>
+            <div>霜叶红于<span class="blank-slot active-blank" id="clozeSlot">?</span>月花。</div>
+          </div>
+
+          <div style="font-size:11px;color:var(--ink-muted);margin-bottom:8px;display:flex;justify-content:space-between;">
+            <span id="clozeHint">点选下方宣纸字块补全名句</span>
+            <span style="color:var(--mineral-cyan);font-weight:600">上下句接龙 →</span>
+          </div>
+
+          <div class="tile-bank">
+            <button class="char-tile" onclick="fillCloze(this, '二', true)">二</button>
+            <button class="char-tile" onclick="fillCloze(this, '三', false)">三</button>
+            <button class="char-tile" onclick="fillCloze(this, '春', false)">春</button>
+            <button class="char-tile" onclick="fillCloze(this, '秋', false)">秋</button>
+            <button class="char-tile" onclick="fillCloze(this, '红', false)">红</button>
+            <button class="char-tile" onclick="fillCloze(this, '霜', false)">霜</button>
+          </div>
+        </div>
+
+        <!-- Bottom Card: Weekend Flying Flower Arena -->
+        <div class="section-card ff-arena" style="margin-bottom:24px;">
+          <div>
+            <div class="ff-header">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="ff-token-badge">月</div>
+                <div>
+                  <div style="font-family:var(--font-serif);font-size:16px;font-weight:700;color:var(--mineral-cyan);">周末飞花令 · 月字令</div>
+                  <div style="font-size:11px;color:var(--ink-muted);">亲子双人轮流 · 连胜 5 局获令主印</div>
+                </div>
+              </div>
+              <!-- Countdown SVG Progress Ring -->
+              <div style="position:relative;width:46px;height:46px;display:grid;place-items:center;">
+                <svg width="46" height="46" viewBox="0 0 46 46" style="transform:rotate(-90deg)">
+                  <circle cx="23" cy="23" r="19" fill="none" stroke="#DCE3DA" stroke-width="3.5"/>
+                  <circle cx="23" cy="23" r="19" fill="none" stroke="#B94135" stroke-width="3.5" stroke-dasharray="119.4" stroke-dashoffset="31" stroke-linecap="round"/>
+                </svg>
+                <span style="position:absolute;font-family:var(--font-rounded);font-size:12px;font-weight:700;color:var(--seal-vermilion);">22s</span>
+              </div>
+            </div>
+
+            <div class="ff-history">
+              <div class="ff-turn">
+                <div><span class="ff-role kid">宝贝</span><span style="font-family:var(--font-serif);font-size:14px;">床前明<span class="ff-highlight-key">月</span>光，疑是地上霜</span></div>
+                <span style="font-size:10px;color:var(--sprout-moss);font-weight:700;">✓ 静夜思</span>
+              </div>
+              <div class="ff-turn">
+                <div><span class="ff-role dad">爸爸</span><span style="font-family:var(--font-serif);font-size:14px;">小时不识<span class="ff-highlight-key">月</span>，呼作白玉盘</span></div>
+                <span style="font-size:10px;color:var(--sprout-moss);font-weight:700;">✓ 古朗月行</span>
+              </div>
+              <div class="ff-turn">
+                <div><span class="ff-role kid">宝贝</span><span style="font-family:var(--font-serif);font-size:14px;">明<span class="ff-highlight-key">月</span>松间照，清泉石上流</span></div>
+                <span style="font-size:10px;color:var(--sprout-moss);font-weight:700;">✓ 山居秋暝</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="ff-action-row">
+            <button class="ff-speak-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/></svg>
+              <span>轮到爸爸 · 说出含「月」诗句</span>
+            </button>
+            <button class="ff-hint-btn">锦囊</button>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 4: 家长周报 PDF 预览 ==================== -->
+  <div class="screen-column">
+    <div class="screen-caption">
+      <div>
+        <div class="screen-num">Screen 04 · Retention Driver</div>
+        <div class="screen-name">家长周报 PDF 预览</div>
+      </div>
+      <span class="screen-tag">EduPDF A4 矢量生成</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <!-- Status Bar -->
+        <div class="ios-statusbar">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="ios-status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="4.5" y="4" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 8.8a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm-3.2-2.2a5 5 0 0 1 6.4 0l-1 1.2a3.5 3.5 0 0 0-4.4 0l-1-1.2zm-2.6-2.5a8.6 8.6 0 0 1 11.6 0l-1 1.2a7 7 0 0 0-9.6 0l-1-1.2z"/></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="3" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.8" width="15.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M22.2 4.2v3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <div class="studio-subbar">
+          <div class="back-title"><span>本周成长周报</span></div>
+          <span class="mini-pill-btn">A4 矢量 PDF</span>
+        </div>
+
+        <!-- Miniature A4 Song-Style PDF Preview -->
+        <div class="pdf-stage">
+          <div class="a4-sheet">
+            <!-- Mini Ink Mountains Banner inside PDF -->
+            <svg style="position:absolute;top:0;right:0;width:140px;height:52px;opacity:0.35;pointer-events:none;" viewBox="0 0 140 52" fill="none">
+              <path d="M10 52 C40 18 70 24 98 10 C118 2 130 16 140 24 L140 52 Z" fill="#6D9B6E" fill-opacity="0.35"/>
+              <path d="M40 52 C70 30 105 26 140 36 L140 52 Z" fill="#2C5E5A" fill-opacity="0.25"/>
+            </svg>
+
+            <div class="a4-header">
+              <div>
+                <div style="font-family:var(--font-serif);font-size:15px;font-weight:700;color:#2C5E5A;">诗芽 · 小学生古诗词周报</div>
+                <div style="font-size:9.5px;color:#636B67;margin-top:2px;">诗芽小书童（三年级上）· 2026.11.23 – 11.29</div>
+              </div>
+              <div style="border:1.4px solid #B94135;color:#B94135;font-family:var(--font-serif);font-size:9.5px;font-weight:700;padding:2px 5px;border-radius:4px;">本周满印</div>
+            </div>
+
+            <!-- 4 KPI Stats -->
+            <div class="a4-kpi-grid">
+              <div class="a4-kpi">
+                <div class="a4-kpi-val">5 <span style="font-size:10px">首</span></div>
+                <div class="a4-kpi-lbl">本周新背</div>
+              </div>
+              <div class="a4-kpi">
+                <div class="a4-kpi-val">12 <span style="font-size:10px">次</span></div>
+                <div class="a4-kpi-lbl">复习巩固</div>
+              </div>
+              <div class="a4-kpi">
+                <div class="a4-kpi-val" style="color:#6D9B6E">14 <span style="font-size:10px">天</span></div>
+                <div class="a4-kpi-lbl">连续打卡</div>
+              </div>
+              <div class="a4-kpi">
+                <div class="a4-kpi-val" style="color:#B94135">95%</div>
+                <div class="a4-kpi-lbl">平均字准</div>
+              </div>
+            </div>
+
+            <!-- Middle: Mastered List + Sprout Growth Tree SVG -->
+            <div class="a4-mid-grid">
+              <div class="a4-box">
+                <div class="a4-box-title"><span>本周掌握诗目</span><span style="color:#6D9B6E">FSRS 已排期</span></div>
+                <div class="a4-poem-row"><span>《山行》杜牧</span><span style="color:#B94135;font-weight:700">96% 朱印</span></div>
+                <div class="a4-poem-row"><span>《赠刘景文》苏轼</span><span style="color:#6D9B6E;font-weight:700">92% 青芽</span></div>
+                <div class="a4-poem-row"><span>《夜书所见》叶绍翁</span><span style="color:#B94135;font-weight:700">95% 朱印</span></div>
+                <div class="a4-poem-row"><span>《望天门山》李白</span><span style="color:#6D9B6E;font-weight:700">90% 青芽</span></div>
+                <div style="margin-top:6px;">
+                  <div style="font-size:9.5px;font-weight:700;color:#636B67;">高频易错与多音字提示</div>
+                  <div class="a4-err-chips">
+                    <span class="err-chip">斜 xié</span>
+                    <span class="err-chip">霜 shuāng</span>
+                    <span class="err-chip">挑 tiǎo</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sprout Growth Tree SVG -->
+              <div class="a4-box" style="display:flex;flex-direction:column;align-items:center;justify-content:space-between;">
+                <div class="a4-box-title" style="width:100%"><span>嫩芽成长树</span><span>14日</span></div>
+                <svg width="108" height="108" viewBox="0 0 110 110" aria-label="嫩芽成长树">
+                  <!-- Soil mound -->
+                  <path d="M18 98 Q55 86 92 98 Z" fill="#DCE3DA"/>
+                  <!-- Ink trunk -->
+                  <path d="M55 94 C54 74 56 58 55 40" stroke="#2C5E5A" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                  <path d="M55 72 C42 66 36 58 30 50" stroke="#2C5E5A" stroke-width="2" stroke-linecap="round" fill="none"/>
+                  <path d="M55 62 C68 55 76 47 82 38" stroke="#2C5E5A" stroke-width="2" stroke-linecap="round" fill="none"/>
+                  <path d="M55 48 C46 38 42 30 38 22" stroke="#2C5E5A" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+                  <!-- Sprout leaves (continuous check-in days) -->
+                  <ellipse cx="28" cy="48" rx="9" ry="5" transform="rotate(-25 28 48)" fill="#6D9B6E"/>
+                  <ellipse cx="40" cy="60" rx="8" ry="4.5" transform="rotate(-15 40 60)" fill="#85B886"/>
+                  <ellipse cx="83" cy="36" rx="9.5" ry="5" transform="rotate(25 83 36)" fill="#6D9B6E"/>
+                  <ellipse cx="70" cy="49" rx="8" ry="4.5" transform="rotate(15 70 49)" fill="#85B886"/>
+                  <ellipse cx="38" cy="21" rx="8.5" ry="4.5" transform="rotate(-35 38 21)" fill="#6D9B6E"/>
+                  <ellipse cx="55" cy="30" rx="7" ry="11" fill="#2C5E5A" fill-opacity="0.85"/>
+                  <!-- Vermilion plum blossoms (stamped poems) -->
+                  <circle cx="65" cy="27" r="4" fill="#B94135"/>
+                  <circle cx="44" cy="38" r="3.5" fill="#B94135"/>
+                  <circle cx="75" cy="58" r="3.5" fill="#B94135"/>
+                </svg>
+                <div style="font-size:9px;color:#636B67;text-align:center;">已结 3 枚朱砂果</div>
+              </div>
+            </div>
+
+            <!-- Fridge Cut-out Mini Cards -->
+            <div class="fridge-cut-zone">
+              <div style="font-size:9.5px;font-weight:700;color:#2C5E5A;">✂ 剪下贴冰箱 · 本周亲子问答小卡</div>
+              <div class="fridge-cards">
+                <div class="f-card">停车坐爱＿＿晚，<br/>霜叶红于＿＿花。</div>
+                <div class="f-card">一年好景君须记，<br/>最是橙黄＿＿时。</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Export / Share Buttons -->
+        <div class="report-actions">
+          <button class="primary-cta" style="padding:12px 16px;font-size:14px;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+            <span>分享给微信 / 家庭群</span>
+          </button>
+          <button class="secondary-outline-btn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            <span>保存 / AirPrint 打印 A4 PDF</span>
+          </button>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 5: 诗芽会员墙 + 家长门控 ==================== -->
+  <div class="screen-column">
+    <div class="screen-caption">
+      <div>
+        <div class="screen-num">Screen 05 · Paywall &amp; Gate</div>
+        <div class="screen-name">诗芽会员墙 + 家长门控</div>
+      </div>
+      <span class="screen-tag">可点 54 解锁预览</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <!-- Status Bar -->
+        <div class="ios-statusbar">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="ios-status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="4.5" y="4" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 8.8a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm-3.2-2.2a5 5 0 0 1 6.4 0l-1 1.2a3.5 3.5 0 0 0-4.4 0l-1-1.2zm-2.6-2.5a8.6 8.6 0 0 1 11.6 0l-1 1.2a7 7 0 0 0-9.6 0l-1-1.2z"/></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="3" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.8" width="15.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M22.2 4.2v3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <button class="gate-reopen-chip" onclick="reopenGate()">重开家长门控</button>
+
+        <!-- Paywall Underneath -->
+        <div class="paywall-content">
+          <div>
+            <div class="pw-hero">
+              <svg width="54" height="34" viewBox="0 0 54 34" fill="none" style="margin-bottom:4px;">
+                <path d="M2 30 C14 10 24 14 34 6 C42 0 48 12 52 30 Z" fill="#2C5E5A" fill-opacity="0.16"/>
+                <path d="M12 30 C24 16 36 18 52 30 Z" fill="#6D9B6E" fill-opacity="0.3"/>
+                <circle cx="40" cy="10" r="3.5" fill="#B94135"/>
+              </svg>
+              <h3>解锁诗芽会员 · 陪伴小学六年</h3>
+              <p>零广告 · 无社交 · 100% 离线守护儿童专注力</p>
+            </div>
+
+            <!-- Comparison Table -->
+            <div class="compare-box" style="margin-top:10px;">
+              <div class="cmp-row" style="font-weight:700;color:var(--mineral-cyan);">
+                <span>权益对比</span>
+                <span style="text-align:center;">免费版</span>
+                <span style="text-align:center;color:var(--seal-vermilion);">诗芽 Pro</span>
+              </div>
+              <div class="cmp-row">
+                <span>部编版必背诗库</span>
+                <span style="text-align:center;color:var(--ink-muted);">20 首核心</span>
+                <span style="text-align:center;font-weight:700;color:var(--mineral-cyan);">全部 155 首</span>
+              </div>
+              <div class="cmp-row">
+                <span>离线童声跟读 &amp; FSRS</span>
+                <span style="text-align:center;color:var(--sprout-moss);">20 首内 ✓</span>
+                <span style="text-align:center;font-weight:700;color:var(--sprout-moss);">全库可用 ✓</span>
+              </div>
+              <div class="cmp-row">
+                <span>周末亲子飞花令</span>
+                <span style="text-align:center;color:var(--ink-muted);">仅「春」令</span>
+                <span style="text-align:center;font-weight:700;color:var(--mineral-cyan);">6 大主题全开</span>
+              </div>
+              <div class="cmp-row">
+                <span>A4 家长周报 PDF</span>
+                <span style="text-align:center;color:var(--ink-muted);">样例预览</span>
+                <span style="text-align:center;font-weight:700;color:var(--sprout-moss);">无限导出打印</span>
+              </div>
+            </div>
+
+            <!-- 3 Pricing Tiers -->
+            <div class="tier-grid" style="margin-top:16px;">
+              <div class="tier-card">
+                <div style="font-size:11px;font-weight:700;color:var(--ink-muted);">月度会员</div>
+                <div class="tier-price">¥18</div>
+                <div class="tier-note">$2.99 / 月</div>
+                <div class="tier-note" style="margin-top:4px;">随时可取消</div>
+              </div>
+
+              <div class="tier-card featured">
+                <div class="tier-seal-tag">推荐 · 省55%</div>
+                <div style="font-size:11px;font-weight:700;color:var(--mineral-cyan);">年度会员</div>
+                <div class="tier-price">¥98</div>
+                <div class="tier-note">$14.99 / 年</div>
+                <div class="tier-note" style="color:var(--seal-vermilion);font-weight:600;margin-top:4px;">合 ¥8.1/月</div>
+              </div>
+
+              <div class="tier-card">
+                <div style="font-size:11px;font-weight:700;color:var(--ink-muted);">一次买断</div>
+                <div class="tier-price">¥198</div>
+                <div class="tier-note">$29.99</div>
+                <div class="tier-note" style="margin-top:4px;">覆盖小学六年</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="primary-cta">开启 7 天免费试用（¥98 / 年）</button>
+            <div style="text-align:center;font-size:10px;color:var(--ink-muted);line-height:1.5;">
+              自动续费可随时在 Apple ID 设置取消 · 恢复购买 · 隐私政策 · 使用条款
+            </div>
+          </div>
+        </div>
+
+        <!-- Foreground Parental Gate Modal (6 x 9 = ?) -->
+        <div class="gate-overlay" id="parentalGateOverlay">
+          <div class="gate-modal">
+            <div class="gate-shield">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <div style="font-family:var(--font-serif);font-size:18px;font-weight:700;color:var(--mineral-cyan);">请家长完成算术验证</div>
+            <div style="font-size:11.5px;color:var(--ink-muted);margin-top:4px;line-height:1.45;">为防止小朋友误触订阅或外链，请计算下题进入会员页（Guideline 1.3）</div>
+
+            <div class="gate-eq">6 × 9 = ?</div>
+
+            <div class="gate-options">
+              <button class="gate-opt-btn" onclick="checkGate(this, false)">48</button>
+              <button class="gate-opt-btn" onclick="checkGate(this, true)" style="border-color:var(--mineral-cyan);">54</button>
+              <button class="gate-opt-btn" onclick="checkGate(this, false)">56</button>
+              <button class="gate-opt-btn" onclick="checkGate(this, false)">63</button>
+            </div>
+            <div id="gateFeedback" style="font-size:11px;color:var(--ink-muted);">点击正确答案 54 即可查看完整会员墙</div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ==================== DESIGN SYSTEM SPEC SHEET ==================== -->
+<section class="spec-wrapper">
+  <div class="spec-panel">
+    <div class="spec-header">
+      <div>
+        <h2>诗芽 (PoemSprout) · Design System &amp; Codex SwiftUI 映射规范</h2>
+        <p style="font-size:13px;color:var(--ink-muted);margin-top:4px;">严格对齐 <code>docs/DESIGN.md</code> 的 <code>SongLandscapeTheme</code> 色彩、字体、间距、触觉反馈与核心组件接口。</p>
+      </div>
+      <span class="badge-pill">Zero 3rd-Party · SwiftUI 6 · iOS 17+</span>
+    </div>
+
+    <!-- 1. Color Tokens -->
+    <div class="spec-section-title">1. 宋画青绿山水色彩系统（SongLandscapeTheme.ColorToken）</div>
+    <div class="swatch-grid">
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#F2F5F0;color:#2B302E;border-bottom:1px solid #DCE3DA;"><span>silkCanvas</span><span>#F2F5F0</span></div>
+        <div class="swatch-meta"><div class="swatch-name">绢本淡青底（夜读 #181F1D）</div><div class="swatch-desc">全局护眼画布底色，低眩光替代纯白。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#FAFCF9;color:#2B302E;border-bottom:1px solid #DCE3DA;"><span>letterPaper</span><span>#FAFCF9</span></div>
+        <div class="swatch-meta"><div class="swatch-name">素白诗笺面（夜读 #202926）</div><div class="swatch-desc">古诗笺纸卡片、挖空题卡与模态面板底面。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#2C5E5A;color:#FAFCF9;"><span>mineralCyan</span><span>#2C5E5A</span></div>
+        <div class="swatch-meta"><div class="swatch-name">远山石青（夜读 #5FA39C）</div><div class="swatch-desc">核心视觉锚点、主按钮、诗题、朗读句焦点框。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#6D9B6E;color:#FAFCF9;"><span>sproutMoss</span><span>#6D9B6E</span></div>
+        <div class="swatch-meta"><div class="swatch-name">嫩芽苔绿（夜读 #85B886）</div><div class="swatch-desc">跟读读对字词、萌芽进度条、已掌握标签。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#2B302E;color:#FAFCF9;"><span>inscriptionInk</span><span>#2B302E</span></div>
+        <div class="swatch-meta"><div class="swatch-name">题跋墨灰（夜读 #ECF0EC）</div><div class="swatch-desc">诗词主正文与高对比可读文字。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#636B67;color:#FAFCF9;"><span>inkMuted</span><span>#636B67</span></div>
+        <div class="swatch-meta"><div class="swatch-name">淡墨青灰（夜读 #9EA8A3）</div><div class="swatch-desc">标准声调拼音、朝代作者题跋、白话简译。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#B94135;color:#FAFCF9;"><span>sealVermilion</span><span>#B94135</span></div>
+        <div class="swatch-meta"><div class="swatch-name">闲章朱红（夜读 #D45B4F）</div><div class="swatch-desc">通关朱砂闲章、名句着重点、飞花令令牌、多音字提示。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#DCE3DA;color:#2B302E;"><span>silkRule</span><span>#DCE3DA</span></div>
+        <div class="swatch-meta"><div class="swatch-name">青丝栏界线（夜读 #2F3B37）</div><div class="swatch-desc">0.5pt 竖排界格线、分割线与卡片细描边。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#E3ECE7;color:#2C5E5A;"><span>mistHighlight</span><span>#E3ECE7</span></div>
+        <div class="swatch-meta"><div class="swatch-name">薄雾青底（夜读 #283834）</div><div class="swatch-desc">逐句卡拉OK 朗读高亮底栏与选中字块底色。</div></div>
+      </div>
+    </div>
+
+    <!-- 2. Positive Stamp System -->
+    <div class="spec-section-title">2. 三级正向篆刻印章反馈体系（绝不出现打击儿童的红叉）</div>
+    <div class="stamp-spec-row">
+      <div class="stamp-spec-card">
+        <div style="width:48px;height:48px;border:2px solid #B94135;border-radius:10px;background:rgba(185,65,53,0.08);display:grid;place-items:center;font-family:var(--font-serif);font-weight:700;color:#B94135;font-size:13px;line-height:1.1;text-align:center;">朱砂<br/>满印</div>
+        <div>
+          <div style="font-weight:700;font-size:13px;color:#B94135;">朱砂满印 · 妙语连珠</div>
+          <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">完整度 ≥ 90% 且字准率 ≥ 85% → <span class="code-pill">.easy / .good</span></div>
+        </div>
+      </div>
+      <div class="stamp-spec-card">
+        <div style="width:48px;height:48px;border:2px solid #6D9B6E;border-radius:50%;background:rgba(109,155,110,0.1);display:grid;place-items:center;font-family:var(--font-serif);font-weight:700;color:#6D9B6E;font-size:13px;line-height:1.1;text-align:center;">青芽<br/>初绽</div>
+        <div>
+          <div style="font-weight:700;font-size:13px;color:#6D9B6E;">青芽初绽 · 朗朗上口</div>
+          <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">完整度 ≥ 75% 且字准率 ≥ 70% → <span class="code-pill">.good / .hard</span></div>
+        </div>
+      </div>
+      <div class="stamp-spec-card">
+        <div style="width:48px;height:48px;border:2px solid #2C5E5A;border-radius:18px;background:rgba(44,94,90,0.08);display:grid;place-items:center;font-family:var(--font-serif);font-weight:700;color:#2C5E5A;font-size:13px;line-height:1.1;text-align:center;">春风<br/>细读</div>
+        <div>
+          <div style="font-weight:700;font-size:13px;color:#2C5E5A;">春风细读 · 再试一遍</div>
+          <div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px;">其余情况温和标出漏字点读 → <span class="code-pill">.again</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Typography & SwiftUI Mapping -->
+    <div class="spec-section-title">3. 字体阶梯、间距触觉与 Codex SwiftUI 组件映射</div>
+    <div class="spec-two-col">
+      <table class="spec-table">
+        <thead>
+          <tr><th>层级角色</th><th>字体与字号规范</th><th>SwiftUI 写法</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>诗词正文</strong></td>
+            <td>Songti SC / STSong · 28pt Regular</td>
+            <td><span class="code-pill">.font(.custom("Songti SC", size: 28))</span></td>
+          </tr>
+          <tr>
+            <td><strong>逐字注音 (Ruby)</strong></td>
+            <td>SF Pro Rounded · 13pt Medium · <code style="color:#636B67">#636B67</code></td>
+            <td><span class="code-pill">.system(size: 13, weight: .medium, design: .rounded)</span></td>
+          </tr>
+          <tr>
+            <td><strong>诗题 / 朝代题跋</strong></td>
+            <td>Songti SC 26pt Bold (石青) / 14pt (淡墨)</td>
+            <td><span class="code-pill">SongLandscapeTheme.Typography.poemTitle</span></td>
+          </tr>
+          <tr>
+            <td><strong>卡片圆角 / 界线</strong></td>
+            <td>诗笺大卡 22pt · 按钮 16pt · 青丝栏 0.5pt</td>
+            <td><span class="code-pill">RoundedRectangle(cornerRadius: 22)</span></td>
+          </tr>
+          <tr>
+            <td><strong>触觉反馈 (Haptics)</strong></td>
+            <td>盖章落印 <span class="code-pill">.medium</span> · 填字命中 <span class="code-pill">.light</span> · 门控解锁 <span class="code-pill">.success</span></td>
+            <td><span class="code-pill">.sensoryFeedback(.impact(weight: .medium), trigger:)</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="spec-table">
+        <thead>
+          <tr><th>原型界面 / 区域</th><th>Codex SwiftUI 视图映射</th><th>核心依赖模块</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Screen 1 · 今日诗笺</strong></td>
+            <td><span class="code-pill">TodayPoemView</span> + <span class="code-pill">VerticalPoemScrollView</span> / <span class="code-pill">HorizontalPinyinPoemView</span></td>
+            <td><span class="code-pill">DailyPoemPlanner</span> · <span class="code-pill">EduSRS</span></td>
+          </tr>
+          <tr>
+            <td><strong>Screen 2 · 跟读画布</strong></td>
+            <td><span class="code-pill">RubyCharacterView</span> + <span class="code-pill">RecitationResultSheet</span></td>
+            <td><span class="code-pill">OfflineSpeechRecognizer</span> · <span class="code-pill">RecitationScorer</span> · <span class="code-pill">PoemAudioPlayer</span></td>
+          </tr>
+          <tr>
+            <td><strong>Screen 3 · 巩固/飞花令</strong></td>
+            <td><span class="code-pill">PoemPracticeView</span> + <span class="code-pill">FlyingFlowerView</span></td>
+            <td><span class="code-pill">ClozeQuizGenerator</span> · <span class="code-pill">FlyingFlowerEngine</span></td>
+          </tr>
+          <tr>
+            <td><strong>Screen 4 · 家长周报</strong></td>
+            <td><span class="code-pill">GrowthReportView</span> + <span class="code-pill">PDFKit.PDFView</span></td>
+            <td><span class="code-pill">WeeklyReportPDFRenderer</span> · <span class="code-pill">EduPDF</span></td>
+          </tr>
+          <tr>
+            <td><strong>Screen 5 · 会员与门控</strong></td>
+            <td><span class="code-pill">ParentalGateSheet</span> → <span class="code-pill">PoemSproutPaywallView</span></td>
+            <td><span class="code-pill">MultiplicationGateGenerator</span> · <span class="code-pill">EduStore</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  let currentLayout = 'vertical';
+
+  function setPoemLayout(mode) {
+    currentLayout = mode;
+    const card = document.getElementById('screen1Paper');
+    const topBtn = document.getElementById('s1TopSwitch');
+    const modeTag = document.getElementById('s1ModeTag');
+    const globalLabel = document.getElementById('globalLayoutLabel');
+
+    if (mode === 'horizontal') {
+      card.classList.add('mode-horizontal');
+      topBtn.textContent = '横排';
+      modeTag.textContent = '横排注音模式';
+      globalLabel.textContent = '切换预览：当前「横排注音」→ 竖排笺纸';
+    } else {
+      card.classList.remove('mode-horizontal');
+      topBtn.textContent = '竖排';
+      modeTag.textContent = '竖排笺纸模式';
+      globalLabel.textContent = '切换预览：当前「竖排笺纸」→ 横排注音';
+    }
+  }
+
+  function togglePoemLayout() {
+    setPoemLayout(currentLayout === 'vertical' ? 'horizontal' : 'vertical');
+  }
+
+  function togglePinyin() {
+    document.body.classList.toggle('hide-pinyin');
+    const hidden = document.body.classList.contains('hide-pinyin');
+    const btn = document.getElementById('pinyinToggleBtn');
+    btn.classList.toggle('active-soft', !hidden);
+    btn.innerHTML = '<span>拼</span> 拼音显示：' + (hidden ? '关' : '开');
+  }
+
+  function toggleNightMode() {
+    document.body.classList.toggle('night-preview');
+    const isNight = document.body.classList.contains('night-preview');
+    const btn = document.getElementById('nightToggleBtn');
+    btn.classList.toggle('active-soft', isNight);
+    btn.textContent = isNight ? '切换回绢本日间' : '护眼夜读预览';
+  }
+
+  function fillCloze(btn, ch, isCorrect) {
+    const slot = document.getElementById('clozeSlot');
+    const hint = document.getElementById('clozeHint');
+    if (isCorrect) {
+      slot.textContent = ch;
+      slot.classList.remove('active-blank');
+      slot.classList.add('filled');
+      btn.classList.add('correct-hit');
+      hint.innerHTML = '<strong style="color:var(--sprout-moss)">✓ 答对啦！霜叶红于二月花 · 已记入 FSRS</strong>';
+    } else {
+      hint.innerHTML = '<span style="color:var(--mineral-cyan)">再想想哦：比「几月」的春花还要红呢？</span>';
+    }
+  }
+
+  function checkGate(btn, isCorrect) {
+    const fb = document.getElementById('gateFeedback');
+    if (isCorrect) {
+      fb.innerHTML = '<strong style="color:var(--sprout-moss)">✓ 验证通过，正在进入诗芽会员页…</strong>';
+      setTimeout(() => {
+        document.getElementById('parentalGateOverlay').classList.add('dismissed');
+      }, 320);
+    } else {
+      fb.innerHTML = '<span style="color:var(--seal-vermilion)">答案不对哦，请家长再算一次（提示：6 × 9 = 54）</span>';
+    }
+  }
+
+  function reopenGate() {
+    document.getElementById('parentalGateOverlay').classList.remove('dismissed');
+    document.getElementById('gateFeedback').textContent = '点击正确答案 54 即可查看完整会员墙';
+  }
+</script>
+</body>
+</html>

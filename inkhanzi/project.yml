@@ -28,7 +28,7 @@ targets:
     type: application
     platform: iOS
     sources:
-      - InkHanzi/Sources
+      - path: InkHanzi/Sources
       - path: InkHanzi/Resources
         excludes:
           - "**/*.storekit"

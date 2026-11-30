@@ -1,0 +1,2385 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>时序 Chrono — Museum Cartography iOS Design System &amp; Multi-Screen Prototype</title>
+<style>
+  /* ============================================================
+     CHRONO DESIGN TOKENS — Exact Match to chrono/docs/DESIGN.md
+     ============================================================ */
+  :root {
+    --umber: #1C1713;
+    --walnut: #28211B;
+    --parchment: #F3ECE0;
+    --parchment-muted: #E6DCCB;
+    --ink-sepia: #2A2118;
+    --bronze: #B08D57;
+    --bronze-bright: #D4AF6A;
+    --land-tan: #362D24;
+    --coastline: #5C4D3C;
+    --ivory: #F5EFE6;
+    --muted-sand: #A69888;
+
+    /* Antique Cartography Polity Colors (42% fill / 85% stroke) */
+    --polity-china: #B84A39;
+    --polity-med: #3D5A80;
+    --polity-neareast: #2E7D6B;
+    --polity-steppe: #C28B37;
+    --polity-southasia: #7A496B;
+
+    --page-bg: #13100D;
+    --page-surface: #1E1814;
+    --page-border: #332921;
+    --bezel: #0E0C0A;
+    --bezel-ring: #3B3026;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--page-bg);
+    color: var(--ivory);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.48;
+  }
+
+  .serif {
+    font-family: "New York", "Songti SC", "STSong", "Noto Serif CJK SC", Georgia, serif;
+  }
+
+  .mono {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ============================================================
+     STUDIO HEADER
+     ============================================================ */
+  .studio-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(28, 23, 19, 0.92);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(176, 141, 87, 0.25);
+    padding: 15px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-emblem {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--bronze);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(176, 141, 87, 0.1);
+  }
+
+  .brand-title {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--ivory);
+  }
+
+  .brand-title span {
+    color: var(--bronze-bright);
+    font-weight: 400;
+    font-size: 16px;
+    margin-left: 6px;
+  }
+
+  .brand-meta {
+    font-size: 11px;
+    color: var(--muted-sand);
+    letter-spacing: 0.05em;
+  }
+
+  .header-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .bronze-pill {
+    font-size: 11px;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(176, 141, 87, 0.4);
+    background: rgba(176, 141, 87, 0.1);
+    color: var(--bronze-bright);
+  }
+
+  /* ============================================================
+     HERO BANNER
+     ============================================================ */
+  .hero-strip {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 36px 32px 14px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .hero-strip h1 {
+    font-size: 32px;
+    font-weight: 600;
+    color: var(--ivory);
+    letter-spacing: 0.02em;
+  }
+
+  .hero-strip h1 span {
+    color: var(--bronze-bright);
+  }
+
+  .hero-strip p {
+    max-width: 720px;
+    margin-top: 8px;
+    font-size: 13.5px;
+    color: var(--muted-sand);
+  }
+
+  .era-stat-bar {
+    display: flex;
+    gap: 16px;
+    padding: 10px 16px;
+    border: 1px solid rgba(176, 141, 87, 0.28);
+    background: var(--walnut);
+    border-radius: 10px;
+  }
+
+  .era-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .era-stat b {
+    font-size: 16px;
+    color: var(--bronze-bright);
+  }
+
+  .era-stat span {
+    font-size: 10.5px;
+    color: var(--muted-sand);
+  }
+
+  /* ============================================================
+     5 IPHONE 16 PRO FRAMES STAGE (393x852pt)
+     ============================================================ */
+  .screens-stage {
+    max-width: 1760px;
+    margin: 0 auto;
+    padding: 22px 32px 60px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 44px 36px;
+  }
+
+  .screen-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 417px;
+  }
+
+  .screen-caption {
+    width: 393px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .screen-caption .idx {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bronze-bright);
+    letter-spacing: 0.08em;
+  }
+
+  .screen-caption h2 {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--ivory);
+  }
+
+  .screen-caption .swift-id {
+    font-size: 11px;
+    color: var(--muted-sand);
+  }
+
+  .iphone-bezel {
+    width: 417px;
+    height: 876px;
+    padding: 12px;
+    border-radius: 56px;
+    background: var(--bezel);
+    box-shadow: 0 32px 72px rgba(0, 0, 0, 0.7), inset 0 0 0 2px var(--bezel-ring);
+    position: relative;
+  }
+
+  .iphone-screen {
+    width: 393px;
+    height: 852px;
+    border-radius: 44px;
+    background: var(--umber);
+    color: var(--ivory);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* iOS Status Bar + Dynamic Island */
+  .ios-status {
+    height: 52px;
+    padding: 14px 26px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    flex-shrink: 0;
+    z-index: 20;
+  }
+
+  .ios-status .time {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--ivory);
+  }
+
+  .dynamic-island {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 33px;
+    border-radius: 20px;
+    background: #000000;
+  }
+
+  .ios-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ivory);
+  }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 136px;
+    height: 5px;
+    border-radius: 99px;
+    background: var(--ivory);
+    opacity: 0.25;
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  .home-indicator.dark-ind {
+    background: var(--ink-sepia);
+    opacity: 0.28;
+  }
+
+  /* ============================================================
+     SCREEN 1: DUAL CANVAS — HISTORICAL MAP + DUAL-TRACK TIMELINE
+     ============================================================ */
+  .s1-float-bar {
+    position: absolute;
+    top: 54px;
+    left: 12px;
+    right: 12px;
+    z-index: 15;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 6px 8px 6px 10px;
+    border-radius: 999px;
+    background: rgba(28, 23, 19, 0.88);
+    border: 1px solid rgba(176, 141, 87, 0.36);
+    backdrop-filter: blur(10px);
+  }
+
+  .era-trigger {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ivory);
+    white-space: nowrap;
+  }
+
+  .year-center-pill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.1;
+  }
+
+  .year-center-pill strong {
+    font-size: 13px;
+    color: var(--bronze-bright);
+    letter-spacing: 0.04em;
+  }
+
+  .year-center-pill span {
+    font-size: 9.5px;
+    color: var(--muted-sand);
+  }
+
+  .s1-bar-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .mini-circle-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 1px solid rgba(176, 141, 87, 0.32);
+    background: rgba(40, 33, 27, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ivory);
+  }
+
+  /* Upper 44% Historical Map Canvas */
+  .s1-map-zone {
+    height: 368px;
+    position: relative;
+    background: var(--walnut);
+    border-bottom: 1px solid rgba(176, 141, 87, 0.38);
+    overflow: hidden;
+  }
+
+  .map-legend-strip {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    z-index: 10;
+  }
+
+  .polity-chip {
+    font-size: 9.5px;
+    padding: 3px 7px;
+    border-radius: 4px;
+    background: rgba(28, 23, 19, 0.84);
+    border: 1px solid rgba(176, 141, 87, 0.28);
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--ivory);
+  }
+
+  .polity-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+  }
+
+  /* Year Ruler & Scale Switcher Strip */
+  .ruler-strip {
+    height: 44px;
+    background: #17120F;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.26);
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .ruler-ticks {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 10px;
+    color: var(--muted-sand);
+  }
+
+  .ruler-ticks .active-yr {
+    color: var(--bronze-bright);
+    font-weight: 700;
+    font-size: 11.5px;
+    padding: 2px 7px;
+    border: 1px solid var(--bronze);
+    background: rgba(176, 141, 87, 0.14);
+    border-radius: 4px;
+  }
+
+  .scale-capsule {
+    display: inline-flex;
+    border: 1px solid rgba(176, 141, 87, 0.35);
+    border-radius: 999px;
+    overflow: hidden;
+    font-size: 9.5px;
+    background: var(--walnut);
+  }
+
+  .scale-capsule span {
+    padding: 3px 7px;
+    color: var(--muted-sand);
+  }
+
+  .scale-capsule span.active {
+    background: var(--bronze);
+    color: var(--umber);
+    font-weight: 700;
+  }
+
+  /* Lower 56% Dual-Track Virtualized Timeline */
+  .s1-timeline-zone {
+    flex: 1;
+    position: relative;
+    background: var(--umber);
+    display: flex;
+    flex-direction: column;
+    padding: 10px 0 22px;
+    overflow: hidden;
+  }
+
+  /* Central vertical bronze crosshair */
+  .timeline-crosshair {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    width: 1.5px;
+    background: linear-gradient(180deg, var(--bronze-bright), rgba(176, 141, 87, 0.25));
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 6;
+  }
+
+  .timeline-crosshair::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-top: 6px solid var(--bronze-bright);
+  }
+
+  .track-section {
+    flex: 1;
+    position: relative;
+    padding: 4px 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+  }
+
+  .track-section.china-track {
+    background: rgba(40, 33, 27, 0.55);
+    border-top: 1px dashed rgba(176, 141, 87, 0.25);
+  }
+
+  .track-header-tag {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 9.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted-sand);
+    margin-bottom: 4px;
+    position: relative;
+    z-index: 8;
+  }
+
+  .track-header-tag .track-pill {
+    padding: 1px 6px;
+    border-radius: 3px;
+    background: rgba(176, 141, 87, 0.14);
+    color: var(--bronze-bright);
+    font-weight: 600;
+  }
+
+  .swimlane {
+    position: relative;
+    height: 48px;
+    width: 100%;
+  }
+
+  .tl-card {
+    position: absolute;
+    top: 2px;
+    padding: 6px 9px;
+    border-radius: 6px;
+    background: var(--walnut);
+    border: 1px solid rgba(166, 152, 136, 0.24);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    z-index: 7;
+  }
+
+  .tl-card.active-card {
+    background: #30251C;
+    border: 1.5px solid var(--bronze-bright);
+    z-index: 9;
+  }
+
+  .tl-card .yr {
+    font-size: 9.5px;
+    color: var(--bronze-bright);
+    font-weight: 600;
+  }
+
+  .tl-card .name {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ivory);
+    white-space: nowrap;
+  }
+
+  .tl-card .sub-cue {
+    font-size: 9px;
+    color: var(--muted-sand);
+  }
+
+  /* Interactive Snapshot Switcher below Screen 1 */
+  .snapshot-bar {
+    width: 393px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    background: var(--walnut);
+    border: 1px solid rgba(176, 141, 87, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .snap-btn {
+    flex: 1;
+    border: 1px solid rgba(176, 141, 87, 0.28);
+    background: var(--umber);
+    color: var(--muted-sand);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s ease;
+  }
+
+  .snap-btn.active {
+    background: var(--bronze);
+    color: var(--umber);
+    border-color: var(--bronze-bright);
+  }
+
+  /* ============================================================
+     SCREEN 2: EVENT EXHIBITION SHEET + INTERACTIVE CAUSAL DAG
+     ============================================================ */
+  .s2-backdrop-peek {
+    height: 44px;
+    background: linear-gradient(180deg, #28211B, #1C1713);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    color: var(--muted-sand);
+    gap: 8px;
+  }
+
+  .parchment-sheet {
+    flex: 1;
+    background: var(--parchment);
+    color: var(--ink-sepia);
+    border-radius: 24px 24px 0 0;
+    border-top: 2px solid var(--bronze);
+    padding: 10px 20px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .sheet-grabber {
+    width: 38px;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(42, 33, 24, 0.22);
+    margin: 0 auto 10px;
+  }
+
+  .exhibit-top-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10.5px;
+    color: #6B5B4B;
+  }
+
+  .exhibit-era-tag {
+    padding: 2px 7px;
+    border: 1px solid var(--bronze);
+    border-radius: 3px;
+    color: #7A5C2E;
+    font-weight: 700;
+    font-size: 10px;
+    background: rgba(176, 141, 87, 0.12);
+  }
+
+  .exhibit-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink-sepia);
+    margin-top: 6px;
+    line-height: 1.2;
+  }
+
+  .exhibit-subline {
+    font-size: 11px;
+    color: #6B5B4B;
+    margin-top: 4px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .sync-strip {
+    margin-top: 10px;
+    padding: 7px 10px;
+    background: var(--parchment-muted);
+    border-left: 2.5px solid var(--bronze);
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--ink-sepia);
+  }
+
+  .three-part-grid {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .hist-sec {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .hist-sec b {
+    color: #7A5C2E;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    margin-right: 5px;
+  }
+
+  /* Causal DAG Recessed Tray */
+  .dag-tray {
+    margin-top: 10px;
+    padding: 10px 10px 8px;
+    background: var(--parchment-muted);
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    border-radius: 10px;
+  }
+
+  .dag-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+  }
+
+  .dag-head span {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #7A5C2E;
+    letter-spacing: 0.05em;
+  }
+
+  .dag-head small {
+    font-size: 9.5px;
+    color: #6B5B4B;
+  }
+
+  .source-foot {
+    margin-top: 10px;
+    padding: 8px 10px;
+    border-radius: 6px;
+    background: rgba(42, 33, 24, 0.06);
+    border: 1px solid rgba(42, 33, 24, 0.12);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: #5C4E40;
+  }
+
+  /* ============================================================
+     SCREEN 3: 12 ERAS GALLERY DRAWER & FTS5 SEARCH
+     ============================================================ */
+  .s3-body {
+    flex: 1;
+    padding: 6px 18px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    overflow: hidden;
+  }
+
+  .s3-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+
+  .s3-header h3 {
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .s3-header span {
+    font-size: 11px;
+    color: var(--bronze-bright);
+  }
+
+  .fts-search-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--walnut);
+    border: 1px solid rgba(176, 141, 87, 0.4);
+  }
+
+  .fts-placeholder {
+    flex: 1;
+    font-size: 12px;
+    color: var(--muted-sand);
+  }
+
+  .fts-speed-tag {
+    font-size: 9.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: rgba(176, 141, 87, 0.16);
+    color: var(--bronze-bright);
+  }
+
+  .fts-chips {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .fts-chip {
+    font-size: 10.5px;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: rgba(40, 33, 27, 0.9);
+    border: 1px solid rgba(166, 152, 136, 0.25);
+    color: var(--muted-sand);
+  }
+
+  .era-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .era-card {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--walnut);
+    border: 1px solid rgba(166, 152, 136, 0.18);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .era-card.free-era {
+    border-color: rgba(176, 141, 87, 0.65);
+    background: linear-gradient(135deg, #2C231B, #231C16);
+  }
+
+  .era-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--bronze-bright);
+    flex-shrink: 0;
+  }
+
+  .era-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .era-name {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--ivory);
+  }
+
+  .era-meta {
+    font-size: 10px;
+    color: var(--muted-sand);
+    margin-top: 2px;
+  }
+
+  .era-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+  }
+
+  .tag-free-bronze {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--bronze);
+    color: var(--umber);
+  }
+
+  .tag-pro-lock {
+    font-size: 9.5px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid rgba(166, 152, 136, 0.3);
+    color: var(--muted-sand);
+  }
+
+  .era-count {
+    font-size: 10px;
+    color: var(--muted-sand);
+  }
+
+  /* ============================================================
+     SCREEN 4: ERA CHRONO & CAUSAL QUIZ
+     ============================================================ */
+  .s4-body {
+    flex: 1;
+    padding: 6px 18px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .s4-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .s4-title-pill {
+    font-size: 11px;
+    color: var(--bronze-bright);
+    letter-spacing: 0.06em;
+  }
+
+  .s4-progress-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .s4-dot {
+    width: 24px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(166, 152, 136, 0.25);
+  }
+
+  .s4-dot.done { background: var(--bronze); }
+  .s4-dot.active { background: var(--bronze-bright); }
+
+  .quiz-parchment {
+    flex: 1;
+    background: var(--parchment);
+    color: var(--ink-sepia);
+    border-radius: 16px;
+    border: 1.5px solid var(--bronze);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .quiz-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    color: #7A5C2E;
+    padding: 3px 8px;
+    background: var(--parchment-muted);
+    border-radius: 4px;
+    border: 1px solid rgba(176, 141, 87, 0.45);
+  }
+
+  .quiz-q-text {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-top: 10px;
+    color: var(--ink-sepia);
+  }
+
+  .quiz-choices {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .q-choice {
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(42, 33, 24, 0.18);
+    background: rgba(255, 255, 255, 0.45);
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 12.5px;
+    line-height: 1.38;
+  }
+
+  .q-choice.correct {
+    background: #2A2118;
+    color: var(--parchment);
+    border-color: var(--bronze);
+  }
+
+  .q-choice-key {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid rgba(42, 33, 24, 0.28);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .q-choice.correct .q-choice-key {
+    background: var(--bronze);
+    border-color: var(--bronze-bright);
+    color: var(--umber);
+  }
+
+  .mini-map-recap {
+    margin-top: 10px;
+    padding: 9px 10px;
+    border-radius: 8px;
+    background: var(--walnut);
+    color: var(--ivory);
+    border: 1px solid rgba(176, 141, 87, 0.45);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .recap-text {
+    font-size: 10.5px;
+    line-height: 1.4;
+  }
+
+  .recap-text strong {
+    color: var(--bronze-bright);
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .next-order-preview {
+    margin-top: 8px;
+    padding: 7px 10px;
+    border-radius: 6px;
+    background: var(--parchment-muted);
+    font-size: 10.5px;
+    color: #5C4E40;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .btn-bronze {
+    width: 100%;
+    height: 44px;
+    border-radius: 8px;
+    border: 1px solid var(--bronze-bright);
+    background: linear-gradient(135deg, #B8935A, #997640);
+    color: #1C1713;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* ============================================================
+     SCREEN 5: CHRONO PRO MUSEUM COLLECTOR PAYWALL
+     ============================================================ */
+  .s5-body {
+    flex: 1;
+    padding: 8px 20px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .collector-frame {
+    border: 1px solid rgba(176, 141, 87, 0.55);
+    outline: 1px solid rgba(176, 141, 87, 0.18);
+    outline-offset: 4px;
+    border-radius: 12px;
+    padding: 14px 14px 12px;
+    background: radial-gradient(circle at top right, rgba(176, 141, 87, 0.15), transparent 60%), var(--walnut);
+    text-align: center;
+  }
+
+  .collector-eyebrow {
+    font-size: 9.5px;
+    letter-spacing: 0.18em;
+    color: var(--bronze-bright);
+    text-transform: uppercase;
+  }
+
+  .collector-frame h3 {
+    font-size: 25px;
+    font-weight: 600;
+    margin-top: 6px;
+    color: var(--ivory);
+  }
+
+  .collector-frame p {
+    font-size: 11.5px;
+    color: var(--muted-sand);
+    margin-top: 5px;
+  }
+
+  .benefit-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+
+  .benefit-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11.5px;
+    padding: 6px 0;
+    border-bottom: 1px solid rgba(176, 141, 87, 0.14);
+  }
+
+  .benefit-item:last-child { border-bottom: none; }
+
+  .benefit-item span:first-child {
+    color: var(--ivory);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .benefit-item .val {
+    color: var(--bronze-bright);
+    font-weight: 600;
+    font-size: 11px;
+  }
+
+  .tier-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+  }
+
+  .tier-card {
+    padding: 10px 13px;
+    border-radius: 9px;
+    border: 1px solid rgba(166, 152, 136, 0.24);
+    background: var(--walnut);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .tier-card.featured {
+    border: 1.5px solid var(--bronze-bright);
+    background: linear-gradient(135deg, rgba(176, 141, 87, 0.22), rgba(40, 33, 27, 0.95));
+    box-shadow: 0 0 20px rgba(176, 141, 87, 0.16);
+  }
+
+  .tier-name {
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tier-seal {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 3px;
+    background: var(--bronze-bright);
+    color: var(--umber);
+  }
+
+  .tier-desc {
+    font-size: 10px;
+    color: var(--muted-sand);
+    margin-top: 2px;
+  }
+
+  .tier-price {
+    text-align: right;
+  }
+
+  .tier-price strong {
+    font-size: 17px;
+    color: var(--ivory);
+  }
+
+  .tier-price small {
+    display: block;
+    font-size: 9.5px;
+    color: var(--muted-sand);
+  }
+
+  .s5-legal {
+    font-size: 9.5px;
+    color: var(--muted-sand);
+    text-align: center;
+    line-height: 1.45;
+    margin-top: 8px;
+  }
+
+  .s5-links {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    font-size: 10px;
+    color: var(--bronze-bright);
+    margin-top: 5px;
+  }
+
+  /* ============================================================
+     DESIGN SYSTEM SPEC SHEET
+     ============================================================ */
+  .spec-sheet {
+    max-width: 1460px;
+    margin: 0 auto 80px;
+    padding: 0 32px;
+  }
+
+  .spec-container {
+    background: var(--page-surface);
+    border: 1px solid rgba(176, 141, 87, 0.3);
+    border-radius: 18px;
+    padding: 36px;
+  }
+
+  .spec-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid var(--bronze);
+    margin-bottom: 28px;
+  }
+
+  .spec-header h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: var(--ivory);
+  }
+
+  .spec-header span {
+    font-size: 11.5px;
+    color: var(--bronze-bright);
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    gap: 28px;
+  }
+
+  .spec-block h3 {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--bronze-bright);
+    margin-bottom: 14px;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .swatch-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 10px;
+    border-radius: 8px;
+    background: var(--umber);
+    border: 1px solid rgba(166, 152, 136, 0.18);
+  }
+
+  .swatch-sq {
+    width: 24px;
+    height: 24px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    flex-shrink: 0;
+  }
+
+  .swatch-meta {
+    display: flex;
+    flex-direction: column;
+    font-size: 11px;
+    line-height: 1.25;
+  }
+
+  .swatch-meta b { color: var(--ivory); font-weight: 600; }
+  .swatch-meta span { color: var(--muted-sand); font-size: 10px; }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    text-align: left;
+    padding: 8px 6px;
+    border-bottom: 1px solid rgba(166, 152, 136, 0.18);
+    vertical-align: top;
+  }
+
+  .spec-table th {
+    font-size: 10px;
+    color: var(--bronze-bright);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .code-tag {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 10.5px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--umber);
+    border: 1px solid rgba(176, 141, 87, 0.35);
+    color: var(--bronze-bright);
+    display: inline-block;
+    margin-bottom: 2px;
+  }
+
+  .gpl-note {
+    margin-top: 14px;
+    padding: 11px 13px;
+    border-radius: 8px;
+    background: rgba(184, 74, 57, 0.14);
+    border-left: 3px solid #B84A39;
+    font-size: 11.5px;
+    color: var(--ivory);
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============================================================
+       STUDIO TOP BAR
+       ============================================================ -->
+  <header class="studio-header">
+    <div class="brand-lockup">
+      <div class="brand-emblem">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D4AF6A" stroke-width="1.5">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M12 3v18M3 12h18"/>
+          <polygon points="12,5 14,12 12,19 10,12" fill="#B08D57" stroke="none"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title serif">时序 <span>CHRONO</span></div>
+        <div class="brand-meta mono">iOS 17+ · 393×852pt · Museum Exhibition &amp; Antique Cartography Spec</div>
+      </div>
+    </div>
+
+    <div class="header-badges mono">
+      <span class="bronze-pill">Reference / Education</span>
+      <span class="bronze-pill">100% 离线地图 + FTS5</span>
+      <span class="bronze-pill">Natural Earth Public Domain</span>
+      <span class="bronze-pill">Wikidata CC0</span>
+    </div>
+  </header>
+
+  <!-- HERO INTRO -->
+  <section class="hero-strip">
+    <div>
+      <h1 class="serif">地图与双轨时间轴</h1>
+      <p>在地图上定位事件，沿同一时间轴对照世界史和中国史。选中事件后可查看背景、经过与后续。</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5 IPHONE 16 PRO SCREENS SHOWCASE
+       ============================================================ -->
+  <main class="screens-stage">
+
+    <!-- ==================== SCREEN 1: DUAL CANVAS STAGE ==================== -->
+    <div class="screen-unit">
+      <div class="screen-caption">
+        <div>
+          <span class="idx mono">SCREEN 01 · CORE</span>
+          <h2 class="serif">地图 × 双轨时间轴联动主画布</h2>
+        </div>
+        <span class="swift-id mono">DualCanvasStageView</span>
+      </div>
+
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status">
+            <span class="time mono">9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-icons">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="11" rx="0.8"/></svg>
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.8" width="14.5" height="6.4" rx="1.2" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <!-- Top Floating Museum Walnut Control Bar -->
+          <div class="s1-float-bar">
+            <div class="era-trigger">
+              <span style="color:var(--bronze-bright)">◈</span>
+              <span id="stageEraTitle">轴心时代</span>
+              <span style="opacity:.6;font-size:9px">▾</span>
+            </div>
+            <div class="year-center-pill">
+              <strong class="mono" id="stageYearBadge">BCE 221</strong>
+              <span id="stageDynastySub">秦始皇二十六年</span>
+            </div>
+            <div class="s1-bar-icons">
+              <span class="mini-circle-btn" title="FTS5 全文检索">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.8"/><line x1="10.8" y1="10.8" x2="14.2" y2="14.2"/></svg>
+              </span>
+              <span class="mini-circle-btn" title="时代测验">
+                <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="#D4AF6A" stroke-width="1.5"><polygon points="8,1.5 10,6 14.5,6.5 11,9.7 12,14.5 8,12 4,14.5 5,9.7 1.5,6.5 6,6"/></svg>
+              </span>
+            </div>
+          </div>
+
+          <!-- UPPER 44%: ANTIQUE HISTORICAL MAP SVG -->
+          <div class="s1-map-zone">
+            <svg id="chronoMapSvg" viewBox="0 0 393 368" width="393" height="368" style="display:block">
+              <defs>
+                <radialGradient id="oceanVig" cx="50%" cy="48%" r="68%">
+                  <stop offset="0%" stop-color="#2E261F"/>
+                  <stop offset="100%" stop-color="#1E1813"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Sea Background -->
+              <rect width="393" height="368" fill="url(#oceanVig)"/>
+
+              <!-- Subtle Engraved Graticules (Antique Atlas Grid) -->
+              <g stroke="#5C4D3C" stroke-width="0.6" opacity="0.28" stroke-dasharray="2 4">
+                <line x1="0" y1="108" x2="393" y2="108"/>
+                <line x1="0" y1="168" x2="393" y2="168"/>
+                <line x1="0" y1="228" x2="393" y2="228"/>
+                <line x1="0" y1="288" x2="393" y2="288"/>
+                <line x1="78" y1="54" x2="78" y2="368"/>
+                <line x1="156" y1="54" x2="156" y2="368"/>
+                <line x1="234" y1="54" x2="234" y2="368"/>
+                <line x1="312" y1="54" x2="312" y2="368"/>
+              </g>
+
+              <!-- Simplified Public Domain Natural Earth 110m Eurasia / Mediterranean / N. Africa Landmasses -->
+              <g fill="#362D24" stroke="#5C4D3C" stroke-width="1.15" stroke-linejoin="round">
+                <!-- Eurasia Mainland -->
+                <path d="M22,126 L44,108 L68,104 L88,92 L126,88 L178,84 L236,88 L296,94 L344,110 L368,136 L362,162 L352,188 L358,214 L342,240 L316,256 L298,246 L282,262 L262,286 L246,272 L238,244 L216,238 L194,254 L174,236 L154,236 L142,216 L124,202 L106,196 L94,204 L76,194 L66,178 L48,186 L34,174 L26,154 Z"/>
+                <!-- Italy & Greece Peninsulas detail -->
+                <path d="M74,174 L84,192 L92,196 L88,182 Z"/>
+                <!-- Britain -->
+                <path d="M36,120 L44,114 L48,128 L39,132 Z"/>
+                <!-- North Africa & Arabian Peninsula -->
+                <path d="M18,214 L56,204 L98,212 L134,216 L154,242 L182,256 L196,246 L212,266 L194,284 L162,284 L144,254 L132,298 L72,302 L20,282 Z"/>
+                <!-- Japan Archipelago -->
+                <path d="M372,174 L381,182 L378,200 L369,198 Z"/>
+                <!-- Sri Lanka / Taiwan / Hainan subtle dots -->
+                <circle cx="256" cy="296" r="3"/>
+                <ellipse cx="352" cy="240" rx="2.5" ry="5"/>
+              </g>
+
+              <!-- ===== SNAPSHOT LAYER A: BCE 221 (DEFAULT) ===== -->
+              <g id="snapshotBCE221">
+                <!-- Qin Empire (华夏朱砂红 #B84A39) -->
+                <path d="M286,172 L318,166 L344,176 L352,202 L344,230 L318,242 L292,232 L282,206 Z"
+                      fill="#B84A39" fill-opacity="0.42" stroke="#B84A39" stroke-opacity="0.88" stroke-width="1.4"/>
+                <!-- Roman Republic (古典靛蓝 #3D5A80) -->
+                <path d="M56,162 L84,160 L96,184 L86,200 L66,196 L52,182 Z"
+                      fill="#3D5A80" fill-opacity="0.44" stroke="#3D5A80" stroke-opacity="0.88" stroke-width="1.4"/>
+                <!-- Seleucid Empire (孔雀石绿 #2E7D6B) -->
+                <path d="M138,184 L188,176 L224,192 L220,224 L182,234 L148,220 L132,202 Z"
+                      fill="#2E7D6B" fill-opacity="0.42" stroke="#2E7D6B" stroke-opacity="0.88" stroke-width="1.4"/>
+                <!-- Xiongnu Confederacy (黄赭石 #C28B37) -->
+                <path d="M236,124 L306,120 L334,142 L322,162 L272,166 L232,152 Z"
+                      fill="#C28B37" fill-opacity="0.40" stroke="#C28B37" stroke-opacity="0.85" stroke-width="1.3" stroke-dasharray="4 2"/>
+                <!-- Maurya Empire (紫檀绛 #7A496B) -->
+                <path d="M226,214 L268,216 L282,248 L262,282 L240,266 L228,238 Z"
+                      fill="#7A496B" fill-opacity="0.42" stroke="#7A496B" stroke-opacity="0.88" stroke-width="1.4"/>
+
+                <!-- Antique Polity Labels -->
+                <g font-size="9.5" font-weight="600" fill="#F5EFE6" opacity="0.92" class="serif">
+                  <text x="308" y="206">秦帝国</text>
+                  <text x="58" y="182" font-size="8.5">罗马共和国</text>
+                  <text x="158" y="208" font-size="8.5">塞琉古帝国</text>
+                  <text x="266" y="147" font-size="8.5">匈奴</text>
+                  <text x="239" y="247" font-size="8.5">孔雀王朝</text>
+                </g>
+
+                <!-- Event markers -->
+                <g>
+                  <!-- Xianyang: Qin Unification (Primary Focus) -->
+                  <circle cx="305" cy="192" r="10" fill="#D4AF6A" opacity="0.22"/>
+                  <circle cx="305" cy="192" r="4.5" fill="#D4AF6A" stroke="#1C1713" stroke-width="1.2"/>
+                  <!-- Rome / Carthage -->
+                  <circle cx="80" cy="186" r="3.5" fill="#F5EFE6" stroke="#B08D57" stroke-width="1.2"/>
+                </g>
+
+                <!-- Floating Callout Pin for Xianyang -->
+                <g transform="translate(242, 166)">
+                  <rect x="0" y="0" width="94" height="20" rx="4" fill="#1C1713" fill-opacity="0.92" stroke="#D4AF6A" stroke-width="0.9"/>
+                  <text x="47" y="13" text-anchor="middle" font-size="9" fill="#F5EFE6" font-weight="600">咸阳 · 秦统一六国</text>
+                </g>
+              </g>
+
+              <!-- ===== SNAPSHOT LAYER B: 1492 CE (INTERACTIVE TOGGLE) ===== -->
+              <g id="snapshot1492CE" style="display:none">
+                <!-- Ming Dynasty -->
+                <path d="M284,168 L338,162 L354,198 L344,238 L302,246 L280,214 Z"
+                      fill="#B84A39" fill-opacity="0.44" stroke="#B84A39" stroke-opacity="0.9" stroke-width="1.4"/>
+                <!-- Spain & Portugal Maritime Crown -->
+                <path d="M24,158 L54,152 L58,186 L34,192 L22,174 Z"
+                      fill="#3D5A80" fill-opacity="0.46" stroke="#3D5A80" stroke-opacity="0.9" stroke-width="1.4"/>
+                <!-- Ottoman Empire -->
+                <path d="M108,164 L158,168 L166,204 L124,208 L104,190 Z"
+                      fill="#2E7D6B" fill-opacity="0.44" stroke="#2E7D6B" stroke-opacity="0.9" stroke-width="1.4"/>
+                <!-- Maritime Voyage Dashed Arc -->
+                <path d="M30,180 Q14,218 4,236" fill="none" stroke="#D4AF6A" stroke-width="1.5" stroke-dasharray="3 2.5"/>
+                <path d="M324,244 Q286,294 218,286" fill="none" stroke="#D4AF6A" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.7"/>
+
+                <g font-size="9.5" font-weight="600" fill="#F5EFE6" opacity="0.92" class="serif">
+                  <text x="308" y="206">大明帝国</text>
+                  <text x="26" y="176" font-size="8.5">西班牙</text>
+                  <text x="116" y="190" font-size="8.5">奥斯曼帝国</text>
+                </g>
+                <g>
+                  <circle cx="34" cy="182" r="10" fill="#D4AF6A" opacity="0.24"/>
+                  <circle cx="34" cy="182" r="4.5" fill="#D4AF6A" stroke="#1C1713" stroke-width="1.2"/>
+                  <circle cx="322" cy="186" r="3.8" fill="#F5EFE6" stroke="#B08D57" stroke-width="1.2"/>
+                </g>
+                <g transform="translate(46, 160)">
+                  <rect x="0" y="0" width="96" height="20" rx="4" fill="#1C1713" fill-opacity="0.92" stroke="#D4AF6A" stroke-width="0.9"/>
+                  <text x="48" y="13" text-anchor="middle" font-size="9" fill="#F5EFE6" font-weight="600">帕洛斯 · 哥伦布启航</text>
+                </g>
+              </g>
+
+              <!-- Antique Compass Rose watermark -->
+              <g transform="translate(362, 128)" opacity="0.45">
+                <circle cx="0" cy="0" r="12" fill="none" stroke="#B08D57" stroke-width="0.8"/>
+                <polygon points="0,-10 2.2,0 0,10 -2.2,0" fill="#B08D57"/>
+                <polygon points="-10,0 0,-2.2 10,0 0,2.2" fill="#B08D57" opacity="0.5"/>
+                <text x="0" y="-14" text-anchor="middle" font-size="7" fill="#D4AF6A" class="mono">N</text>
+              </g>
+            </svg>
+
+            <!-- Compact Territory Legend Strip -->
+            <div class="map-legend-strip" id="mapLegendStrip">
+              <span class="polity-chip"><i class="polity-dot" style="background:#B84A39"></i>秦帝国</span>
+              <span class="polity-chip"><i class="polity-dot" style="background:#3D5A80"></i>罗马共和国</span>
+              <span class="polity-chip"><i class="polity-dot" style="background:#2E7D6B"></i>塞琉古</span>
+              <span class="polity-chip"><i class="polity-dot" style="background:#7A496B"></i>孔雀王朝</span>
+              <span class="polity-chip"><i class="polity-dot" style="background:#C28B37"></i>匈奴</span>
+            </div>
+          </div>
+
+          <!-- MIDDLE MONOSPACE YEAR RULER + 3-SCALE CAPSULE -->
+          <div class="ruler-strip">
+            <div class="ruler-ticks mono" id="rulerTicks">
+              <span>300</span>
+              <span>250</span>
+              <span class="active-yr">221 BCE</span>
+              <span>200</span>
+              <span>150</span>
+            </div>
+            <div class="scale-capsule">
+              <span>千年</span>
+              <span class="active">百年</span>
+              <span>十年</span>
+            </div>
+          </div>
+
+          <!-- LOWER 56%: DUAL-TRACK VIRTUALIZED TIMELINE -->
+          <div class="s1-timeline-zone">
+            <div class="timeline-crosshair"></div>
+
+            <!-- WORLD HISTORY TRACK (3 SWIMLANES) -->
+            <div class="track-section">
+              <div class="track-header-tag">
+                <span class="track-pill">世界史</span>
+              </div>
+
+              <div class="swimlane">
+                <div class="tl-card" style="left:8px;width:154px;">
+                  <span class="yr mono" id="w1Yr">BCE 264</span>
+                  <span class="name" id="w1Name">第一次布匿战争爆发</span>
+                </div>
+                <div class="tl-card" style="left:214px;width:166px;">
+                  <span class="yr mono" id="w2Yr">BCE 218</span>
+                  <span class="name" id="w2Name">汉尼拔翻越阿尔卑斯</span>
+                </div>
+              </div>
+
+              <div class="swimlane">
+                <div class="tl-card" style="left:86px;width:152px;">
+                  <span class="yr mono" id="w3Yr">BCE 247</span>
+                  <span class="name" id="w3Name">帕提亚帝国崛起</span>
+                </div>
+                <div class="tl-card" style="left:262px;width:124px;">
+                  <span class="yr mono" id="w4Yr">BCE 202</span>
+                  <span class="name" id="w4Name">扎马战役</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CHINA HISTORY PARALLEL TRACK (2 SWIMLANES) -->
+            <div class="track-section china-track">
+              <div class="track-header-tag">
+                <span class="track-pill">中国史</span>
+                <span class="mono">东周 → 秦汉</span>
+              </div>
+
+              <div class="swimlane">
+                <div class="tl-card" style="left:12px;width:118px;">
+                  <span class="yr mono" id="c1Yr">BCE 260</span>
+                  <span class="name" id="c1Name">长平之战</span>
+                </div>
+
+                <!-- ACTIVE SELECTED CARD -->
+                <div class="tl-card active-card" style="left:138px;width:146px;">
+                  <span class="yr mono" id="c2Yr">BCE 221</span>
+                  <span class="name serif" id="c2Name">秦统一六国</span>
+                  <span class="sub-cue">4 条因果链 · 点击展签</span>
+                </div>
+
+                <div class="tl-card" style="left:294px;width:102px;">
+                  <span class="yr mono" id="c3Yr">BCE 209</span>
+                  <span class="name" id="c3Name">大泽乡起义</span>
+                </div>
+              </div>
+
+              <div class="swimlane">
+                <div class="tl-card" style="left:22px;width:122px;">
+                  <span class="yr mono" id="c4Yr">BCE 256</span>
+                  <span class="name" id="c4Name">都江堰水利建成</span>
+                </div>
+                <div class="tl-card" style="left:228px;width:148px;">
+                  <span class="yr mono" id="c5Yr">BCE 202</span>
+                  <span class="name" id="c5Name">刘邦称帝 · 汉朝建立</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Era Snapshot Switcher (Outside Bezel) -->
+      <div class="snapshot-bar">
+        <button class="snap-btn active" id="btnSnap221">BCE 221 · 秦统一 &amp; 罗马</button>
+        <button class="snap-btn" id="btnSnap1492">1492 CE · 大航海 &amp; 大明</button>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 2: EVENT SHEET + CAUSAL DAG ==================== -->
+    <div class="screen-unit">
+      <div class="screen-caption">
+        <div>
+          <span class="idx mono">SCREEN 02 · DAG</span>
+          <h2 class="serif">事件展签与可跳转因果链</h2>
+        </div>
+        <span class="swift-id mono">EventExhibitionCardSheet</span>
+      </div>
+
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status">
+            <span class="time mono">9:42</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-icons">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="11" rx="0.8"/></svg>
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.8" width="14.5" height="6.4" rx="1.2" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="s2-backdrop-peek mono">
+            <span>◈ 地图已定位：咸阳 (34.3°N, 108.9°E)</span>
+          </div>
+
+          <!-- Warm Parchment Museum Exhibition Card -->
+          <div class="parchment-sheet">
+            <div>
+              <div class="sheet-grabber"></div>
+              <div class="exhibit-top-meta">
+                <span class="exhibit-era-tag">轴心时代 · 中国史对照轨</span>
+                <span class="mono">BCE 221 · 秦始皇二十六年</span>
+              </div>
+
+              <h3 class="exhibit-title serif">秦统一六国</h3>
+              <div class="exhibit-subline mono">
+                <span>Unification of China by Qin</span>
+                <span>·</span>
+                <span>关键人物：嬴政 · 李斯 · 王翦</span>
+              </div>
+
+              <div class="sync-strip">
+                <strong>世界同期对照：</strong>地中海西部罗马共和国刚赢得第一次布匿战争，汉尼拔即将在 3 年后翻越阿尔卑斯山。
+              </div>
+
+              <!-- 3-Part Structured Original Summary -->
+              <div class="three-part-grid">
+                <div class="hist-sec">
+                  <b>【背景】</b>战国末期秦国凭借商鞅变法奠定的军功爵制与关中粮仓，在长平之战后已对东方六国形成压倒性优势。
+                </div>
+                <div class="hist-sec">
+                  <b>【转折】</b>公元前 230 至前 221 年，秦王嬴政十年间依次灭韩、赵、魏、楚、燕、齐，终结五百余年诸侯割据，首创「皇帝」尊号。
+                </div>
+                <div class="hist-sec">
+                  <b>【后果】</b>全面推行郡县制、书同文、车同轨与统一度量衡，奠定此后两千年中国大一统制度与汉字文化圈基石。
+                </div>
+              </div>
+
+              <!-- INTERACTIVE INLINE SVG CAUSAL CHAIN DAG -->
+              <div class="dag-tray">
+                <div class="dag-head">
+                  <span>因果脉络图谱 · CAUSAL DAG (2 跳子图)</span>
+                  <small>点击节点时空穿梭 →</small>
+                </div>
+
+                <svg viewBox="0 0 332 162" width="100%" height="162" style="display:block">
+                  <defs>
+                    <marker id="bronzeArrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                      <polygon points="0,1 6.5,3.5 0,6" fill="#B08D57"/>
+                    </marker>
+                  </defs>
+
+                  <!-- Bronze Bézier Edges -->
+                  <!-- Shang Yang -> Changping -->
+                  <path d="M84,32 C104,32 104,80 120,80" fill="none" stroke="#B08D57" stroke-width="1.5" marker-end="url(#bronzeArrow)"/>
+                  <!-- Changping -> Qin Unification (center) -->
+                  <path d="M120,80 L120,80" fill="none"/>
+                  <path d="M90,126 C112,126 112,84 126,84" fill="none" stroke="#B08D57" stroke-width="1.6" marker-end="url(#bronzeArrow)"/>
+                  <!-- Qin -> Script Standardization -->
+                  <path d="M214,74 C230,74 230,36 244,36" fill="none" stroke="#B08D57" stroke-width="1.6" marker-end="url(#bronzeArrow)"/>
+                  <!-- Qin -> Chu-Han Contention -->
+                  <path d="M214,88 C230,88 230,126 244,126" fill="none" stroke="#B08D57" stroke-width="1.5" stroke-dasharray="3 2" marker-end="url(#bronzeArrow)"/>
+
+                  <!-- Edge Relation Labels -->
+                  <g font-size="8" fill="#7A5C2E" font-weight="600">
+                    <text x="90" y="54">创造条件</text>
+                    <text x="90" y="109">直接引发</text>
+                    <text x="218" y="48">直接引发</text>
+                    <text x="218" y="118">间接促成</text>
+                  </g>
+
+                  <!-- Upstream Node 1: Shang Yang Reform -->
+                  <g class="dag-node" data-jump="商鞅变法 (BCE 356)" style="cursor:pointer">
+                    <rect x="4" y="12" width="82" height="40" rx="6" fill="#F3ECE0" stroke="#B08D57" stroke-width="1.1"/>
+                    <text x="45" y="27" text-anchor="middle" font-size="8.5" fill="#7A5C2E" class="mono">BCE 356</text>
+                    <text x="45" y="42" text-anchor="middle" font-size="10.5" fill="#2A2118" font-weight="700">商鞅变法</text>
+                  </g>
+
+                  <!-- Upstream Node 2: Battle of Changping -->
+                  <g class="dag-node" data-jump="长平之战 (BCE 260)" style="cursor:pointer">
+                    <rect x="4" y="106" width="86" height="40" rx="6" fill="#F3ECE0" stroke="#B08D57" stroke-width="1.1"/>
+                    <text x="47" y="121" text-anchor="middle" font-size="8.5" fill="#7A5C2E" class="mono">BCE 260</text>
+                    <text x="47" y="136" text-anchor="middle" font-size="10.5" fill="#2A2118" font-weight="700">长平之战</text>
+                  </g>
+
+                  <!-- Center Focus Node: Qin Unification -->
+                  <g>
+                    <rect x="128" y="56" width="86" height="50" rx="8" fill="#2A2118" stroke="#D4AF6A" stroke-width="1.8"/>
+                    <text x="171" y="73" text-anchor="middle" font-size="8.5" fill="#D4AF6A" class="mono">BCE 221</text>
+                    <text x="171" y="90" text-anchor="middle" font-size="11.5" fill="#F3ECE0" font-weight="700" class="serif">秦统一六国</text>
+                    <text x="171" y="101" text-anchor="middle" font-size="7.5" fill="#A69888">当前聚焦</text>
+                  </g>
+
+                  <!-- Downstream Node 1: Script & Weights -->
+                  <g class="dag-node" data-jump="书同文车同轨 (BCE 221)" style="cursor:pointer">
+                    <rect x="246" y="16" width="84" height="40" rx="6" fill="#F3ECE0" stroke="#B08D57" stroke-width="1.1"/>
+                    <text x="288" y="31" text-anchor="middle" font-size="8.5" fill="#7A5C2E" class="mono">BCE 221</text>
+                    <text x="288" y="46" text-anchor="middle" font-size="10" fill="#2A2118" font-weight="700">书同文车同轨</text>
+                  </g>
+
+                  <!-- Downstream Node 2: Chu-Han Contention -->
+                  <g class="dag-node" data-jump="楚汉相争 (BCE 206)" style="cursor:pointer">
+                    <rect x="246" y="106" width="84" height="40" rx="6" fill="#F3ECE0" stroke="#B08D57" stroke-width="1.1"/>
+                    <text x="288" y="121" text-anchor="middle" font-size="8.5" fill="#7A5C2E" class="mono">BCE 206</text>
+                    <text x="288" y="136" text-anchor="middle" font-size="10.5" fill="#2A2118" font-weight="700">楚汉相争</text>
+                  </g>
+                </svg>
+                <div id="dagJumpStatus" class="mono" style="font-size:9.5px;color:#7A5C2E;text-align:center;margin-top:2px;">
+                  轻触任意上下游节点，地图与时间轴即刻同步穿梭
+                </div>
+              </div>
+            </div>
+
+            <!-- Wikidata CC0 Academic Source Footer -->
+            <div class="source-foot mono">
+              <span>Wikidata Q7183 (CC0) · 通史共识</span>
+              <span>原创史评 · 无 CC-BY-SA</span>
+            </div>
+          </div>
+
+          <div class="home-indicator dark-ind"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 3: 12 ERAS DRAWER & FTS5 SEARCH ==================== -->
+    <div class="screen-unit">
+      <div class="screen-caption">
+        <div>
+          <span class="idx mono">SCREEN 03</span>
+          <h2 class="serif">12 大时代展厅与 FTS5 瞬时检索</h2>
+        </div>
+        <span class="swift-id mono">EraDrawerSheet + FTS5</span>
+      </div>
+
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status">
+            <span class="time mono">9:43</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-icons">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="11" rx="0.8"/></svg>
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.8" width="14.5" height="6.4" rx="1.2" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="s3-body">
+            <div class="s3-header">
+              <h3 class="serif">十二时代展厅</h3>
+              <span class="mono">BCE 3500 – CE 1991</span>
+            </div>
+
+            <!-- Offline SQLite FTS5 Search Input -->
+            <div class="fts-search-box">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#B08D57" stroke-width="1.6"><circle cx="7" cy="7" r="4.8"/><line x1="10.8" y1="10.8" x2="14.2" y2="14.2"/></svg>
+              <span class="fts-placeholder">检索人物、地点、事件或纪年...</span>
+              <span class="fts-speed-tag mono">&lt; 5ms FTS5</span>
+            </div>
+
+            <div class="fts-chips mono">
+              <span class="fts-chip">秦始皇</span>
+              <span class="fts-chip">1492</span>
+              <span class="fts-chip">丝绸之路</span>
+              <span class="fts-chip">Rome</span>
+              <span class="fts-chip">威斯特伐利亚</span>
+            </div>
+
+            <!-- Curated 12-Era Museum Gallery List -->
+            <div class="era-list">
+              <div class="era-card">
+                <span class="era-num mono">01</span>
+                <div class="era-info">
+                  <div class="era-name serif">早期河谷文明</div>
+                  <div class="era-meta mono">BCE 3500–1200 · 华夏：夏商</div>
+                </div>
+                <div class="era-right">
+                  <span class="tag-pro-lock mono">PRO</span>
+                  <span class="era-count mono">22 事件</span>
+                </div>
+              </div>
+
+              <div class="era-card free-era">
+                <span class="era-num mono" style="background:rgba(176,141,87,0.2)">03</span>
+                <div class="era-info">
+                  <div class="era-name serif">轴心时代与春秋战国</div>
+                  <div class="era-meta mono">BCE 800–200 · 华夏：东周春秋战国</div>
+                </div>
+                <div class="era-right">
+                  <span class="tag-free-bronze">免费体验</span>
+                  <span class="era-count mono">28 事件 · ★ 3/3</span>
+                </div>
+              </div>
+
+              <div class="era-card">
+                <span class="era-num mono">04</span>
+                <div class="era-info">
+                  <div class="era-name serif">古典帝国鼎盛</div>
+                  <div class="era-meta mono">BCE 200–CE 500 · 华夏：秦汉魏晋</div>
+                </div>
+                <div class="era-right">
+                  <span class="tag-pro-lock mono">PRO</span>
+                  <span class="era-count mono">30 事件</span>
+                </div>
+              </div>
+
+              <div class="era-card">
+                <span class="era-num mono">05</span>
+                <div class="era-info">
+                  <div class="era-name serif">欧亚中古重组与丝路盛世</div>
+                  <div class="era-meta mono">CE 500–1000 · 华夏：隋唐五代</div>
+                </div>
+                <div class="era-right">
+                  <span class="tag-pro-lock mono">PRO</span>
+                  <span class="era-count mono">26 事件</span>
+                </div>
+              </div>
+
+              <div class="era-card free-era">
+                <span class="era-num mono" style="background:rgba(176,141,87,0.2)">07</span>
+                <div class="era-info">
+                  <div class="era-name serif">文艺复兴与大航海时代</div>
+                  <div class="era-meta mono">CE 1400–1600 · 华夏：明代中后期</div>
+                </div>
+                <div class="era-right">
+                  <span class="tag-free-bronze">免费体验</span>
+                  <span class="era-count mono">28 事件 · 未测验</span>
+                </div>
+              </div>
+
+              <div class="era-card">
+                <span class="era-num mono">08</span>
+                <div class="era-info">
+                  <div class="era-name serif">科学革命与绝对主义</div>
+                  <div class="era-meta mono">CE 1600–1750 · 华夏：明清易代</div>
+                </div>
+                <div class="era-right">
+                  <span class="tag-pro-lock mono">PRO</span>
+                  <span class="era-count mono">24 事件</span>
+                </div>
+              </div>
+
+              <div class="era-card">
+                <span class="era-num mono">09</span>
+                <div class="era-info">
+                  <div class="era-name serif">工业革命与大西洋革命</div>
+                  <div class="era-meta mono">CE 1750–1850 · 华夏：乾嘉至晚清</div>
+                </div>
+                <div class="era-right">
+                  <span class="tag-pro-lock mono">PRO</span>
+                  <span class="era-count mono">26 事件</span>
+                </div>
+              </div>
+
+              <div class="era-card" style="opacity:0.65">
+                <span class="era-num mono">12</span>
+                <div class="era-info">
+                  <div class="era-name serif">冷战格局与现代科技转型</div>
+                  <div class="era-meta mono">CE 1945–1991 · 学术共识终点</div>
+                </div>
+                <div class="era-right">
+                  <span class="tag-pro-lock mono">PRO</span>
+                  <span class="era-count mono">24 事件</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 4: ERA CHRONO & CAUSAL QUIZ ==================== -->
+    <div class="screen-unit">
+      <div class="screen-caption">
+        <div>
+          <span class="idx mono">SCREEN 04</span>
+          <h2 class="serif">时代时空因果测验（3 题）</h2>
+        </div>
+        <span class="swift-id mono">EraChronoQuizView</span>
+      </div>
+
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status">
+            <span class="time mono">9:45</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-icons">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="11" rx="0.8"/></svg>
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.8" width="14.5" height="6.4" rx="1.2" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="s4-body">
+            <div class="s4-top">
+              <span class="s4-title-pill mono">时代测验 · 第 2 / 3 题</span>
+              <div class="s4-progress-dots">
+                <span class="s4-dot done"></span>
+                <span class="s4-dot active"></span>
+                <span class="s4-dot"></span>
+              </div>
+            </div>
+
+            <div class="quiz-parchment">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span class="quiz-type-badge">因果推理题 · DAG 实证</span>
+                  <span class="mono" style="font-size:10px;color:#6B5B4B">CE 1600 – 1750</span>
+                </div>
+
+                <div class="quiz-q-text serif">
+                  以下哪一历史事件直接促成了 1648 年《威斯特伐利亚和约》的签署？
+                </div>
+
+                <div class="quiz-choices">
+                  <div class="q-choice">
+                    <span class="q-choice-key mono">A</span>
+                    <span>英国光荣革命与《权利法案》颁布</span>
+                  </div>
+                  <div class="q-choice correct">
+                    <span class="q-choice-key mono">✓</span>
+                    <span>欧洲三十年战争的长期耗竭与多边外交谈判</span>
+                  </div>
+                  <div class="q-choice">
+                    <span class="q-choice-key mono">C</span>
+                    <span>拿破仑战争终结与维也纳会议召开</span>
+                  </div>
+                  <div class="q-choice">
+                    <span class="q-choice-key mono">D</span>
+                    <span>奥斯曼帝国攻占君士坦丁堡</span>
+                  </div>
+                </div>
+
+                <!-- Mini Historical Map Location Recap -->
+                <div class="mini-map-recap">
+                  <svg viewBox="0 0 84 60" width="84" height="60" style="border-radius:6px;border:1px solid rgba(176,141,87,0.4);flex-shrink:0;background:#1C1713">
+                    <path d="M8,16 L36,10 L68,14 L78,34 L62,52 L24,50 L10,36 Z" fill="#362D24" stroke="#5C4D3C" stroke-width="1"/>
+                    <path d="M26,18 L54,20 L58,40 L30,42 Z" fill="#3D5A80" fill-opacity="0.45" stroke="#3D5A80" stroke-width="1"/>
+                    <circle cx="42" cy="28" r="6" fill="#D4AF6A" opacity="0.28"/>
+                    <circle cx="42" cy="28" r="2.8" fill="#D4AF6A"/>
+                    <text x="42" y="55" text-anchor="middle" font-size="7" fill="#A69888" class="mono">51.9°N 7.6°E</text>
+                  </svg>
+                  <div class="recap-text">
+                    <strong>地图复盘 · 明斯特与奥斯纳布吕克 (1648)</strong>
+                    三十年战争（1618–1648）重创中欧，各方签署《威斯特伐利亚和约》，确立现代主权国家外交体系。中国同期为清军入关初期（顺治五年）。
+                  </div>
+                </div>
+
+                <div class="next-order-preview">
+                  <span>下一题预览：<strong>3 事件时空拖拽排序</strong></span>
+                  <span class="mono">1618 → 1648 → 1687</span>
+                </div>
+              </div>
+
+              <button class="btn-bronze">进入第 3 题：时空排序 →</button>
+            </div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 5: CHRONO PRO COLLECTOR PAYWALL ==================== -->
+    <div class="screen-unit">
+      <div class="screen-caption">
+        <div>
+          <span class="idx mono">SCREEN 05</span>
+          <h2 class="serif">Chrono Pro 博物馆典藏页</h2>
+        </div>
+        <span class="swift-id mono">ChronoPaywallView</span>
+      </div>
+
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status">
+            <span class="time mono">9:47</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-icons">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="11" rx="0.8"/></svg>
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.8" width="14.5" height="6.4" rx="1.2" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="s5-body">
+            <div>
+              <!-- Museum Collector Header Card -->
+              <div class="collector-frame">
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none" style="margin-bottom:4px">
+                  <circle cx="18" cy="18" r="15" stroke="#B08D57" stroke-width="1.2"/>
+                  <circle cx="18" cy="18" r="11" stroke="#B08D57" stroke-width="0.8" stroke-dasharray="2 2"/>
+                  <polygon points="18,5 21,18 18,31 15,18" fill="#D4AF6A"/>
+                  <polygon points="5,18 18,15 31,18 18,21" fill="#B08D57" opacity="0.6"/>
+                </svg>
+                <div class="collector-eyebrow mono">MUSEUM COLLECTOR EDITION</div>
+                <h3 class="serif">时序典藏 · Chrono Pro</h3>
+                <p>解锁三千年完整时空疆域地图与百条因果脉络，100% 离线永久可查。</p>
+              </div>
+
+              <!-- Free vs Pro Highlights -->
+              <div class="benefit-list">
+                <div class="benefit-item">
+                  <span>◈ 全部 12 大世界史时代（免费已开放 2 时代）</span>
+                  <span class="val mono">300 事件</span>
+                </div>
+                <div class="benefit-item">
+                  <span>◈ 可跳转因果脉络图谱（DAG）</span>
+                  <span class="val mono">100+ 因果链</span>
+                </div>
+                <div class="benefit-item">
+                  <span>◈ 全跨度中国史平行对照轨</span>
+                  <span class="val mono">BCE 3500–1991</span>
+                </div>
+                <div class="benefit-item">
+                  <span>◈ SQLite FTS5 全库瞬时离线检索</span>
+                  <span class="val mono">&lt; 5ms</span>
+                </div>
+              </div>
+
+              <!-- 3 StoreKit 2 Pricing Tiers -->
+              <div class="tier-stack">
+                <div class="tier-card">
+                  <div>
+                    <div class="tier-name">月度通行证</div>
+                    <div class="tier-desc">按月订阅，随时取消</div>
+                  </div>
+                  <div class="tier-price mono">
+                    <strong>¥15<span style="font-size:11px;font-weight:400">/月</span></strong>
+                    <small>US $2.49/mo</small>
+                  </div>
+                </div>
+
+                <div class="tier-card">
+                  <div>
+                    <div class="tier-name">年度典藏会员</div>
+                    <div class="tier-desc">折合 ¥8.2 / 月 · 节省 45%</div>
+                  </div>
+                  <div class="tier-price mono">
+                    <strong>¥98<span style="font-size:11px;font-weight:400">/年</span></strong>
+                    <small>US $14.99/yr</small>
+                  </div>
+                </div>
+
+                <div class="tier-card featured">
+                  <div>
+                    <div class="tier-name">永久典藏买断 <span class="tier-seal">主推</span></div>
+                    <div class="tier-desc">一次买断，永久离线拥有全部 12 时代</div>
+                  </div>
+                  <div class="tier-price mono">
+                    <strong style="color:var(--bronze-bright)">¥128</strong>
+                    <small>US $19.99 once</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA + App Store 3.1.2 Compliance Footer -->
+            <div>
+              <button class="btn-bronze">永久解锁 Chrono Pro · ¥128</button>
+              <div class="s5-legal">
+                「轴心时代」与「大航海时代」永久免费完整体验。月/年订阅将通过 Apple ID 自动续期，可随时于系统设置取消。
+              </div>
+              <div class="s5-links">
+                <span>恢复购买</span>
+                <span>·</span>
+                <span>隐私政策</span>
+                <span>·</span>
+                <span>使用条款 (EULA)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================
+       DESIGN SYSTEM SPEC SHEET (FOR CODEX SWIFTUI IMPLEMENTATION)
+       ============================================================ -->
+  <section class="spec-sheet">
+    <div class="spec-container">
+      <div class="spec-header">
+        <h2 class="serif">Design System Spec Sheet · ChronoTokens &amp; Codex SwiftUI 映射规范</h2>
+        <span class="mono">Bundle: com.hanwang.chrono · Swift 6.0 · iOS 17.0+</span>
+      </div>
+
+      <div class="spec-grid">
+        <!-- 01. Museum Palette + Antique Cartography Polity Colors -->
+        <div class="spec-block">
+          <h3>01 · 博物馆展陈与古图色板（ChronoTokens.Colors）</h3>
+          <div class="swatch-grid">
+            <div class="swatch-item"><span class="swatch-sq" style="background:#1C1713"></span><div class="swatch-meta"><b>museumUmber</b><span class="mono">#1C1713 主展陈底色</span></div></div>
+            <div class="swatch-item"><span class="swatch-sq" style="background:#28211B"></span><div class="swatch-meta"><b>galleryWalnut</b><span class="mono">#28211B 海洋/胶囊</span></div></div>
+            <div class="swatch-item"><span class="swatch-sq" style="background:#F3ECE0"></span><div class="swatch-meta"><b>parchmentCard</b><span class="mono">#F3ECE0 羊皮纸展签</span></div></div>
+            <div class="swatch-item"><span class="swatch-sq" style="background:#E6DCCB"></span><div class="swatch-meta"><b>parchmentMuted</b><span class="mono">#E6DCCB DAG 托盘</span></div></div>
+            <div class="swatch-item"><span class="swatch-sq" style="background:#2A2118"></span><div class="swatch-meta"><b>inkSepia</b><span class="mono">#2A2118 古籍深棕墨</span></div></div>
+            <div class="swatch-item"><span class="swatch-sq" style="background:#B08D57"></span><div class="swatch-meta"><b>bronzeGold</b><span class="mono">#B08D57 青铜准星/连线</span></div></div>
+            <div class="swatch-item"><span class="swatch-sq" style="background:#D4AF6A"></span><div class="swatch-meta"><b>bronzeBright</b><span class="mono">#D4AF6A 焦点星标</span></div></div>
+            <div class="swatch-item"><span class="swatch-sq" style="background:#362D24"></span><div class="swatch-meta"><b>landTan</b><span class="mono">#362D24 陆地底色</span></div></div>
+            <div class="swatch-item"><span class="swatch-sq" style="background:#5C4D3C"></span><div class="swatch-meta"><b>coastlineStroke</b><span class="mono">#5C4D3C NE110m 海岸线</span></div></div>
+            <div class="swatch-item"><span class="swatch-sq" style="background:#F5EFE6"></span><div class="swatch-meta"><b>textIvory</b><span class="mono">#F5EFE6 深底主字</span></div></div>
+          </div>
+
+          <h3 style="margin-top:18px;">古图疆域色板（42% 填充 + 85% 描边）</h3>
+          <div class="swatch-grid">
+            <div class="swatch-item"><span class="swatch-sq" style="background:#B84A39"></span><div class="swatch-meta"><b>华夏王朝朱砂红</b><span class="mono">#B84A39</span></div></div>
+            <div class="swatch-item"><span class="swatch-sq" style="background:#3D5A80"></span><div class="swatch-meta"><b>地中海古典靛蓝</b><span class="mono">#3D5A80</span></div></div>
+            <div class="swatch-item"><span class="swatch-sq" style="background:#2E7D6B"></span><div class="swatch-meta"><b>近东孔雀石绿</b><span class="mono">#2E7D6B</span></div></div>
+            <div class="swatch-item"><span class="swatch-sq" style="background:#C28B37"></span><div class="swatch-meta"><b>草原游牧黄赭石</b><span class="mono">#C28B37</span></div></div>
+            <div class="swatch-item"><span class="swatch-sq" style="background:#7A496B"></span><div class="swatch-meta"><b>南亚/美洲紫檀绛</b><span class="mono">#7A496B</span></div></div>
+          </div>
+        </div>
+
+        <!-- 02. Typography, Timeline Geometry & Haptics -->
+        <div class="spec-block">
+          <h3>02 · 排版标尺、时间轴几何与触觉 Token</h3>
+          <table class="spec-table">
+            <thead>
+              <tr><th>维度</th><th>规范值</th><th>说明</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>衬线标题</strong></td>
+                <td class="mono">New York / Songti SC · 20–26pt Semibold</td>
+                <td>事件展签、时代名、典藏标题</td>
+              </tr>
+              <tr>
+                <td><strong>等宽纪年</strong></td>
+                <td class="mono">12pt .monospaced Medium</td>
+                <td>BCE 221 / 1492 CE / 经纬度，防止拖拽抖动</td>
+              </tr>
+              <tr>
+                <td><strong>三段正文</strong></td>
+                <td class="mono">15pt Regular · LineHeight 1.5</td>
+                <td>羊皮纸卡内「背景 / 转折 / 后果」</td>
+              </tr>
+              <tr>
+                <td><strong>三档比例尺</strong></td>
+                <td class="mono">0.35 / 3.0 / 18.0 pt/yr</td>
+                <td>千年 / 百年(默认) / 十年，捏合锁定双指中心年</td>
+              </tr>
+              <tr>
+                <td><strong>泳道排布</strong></td>
+                <td class="mono">World 3 泳道 · China 2 泳道</td>
+                <td>贪心防碰撞排布 + 二分裁剪视窗</td>
+              </tr>
+              <tr>
+                <td><strong>触觉反馈</strong></td>
+                <td class="mono">UIImpactFeedback(.light)</td>
+                <td>跨越历史断面快照、点击 DAG 节点跳转、测验排序落位</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="gpl-note">
+            <strong>合规红线警示：</strong>严禁引用 <span class="mono">aourednik/historical-basemaps</span> (GPL-3.0) 或复制 Wikipedia (CC-BY-SA) 正文。底图 100% 使用 Public Domain Natural Earth 110m + 原创 24 断面矢量 + Wikidata CC0 标注。
+          </div>
+        </div>
+
+        <!-- 03. Codex SwiftUI & EduGeo Mapping -->
+        <div class="spec-block">
+          <h3>03 · Codex SwiftUI &amp; EduGeo 模块映射</h3>
+          <table class="spec-table">
+            <thead>
+              <tr><th>界面</th><th>SwiftUI / Core 类型</th><th>关键职责</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Screen 01</td>
+                <td><span class="code-tag">DualCanvasStageView</span><br/><span class="code-tag">HistoricalCanvasMapView</span><br/><span class="code-tag">DualTrackTimelineView</span></td>
+                <td>上 44% 地图（EduGeo 投影/命中 + 280ms 断面淡入淡出）+ 下 56% 双轨虚拟时间轴；iPad 横屏切 56%/44% 左右分栏</td>
+              </tr>
+              <tr>
+                <td>Screen 02</td>
+                <td><span class="code-tag">EventExhibitionCardSheet</span><br/><span class="code-tag">CausalDAGView</span></td>
+                <td>羊皮纸三段史评 + CausalDAG 2 跳子图青铜贝塞尔连线 + 点击节点双向时空穿梭</td>
+              </tr>
+              <tr>
+                <td>Screen 03</td>
+                <td><span class="code-tag">EraDrawerSheet</span><br/><span class="code-tag">OfflineFTS5SearchSheet</span></td>
+                <td>12 时代目录（#3 轴心时代 &amp; #7 大航海时代免费）+ SQLite3 FTS5 &lt;5ms 离线检索</td>
+              </tr>
+              <tr>
+                <td>Screen 04</td>
+                <td><span class="code-tag">EraChronoQuizView</span><br/><span class="code-tag">ChronoQuizEngine</span></td>
+                <td>每时代 3 题（中外同期 + 因果推理 + 3 事件时空排序）+ 地图复盘</td>
+              </tr>
+              <tr>
+                <td>Screen 05</td>
+                <td><span class="code-tag">ChronoPaywallView</span><br/><span class="code-tag">EduStore</span></td>
+                <td>月 ¥15 / 年 ¥98 / 买断 ¥128(主推)；QuotaGate 精确门控 2 免费时代</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       INTERACTIVE PROTOTYPE SCRIPT (ERA SNAPSHOT + DAG JUMP PREVIEW)
+       ============================================================ -->
+  <script>
+    // 1. Screen 1 Interactive Era Snapshot Switcher (BCE 221 <-> 1492 CE)
+    const btn221 = document.getElementById('btnSnap221');
+    const btn1492 = document.getElementById('btnSnap1492');
+    const snap221 = document.getElementById('snapshotBCE221');
+    const snap1492 = document.getElementById('snapshot1492CE');
+
+    const snapshots = {
+      bce221: {
+        era: '轴心时代',
+        year: 'BCE 221',
+        dynasty: '秦始皇二十六年',
+        ruler: '<span>300</span><span>250</span><span class="active-yr">221 BCE</span><span>200</span><span>150</span>',
+        legend: `
+          <span class="polity-chip"><i class="polity-dot" style="background:#B84A39"></i>秦帝国</span>
+          <span class="polity-chip"><i class="polity-dot" style="background:#3D5A80"></i>罗马共和国</span>
+          <span class="polity-chip"><i class="polity-dot" style="background:#2E7D6B"></i>塞琉古</span>
+          <span class="polity-chip"><i class="polity-dot" style="background:#7A496B"></i>孔雀王朝</span>
+          <span class="polity-chip"><i class="polity-dot" style="background:#C28B37"></i>匈奴</span>
+        `,
+        w: [
+          ['BCE 264', '第一次布匿战争爆发'],
+          ['BCE 218', '汉尼拔翻越阿尔卑斯'],
+          ['BCE 247', '帕提亚帝国崛起'],
+          ['BCE 202', '扎马战役']
+        ],
+        c: [
+          ['BCE 260', '长平之战'],
+          ['BCE 221', '秦统一六国'],
+          ['BCE 209', '大泽乡起义'],
+          ['BCE 256', '都江堰水利建成'],
+          ['BCE 202', '刘邦称帝 · 汉朝建立']
+        ]
+      },
+      ce1492: {
+        era: '大航海时代',
+        year: '1492 CE',
+        dynasty: '明孝宗弘治五年',
+        ruler: '<span>1450</span><span>1470</span><span class="active-yr">1492 CE</span><span>1517</span><span>1543</span>',
+        legend: `
+          <span class="polity-chip"><i class="polity-dot" style="background:#B84A39"></i>大明帝国</span>
+          <span class="polity-chip"><i class="polity-dot" style="background:#3D5A80"></i>西班牙/葡萄牙</span>
+          <span class="polity-chip"><i class="polity-dot" style="background:#2E7D6B"></i>奥斯曼帝国</span>
+        `,
+        w: [
+          ['1453 CE', '君士坦丁堡陷落'],
+          ['1517 CE', '马丁·路德宗教改革'],
+          ['1492 CE', '哥伦布抵达美洲'],
+          ['1519 CE', '麦哲伦环球航行']
+        ],
+        c: [
+          ['1433 CE', '郑和第七次下西洋'],
+          ['1492 CE', '明弘治中兴 · 海禁期'],
+          ['1514 CE', '葡人首抵广东屯门'],
+          ['1449 CE', '土木堡之变'],
+          ['1521 CE', '嘉靖新政开启']
+        ]
+      }
+    };
+
+    function applySnapshot(key) {
+      const s = snapshots[key];
+      snap221.style.display = key === 'bce221' ? 'block' : 'none';
+      snap1492.style.display = key === 'ce1492' ? 'block' : 'none';
+      btn221.classList.toggle('active', key === 'bce221');
+      btn1492.classList.toggle('active', key === 'ce1492');
+      document.getElementById('stageEraTitle').textContent = s.era;
+      document.getElementById('stageYearBadge').textContent = s.year;
+      document.getElementById('stageDynastySub').textContent = s.dynasty;
+      document.getElementById('rulerTicks').innerHTML = s.ruler;
+      document.getElementById('mapLegendStrip').innerHTML = s.legend;
+
+      s.w.forEach((item, i) => {
+        document.getElementById(`w${i + 1}Yr`).textContent = item[0];
+        document.getElementById(`w${i + 1}Name`).textContent = item[1];
+      });
+      s.c.forEach((item, i) => {
+        document.getElementById(`c${i + 1}Yr`).textContent = item[0];
+        document.getElementById(`c${i + 1}Name`).textContent = item[1];
+      });
+    }
+
+    btn221.addEventListener('click', () => applySnapshot('bce221'));
+    btn1492.addEventListener('click', () => applySnapshot('ce1492'));
+
+    // 2. Screen 2 Interactive DAG Node Jump Cue
+    const dagStatus = document.getElementById('dagJumpStatus');
+    document.querySelectorAll('.dag-node').forEach(node => {
+      node.addEventListener('click', () => {
+        const target = node.getAttribute('data-jump');
+        dagStatus.textContent = `⚡ 已触发时空跳转 → ${target}（地图与双轨时间轴同步定位）`;
+      });
+    });
+  </script>
+</body>
+</html>

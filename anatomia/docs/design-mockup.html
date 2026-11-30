@@ -1,0 +1,2270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>解剖 (Anatomia) — iOS 临床影像暗室高保真交互原型与设计系统规范</title>
+<style>
+  :root {
+    --canvas-void: #0E1116;
+    --slice-surface: #1B212B;
+    --slice-elevated: #242C3A;
+    --hairline-grid: #2D3748;
+    --highlight-cyan: #22D3EE;
+    --artery-alert: #EF4444;
+    --vein-cobalt: #3B82F6;
+    --nerve-amber: #FBBF24;
+    --bone-ivory: #E2E8F0;
+    --muscle-coral: #C25E66;
+    --viscera-teal: #14B8A6;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --success-mint: #10B981;
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+    --font-serif: Georgia, "Times New Roman", "Songti SC", serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background:
+      radial-gradient(circle at 18% 8%, rgba(34, 211, 238, 0.08), transparent 36%),
+      radial-gradient(circle at 84% 12%, rgba(239, 68, 68, 0.06), transparent 38%),
+      linear-gradient(180deg, #090C10 0%, #0E1116 100%);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Studio Header */
+  .studio-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(14, 17, 22, 0.88);
+    border-bottom: 1px solid var(--hairline-grid);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .brand-emblem {
+    width: 40px;
+    height: 40px;
+    border-radius: 11px;
+    background: linear-gradient(145deg, #1B212B 0%, #0E1116 100%);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 18px rgba(34, 211, 238, 0.18);
+  }
+
+  .brand-title h1 {
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .mono-pill {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 6px;
+    background: rgba(34, 211, 238, 0.12);
+    color: var(--highlight-cyan);
+    border: 1px solid rgba(34, 211, 238, 0.3);
+  }
+
+  .brand-sub {
+    font-size: 12px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .studio-controls {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+  }
+
+  .ctrl-btn {
+    appearance: none;
+    border: 1px solid var(--hairline-grid);
+    background: var(--slice-surface);
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    padding: 7px 13px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.2s ease;
+  }
+
+  .ctrl-btn:hover {
+    border-color: var(--highlight-cyan);
+    color: var(--highlight-cyan);
+  }
+
+  .ctrl-btn.active {
+    background: rgba(34, 211, 238, 0.16);
+    border-color: var(--highlight-cyan);
+    color: var(--highlight-cyan);
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.2);
+  }
+
+  /* Intro */
+  .showcase-intro {
+    max-width: 1500px;
+    margin: 26px auto 12px;
+    padding: 0 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .intro-text h2 {
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    letter-spacing: -0.2px;
+  }
+
+  .intro-text p {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    max-width: 820px;
+    line-height: 1.6;
+  }
+
+  .meta-chips {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .meta-chip {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-secondary);
+    background: var(--slice-surface);
+    border: 1px solid var(--hairline-grid);
+    padding: 5px 10px;
+    border-radius: 7px;
+  }
+
+  /* Screens Grid */
+  .screens-grid {
+    max-width: 1560px;
+    margin: 22px auto 48px;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 34px 28px;
+  }
+
+  .screen-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+  }
+
+  .screen-caption {
+    width: 393px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 4px;
+  }
+
+  .screen-num {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--highlight-cyan);
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+  }
+
+  .screen-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-top: 1px;
+  }
+
+  .screen-tag {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    background: var(--slice-surface);
+    border: 1px solid var(--hairline-grid);
+    padding: 3px 8px;
+    border-radius: 6px;
+  }
+
+  /* iPhone 16 Pro 393x852 Frame */
+  .iphone-bezel {
+    width: 413px;
+    height: 872px;
+    padding: 10px;
+    border-radius: 56px;
+    background: linear-gradient(145deg, #333C4B 0%, #161B23 50%, #272F3C 100%);
+    box-shadow:
+      0 30px 68px rgba(0, 0, 0, 0.65),
+      0 0 0 1px rgba(255, 255, 255, 0.08),
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.14),
+      inset 0 0 0 3px rgba(0, 0, 0, 0.7);
+    position: relative;
+  }
+
+  .iphone-screen {
+    width: 393px;
+    height: 852px;
+    border-radius: 47px;
+    background: var(--canvas-void);
+    color: var(--text-primary);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Status Bar + Dynamic Island */
+  .ios-statusbar {
+    height: 54px;
+    padding: 14px 26px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    z-index: 30;
+    flex-shrink: 0;
+  }
+
+  .ios-time {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    padding-top: 2px;
+  }
+
+  .dynamic-island {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 122px;
+    height: 35px;
+    background: #020305;
+    border-radius: 20px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07);
+  }
+
+  .dynamic-island::after {
+    content: "";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #1E3A5F, #05080D 70%);
+  }
+
+  .ios-status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 4px;
+    color: var(--text-primary);
+  }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(248, 250, 252, 0.28);
+    z-index: 40;
+  }
+
+  /* Precision Radiology Grid Background */
+  .darkroom-grid {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(45, 55, 72, 0.22) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(45, 55, 72, 0.22) 1px, transparent 1px);
+    background-size: 28px 28px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .darkroom-vignette {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 46% 44%, rgba(34, 211, 238, 0.07) 0%, rgba(14, 17, 22, 0.15) 55%, rgba(14, 17, 22, 0.82) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* ================= SCREEN 1: FULLSCREEN LAYERED VIEWPORT ================= */
+  .floating-topbar {
+    position: relative;
+    z-index: 20;
+    margin: 2px 12px 0;
+    height: 44px;
+    padding: 0 8px;
+    border-radius: 14px;
+    background: rgba(27, 33, 43, 0.86);
+    border: 1px solid var(--hairline-grid);
+    backdrop-filter: blur(12px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .region-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    background: var(--slice-elevated);
+    border: 1px solid var(--hairline-grid);
+    border-radius: 9px;
+    padding: 5px 9px;
+  }
+
+  .angle-seg {
+    display: flex;
+    background: #12161E;
+    border: 1px solid var(--hairline-grid);
+    border-radius: 9px;
+    padding: 2px;
+    gap: 2px;
+  }
+
+  .angle-btn {
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 7px;
+    border-radius: 7px;
+    color: var(--text-secondary);
+  }
+
+  .angle-btn.active {
+    background: var(--slice-elevated);
+    color: var(--highlight-cyan);
+  }
+
+  .angle-btn.d3-badge {
+    font-family: var(--font-mono);
+    color: var(--nerve-amber);
+  }
+
+  .top-icon-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--slice-elevated);
+    border: 1px solid var(--hairline-grid);
+    display: grid;
+    place-items: center;
+    color: var(--text-primary);
+    position: relative;
+  }
+
+  .srs-dot {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--artery-alert);
+    border: 1.5px solid var(--slice-surface);
+  }
+
+  /* Viewport Stage */
+  .viewport-stage {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .hud-telemetry {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    z-index: 12;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    pointer-events: none;
+  }
+
+  .hud-telemetry span.hi {
+    color: var(--highlight-cyan);
+  }
+
+  /* Precision Ruler Ticks Left Edge */
+  .ruler-left {
+    position: absolute;
+    left: 6px;
+    top: 66px;
+    bottom: 24px;
+    width: 12px;
+    z-index: 10;
+    pointer-events: none;
+    opacity: 0.55;
+  }
+
+  /* Right Vertical 5-Layer Peel Slider */
+  .peel-rail {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-54%);
+    z-index: 18;
+    width: 46px;
+    padding: 8px 4px;
+    border-radius: 16px;
+    background: rgba(27, 33, 43, 0.9);
+    border: 1px solid var(--hairline-grid);
+    backdrop-filter: blur(12px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+  }
+
+  .rail-title {
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+  }
+
+  .layer-node {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--hairline-grid);
+    background: var(--slice-elevated);
+    color: var(--text-secondary);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    font-size: 8.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .layer-node.active-layer {
+    border-color: var(--highlight-cyan);
+    background: rgba(34, 211, 238, 0.16);
+    color: var(--highlight-cyan);
+    box-shadow: 0 0 10px rgba(34, 211, 238, 0.2);
+  }
+
+  .layer-node.peeled {
+    opacity: 0.35;
+    border-style: dashed;
+  }
+
+  .rail-divider {
+    width: 26px;
+    height: 1px;
+    background: var(--hairline-grid);
+    margin: 2px 0;
+  }
+
+  .rail-tool-btn {
+    width: 36px;
+    height: 32px;
+    border-radius: 9px;
+    border: 1px solid var(--hairline-grid);
+    background: #141922;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 8.5px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .rail-tool-btn.on {
+    background: rgba(34, 211, 238, 0.18);
+    border-color: var(--highlight-cyan);
+    color: var(--highlight-cyan);
+  }
+
+  /* Bottom Peek Drawer (Screen 1) */
+  .peek-drawer {
+    position: relative;
+    z-index: 20;
+    background: var(--slice-surface);
+    border-top: 1px solid var(--hairline-grid);
+    border-radius: 24px 24px 0 0;
+    padding: 8px 18px 26px;
+    box-shadow: 0 -14px 36px rgba(0, 0, 0, 0.52);
+  }
+
+  .drawer-grabber {
+    width: 38px;
+    height: 4px;
+    border-radius: 999px;
+    background: #475569;
+    margin: 0 auto 10px;
+  }
+
+  .struct-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .struct-zh {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ta2-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 7px;
+    border-radius: 6px;
+    background: rgba(34, 211, 238, 0.12);
+    color: var(--highlight-cyan);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+  }
+
+  .struct-latin {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 14.5px;
+    color: var(--bone-ivory);
+    margin-top: 3px;
+  }
+
+  .struct-en {
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+
+  .peek-meta-row {
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .sys-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 9px;
+    border-radius: 7px;
+    background: rgba(239, 68, 68, 0.14);
+    color: #FCA5A5;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+  }
+
+  .cyan-mini-cta {
+    border: none;
+    border-radius: 9px;
+    padding: 7px 12px;
+    background: var(--highlight-cyan);
+    color: #091015;
+    font-size: 11.5px;
+    font-weight: 700;
+  }
+
+  /* ================= SCREEN 2: EXPANDED CLINICAL DRAWER ================= */
+  .peek-top-preview {
+    height: 142px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .expanded-drawer {
+    position: relative;
+    z-index: 20;
+    flex: 1;
+    background: var(--slice-surface);
+    border-top: 1px solid var(--hairline-grid);
+    border-radius: 26px 26px 0 0;
+    padding: 8px 18px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 -16px 40px rgba(0, 0, 0, 0.6);
+  }
+
+  .trilingual-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+    padding-bottom: 11px;
+    border-bottom: 1px solid var(--hairline-grid);
+  }
+
+  .audio-speak-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: var(--slice-elevated);
+    border: 1px solid var(--hairline-grid);
+    color: var(--highlight-cyan);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .spec-kv-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 10px 0;
+  }
+
+  .kv-card {
+    background: var(--slice-elevated);
+    border: 1px solid var(--hairline-grid);
+    border-radius: 12px;
+    padding: 9px 11px;
+  }
+
+  .kv-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--highlight-cyan);
+    letter-spacing: 0.5px;
+    margin-bottom: 3px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .kv-val {
+    font-size: 12.2px;
+    line-height: 1.48;
+    color: var(--text-primary);
+  }
+
+  .clinical-pearl-card {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.12) 0%, rgba(36, 44, 58, 0.92) 70%);
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    border-radius: 13px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .pearl-head {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--nerve-amber);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+  }
+
+  .primary-cyan-btn {
+    width: 100%;
+    border: none;
+    border-radius: 13px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, #22D3EE 0%, #06B6D4 100%);
+    color: #061218;
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    box-shadow: 0 8px 20px rgba(34, 211, 238, 0.24);
+  }
+
+  .disclaimer-micro {
+    margin-top: 7px;
+    text-align: center;
+    font-size: 9.5px;
+    color: var(--text-secondary);
+    opacity: 0.85;
+  }
+
+  /* ================= SCREEN 3: 8 SYSTEMS & TRILINGUAL SEARCH ================= */
+  .screen-pad {
+    position: relative;
+    z-index: 10;
+    padding: 4px 16px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .search-input-box {
+    background: var(--slice-surface);
+    border: 1px solid var(--highlight-cyan);
+    border-radius: 13px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 0 14px rgba(34, 211, 238, 0.12);
+  }
+
+  .search-input-box input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-primary);
+    font-size: 12.5px;
+    font-family: var(--font-sans);
+  }
+
+  .search-hit-chip {
+    background: rgba(34, 211, 238, 0.09);
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    border-radius: 10px;
+    padding: 7px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.5px;
+  }
+
+  .region-pills-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+  }
+
+  .reg-chip {
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    background: var(--slice-surface);
+    border: 1px solid var(--hairline-grid);
+    border-radius: 9px;
+    padding: 6px 4px;
+  }
+
+  .reg-chip.active {
+    background: var(--slice-elevated);
+    color: var(--highlight-cyan);
+    border-color: rgba(34, 211, 238, 0.45);
+  }
+
+  .systems-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    flex: 1;
+  }
+
+  .sys-card {
+    background: var(--slice-surface);
+    border: 1px solid var(--hairline-grid);
+    border-radius: 14px;
+    padding: 10px 11px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+  }
+
+  .sys-card.free-card {
+    border-color: rgba(16, 185, 129, 0.55);
+    background: linear-gradient(155deg, rgba(16, 185, 129, 0.1) 0%, var(--slice-surface) 60%);
+  }
+
+  .sys-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .sys-badge-free {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(16, 185, 129, 0.18);
+    color: var(--success-mint);
+    border: 1px solid rgba(16, 185, 129, 0.45);
+  }
+
+  .sys-badge-pro {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: var(--slice-elevated);
+    color: var(--text-secondary);
+    border: 1px solid var(--hairline-grid);
+  }
+
+  .sys-name-zh {
+    font-size: 13.5px;
+    font-weight: 700;
+    margin-top: 5px;
+  }
+
+  .sys-name-en {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 10.5px;
+    color: var(--text-secondary);
+  }
+
+  .sys-bar-wrap {
+    margin-top: 8px;
+  }
+
+  .sys-bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    color: var(--text-secondary);
+    margin-bottom: 4px;
+  }
+
+  .sys-bar-track {
+    height: 4px;
+    border-radius: 999px;
+    background: #10151D;
+    overflow: hidden;
+  }
+
+  .sys-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+  }
+
+  /* ================= SCREEN 4: PIN QUIZ & FSRS ================= */
+  .quiz-prompt-banner {
+    position: relative;
+    z-index: 15;
+    margin: 4px 14px 6px;
+    padding: 11px 13px;
+    border-radius: 15px;
+    background: rgba(27, 33, 43, 0.92);
+    border: 1px solid rgba(34, 211, 238, 0.45);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  }
+
+  .quiz-meta-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--highlight-cyan);
+    margin-bottom: 5px;
+  }
+
+  .quiz-target-text {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+  }
+
+  .quiz-options-dock {
+    position: relative;
+    z-index: 20;
+    background: var(--slice-surface);
+    border-top: 1px solid var(--hairline-grid);
+    border-radius: 22px 22px 0 0;
+    padding: 12px 15px 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .quiz-grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .q-opt {
+    background: var(--slice-elevated);
+    border: 1px solid var(--hairline-grid);
+    border-radius: 12px;
+    padding: 9px 10px;
+    text-align: left;
+    color: var(--text-primary);
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .q-opt:hover {
+    border-color: var(--highlight-cyan);
+  }
+
+  .q-opt.selected-ok {
+    background: rgba(16, 185, 129, 0.16);
+    border-color: var(--success-mint);
+  }
+
+  .q-opt.selected-err {
+    background: rgba(239, 68, 68, 0.16);
+    border-color: var(--artery-alert);
+  }
+
+  .q-opt-zh {
+    font-size: 12.5px;
+    font-weight: 700;
+  }
+
+  .q-opt-la {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: 10.5px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+  }
+
+  .fsrs-predict-strip {
+    background: #131820;
+    border: 1px solid var(--hairline-grid);
+    border-radius: 11px;
+    padding: 8px 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+  }
+
+  /* ================= SCREEN 5: PRO LIFETIME PAYWALL ================= */
+  .pro-pad {
+    position: relative;
+    z-index: 10;
+    padding: 6px 18px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .pro-hero-card {
+    background: linear-gradient(160deg, rgba(34, 211, 238, 0.14) 0%, rgba(27, 33, 43, 0.95) 60%);
+    border: 1px solid rgba(34, 211, 238, 0.35);
+    border-radius: 20px;
+    padding: 16px 15px 14px;
+    text-align: center;
+  }
+
+  .pro-price-plaque {
+    margin: 12px 0 8px;
+    background: #10151D;
+    border: 1px solid var(--hairline-grid);
+    border-radius: 14px;
+    padding: 12px 10px;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .price-big {
+    font-family: var(--font-mono);
+    font-size: 34px;
+    font-weight: 800;
+    color: var(--highlight-cyan);
+    letter-spacing: -1px;
+  }
+
+  .pro-compare-list {
+    background: var(--slice-surface);
+    border: 1px solid var(--hairline-grid);
+    border-radius: 16px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .pro-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11.8px;
+    padding-bottom: 7px;
+    border-bottom: 1px solid rgba(45, 55, 72, 0.55);
+  }
+
+  .pro-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .disclaimer-banner {
+    background: rgba(251, 191, 36, 0.08);
+    border: 1px solid rgba(251, 191, 36, 0.32);
+    border-radius: 11px;
+    padding: 8px 10px;
+    font-size: 10px;
+    line-height: 1.45;
+    color: #FDE68A;
+    text-align: center;
+  }
+
+  /* ================= DESIGN SYSTEM SPEC SHEET ================= */
+  .spec-wrapper {
+    max-width: 1460px;
+    margin: 10px auto 72px;
+    padding: 0 28px;
+  }
+
+  .spec-panel {
+    background: var(--slice-surface);
+    border: 1px solid var(--hairline-grid);
+    border-radius: 26px;
+    padding: 34px 36px;
+    box-shadow: 0 24px 54px rgba(0, 0, 0, 0.45);
+  }
+
+  .spec-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--hairline-grid);
+    padding-bottom: 18px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .spec-section-title {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    color: var(--highlight-cyan);
+    margin: 26px 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .spec-section-title::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--highlight-cyan);
+    box-shadow: 0 0 8px var(--highlight-cyan);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
+    gap: 12px;
+  }
+
+  .swatch-card {
+    border: 1px solid var(--hairline-grid);
+    border-radius: 13px;
+    overflow: hidden;
+    background: var(--canvas-void);
+  }
+
+  .swatch-color {
+    height: 54px;
+    padding: 8px 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+
+  .swatch-meta {
+    padding: 9px 11px;
+  }
+
+  .swatch-name {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+  }
+
+  .swatch-desc {
+    font-size: 11px;
+    color: var(--text-secondary);
+    line-height: 1.45;
+  }
+
+  .spec-two-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 18px;
+  }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.2px;
+    background: var(--canvas-void);
+    border: 1px solid var(--hairline-grid);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .spec-table th {
+    background: var(--slice-elevated);
+    color: var(--highlight-cyan);
+    text-align: left;
+    padding: 10px 12px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    border-bottom: 1px solid var(--hairline-grid);
+  }
+
+  .spec-table td {
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(45, 55, 72, 0.55);
+    vertical-align: top;
+    line-height: 1.5;
+    color: var(--text-primary);
+  }
+
+  .code-pill {
+    font-family: var(--font-mono);
+    font-size: 10.8px;
+    background: var(--slice-elevated);
+    border: 1px solid var(--hairline-grid);
+    color: var(--highlight-cyan);
+    padding: 2px 6px;
+    border-radius: 5px;
+  }
+
+  /* SVG transitions for interactive peel & X-Ray */
+  .anat-layer {
+    transition: opacity 0.28s ease, filter 0.28s ease;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .anat-layer { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== STUDIO HEADER ==================== -->
+<header class="studio-header">
+  <div class="brand-block">
+    <div class="brand-emblem" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="9" stroke="#22D3EE" stroke-width="1.5" stroke-dasharray="3 2"/>
+        <path d="M12 5v14M8.5 8.5c2.2-1 4.8-1 7 0M8 12.5c2.5-1 5.5-1 8 0M9 16.5c2-0.8 4-0.8 6 0" stroke="#E2E8F0" stroke-width="1.4" stroke-linecap="round"/>
+        <circle cx="12" cy="10.5" r="2.3" fill="#EF4444" stroke="#22D3EE" stroke-width="1.2"/>
+      </svg>
+    </div>
+    <div class="brand-title">
+      <h1>解剖 Anatomia <span class="mono-pill">iOS 17+ · 393×852pt</span> <span class="mono-pill">CLINICAL DARKROOM</span></h1>
+      <div class="brand-sub">分层人体解剖图谱与结构测验</div>
+    </div>
+  </div>
+  <div class="studio-controls">
+    <button id="topXrayBtn" class="ctrl-btn active" onclick="toggleXRay()">X-RAY 透视：ON</button>
+    <button id="topIsoBtn" class="ctrl-btn" onclick="toggleIsolate()">ISOLATE 隔离：OFF</button>
+    <button class="ctrl-btn" onclick="cyclePeel()">剥离深度：<span id="topPeelLabel">L2 血管神经</span></button>
+  </div>
+</header>
+
+<!-- ==================== INTRO ==================== -->
+<section class="showcase-intro">
+  <div class="intro-text">
+    <h2>五屏临床暗室高保真原型（iPhone 16 Pro · 393×852pt）</h2>
+    <p>彻底摒弃 4-Tab 通用软件外壳，以<strong>全屏临床深石墨暗室（<code>#0E1116</code>）+ 右侧 5 层垂直剥离滑块 + 底部三段式医考抽屉</strong>为唯一舞台。可在 Screen 1 实时点击右侧 <strong>5 层剥离节点 / X-Ray / Isolate</strong> 验证图层透明度合成，并在 Screen 4 测试 Pin Quiz 交互。</p>
+  </div>
+  <div class="meta-chips">
+    <span class="meta-chip">Bundle: com.hanwang.anatomia</span>
+    <span class="meta-chip">Category: Medical / Reference</span>
+    <span class="meta-chip">Free: 骨骼 50 结构 · Pro: ¥98 / $14.99 买断</span>
+  </div>
+</section>
+
+<!-- ==================== 5 IPHONE FRAMES ==================== -->
+<main class="screens-grid">
+
+  <!-- ==================== SCREEN 1: 全屏分层解剖视口 ==================== -->
+  <div class="screen-column">
+    <div class="screen-caption">
+      <div>
+        <div class="screen-num">Screen 01 · Core Viewport</div>
+        <div class="screen-name">全屏分层解剖视口</div>
+      </div>
+      <span class="screen-tag" id="s1HudTag">X-RAY · L2 血管神经</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <div class="darkroom-grid"></div>
+        <div class="darkroom-vignette"></div>
+
+        <!-- Status Bar -->
+        <div class="ios-statusbar">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="ios-status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="4.5" y="4" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 8.8a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm-3.2-2.2a5 5 0 0 1 6.4 0l-1 1.2a3.5 3.5 0 0 0-4.4 0l-1-1.2zm-2.6-2.5a8.6 8.6 0 0 1 11.6 0l-1 1.2a7 7 0 0 0-9.6 0l-1-1.2z"/></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="3" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.8" width="15.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M22.2 4.2v3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <!-- Floating Clinical Top Bar (44pt) -->
+        <div class="floating-topbar">
+          <div class="region-pill">
+            <span style="width:7px;height:7px;border-radius:50%;background:var(--artery-alert);"></span>
+            <span>胸腹 · 循环</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="angle-seg">
+            <span class="angle-btn active">前位</span>
+            <span class="angle-btn">后位</span>
+            <span class="angle-btn">侧位</span>
+          </div>
+          <div style="display:flex;gap:5px;">
+            <div class="top-icon-btn" title="三语检索">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+            </div>
+            <div class="top-icon-btn" title="FSRS 医考复习队列">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span class="srs-dot"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fullscreen Multi-Layer Anatomical SVG Viewport -->
+        <div class="viewport-stage">
+          <!-- Telemetry HUD -->
+          <div class="hud-telemetry">
+            <div><span class="hi">胸廓 · 前位</span></div>
+            <div>剥离 <span class="hi" id="hudPeelReadout">2.0 / 4.0 (L2)</span></div>
+            <div>显示 <span class="hi" id="hudModeReadout">X-RAY 18%</span></div>
+          </div>
+
+          <!-- High-Detail Multi-Layer Thoracic Anatomical Vector SVG -->
+          <svg id="thoraxSvg" width="350" height="500" viewBox="0 0 350 500" fill="none" style="margin-right:28px;" aria-label="胸廓与心脏分层解剖矢量图">
+            <defs>
+              <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#DC2626"/>
+                <stop offset="65%" stop-color="#991B1B"/>
+                <stop offset="100%" stop-color="#7F1D1D"/>
+              </linearGradient>
+              <linearGradient id="lungGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#14B8A6" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#0F766E" stop-opacity="0.1"/>
+              </linearGradient>
+              <linearGradient id="muscleGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#C25E66" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#88363E" stop-opacity="0.45"/>
+              </linearGradient>
+            </defs>
+
+            <!-- L0: INTEGUMENTARY / SKIN TORSO SILHOUETTE -->
+            <g id="layerSkin" class="anat-layer" style="opacity:0.08;">
+              <path d="M135 28 C135 55 128 74 96 86 C54 102 30 135 28 195 L38 460 L312 460 L322 195 C320 135 296 102 254 86 C222 74 215 55 215 28" stroke="#94A3B8" stroke-width="2" fill="#94A3B8" fill-opacity="0.08"/>
+            </g>
+
+            <!-- L4: VISCERA (Trachea, Bronchi, Bilateral Lungs, Diaphragm) -->
+            <g id="layerViscera" class="anat-layer" style="opacity:0.55;">
+              <!-- Trachea rings -->
+              <rect x="167" y="48" width="16" height="92" rx="6" fill="#14B8A6" fill-opacity="0.22" stroke="#14B8A6" stroke-width="1.2"/>
+              <path d="M168 62H182 M168 74H182 M168 86H182 M168 98H182 M168 110H182 M168 122H182" stroke="#14B8A6" stroke-opacity="0.55" stroke-width="1"/>
+              <!-- Right Lung (viewer's left) -->
+              <path d="M156 122 C112 128 76 172 68 256 C62 320 74 366 108 372 C136 376 154 356 158 328 C162 280 158 188 156 122Z" fill="url(#lungGrad)" stroke="#14B8A6" stroke-opacity="0.5" stroke-width="1.2"/>
+              <!-- Left Lung (viewer's right, cardiac notch) -->
+              <path d="M194 122 C238 128 274 172 282 256 C288 320 276 366 242 372 C222 375 208 358 214 332 C226 306 232 276 218 242 C208 216 196 168 194 122Z" fill="url(#lungGrad)" stroke="#14B8A6" stroke-opacity="0.5" stroke-width="1.2"/>
+              <!-- Diaphragm Dome -->
+              <path d="M62 376 Q120 342 175 364 Q232 344 288 378" stroke="#14B8A6" stroke-opacity="0.45" stroke-width="1.6" stroke-dasharray="4 3" fill="none"/>
+            </g>
+
+            <!-- L3: SKELETAL (Clavicles, Sternum, Thoracic Spine, Bilateral Ribs 1-8 — X-Ray Wireframe ready) -->
+            <g id="layerBone" class="anat-layer" style="opacity:0.32;">
+              <!-- Thoracic Vertebrae Column -->
+              <g stroke="#E2E8F0" stroke-width="1" fill="#E2E8F0" fill-opacity="0.08">
+                <rect x="163" y="88" width="24" height="20" rx="4"/>
+                <rect x="162" y="114" width="26" height="22" rx="4"/>
+                <rect x="161" y="142" width="28" height="23" rx="4"/>
+                <rect x="160" y="171" width="30" height="24" rx="4"/>
+                <rect x="160" y="201" width="30" height="24" rx="4"/>
+                <rect x="159" y="231" width="32" height="25" rx="4"/>
+                <rect x="159" y="262" width="32" height="25" rx="4"/>
+                <rect x="158" y="293" width="34" height="26" rx="4"/>
+                <rect x="158" y="325" width="34" height="26" rx="4"/>
+                <rect x="157" y="357" width="36" height="28" rx="4"/>
+              </g>
+              <!-- Bilateral Clavicles -->
+              <path d="M164 106 C132 96 96 104 62 114 C56 116 55 123 63 123 C96 115 130 109 164 117 Z" fill="#E2E8F0" fill-opacity="0.16" stroke="#E2E8F0" stroke-width="1.4"/>
+              <path d="M186 106 C218 96 254 104 288 114 C294 116 295 123 287 123 C254 115 220 109 186 117 Z" fill="#E2E8F0" fill-opacity="0.16" stroke="#E2E8F0" stroke-width="1.4"/>
+
+              <!-- Left & Right Ribs (Pairs 1-7) -->
+              <g stroke="#E2E8F0" stroke-width="2.2" fill="none" stroke-linecap="round">
+                <!-- Rib 1 -->
+                <path d="M162 118 C122 112 94 128 84 150 C96 146 124 146 158 148"/>
+                <path d="M188 118 C228 112 256 128 266 150 C254 146 226 146 192 148"/>
+                <!-- Rib 2 -->
+                <path d="M160 144 C106 138 72 162 66 188 C86 184 122 182 158 184"/>
+                <path d="M190 144 C244 138 278 162 284 188 C264 184 228 182 192 184"/>
+                <!-- Rib 3 -->
+                <path d="M158 174 C96 168 60 198 56 228 C82 222 122 218 160 220"/>
+                <path d="M192 174 C254 168 290 198 294 228 C268 222 228 218 190 220"/>
+                <!-- Rib 4 -->
+                <path d="M158 206 C92 200 54 234 52 268 C82 260 124 256 161 256"/>
+                <path d="M192 206 C258 200 296 234 298 268 C268 260 226 256 189 256"/>
+                <!-- Rib 5 -->
+                <path d="M158 240 C94 236 56 270 58 308 C88 298 128 290 163 288"/>
+                <path d="M192 240 C256 236 294 270 292 308 C262 298 222 290 187 288"/>
+                <!-- Rib 6 -->
+                <path d="M159 276 C98 274 64 308 68 346 C98 334 132 318 164 314"/>
+                <path d="M191 276 C252 274 286 308 282 346 C252 334 218 318 186 314"/>
+                <!-- Rib 7 (Costal arch) -->
+                <path d="M160 314 C106 316 78 346 86 382 C112 368 142 344 168 334"/>
+                <path d="M190 314 C244 316 272 346 264 382 C238 368 208 344 182 334"/>
+              </g>
+
+              <!-- Sternum (Manubrium + Body + Xiphoid) -->
+              <path d="M161 114 L189 114 L185 152 L187 290 L175 326 L163 290 L165 152 Z" fill="#E2E8F0" fill-opacity="0.14" stroke="#E2E8F0" stroke-width="1.5"/>
+            </g>
+
+            <!-- L2: NEUROVASCULAR (Heart, Vena Cava, Aortic Arch, Vagus/Phrenic Nerves) -->
+            <g id="layerNeurovascular" class="anat-layer" style="opacity:1;">
+              <!-- Superior Vena Cava & Brachiocephalic Veins (Cobalt Blue) -->
+              <g id="veinsGroup">
+                <path d="M126 112 C136 134 148 148 153 168 L153 236 C153 242 165 242 165 236 L165 162 C164 144 178 134 196 118 L188 110 C172 124 162 134 157 146 C150 132 142 118 134 106 Z" fill="#3B82F6" fill-opacity="0.72" stroke="#60A5FA" stroke-width="1.1"/>
+                <!-- Inferior Vena Cava -->
+                <path d="M150 318 L166 318 L166 392 L150 392 Z" fill="#3B82F6" fill-opacity="0.62" stroke="#60A5FA" stroke-width="1"/>
+              </g>
+
+              <!-- Descending Thoracic Aorta & Supra-aortic branches (Artery Red) -->
+              <g id="arteriesGroup">
+                <!-- Descending aorta behind heart -->
+                <path d="M188 188 L202 188 L198 408 L184 408 Z" fill="#EF4444" fill-opacity="0.52" stroke="#F87171" stroke-width="1"/>
+                <!-- Aortic Arch + 3 Great Branches (Brachiocephalic, L. Common Carotid, L. Subclavian) -->
+                <path d="M174 176 C174 150 208 150 208 182 L195 186 C195 168 185 168 185 178 Z" fill="#EF4444" stroke="#FCA5A5" stroke-width="1"/>
+                <path d="M178 159 L167 110" stroke="#EF4444" stroke-width="6" stroke-linecap="round"/>
+                <path d="M190 156 L188 104" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+                <path d="M201 160 L212 112" stroke="#EF4444" stroke-width="5" stroke-linecap="round"/>
+              </g>
+
+              <!-- Heart (Myocardium & Ventricles) -->
+              <g id="heartBody">
+                <path d="M168 228 C144 236 138 274 152 308 C166 340 202 362 228 352 C248 344 252 308 238 274 C226 244 206 226 184 224 Z" fill="url(#heartGrad)" stroke="#F87171" stroke-width="1.3"/>
+                <!-- Pulmonary Trunk -->
+                <path d="M188 250 C186 228 196 212 216 206" stroke="#60A5FA" stroke-width="11" stroke-linecap="round" stroke-opacity="0.82"/>
+                <!-- Coronary Arteries tracing on surface -->
+                <path d="M188 252 C196 274 208 302 218 334 M196 276 C182 288 172 302 164 316" stroke="#FCA5A5" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+              </g>
+
+              <!-- Vagus & Phrenic Nerves (Amber) -->
+              <g id="nervesGroup" stroke="#FBBF24" stroke-width="1.7" fill="none" stroke-linecap="round">
+                <path d="M148 96 C144 148 142 206 140 278 C139 312 146 344 152 366"/>
+                <path d="M206 96 C214 144 220 198 232 254 C242 298 240 338 236 364"/>
+                <!-- Left Recurrent Laryngeal loop under aortic arch -->
+                <path d="M210 176 C206 192 194 194 190 178" stroke-dasharray="2.5 2"/>
+              </g>
+
+              <!-- SELECTED HIGHLIGHTED STRUCTURE: ASCENDING AORTA (TA2: 4176) -->
+              <g id="selectedAorta">
+                <path d="M174 244 C172 218 171 196 175 176 C180 171 189 172 191 178 C189 200 189 222 192 246 C186 252 178 251 174 244 Z" fill="#EF4444" stroke="#22D3EE" stroke-width="2.8"/>
+                <!-- Target Reticle Crosshair -->
+                <circle cx="182" cy="212" r="15" stroke="#22D3EE" stroke-width="1.4" fill="none"/>
+                <circle cx="182" cy="212" r="3.2" fill="#22D3EE"/>
+                <!-- Precision Callout Leader Line -->
+                <polyline points="196,204 226,176 286,176" stroke="#22D3EE" stroke-width="1.3" fill="none"/>
+                <rect x="218" y="151" width="114" height="23" rx="6" fill="#0E1116" fill-opacity="0.92" stroke="#22D3EE" stroke-width="1"/>
+                <text x="275" y="166" text-anchor="middle" fill="#22D3EE" font-family="SF Mono, monospace" font-size="9.5" font-weight="700">升主动脉 · TA2:4176</text>
+              </g>
+            </g>
+
+            <!-- L1: MUSCULAR (Pectoralis Major Fibers — fades out when peel >= 2) -->
+            <g id="layerMuscle" class="anat-layer" style="opacity:0.06;">
+              <path d="M168 122 C132 120 92 134 54 166 C48 214 68 258 118 264 C146 266 164 252 168 232 Z" fill="url(#muscleGrad)" stroke="#C25E66" stroke-width="1.2"/>
+              <path d="M182 122 C218 120 258 134 296 166 C302 214 282 258 232 264 C204 266 186 252 182 232 Z" fill="url(#muscleGrad)" stroke="#C25E66" stroke-width="1.2"/>
+              <path d="M164 148 L72 174 M164 176 L64 198 M164 204 L76 226 M186 148 L278 174 M186 176 L286 198 M186 204 L274 226" stroke="#F8FAFC" stroke-opacity="0.22" stroke-width="1"/>
+            </g>
+          </svg>
+
+          <!-- Right Vertical 5-Layer Peel Slider + X-Ray / Isolate -->
+          <div class="peel-rail" role="region" aria-label="5层深度剥离控制条">
+            <span class="rail-title">DEPTH</span>
+            <button class="layer-node peeled" id="ln0" onclick="setPeel(0)" title="L0 皮肤体表">
+              <span>L0</span><span>皮肤</span>
+            </button>
+            <button class="layer-node peeled" id="ln1" onclick="setPeel(1)" title="L1 浅/深层肌肉">
+              <span>L1</span><span>肌肉</span>
+            </button>
+            <button class="layer-node active-layer" id="ln2" onclick="setPeel(2)" title="L2 血管与神经">
+              <span>L2</span><span>脉管</span>
+            </button>
+            <button class="layer-node" id="ln3" onclick="setPeel(3)" title="L3 骨骼与关节">
+              <span>L3</span><span>骨骼</span>
+            </button>
+            <button class="layer-node" id="ln4" onclick="setPeel(4)" title="L4 内脏器官">
+              <span>L4</span><span>脏器</span>
+            </button>
+            <div class="rail-divider"></div>
+            <button class="rail-tool-btn on" id="railXray" onclick="toggleXRay()">X-RAY</button>
+            <button class="rail-tool-btn" id="railIso" onclick="toggleIsolate()">ISO</button>
+          </div>
+        </div>
+
+        <!-- Bottom Peek Clinical Drawer -->
+        <div class="peek-drawer">
+          <div class="drawer-grabber"></div>
+          <div class="struct-title-row">
+            <div>
+              <div class="struct-zh">
+                <span>升主动脉</span>
+                <span class="ta2-badge">TA2: 4176</span>
+              </div>
+              <div class="struct-latin">Aorta ascendens <span class="struct-en">· Ascending aorta</span></div>
+            </div>
+            <button class="cyan-mini-cta">+ FSRS</button>
+          </div>
+          <div class="peek-meta-row">
+            <span class="sys-tag">● 循环系统 · L2 血管神经层</span>
+            <span style="font-size:11px;color:var(--highlight-cyan);font-weight:600;">上拉展开医考考点 ↑</span>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 2: 结构医考考点详情抽屉 ==================== -->
+  <div class="screen-column">
+    <div class="screen-caption">
+      <div>
+        <div class="screen-num">Screen 02 · Clinical Inspector</div>
+        <div class="screen-name">结构医考考点详情抽屉</div>
+      </div>
+      <span class="screen-tag">展开态 70% · 三语/TA2</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <div class="darkroom-grid"></div>
+
+        <!-- Status Bar -->
+        <div class="ios-statusbar">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="ios-status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="4.5" y="4" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 8.8a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm-3.2-2.2a5 5 0 0 1 6.4 0l-1 1.2a3.5 3.5 0 0 0-4.4 0l-1-1.2zm-2.6-2.5a8.6 8.6 0 0 1 11.6 0l-1 1.2a7 7 0 0 0-9.6 0l-1-1.2z"/></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="3" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.8" width="15.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M22.2 4.2v3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <!-- Dimmed Viewport Peek Above Drawer -->
+        <div class="peek-top-preview">
+          <svg width="260" height="120" viewBox="0 0 260 120" fill="none" style="opacity:0.85;">
+            <path d="M90 10 C70 40 72 86 98 110 M170 10 C190 40 188 86 162 110" stroke="#E2E8F0" stroke-opacity="0.22" stroke-width="1.8"/>
+            <path d="M122 108 C120 74 120 44 125 22 C131 16 141 18 142 25 C140 50 140 78 143 108 Z" fill="#EF4444" stroke="#22D3EE" stroke-width="2.6"/>
+            <circle cx="132" cy="60" r="14" stroke="#22D3EE" stroke-width="1.2" stroke-dasharray="3 2" fill="rgba(34,211,238,0.12)"/>
+            <text x="158" y="48" fill="#22D3EE" font-family="SF Mono, monospace" font-size="10">ISOLATE · TA2:4176</text>
+          </svg>
+        </div>
+
+        <!-- Expanded Clinical Details Drawer -->
+        <div class="expanded-drawer">
+          <div>
+            <div class="drawer-grabber"></div>
+
+            <!-- Trilingual Header + Speech Button -->
+            <div class="trilingual-box">
+              <div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <span style="font-size:22px;font-weight:700;">升主动脉</span>
+                  <span class="ta2-badge">TA2: 4176</span>
+                </div>
+                <div class="struct-latin" style="font-size:16px;margin-top:4px;">Aorta ascendens</div>
+                <div class="struct-en" style="margin-top:2px;">EN: Ascending aorta · 拉丁/英文点击朗读</div>
+                <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;">
+                  <span class="sys-tag">循环系统 Cardiovascular</span>
+                  <span style="font-family:var(--font-mono);font-size:10px;padding:4px 8px;border-radius:7px;background:var(--slice-elevated);border:1px solid var(--hairline-grid);color:var(--text-secondary);">胸腹 · 中纵隔</span>
+                </div>
+              </div>
+              <button class="audio-speak-btn" title="朗读中/英/拉丁学名">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </button>
+            </div>
+
+            <!-- Structured Medical Exam Details -->
+            <div class="spec-kv-list">
+              <div class="kv-card">
+                <div class="kv-label"><span>起止点与走行 · ORIGIN &amp; COURSE</span><span>必考</span></div>
+                <div class="kv-val">起自左心室主动脉口，向右前上方斜行至右侧第 2 胸肋关节高度，移行为主动脉弓；全长约 5cm，包被于纤维心包内。</div>
+              </div>
+              <div class="kv-card">
+                <div class="kv-label"><span>主要分支 · BRANCHES</span><span>血供核心</span></div>
+                <div class="kv-val">起始部膨大形成三个主动脉窦（Valsalva 窦），分别发出<strong>左冠状动脉</strong>与<strong>右冠状动脉</strong>营养心肌。</div>
+              </div>
+              <div class="kv-card">
+                <div class="kv-label"><span>毗邻与神经关联 · RELATIONS</span><span>局解</span></div>
+                <div class="kv-val">左侧邻肺动脉干，右侧邻上腔静脉；心深丛交感与迷走神经纤维沿其外膜下行分布。</div>
+              </div>
+            </div>
+
+            <!-- Amber Clinical Pearl Highlight Card -->
+            <div class="clinical-pearl-card">
+              <div class="pearl-head">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                <span>医考高频考点 · Clinical Pearl</span>
+              </div>
+              <div style="font-size:11.8px;line-height:1.48;color:#FEF3C7;">
+                执医解剖高频题：升主动脉的唯一直接分支为左、右冠状动脉（非头臂干），后主动脉窦（无冠窦）不发出冠状动脉。
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <button class="primary-cyan-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+              <span>加入 FSRS 重点复习（预计 1 天后回溯）</span>
+            </button>
+            <div class="disclaimer-micro">仅供医学解剖教育参考，不构成任何临床诊断或医疗建议 · TA2</div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 3: 8 大系统索引与三语检索 ==================== -->
+  <div class="screen-column">
+    <div class="screen-caption">
+      <div>
+        <div class="screen-num">Screen 03 · Index &amp; Search</div>
+        <div class="screen-name">8 大系统索引与三语检索</div>
+      </div>
+      <span class="screen-tag">400 医考高频结构</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <div class="darkroom-grid"></div>
+
+        <!-- Status Bar -->
+        <div class="ios-statusbar">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="ios-status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="4.5" y="4" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 8.8a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm-3.2-2.2a5 5 0 0 1 6.4 0l-1 1.2a3.5 3.5 0 0 0-4.4 0l-1-1.2zm-2.6-2.5a8.6 8.6 0 0 1 11.6 0l-1 1.2a7 7 0 0 0-9.6 0l-1-1.2z"/></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="3" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.8" width="15.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M22.2 4.2v3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <div class="screen-pad">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:18px;font-weight:700;">系统图谱与三语检索</span>
+            <span class="ta2-badge">400 STRUCTURES</span>
+          </div>
+
+          <!-- Trilingual / TA2 / Pinyin Instant Search Bar -->
+          <div class="search-input-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22D3EE" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.5" y2="16.5"/></svg>
+            <input type="text" value="xslrtj / sternocleido / TA2-2276" aria-label="三语医学检索"/>
+          </div>
+
+          <!-- Instant Hit Preview -->
+          <div class="search-hit-chip">
+            <div>
+              <span style="font-weight:700;color:var(--text-primary);">胸锁乳突肌</span>
+              <span style="font-family:var(--font-serif);font-style:italic;color:var(--text-secondary);margin-left:6px;">M. sternocleidomastoideus</span>
+            </div>
+            <span style="font-family:var(--font-mono);font-size:10px;color:var(--highlight-cyan);">定位 →</span>
+          </div>
+
+          <!-- 4 Regional Quick Filters -->
+          <div class="region-pills-row">
+            <div class="reg-chip active">全身系统</div>
+            <div class="reg-chip">头颈</div>
+            <div class="reg-chip">胸腹</div>
+            <div class="reg-chip">上下肢</div>
+          </div>
+
+          <!-- 8 Systems Grid (Total = 400 Structures) -->
+          <div class="systems-grid">
+            <!-- 1. Skeletal (FREE 50/50 Core) -->
+            <div class="sys-card free-card">
+              <div>
+                <div class="sys-card-top">
+                  <span style="width:10px;height:10px;border-radius:3px;background:var(--bone-ivory);"></span>
+                  <span class="sys-badge-free">FREE · 50/50</span>
+                </div>
+                <div class="sys-name-zh">骨骼系统</div>
+                <div class="sys-name-en">Systema skeletale</div>
+              </div>
+              <div class="sys-bar-wrap">
+                <div class="sys-bar-meta"><span>已掌握 38/70</span><span style="color:var(--success-mint)">54%</span></div>
+                <div class="sys-bar-track"><div class="sys-bar-fill" style="width:54%;background:var(--success-mint);"></div></div>
+              </div>
+            </div>
+
+            <!-- 2. Muscular -->
+            <div class="sys-card">
+              <div>
+                <div class="sys-card-top">
+                  <span style="width:10px;height:10px;border-radius:3px;background:var(--muscle-coral);"></span>
+                  <span class="sys-badge-pro">PRO · 70</span>
+                </div>
+                <div class="sys-name-zh">肌肉系统</div>
+                <div class="sys-name-en">Systema musculare</div>
+              </div>
+              <div class="sys-bar-wrap">
+                <div class="sys-bar-meta"><span>掌握度 24/70</span><span>34%</span></div>
+                <div class="sys-bar-track"><div class="sys-bar-fill" style="width:34%;background:var(--muscle-coral);"></div></div>
+              </div>
+            </div>
+
+            <!-- 3. Cardiovascular -->
+            <div class="sys-card">
+              <div>
+                <div class="sys-card-top">
+                  <span style="width:10px;height:10px;border-radius:3px;background:var(--artery-alert);"></span>
+                  <span class="sys-badge-pro">PRO · 55</span>
+                </div>
+                <div class="sys-name-zh">循环系统</div>
+                <div class="sys-name-en">Systema cardiovasculare</div>
+              </div>
+              <div class="sys-bar-wrap">
+                <div class="sys-bar-meta"><span>掌握度 31/55</span><span style="color:var(--artery-alert)">56%</span></div>
+                <div class="sys-bar-track"><div class="sys-bar-fill" style="width:56%;background:var(--artery-alert);"></div></div>
+              </div>
+            </div>
+
+            <!-- 4. Nervous -->
+            <div class="sys-card">
+              <div>
+                <div class="sys-card-top">
+                  <span style="width:10px;height:10px;border-radius:3px;background:var(--nerve-amber);"></span>
+                  <span class="sys-badge-pro">PRO · 60</span>
+                </div>
+                <div class="sys-name-zh">神经系统</div>
+                <div class="sys-name-en">Systema nervosum</div>
+              </div>
+              <div class="sys-bar-wrap">
+                <div class="sys-bar-meta"><span>掌握度 19/60</span><span style="color:var(--nerve-amber)">32%</span></div>
+                <div class="sys-bar-track"><div class="sys-bar-fill" style="width:32%;background:var(--nerve-amber);"></div></div>
+              </div>
+            </div>
+
+            <!-- 5. Respiratory -->
+            <div class="sys-card">
+              <div>
+                <div class="sys-card-top">
+                  <span style="width:10px;height:10px;border-radius:3px;background:var(--viscera-teal);"></span>
+                  <span class="sys-badge-pro">PRO · 35</span>
+                </div>
+                <div class="sys-name-zh">呼吸系统</div>
+                <div class="sys-name-en">Systema respiratorium</div>
+              </div>
+              <div class="sys-bar-wrap">
+                <div class="sys-bar-meta"><span>掌握度 15/35</span><span>43%</span></div>
+                <div class="sys-bar-track"><div class="sys-bar-fill" style="width:43%;background:var(--viscera-teal);"></div></div>
+              </div>
+            </div>
+
+            <!-- 6. Digestive -->
+            <div class="sys-card">
+              <div>
+                <div class="sys-card-top">
+                  <span style="width:10px;height:10px;border-radius:3px;background:#38BDF8;"></span>
+                  <span class="sys-badge-pro">PRO · 45</span>
+                </div>
+                <div class="sys-name-zh">消化系统</div>
+                <div class="sys-name-en">Systema digestorium</div>
+              </div>
+              <div class="sys-bar-wrap">
+                <div class="sys-bar-meta"><span>掌握度 18/45</span><span>40%</span></div>
+                <div class="sys-bar-track"><div class="sys-bar-fill" style="width:40%;background:#38BDF8;"></div></div>
+              </div>
+            </div>
+
+            <!-- 7. Urinary -->
+            <div class="sys-card">
+              <div>
+                <div class="sys-card-top">
+                  <span style="width:10px;height:10px;border-radius:3px;background:var(--vein-cobalt);"></span>
+                  <span class="sys-badge-pro">PRO · 35</span>
+                </div>
+                <div class="sys-name-zh">泌尿系统</div>
+                <div class="sys-name-en">Systema urinarium</div>
+              </div>
+              <div class="sys-bar-wrap">
+                <div class="sys-bar-meta"><span>掌握度 12/35</span><span>34%</span></div>
+                <div class="sys-bar-track"><div class="sys-bar-fill" style="width:34%;background:var(--vein-cobalt);"></div></div>
+              </div>
+            </div>
+
+            <!-- 8. Endocrine -->
+            <div class="sys-card">
+              <div>
+                <div class="sys-card-top">
+                  <span style="width:10px;height:10px;border-radius:3px;background:#A78BFA;"></span>
+                  <span class="sys-badge-pro">PRO · 30</span>
+                </div>
+                <div class="sys-name-zh">内分泌系统</div>
+                <div class="sys-name-en">Glandulae endocrinae</div>
+              </div>
+              <div class="sys-bar-wrap">
+                <div class="sys-bar-meta"><span>掌握度 10/30</span><span>33%</span></div>
+                <div class="sys-bar-track"><div class="sys-bar-fill" style="width:33%;background:#A78BFA;"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 4: PIN QUIZ & FSRS 复习 ==================== -->
+  <div class="screen-column">
+    <div class="screen-caption">
+      <div>
+        <div class="screen-num">Screen 04 · Pin Quiz &amp; FSRS</div>
+        <div class="screen-name">标签定位测验与 FSRS 复习</div>
+      </div>
+      <span class="screen-tag">可点击四选一交互</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <div class="darkroom-grid"></div>
+        <div class="darkroom-vignette"></div>
+
+        <!-- Status Bar -->
+        <div class="ios-statusbar">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="ios-status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="4.5" y="4" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 8.8a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm-3.2-2.2a5 5 0 0 1 6.4 0l-1 1.2a3.5 3.5 0 0 0-4.4 0l-1-1.2zm-2.6-2.5a8.6 8.6 0 0 1 11.6 0l-1 1.2a7 7 0 0 0-9.6 0l-1-1.2z"/></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="3" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.8" width="15.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M22.2 4.2v3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <!-- Quiz Prompt Banner -->
+        <div class="quiz-prompt-banner">
+          <div class="quiz-meta-top">
+            <span>PIN QUIZ · 06 / 10 · 头颈局解</span>
+            <span style="color:var(--success-mint);">自动剥离 L1 ✓</span>
+          </div>
+          <div class="quiz-target-text">请在图中点击或确认高亮结构：<span style="color:var(--highlight-cyan);">胸锁乳突肌</span></div>
+          <div style="font-size:11px;color:var(--text-secondary);margin-top:3px;">支配神经：副神经（CN XI）· 点错将红闪提示并自动加入 FSRS</div>
+        </div>
+
+        <!-- Head & Neck Lateral-Anterior SVG Viewport -->
+        <div class="viewport-stage" style="padding:4px 0;">
+          <svg width="340" height="370" viewBox="0 0 340 370" fill="none" aria-label="头颈部胸锁乳突肌定位测验图">
+            <!-- Skull & Mandible X-Ray Bone Outline -->
+            <path d="M126 42 C176 26 236 52 246 106 C252 142 238 176 218 194 L208 214 C194 222 170 222 152 214 L126 196 C108 182 104 152 110 128 C98 92 104 56 126 42 Z" fill="#E2E8F0" fill-opacity="0.06" stroke="#E2E8F0" stroke-opacity="0.34" stroke-width="1.5"/>
+            <!-- Mastoid Process landmark -->
+            <ellipse cx="196" cy="176" rx="10" ry="12" fill="#E2E8F0" fill-opacity="0.18" stroke="#E2E8F0" stroke-opacity="0.6" stroke-width="1.2"/>
+            <!-- Cervical Spine -->
+            <g stroke="#E2E8F0" stroke-opacity="0.28" fill="#E2E8F0" fill-opacity="0.06">
+              <rect x="172" y="218" width="24" height="18" rx="4"/>
+              <rect x="174" y="240" width="25" height="19" rx="4"/>
+              <rect x="176" y="263" width="26" height="19" rx="4"/>
+              <rect x="178" y="286" width="27" height="20" rx="4"/>
+            </g>
+            <!-- Clavicle & Sternum Manubrium -->
+            <path d="M98 314 C140 308 188 310 246 322 C250 326 246 334 238 332 C188 322 142 320 100 326 Z" fill="#E2E8F0" fill-opacity="0.16" stroke="#E2E8F0" stroke-opacity="0.52" stroke-width="1.4"/>
+            <!-- Common Carotid Artery (Red) -->
+            <path d="M144 316 C148 274 154 234 156 186" stroke="#EF4444" stroke-width="5.5" stroke-linecap="round" stroke-opacity="0.72"/>
+            <!-- Internal Jugular Vein (Blue) -->
+            <path d="M158 314 C162 272 167 232 170 184" stroke="#3B82F6" stroke-width="6" stroke-linecap="round" stroke-opacity="0.62"/>
+            <!-- Accessory Nerve CN XI & Brachial Plexus (Amber) -->
+            <path d="M196 188 C206 226 222 262 248 296 M206 266 L256 306" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"/>
+            <!-- Trapezius silhouette -->
+            <path d="M214 190 C236 226 258 266 286 306 L250 318 C228 282 214 244 202 206 Z" fill="#C25E66" fill-opacity="0.28" stroke="#C25E66" stroke-opacity="0.55" stroke-width="1.1"/>
+
+            <!-- HIGHLIGHTED QUIZ TARGET: STERNOCLEIDOMASTOID MUSCLE -->
+            <g>
+              <path d="M194 176 C176 218 156 262 126 314 L144 318 C160 286 174 256 186 228 L174 316 L192 318 C200 264 206 218 206 180 Z" fill="#C25E66" fill-opacity="0.88" stroke="#22D3EE" stroke-width="2.6"/>
+              <circle cx="164" cy="252" r="16" stroke="#22D3EE" stroke-width="1.4" stroke-dasharray="4 3" fill="rgba(34,211,238,0.14)"/>
+              <circle cx="164" cy="252" r="3.5" fill="#22D3EE"/>
+              <polyline points="148,248 92,232 34,232" stroke="#22D3EE" stroke-width="1.2"/>
+              <rect x="18" y="210" width="96" height="21" rx="5" fill="#0E1116" stroke="#22D3EE" stroke-width="1"/>
+              <text x="66" y="224" text-anchor="middle" fill="#22D3EE" font-family="SF Mono, monospace" font-size="9.5" font-weight="700">? TARGET PIN</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Bottom 4-Choice Confirm + FSRS Mastery Forecast -->
+        <div class="quiz-options-dock">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--text-secondary);">
+            <span id="quizStatusText">请选择匹配的中 / 拉丁学名</span>
+            <span style="font-family:var(--font-mono);color:var(--nerve-amber);">TA2-2276</span>
+          </div>
+
+          <div class="quiz-grid-4">
+            <button class="q-opt selected-ok" onclick="pickQuiz(this, true)">
+              <div class="q-opt-zh">A. 胸锁乳突肌</div>
+              <div class="q-opt-la">M. sternocleidomastoideus</div>
+            </button>
+            <button class="q-opt" onclick="pickQuiz(this, false)">
+              <div class="q-opt-zh">B. 斜方肌</div>
+              <div class="q-opt-la">M. trapezius</div>
+            </button>
+            <button class="q-opt" onclick="pickQuiz(this, false)">
+              <div class="q-opt-zh">C. 前斜角肌</div>
+              <div class="q-opt-la">M. scalenus anterior</div>
+            </button>
+            <button class="q-opt" onclick="pickQuiz(this, false)">
+              <div class="q-opt-zh">D. 颈阔肌</div>
+              <div class="q-opt-la">Platysma</div>
+            </button>
+          </div>
+
+          <div class="fsrs-predict-strip">
+            <div>
+              <span style="color:var(--success-mint);font-weight:700;">● 医考保留率预测 92%</span>
+              <span style="color:var(--text-secondary);margin-left:6px;">FSRS-6</span>
+            </div>
+            <div style="font-family:var(--font-mono);font-size:10px;color:var(--highlight-cyan);">良好: 6天 · 简单: 14天</div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SCREEN 5: ANATOMIA PRO 买断墙 ==================== -->
+  <div class="screen-column">
+    <div class="screen-caption">
+      <div>
+        <div class="screen-num">Screen 05 · Lifetime Paywall</div>
+        <div class="screen-name">Anatomia Pro 高价买断墙</div>
+      </div>
+      <span class="screen-tag">¥98 / $14.99 · 无订阅</span>
+    </div>
+
+    <div class="iphone-bezel">
+      <div class="iphone-screen">
+        <div class="darkroom-grid"></div>
+        <div class="darkroom-vignette"></div>
+
+        <!-- Status Bar -->
+        <div class="ios-statusbar">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"></div>
+          <div class="ios-status-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="6" width="3" height="5" rx="1"/><rect x="4.5" y="4" width="3" height="7" rx="1"/><rect x="9" y="2" width="3" height="9" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="currentColor"><path d="M7.5 8.8a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6zm-3.2-2.2a5 5 0 0 1 6.4 0l-1 1.2a3.5 3.5 0 0 0-4.4 0l-1-1.2zm-2.6-2.5a8.6 8.6 0 0 1 11.6 0l-1 1.2a7 7 0 0 0-9.6 0l-1-1.2z"/></svg>
+            <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="3" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.8" width="15.5" height="6.4" rx="1.6" fill="currentColor"/><path d="M22.2 4.2v3.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </div>
+        </div>
+
+        <div class="pro-pad">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="mono-pill">ANATOMIA PRO · LIFETIME</span>
+            <span style="font-size:12px;color:var(--text-secondary);">✕ 关闭</span>
+          </div>
+
+          <!-- Hero Card -->
+          <div class="pro-hero-card">
+            <div style="font-size:21px;font-weight:800;letter-spacing:-0.2px;">一次买断 · 解锁全部 8 大解剖系统</div>
+            <div style="font-size:12px;color:var(--text-secondary);margin-top:5px;">零年费订阅 · 零账号绑定 · 考场与图书馆 100% 离线可用</div>
+
+            <div class="pro-price-plaque">
+              <span class="price-big">¥98</span>
+              <div style="text-align:left;">
+                <div style="font-family:var(--font-mono);font-size:12px;font-weight:700;color:var(--text-primary);">US $14.99 永久买断</div>
+                <div style="font-size:10px;color:var(--success-mint);">无隐藏附加包 · 含后续局部 3D 更新</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Free vs Pro Spec Comparison -->
+          <div class="pro-compare-list">
+            <div class="pro-row" style="font-family:var(--font-mono);font-size:10.5px;color:var(--highlight-cyan);font-weight:700;">
+              <span>SPECIFICATION</span>
+              <span>免费版 vs PRO 买断</span>
+            </div>
+            <div class="pro-row">
+              <span>解剖结构全库</span>
+              <span style="text-align:right;"><span style="color:var(--text-secondary)">骨骼 50 → </span><strong style="color:var(--highlight-cyan)">8 系统 400 结构</strong></span>
+            </div>
+            <div class="pro-row">
+              <span>5 层剥离 + X-Ray / Isolate</span>
+              <span style="color:var(--success-mint);font-weight:700;">全系统解锁 ✓</span>
+            </div>
+            <div class="pro-row">
+              <span>Pin Quiz 标签定位测验</span>
+              <span style="color:var(--success-mint);font-weight:700;">全系统 &amp; 局部混考 ✓</span>
+            </div>
+            <div class="pro-row">
+              <span>EduSRS FSRS-6 医考复习</span>
+              <span style="color:var(--success-mint);font-weight:700;">无限错题抗遗忘队列 ✓</span>
+            </div>
+            <div class="pro-row">
+              <span>离线全量矢量 + 局部 3D USDZ</span>
+              <span style="color:var(--success-mint);font-weight:700;">飞行模式 100% 可用 ✓</span>
+            </div>
+          </div>
+
+          <!-- Purchase CTA + Medical Disclaimer -->
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <button class="primary-cyan-btn" style="padding:14px 16px;font-size:14.5px;">
+              <span>立即买断 Anatomia Pro · ¥98</span>
+            </button>
+            <div style="text-align:center;font-size:10.5px;color:var(--text-secondary);">
+              恢复购买 (Restore Purchases) · 隐私政策 · 开源与 CC-BY-SA 署名
+            </div>
+            <div class="disclaimer-banner">
+              <strong>医疗教育免责声明</strong>：本应用仅限医学解剖教育与学习参考，不构成任何临床诊断、治疗或医疗建议。术语基准：Terminologia Anatomica (TA2)。
+            </div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- ==================== DESIGN SYSTEM SPEC SHEET ==================== -->
+<section class="spec-wrapper">
+  <div class="spec-panel">
+    <div class="spec-header">
+      <div>
+        <h2 style="font-size:23px;font-weight:700;">解剖 (Anatomia) · 临床暗室设计系统与 Codex SwiftUI 映射规范</h2>
+        <p style="font-size:13px;color:var(--text-secondary);margin-top:4px;">严格同步 <code>docs/DESIGN.md</code> 的 <code>AnatomiaTokens</code>、<code>AnatomyViewportProvider</code> 双模渲染协议与 <code>LayerCompositor</code> 透明度数学公式。</p>
+      </div>
+      <span class="mono-pill">Swift 6 · Canvas 60fps + RealityKit USDZ</span>
+    </div>
+
+    <!-- 1. Color Swatches -->
+    <div class="spec-section-title">1. 临床影像暗室色彩系统（AnatomiaTokens.Colors）</div>
+    <div class="swatch-grid">
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#0E1116;color:#F8FAFC;border-bottom:1px solid #2D3748;"><span>canvasVoid</span><span>#0E1116</span></div>
+        <div class="swatch-meta"><div class="swatch-name">深石墨暗室底</div><div class="swatch-desc">全屏解剖视口主背景，零眩光突出荧光结构。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#1B212B;color:#F8FAFC;"><span>sliceSurface</span><span>#1B212B</span></div>
+        <div class="swatch-meta"><div class="swatch-name">冷灰切片浮层</div><div class="swatch-desc">底部三段式考点抽屉、顶部状态条与剥离滑块底。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#242C3A;color:#F8FAFC;"><span>sliceElevated</span><span>#242C3A</span></div>
+        <div class="swatch-meta"><div class="swatch-name">卡片内嵌分组</div><div class="swatch-desc">抽屉内起止点/血供分组卡与测验选项底色。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#2D3748;color:#F8FAFC;"><span>hairlineGrid</span><span>#2D3748</span></div>
+        <div class="swatch-meta"><div class="swatch-name">1px 精密仪标线</div><div class="swatch-desc">视口坐标刻度网格、面板细描边与分隔线。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#22D3EE;color:#091015;"><span>highlightCyan</span><span>#22D3EE</span></div>
+        <div class="swatch-meta"><div class="swatch-name">组织高亮荧光青</div><div class="swatch-desc">选中结构呼吸描边、定位准星、主按钮焦点。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#EF4444;color:#F8FAFC;"><span>arteryAlert</span><span>#EF4444</span></div>
+        <div class="swatch-meta"><div class="swatch-name">动脉警示红</div><div class="swatch-desc">动脉系统填充色、测验误点红闪反馈。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#3B82F6;color:#F8FAFC;"><span>veinCobalt</span><span>#3B82F6</span></div>
+        <div class="swatch-meta"><div class="swatch-name">临床静脉钴蓝</div><div class="swatch-desc">静脉系统结构矢量着色与泌尿标识。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#FBBF24;color:#0E1116;"><span>nerveAmber</span><span>#FBBF24</span></div>
+        <div class="swatch-meta"><div class="swatch-name">神经高亮琥珀</div><div class="swatch-desc">神经分支路径、3D 徽标与临床高频考点卡。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#E2E8F0;color:#0E1116;"><span>boneIvory</span><span>#E2E8F0</span></div>
+        <div class="swatch-meta"><div class="swatch-name">骨骼象牙白</div><div class="swatch-desc">骨骼系统填充与 X-Ray 透视线框主色。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#C25E66;color:#F8FAFC;"><span>muscleCoral</span><span>#C25E66</span></div>
+        <div class="swatch-meta"><div class="swatch-name">肌肉珊瑚红</div><div class="swatch-desc">浅深层肌肉矢量轮廓与肌纤维纹路。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#14B8A6;color:#0E1116;"><span>visceraTeal</span><span>#14B8A6</span></div>
+        <div class="swatch-meta"><div class="swatch-name">脏器青绿</div><div class="swatch-desc">呼吸/消化/内脏器官深层着色。</div></div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-color" style="background:#10B981;color:#0E1116;"><span>successMint</span><span>#10B981</span></div>
+        <div class="swatch-meta"><div class="swatch-name">达标薄荷绿</div><div class="swatch-desc">免费骨骼额度徽章、Pin Quiz 命中与掌握达标。</div></div>
+      </div>
+    </div>
+
+    <!-- 2. Typography & Layer Math + SwiftUI Mapping -->
+    <div class="spec-section-title">2. 排版阶梯、层级剥离规范与 Codex SwiftUI 组件映射</div>
+    <div class="spec-two-col">
+      <table class="spec-table">
+        <thead>
+          <tr><th>视觉规范项</th><th>规格数值 / 交互定义</th><th>SwiftUI Token / 写法</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>中文主结构名</strong></td>
+            <td>SF Pro Display / PingFang SC · 22pt Semibold · <code style="color:#F8FAFC">#F8FAFC</code></td>
+            <td><span class="code-pill">.system(size: 22, weight: .semibold)</span></td>
+          </tr>
+          <tr>
+            <td><strong>拉丁学名（签名）</strong></td>
+            <td>Italic Serif · 16pt Regular（如 <em>Aorta ascendens</em>）</td>
+            <td><span class="code-pill">.system(size: 16, design: .serif).italic()</span></td>
+          </tr>
+          <tr>
+            <td><strong>TA2 编号与仪标</strong></td>
+            <td>SF Mono · 12pt Medium（如 <code>TA2: 4176</code> / <code>L2</code>）</td>
+            <td><span class="code-pill">.system(size: 12, weight: .medium, design: .monospaced)</span></td>
+          </tr>
+          <tr>
+            <td><strong>剥离透明度规则</strong></td>
+            <td>Δ = L - peelDepth；Δ≥0 → 1.0；-1&lt;Δ&lt;0 → 1+Δ；&lt;0.25 关闭命中</td>
+            <td><span class="code-pill">LayerCompositor.computeStyles(state:)</span></td>
+          </tr>
+          <tr>
+            <td><strong>X-Ray / Isolate</strong></td>
+            <td>X-Ray 非选中层降至 18%；Isolate 隐藏其余（叠加 X-Ray 留 8%）</td>
+            <td><span class="code-pill">ViewportRenderState.isXRayEnabled</span></td>
+          </tr>
+          <tr>
+            <td><strong>手势与触觉</strong></td>
+            <td>双指缩放 1.0x–5.0x、双击复位；命中触发 <span class="code-pill">.light</span> + 220ms 荧光环</td>
+            <td><span class="code-pill">UIImpactFeedbackGenerator(style: .light)</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="spec-table">
+        <thead>
+          <tr><th>原型界面 / 区域</th><th>Codex SwiftUI 视图映射</th><th>核心 Core / 共享引擎</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Screen 1 · 全屏视口</strong></td>
+            <td><span class="code-pill">AtlasWorkspaceView</span> + <span class="code-pill">LayeredVectorViewportView</span> + <span class="code-pill">LayerPeelSlider</span></td>
+            <td><span class="code-pill">AnatomyViewportProvider</span> · <span class="code-pill">LayerCompositor</span> · <span class="code-pill">VectorHitTester</span></td>
+          </tr>
+          <tr>
+            <td><strong>Screen 2 · 考点抽屉</strong></td>
+            <td><span class="code-pill">StructureDrawerSheet</span> (collapsed/peek/expanded) + <span class="code-pill">ClinicalNotesSection</span></td>
+            <td><span class="code-pill">AnatomyStructure</span> · <span class="code-pill">AnatomySRSCoordinator</span></td>
+          </tr>
+          <tr>
+            <td><strong>Screen 3 · 索引检索</strong></td>
+            <td><span class="code-pill">SystemRegionOverlay</span> + <span class="code-pill">TrilingualSearchSheet</span></td>
+            <td><span class="code-pill">TrilingualSearchEngine</span> · <span class="code-pill">EduContent</span></td>
+          </tr>
+          <tr>
+            <td><strong>Screen 4 · 测验复习</strong></td>
+            <td><span class="code-pill">PinQuizView</span> + <span class="code-pill">HighlightChoiceQuizView</span> + <span class="code-pill">SRSReviewView</span></td>
+            <td><span class="code-pill">PinQuizEngine</span> · <span class="code-pill">EduSRS.FSRSScheduler</span></td>
+          </tr>
+          <tr>
+            <td><strong>Screen 5 · 买断墙</strong></td>
+            <td><span class="code-pill">AnatomiaPaywallView</span> + <span class="code-pill">MedicalDisclaimerView</span> + <span class="code-pill">LicenseNoticeView</span></td>
+            <td><span class="code-pill">EduStore</span> (<span class="code-pill">com.hanwang.anatomia.pro.lifetime</span>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<script>
+  let peelDepth = 2; // 0:Skin, 1:Muscle, 2:Neurovascular, 3:Bone, 4:Viscera
+  let xrayOn = true;
+  let isolateOn = false;
+
+  const peelNames = ['L0 皮肤体表', 'L1 肌肉层', 'L2 血管神经', 'L3 骨骼层', 'L4 内脏层'];
+
+  function renderViewportLayers() {
+    const skin = document.getElementById('layerSkin');
+    const muscle = document.getElementById('layerMuscle');
+    const neuro = document.getElementById('layerNeurovascular');
+    const bone = document.getElementById('layerBone');
+    const viscera = document.getElementById('layerViscera');
+
+    const veins = document.getElementById('veinsGroup');
+    const arteries = document.getElementById('arteriesGroup');
+    const heart = document.getElementById('heartBody');
+    const nerves = document.getElementById('nervesGroup');
+
+    if (isolateOn) {
+      const ghost = xrayOn ? 0.08 : 0.0;
+      skin.style.opacity = 0;
+      muscle.style.opacity = 0;
+      bone.style.opacity = ghost;
+      viscera.style.opacity = 0;
+      neuro.style.opacity = 1;
+      veins.style.opacity = ghost;
+      arteries.style.opacity = ghost;
+      heart.style.opacity = ghost;
+      nerves.style.opacity = ghost;
+    } else {
+      const calcOp = (layerIdx) => {
+        const delta = layerIdx - peelDepth;
+        let base = delta >= 0 ? 1.0 : (delta > -1 ? Math.max(0, 1 + delta) : 0);
+        if (layerIdx === 0 && delta >= 0) base = 0.45;
+        if (layerIdx === 1 && delta >= 0) base = 0.78;
+        if (xrayOn && layerIdx !== 2) {
+          base = Math.min(base, layerIdx === 3 ? 0.34 : 0.22);
+        }
+        return base;
+      };
+
+      skin.style.opacity = calcOp(0);
+      muscle.style.opacity = calcOp(1);
+      neuro.style.opacity = Math.max(calcOp(2), 0.25);
+      bone.style.opacity = calcOp(3);
+      viscera.style.opacity = calcOp(4);
+      veins.style.opacity = 1;
+      arteries.style.opacity = 1;
+      heart.style.opacity = 1;
+      nerves.style.opacity = 1;
+    }
+
+    // Update rail node states
+    for (let i = 0; i <= 4; i++) {
+      const el = document.getElementById('ln' + i);
+      el.classList.remove('active-layer', 'peeled');
+      if (i === peelDepth) el.classList.add('active-layer');
+      else if (i < peelDepth) el.classList.add('peeled');
+    }
+
+    // Update buttons & HUD readouts
+    document.getElementById('railXray').classList.toggle('on', xrayOn);
+    document.getElementById('railIso').classList.toggle('on', isolateOn);
+
+    const topXray = document.getElementById('topXrayBtn');
+    topXray.classList.toggle('active', xrayOn);
+    topXray.textContent = 'X-RAY 透视：' + (xrayOn ? 'ON' : 'OFF');
+
+    const topIso = document.getElementById('topIsoBtn');
+    topIso.classList.toggle('active', isolateOn);
+    topIso.textContent = 'ISOLATE 隔离：' + (isolateOn ? 'ON' : 'OFF');
+
+    document.getElementById('topPeelLabel').textContent = peelNames[peelDepth];
+    document.getElementById('hudPeelReadout').textContent = peelDepth.toFixed(1) + ' / 4.0 (L' + peelDepth + ')';
+
+    const modeStr = isolateOn ? (xrayOn ? 'ISOLATE + X-RAY 8%' : 'ISOLATE ONLY') : (xrayOn ? 'X-RAY 18%' : 'SOLID LAYER');
+    document.getElementById('hudModeReadout').textContent = modeStr;
+    document.getElementById('s1HudTag').textContent = (isolateOn ? 'ISOLATE · ' : (xrayOn ? 'X-RAY · ' : '')) + peelNames[peelDepth];
+  }
+
+  function setPeel(level) {
+    peelDepth = level;
+    renderViewportLayers();
+  }
+
+  function cyclePeel() {
+    peelDepth = (peelDepth + 1) % 5;
+    renderViewportLayers();
+  }
+
+  function toggleXRay() {
+    xrayOn = !xrayOn;
+    renderViewportLayers();
+  }
+
+  function toggleIsolate() {
+    isolateOn = !isolateOn;
+    renderViewportLayers();
+  }
+
+  function pickQuiz(btn, isCorrect) {
+    document.querySelectorAll('.q-opt').forEach(el => {
+      el.classList.remove('selected-ok', 'selected-err');
+    });
+    const status = document.getElementById('quizStatusText');
+    if (isCorrect) {
+      btn.classList.add('selected-ok');
+      status.innerHTML = '<strong style="color:var(--success-mint)">✓ 定位命中！胸锁乳突肌 · 已更新 FSRS 记忆稳定性</strong>';
+    } else {
+      btn.classList.add('selected-err');
+      status.innerHTML = '<strong style="color:var(--artery-alert)">✕ 点偏提示：该结构为胸锁乳突肌，已自动加入 FSRS 复习队列</strong>';
+    }
+  }
+
+  // Initialize exact default state
+  renderViewportLayers();
+</script>
+</body>
+</html>

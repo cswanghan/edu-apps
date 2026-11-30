@@ -1,1 +1,2 @@
 "CFBundleDisplayName" = "音标";
+"NSMicrophoneUsageDescription" = "音标在本机录下你的发音，用来与例词对照。";

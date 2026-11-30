@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>图行 (AtlasGo) · iOS 高保真设计稿与设计规范</title>
+<style>
+  :root {
+    /* Studio Showcase Backdrop */
+    --studio-bg: #E4DFD4;
+    --studio-grid: rgba(47, 82, 73, 0.08);
+    --studio-surface: #F5F0E6;
+    --studio-border: #D2C8B6;
+    --studio-ink: #232B27;
+    --studio-muted: #5F6A64;
+
+    /* AtlasTokens.Colors (Light Parchment Default — Exact match to DESIGN.md §2.2) */
+    --parchment: #EFE7D6;
+    --ocean: #CBD8DE;
+    --forest: #2F5249;
+    --forest-soft: rgba(47, 82, 73, 0.13);
+    --coastline: #5E6B64;
+    --brass: #C48B28;
+    --brass-soft: rgba(196, 139, 40, 0.16);
+    --emerald: #2E7D5B;
+    --emerald-soft: rgba(46, 125, 91, 0.15);
+    --brick: #B84336;
+    --brick-soft: rgba(184, 67, 54, 0.14);
+    --card-surface: rgba(248, 243, 232, 0.94);
+    --card-solid: #F8F3E8;
+    --ink-primary: #232B27;
+    --ink-secondary: #5F6A64;
+    --hairline: #DCD2BE;
+
+    --font-serif: "New York", "Iowan Old Style", Georgia, "Songti SC", "STSong", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+    --font-rounded: "SF Pro Rounded", ui-rounded, -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, Monaco, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--studio-bg);
+    background-image:
+      linear-gradient(var(--studio-grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--studio-grid) 1px, transparent 1px);
+    background-size: 28px 28px;
+    color: var(--studio-ink);
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 88px;
+  }
+
+  /* Studio Top Bar */
+  .studio-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(245, 240, 230, 0.9);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--studio-border);
+    padding: 14px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+  }
+
+  .studio-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .app-icon-mini {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--forest);
+    border: 1.5px solid var(--brass);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 2px 8px rgba(35, 43, 39, 0.18);
+  }
+
+  .studio-title h1 {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .studio-title .tag {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 99px;
+    background: var(--forest-soft);
+    color: var(--forest);
+    font-family: var(--font-mono);
+  }
+
+  .studio-title p {
+    font-size: 12px;
+    color: var(--studio-muted);
+    margin-top: 2px;
+  }
+
+  .quick-nav {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .quick-nav a {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--studio-muted);
+    padding: 5px 10px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.15s ease;
+  }
+
+  .quick-nav a:hover {
+    background: rgba(255, 255, 255, 0.72);
+    border-color: var(--studio-border);
+    color: var(--ink-primary);
+  }
+
+  /* Showcase Intro */
+  .showcase-intro {
+    max-width: 1520px;
+    margin: 28px auto 12px;
+    padding: 0 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .showcase-intro h2 {
+    font-family: var(--font-serif);
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .showcase-intro p {
+    font-size: 13px;
+    color: var(--studio-muted);
+    margin-top: 5px;
+    max-width: 760px;
+    line-height: 1.55;
+  }
+
+  .spec-pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .spec-pill {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    background: rgba(248, 243, 232, 0.85);
+    border: 1px solid var(--studio-border);
+    padding: 4px 10px;
+    border-radius: 99px;
+    color: var(--forest);
+    font-weight: 600;
+  }
+
+  /* Screens Gallery Grid */
+  .screens-grid {
+    max-width: 1540px;
+    margin: 22px auto 0;
+    padding: 0 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 36px 28px;
+  }
+
+  .screen-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .frame-meta {
+    width: 393px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 6px;
+  }
+
+  .frame-meta .label {
+    font-family: var(--font-serif);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .frame-meta .code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--studio-muted);
+  }
+
+  /* iPhone 16 Pro 393x852pt Device Frame */
+  .iphone-bezel {
+    width: 413px;
+    padding: 10px;
+    border-radius: 56px;
+    background: linear-gradient(145deg, #393F3C 0%, #1F2421 48%, #2E3430 100%);
+    box-shadow:
+      0 26px 60px rgba(35, 43, 39, 0.24),
+      0 6px 18px rgba(35, 43, 39, 0.14),
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.14);
+    position: relative;
+  }
+
+  .iphone-screen {
+    width: 393px;
+    height: 852px;
+    border-radius: 47px;
+    background: var(--parchment);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    color: var(--ink-primary);
+  }
+
+  /* Status Bar (Absolute Overlay Option for Full-Screen Maps) */
+  .ios-status-bar {
+    height: 54px;
+    padding: 14px 26px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    position: relative;
+    flex-shrink: 0;
+    z-index: 30;
+  }
+
+  .ios-status-bar.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+  }
+
+  .ios-time {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .dynamic-island {
+    position: absolute;
+    left: 50%;
+    top: 11px;
+    transform: translateX(-50%);
+    width: 122px;
+    height: 34px;
+    background: #101311;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+  }
+
+  .dynamic-island::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2D4054, #0B0D12 70%);
+  }
+
+  .ios-indicators {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 2px;
+  }
+
+  .home-indicator-overlay {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(35, 43, 39, 0.28);
+    z-index: 40;
+  }
+
+  /* Full-Screen Map Canvas Layer */
+  .full-map-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
+  /* ==================== SCREEN 1: HOME FULL MAP + DRAWER ==================== */
+  .s1-top-float {
+    position: absolute;
+    top: 58px;
+    left: 14px;
+    right: 14px;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .atlas-brand-pill {
+    background: var(--card-solid);
+    border: 1px solid rgba(196, 139, 40, 0.35);
+    border-radius: 99px;
+    padding: 6px 12px 6px 7px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .compass-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--forest);
+    display: grid;
+    place-items: center;
+  }
+
+  .brand-text .t {
+    font-family: var(--font-serif);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink-primary);
+  }
+
+  .brand-text .s {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--forest);
+    margin-top: 1px;
+  }
+
+  .top-right-pills {
+    display: flex;
+    gap: 7px;
+  }
+
+  .glass-circle-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--card-solid);
+    border: 1px solid var(--hairline);
+    display: grid;
+    place-items: center;
+    color: var(--forest);
+    position: relative;
+  }
+
+  .brick-badge {
+    position: absolute;
+    top: -3px;
+    right: -3px;
+    min-width: 17px;
+    height: 17px;
+    border-radius: 99px;
+    background: var(--brick);
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    padding: 0 4px;
+    border: 1.5px solid var(--card-solid);
+  }
+
+  /* Bottom Tri-State Drawer */
+  .mode-drawer {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    background: var(--card-solid);
+    border-top-left-radius: 28px;
+    border-top-right-radius: 28px;
+    border-top: 1.5px solid rgba(196, 139, 40, 0.35);
+    padding: 10px 16px 26px;
+  }
+
+  .drawer-handle {
+    width: 38px;
+    height: 4px;
+    border-radius: 99px;
+    background: rgba(94, 107, 100, 0.35);
+    margin: 0 auto 10px;
+  }
+
+  .drawer-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+
+  .drawer-header-row h3 {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .playstyle-seg {
+    display: inline-flex;
+    background: var(--parchment);
+    border: 1px solid var(--hairline);
+    border-radius: 99px;
+    padding: 2px;
+  }
+
+  .playstyle-seg button {
+    font: 600 11px var(--font-sans);
+    min-height: 28px;
+    padding: 4px 9px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--ink-secondary);
+    cursor: pointer;
+  }
+
+  .playstyle-seg button.active {
+    background: var(--forest);
+    color: #F8F3E8;
+  }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .mode-card {
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 9px 10px;
+    position: relative;
+  }
+
+  .mode-card.featured {
+    border: 1.5px solid var(--forest);
+    background: linear-gradient(180deg, #FFFFFF 0%, rgba(47, 82, 73, 0.05) 100%);
+  }
+
+  .mode-card .mc-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+  }
+
+  .mode-card .mc-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .mode-card .mc-sub {
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+  }
+
+  .mc-pill {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 1.5px 6px;
+    border-radius: 99px;
+  }
+
+  .pill-free { background: var(--emerald-soft); color: var(--emerald); }
+  .pill-pro { background: var(--brass-soft); color: #996A15; }
+  .pill-cn { background: var(--forest-soft); color: var(--forest); }
+  .pill-brick { background: var(--brick-soft); color: var(--brick); }
+
+  .mini-bar-bg {
+    height: 4px;
+    background: var(--parchment);
+    border-radius: 99px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+
+  .mini-bar-fill {
+    height: 100%;
+    background: var(--emerald);
+    border-radius: 99px;
+  }
+
+  .rank-strip {
+    background: var(--parchment);
+    border: 1px solid var(--hairline);
+    border-radius: 12px;
+    padding: 8px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+  }
+
+  .rank-strip strong {
+    font-family: var(--font-serif);
+    color: var(--forest);
+    font-size: 12px;
+  }
+
+  /* ==================== SCREEN 2: ACTIVE QUIZ MAP CANVAS ==================== */
+  .quiz-top-card {
+    position: absolute;
+    top: 56px;
+    left: 14px;
+    right: 14px;
+    z-index: 25;
+    background: var(--card-surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(196, 139, 40, 0.42);
+    border-radius: 20px;
+    padding: 11px 13px 12px;
+    box-shadow: 0 8px 24px rgba(35, 43, 39, 0.14);
+  }
+
+  .qt-meta-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 7px;
+  }
+
+  .qt-left-grp {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .mini-back {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--parchment);
+    border: 1px solid var(--hairline);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: var(--ink-primary);
+  }
+
+  .qt-progress {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink-secondary);
+  }
+
+  .streak-pill {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #9A6813;
+    background: var(--brass-soft);
+    border: 1px solid rgba(196, 139, 40, 0.35);
+    padding: 3px 9px;
+    border-radius: 99px;
+  }
+
+  .qt-prompt {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+
+  .qt-prompt .ask {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    font-weight: 600;
+  }
+
+  .qt-prompt .target {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    letter-spacing: -0.01em;
+    margin-left: 4px;
+  }
+
+  .qt-prompt .en-sub {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--forest);
+  }
+
+  .map-controls-br {
+    position: absolute;
+    right: 14px;
+    bottom: 92px;
+    z-index: 24;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    align-items: center;
+  }
+
+  .zoom-pill {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    background: var(--card-surface);
+    border: 1px solid var(--hairline);
+    color: var(--forest);
+    padding: 4px 8px;
+    border-radius: 99px;
+    box-shadow: 0 3px 10px rgba(35, 43, 39, 0.12);
+  }
+
+  .bearing-bottom-toast {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 26px;
+    z-index: 25;
+    background: var(--card-surface);
+    backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(184, 67, 54, 0.38);
+    border-radius: 16px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 8px 22px rgba(35, 43, 39, 0.15);
+  }
+
+  .bt-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+
+  .bt-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--brick-soft);
+    color: var(--brick);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    font-weight: 800;
+    font-size: 14px;
+  }
+
+  .bt-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .bt-sub {
+    font-size: 11px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .bt-bearing {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    color: #9A6813;
+    background: var(--brass-soft);
+    padding: 5px 9px;
+    border-radius: 10px;
+    white-space: nowrap;
+  }
+
+  /* ==================== SCREEN 3: CHINA 34 MAPKIT COMPLIANCE ==================== */
+  .cn-compliance-chip {
+    position: absolute;
+    top: 56px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 26;
+    background: rgba(47, 82, 73, 0.92);
+    color: #F8F3E8;
+    border-radius: 99px;
+    padding: 4px 11px;
+    font-size: 10.5px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 3px 10px rgba(35, 43, 39, 0.18);
+    white-space: nowrap;
+  }
+
+  .mapkit-watermark {
+    position: absolute;
+    left: 14px;
+    bottom: 92px;
+    z-index: 20;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 6px;
+    padding: 2px 7px;
+    font-size: 9.5px;
+    font-weight: 600;
+    color: #4A5550;
+  }
+
+  .cn-success-toast {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    bottom: 26px;
+    z-index: 25;
+    background: var(--card-surface);
+    backdrop-filter: blur(14px);
+    border: 1.5px solid rgba(46, 125, 91, 0.45);
+    border-radius: 16px;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 8px 22px rgba(35, 43, 39, 0.14);
+  }
+
+  .btn-forest-sm {
+    background: var(--forest);
+    color: #F8F3E8;
+    border: none;
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  /* ==================== SCREEN 4: SUMMARY & FSRS MISTAKES ==================== */
+  .sheet-body {
+    flex: 1;
+    padding: 6px 18px 26px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .summary-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .summary-header h3 {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .close-btn-round {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--card-solid);
+    border: 1px solid var(--hairline);
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+    color: var(--ink-secondary);
+  }
+
+  .expedition-crest-card {
+    background: var(--forest);
+    color: #F8F3E8;
+    border-radius: 18px;
+    padding: 14px 15px;
+    border: 1.5px solid var(--brass);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    box-shadow: 0 6px 18px rgba(47, 82, 73, 0.22);
+  }
+
+  .crest-left {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .brass-seal {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: rgba(196, 139, 40, 0.22);
+    border: 1.5px solid var(--brass);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .crest-title {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  .crest-sub {
+    font-size: 11px;
+    opacity: 0.82;
+    margin-top: 2px;
+  }
+
+  .xp-pill {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 800;
+    color: #F7D488;
+    background: rgba(0, 0, 0, 0.22);
+    padding: 5px 10px;
+    border-radius: 99px;
+  }
+
+  .metrics-3col {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .metric-card {
+    background: var(--card-solid);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 11px 8px;
+    text-align: center;
+  }
+
+  .metric-card .val {
+    font-family: var(--font-mono);
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--ink-primary);
+  }
+
+  .metric-card .lbl {
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    margin-top: 3px;
+  }
+
+  .rank-progress-box {
+    background: var(--card-solid);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+  }
+
+  .rp-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 6px;
+  }
+
+  .rp-track {
+    height: 7px;
+    background: var(--parchment);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .rp-fill {
+    width: 68%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--forest) 0%, var(--brass) 100%);
+    border-radius: 99px;
+  }
+
+  .fsrs-section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+  }
+
+  .fsrs-section-head h4 {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  .mistake-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+
+  .mistake-card {
+    background: var(--card-solid);
+    border: 1px solid var(--hairline);
+    border-left: 3.5px solid var(--brick);
+    border-radius: 14px;
+    padding: 10px 11px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .mk-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .flag-frame {
+    width: 42px;
+    height: 28px;
+    border-radius: 5px;
+    overflow: hidden;
+    border: 1px solid rgba(35, 43, 39, 0.16);
+    flex-shrink: 0;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+  }
+
+  .mk-name {
+    font-family: var(--font-serif);
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+
+  .mk-meta {
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .mk-map-thumb {
+    width: 48px;
+    height: 36px;
+    background: var(--ocean);
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+
+  .summary-actions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .btn-forest-full {
+    width: 100%;
+    background: var(--forest);
+    color: #F8F3E8;
+    border: 1.5px solid rgba(196, 139, 40, 0.4);
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(47, 82, 73, 0.24);
+  }
+
+  .btn-parchment-full {
+    width: 100%;
+    background: var(--card-solid);
+    color: var(--ink-primary);
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 11px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* ==================== SCREEN 5: VINTAGE TICKET PAYWALL ==================== */
+  .pw-banner {
+    background: var(--forest);
+    color: #F8F3E8;
+    padding: 58px 20px 18px;
+    text-align: center;
+    position: relative;
+    border-bottom: 2px solid var(--brass);
+  }
+
+  .pw-banner-close {
+    position: absolute;
+    top: 56px;
+    right: 16px;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: #F8F3E8;
+    display: grid;
+    place-items: center;
+    font-size: 15px;
+  }
+
+  .pw-banner h2 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 700;
+    margin-top: 6px;
+  }
+
+  .pw-banner p {
+    font-size: 11.5px;
+    opacity: 0.84;
+    margin-top: 4px;
+  }
+
+  .pw-body {
+    flex: 1;
+    padding: 14px 16px 26px;
+    display: flex;
+    flex-direction: column;
+    background: var(--parchment);
+  }
+
+  .ticket-card {
+    background: var(--card-solid);
+    border: 1.5px solid var(--brass);
+    border-radius: 18px;
+    padding: 13px 14px;
+    position: relative;
+    margin-bottom: 11px;
+    box-shadow: 0 6px 18px rgba(35, 43, 39, 0.08);
+  }
+
+  .ticket-card::before, .ticket-card::after {
+    content: "";
+    position: absolute;
+    top: 54%;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--parchment);
+    border: 1.5px solid var(--brass);
+  }
+
+  .ticket-card::before { left: -8px; }
+  .ticket-card::after { right: -8px; }
+
+  .ticket-kicker {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--brass);
+    text-transform: uppercase;
+  }
+
+  .ticket-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin: 4px 0 10px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--hairline);
+  }
+
+  .ticket-name {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .ticket-price .cny {
+    font-family: var(--font-serif);
+    font-size: 27px;
+    font-weight: 700;
+    color: var(--forest);
+    line-height: 1;
+  }
+
+  .ticket-price .usd {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    text-align: right;
+  }
+
+  .benefit-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-primary);
+    margin-bottom: 12px;
+  }
+
+  .benefit-list li {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .chk-emerald {
+    color: var(--emerald);
+    font-weight: 800;
+  }
+
+  .free-compare-strip {
+    background: rgba(47, 82, 73, 0.07);
+    border: 1px solid rgba(47, 82, 73, 0.16);
+    border-radius: 12px;
+    padding: 8px 11px;
+    font-size: 11px;
+    color: var(--forest);
+    margin-bottom: 11px;
+    line-height: 1.4;
+  }
+
+  .exp-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .exp-ticket {
+    background: var(--card-solid);
+    border: 1px dashed #B9A786;
+    border-radius: 13px;
+    padding: 9px 10px;
+  }
+
+  .exp-ticket .et {
+    font-family: var(--font-serif);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .exp-ticket .es {
+    font-size: 10px;
+    color: var(--ink-secondary);
+    margin: 3px 0 6px;
+  }
+
+  .exp-ticket .ep {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: #9A6813;
+    background: var(--brass-soft);
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 6px;
+  }
+
+  .pw-footer {
+    margin-top: auto;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--ink-secondary);
+  }
+
+  /* ==================== DESIGN SYSTEM SPEC SHEET ==================== */
+  .spec-sheet {
+    max-width: 1360px;
+    margin: 56px auto 0;
+    padding: 0 28px;
+  }
+
+  .spec-card {
+    background: var(--studio-surface);
+    border: 1px solid var(--studio-border);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 10px 30px rgba(35, 43, 39, 0.08);
+  }
+
+  .spec-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    border-bottom: 1px solid var(--studio-border);
+    padding-bottom: 18px;
+    margin-bottom: 26px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .spec-card-header h2 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .spec-card-header p {
+    font-size: 13px;
+    color: var(--studio-muted);
+    margin-top: 4px;
+  }
+
+  .spec-section { margin-bottom: 30px; }
+  .spec-section:last-child { margin-bottom: 0; }
+
+  .spec-section h3 {
+    font-family: var(--font-serif);
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 14px;
+    color: var(--forest);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 12px;
+  }
+
+  .swatch {
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .swatch-color {
+    height: 54px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .swatch-hex {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.88);
+    color: #232B27;
+  }
+
+  .swatch-dark-chip {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  }
+
+  .swatch-body { padding: 9px 11px; }
+  .swatch-token { font-family: var(--font-mono); font-size: 12px; font-weight: 700; }
+  .swatch-desc { font-size: 11px; color: var(--ink-secondary); margin-top: 3px; line-height: 1.4; }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #FFFFFF;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+    font-size: 12.5px;
+  }
+
+  .spec-table th, .spec-table td {
+    text-align: left;
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--hairline);
+    vertical-align: middle;
+  }
+
+  .spec-table th {
+    background: var(--parchment);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--forest);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+
+  .spec-table tr:last-child td { border-bottom: none; }
+
+  .token-code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    background: var(--parchment);
+    padding: 2px 6px;
+    border-radius: 5px;
+    color: var(--forest);
+  }
+
+  .tokens-3col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 14px;
+  }
+
+  .token-box {
+    background: #FFFFFF;
+    border: 1px solid var(--hairline);
+    border-radius: 14px;
+    padding: 14px 16px;
+  }
+
+  .token-box h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+    color: var(--forest);
+  }
+
+  .token-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  .token-box li strong {
+    color: var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- STUDIO TOP BAR -->
+  <header class="studio-header">
+    <div class="studio-brand">
+      <div class="app-icon-mini">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9.5" stroke="#C48B28" stroke-width="1.5"/>
+          <path d="M12 4.5L14.2 10.6L19.5 12L14.2 13.4L12 19.5L9.8 13.4L4.5 12L9.8 10.6Z" fill="#EFE7D6" stroke="#C48B28" stroke-width="0.9"/>
+          <circle cx="12" cy="12" r="1.8" fill="#2F5249"/>
+        </svg>
+      </div>
+      <div class="studio-title">
+        <h1>图行 · AtlasGo <span class="tag">iOS 17+ · Games (Trivia)</span></h1>
+        <p>com.hanwang.atlasgo · 19 世纪复古地图集美学 · 全屏地图即主页 + 双底图合规架构</p>
+      </div>
+    </div>
+
+    <nav class="quick-nav">
+      <a href="#screen-1">01 地图主页+抽屉</a>
+      <a href="#screen-2">02 点图实战态</a>
+      <a href="#screen-3">03 中国 34 省 MapKit</a>
+      <a href="#screen-4">04 结算与 FSRS</a>
+      <a href="#screen-5">05 Pro 票券买断墙</a>
+      <a href="#spec-sheet">设计规范</a>
+    </nav>
+  </header>
+
+  <section class="showcase-intro">
+    <div>
+      <h2>高保真核心界面全览（5 屏交互原型）</h2>
+      <p>严禁传统列表首页与 4-Tab 底栏！全屏羊皮纸矢量地图 <code>#EFE7D6</code> + 浅靛灰海洋 <code>#CBD8DE</code> + 等高线森林绿 <code>#2F5249</code> + 黄铜高亮 <code>#C48B28</code> 即为主界面；中国大陆与中国 34 省模式通过 <code>RegionMapComplianceMode</code> 强制走系统原生 <code>MapKit</code> 合规底图（仅叠 Pin 与航线，零自绘国界线）。</p>
+    </div>
+    <div class="spec-pills">
+      <span class="spec-pill">195 Countries · 34 CN Provinces</span>
+      <span class="spec-pill">Europe 44 Free</span>
+      <span class="spec-pill">¥38 / $9.99 Lifetime</span>
+      <span class="spec-pill">Dual-Renderer Compliant</span>
+    </div>
+  </section>
+
+  <!-- 5 IPHONE 16 PRO FRAMES -->
+  <main class="screens-grid">
+
+    <!-- ==================== SCREEN 1: 全屏复古地图主页 + 底部模式抽屉 ==================== -->
+    <article class="screen-unit" id="screen-1">
+      <div class="frame-meta">
+        <span class="label">01 · 全屏复古地图主页 + 底部抽屉</span>
+        <span class="code">AtlasHomeView + ModeDrawerView</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status-bar overlay">
+            <span class="ios-time">9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-indicators">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="0.8"/><rect x="4" y="5" width="2.6" height="6" rx="0.8"/><rect x="8" y="2.5" width="2.6" height="8.5" rx="0.8"/><rect x="12" y="0" width="2.6" height="11" rx="0.8"/></svg>
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 3.6C4.8 0.6 10.2 0.6 13.5 3.6"/><path d="M3.8 6.2C5.9 4.2 9.1 4.2 11.2 6.2"/><circle cx="7.5" cy="9.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.7" y="0.7" width="19.6" height="9.6" rx="2.6" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.2" height="6.2" rx="1.2" fill="currentColor"/><path d="M21.8 3.6V7.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <!-- FULL-BLEED VINTAGE PARCHMENT EUROPEAN ATLAS SVG -->
+          <div class="full-map-bg">
+            <svg viewBox="0 0 393 852" width="393" height="852" style="display:block;">
+              <defs>
+                <radialGradient id="oceanVignette" cx="50%" cy="32%" r="65%">
+                  <stop offset="0%" stop-color="#D7E2E7"/>
+                  <stop offset="100%" stop-color="#BFCFD6"/>
+                </radialGradient>
+                <filter id="coastShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" flood-color="#4A626A" flood-opacity="0.22"/>
+                </filter>
+              </defs>
+
+              <!-- Ocean Slate Canvas -->
+              <rect width="393" height="852" fill="url(#oceanVignette)"/>
+
+              <!-- Graticule Latitude / Longitude Lines -->
+              <g stroke="#5E6B64" stroke-opacity="0.22" stroke-width="0.75" fill="none">
+                <path d="M 0 115 Q 196 135 393 112"/>
+                <path d="M 0 220 Q 196 244 393 216"/>
+                <path d="M 0 328 Q 196 352 393 324"/>
+                <path d="M 0 436 Q 196 458 393 432"/>
+                <path d="M 65 0 Q 48 250 30 520"/>
+                <path d="M 150 0 Q 144 250 138 520"/>
+                <path d="M 238 0 Q 246 250 256 520"/>
+                <path d="M 326 0 Q 344 250 364 520"/>
+              </g>
+              <g fill="#5E6B64" fill-opacity="0.58" font-family="SF Mono, monospace" font-size="8.5">
+                <text x="10" y="112">60°N</text>
+                <text x="10" y="217">50°N</text>
+                <text x="10" y="325">40°N</text>
+                <text x="234" y="96">10°E</text>
+              </g>
+
+              <!-- European Landmasses (Parchment #EFE7D6 + Mastered Contour Forest #2F5249 Tint) -->
+              <g filter="url(#coastShadow)" stroke="#5E6B64" stroke-width="0.9" stroke-linejoin="round">
+                <!-- Scandinavia (Norway, Sweden, Finland) -->
+                <path d="M 184 52 L 210 38 L 228 45 L 220 82 L 204 128 L 188 158 L 174 150 L 170 118 L 176 84 Z" fill="#EFE7D6"/>
+                <path d="M 228 45 L 258 50 L 266 105 L 246 156 L 222 174 L 208 164 L 218 118 Z" fill="rgba(47,82,73,0.28)"/>
+                <path d="M 262 56 L 298 62 L 306 132 L 284 156 L 264 148 L 268 106 Z" fill="#EFE7D6"/>
+
+                <!-- UK & Ireland -->
+                <path d="M 92 162 L 108 168 L 116 196 L 128 214 L 122 232 L 94 236 L 86 218 L 96 198 L 88 182 Z" fill="rgba(47,82,73,0.34)"/>
+                <path d="M 64 198 L 80 194 L 83 216 L 68 224 L 58 214 Z" fill="rgba(47,82,73,0.28)"/>
+
+                <!-- Iberian Peninsula (Spain & Portugal) -->
+                <path d="M 48 318 L 112 316 L 130 330 L 124 366 L 94 396 L 64 394 L 58 362 Z" fill="rgba(47,82,73,0.34)"/>
+                <path d="M 46 334 L 62 332 L 59 384 L 44 382 Z" fill="#EFE7D6"/>
+
+                <!-- France -->
+                <path d="M 98 250 L 136 242 L 166 264 L 164 298 L 154 322 L 116 326 L 94 306 L 84 274 Z" fill="rgba(47,82,73,0.34)"/>
+
+                <!-- Benelux & Denmark -->
+                <path d="M 142 224 L 162 220 L 164 244 L 144 246 Z" fill="rgba(47,82,73,0.25)"/>
+                <path d="M 176 172 L 194 174 L 192 204 L 176 204 Z" fill="#EFE7D6"/>
+
+                <!-- Germany -->
+                <path d="M 164 206 L 210 202 L 222 236 L 212 268 L 172 272 L 162 246 Z" fill="rgba(47,82,73,0.34)"/>
+
+                <!-- Switzerland & Austria -->
+                <path d="M 165 274 L 190 272 L 194 289 L 168 292 Z" fill="#EFE7D6"/>
+                <path d="M 192 272 L 234 268 L 236 290 L 195 292 Z" fill="rgba(196,139,40,0.28)" stroke="#C48B28" stroke-width="1.2"/>
+
+                <!-- Italy -->
+                <path d="M 174 294 L 208 293 L 226 324 L 244 358 L 234 384 L 222 376 L 210 344 L 188 320 Z" fill="rgba(47,82,73,0.34)"/>
+                <path d="M 206 388 L 228 386 L 224 402 L 208 398 Z" fill="rgba(47,82,73,0.34)"/>
+                <path d="M 172 346 L 184 344 L 183 368 L 171 366 Z" fill="rgba(47,82,73,0.34)"/>
+
+                <!-- Poland, Czechia, Slovakia, Hungary -->
+                <path d="M 212 198 L 270 194 L 278 242 L 234 248 L 216 232 Z" fill="rgba(47,82,73,0.28)"/>
+                <path d="M 206 246 L 244 246 L 246 266 L 212 268 Z" fill="#EFE7D6"/>
+                <path d="M 244 252 L 278 248 L 278 268 L 244 270 Z" fill="#EFE7D6"/>
+                <path d="M 234 270 L 278 268 L 276 296 L 236 294 Z" fill="#EFE7D6"/>
+
+                <!-- Baltics & Eastern Europe -->
+                <path d="M 268 158 L 298 156 L 302 196 L 270 194 Z" fill="#EFE7D6"/>
+                <path d="M 278 200 L 368 192 L 386 266 L 320 278 L 280 250 Z" fill="#EFE7D6"/>
+
+                <!-- Balkans & Greece -->
+                <path d="M 222 296 L 276 296 L 304 334 L 286 368 L 260 398 L 248 364 L 236 330 Z" fill="#EFE7D6"/>
+                <path d="M 278 286 L 328 282 L 332 326 L 296 330 Z" fill="#EFE7D6"/>
+                <path d="M 316 338 L 392 330 L 393 398 L 318 394 Z" fill="#EFE7D6"/>
+              </g>
+
+              <!-- Topographic Contour Ring Details (Alps & Pyrenees) -->
+              <g fill="none" stroke="#2F5249" stroke-opacity="0.28" stroke-width="0.7" stroke-dasharray="2 2">
+                <ellipse cx="186" cy="284" rx="22" ry="9" transform="rotate(-8 186 284)"/>
+                <ellipse cx="186" cy="284" rx="13" ry="5" transform="rotate(-8 186 284)"/>
+                <ellipse cx="108" cy="322" rx="18" ry="5" transform="rotate(6 108 322)"/>
+              </g>
+
+              <!-- Vintage Map Labels -->
+              <g font-family="SF Pro Rounded, sans-serif" font-size="9" font-weight="600" fill="#2F5249" letter-spacing="1.2" opacity="0.82">
+                <text x="115" y="286">FRANCE</text>
+                <text x="174" y="242">GERMANY</text>
+                <text x="72" y="358">SPAIN</text>
+                <text x="188" y="334" transform="rotate(34 188 334)">ITALY</text>
+                <text x="230" y="226">POLAND</text>
+                <text x="24" y="274" fill="#5E6B64" font-style="italic" font-family="Georgia, serif" font-size="10">ATLANTIC</text>
+              </g>
+
+              <!-- Classic Engraved Compass Rose in Atlantic Ocean -->
+              <g transform="translate(46, 424)" opacity="0.72">
+                <circle cx="0" cy="0" r="22" fill="none" stroke="#5E6B64" stroke-width="0.8"/>
+                <circle cx="0" cy="0" r="18" fill="none" stroke="#5E6B64" stroke-width="0.5" stroke-dasharray="2 2"/>
+                <path d="M 0 -20 L 4 -4 L 20 0 L 4 4 L 0 20 L -4 4 L -20 0 L -4 -4 Z" fill="#EFE7D6" stroke="#2F5249" stroke-width="0.9"/>
+                <path d="M 0 -20 L 0 0 L 4 -4 Z" fill="#2F5249"/>
+                <path d="M 20 0 L 0 0 L 4 4 Z" fill="#2F5249"/>
+                <path d="M 0 20 L 0 0 L -4 4 Z" fill="#2F5249"/>
+                <path d="M -20 0 L 0 0 L -4 -4 Z" fill="#2F5249"/>
+                <text x="0" y="-24" text-anchor="middle" font-family="Georgia, serif" font-size="8" font-weight="700" fill="#2F5249">N</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Top Floating Bar -->
+          <div class="s1-top-float">
+            <div class="atlas-brand-pill">
+              <div class="compass-dot">
+                <svg width="16" height="16" viewBox="0 0 20 20" fill="none">
+                  <path d="M10 2.5L12 8.2L17.5 10L12 11.8L10 17.5L8 11.8L2.5 10L8 8.2Z" fill="#EFE7D6" stroke="#C48B28" stroke-width="0.8"/>
+                </svg>
+              </div>
+              <div class="brand-text">
+                <div class="t">图行 AtlasGo</div>
+                <div class="s">欧洲 · 地图问答</div>
+              </div>
+            </div>
+
+            <div class="top-right-pills">
+              <div class="glass-circle-btn" title="FSRS 错题本">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4.5 3.5H13.5C14.6 3.5 15.5 4.4 15.5 5.5V16.5H6C5.2 16.5 4.5 15.8 4.5 15V3.5Z"/><path d="M7.5 7.5H12.5M7.5 10.5H11.5"/></svg>
+              </div>
+              <div class="glass-circle-btn" title="设置">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="2.6"/><path d="M10 3.2V5M10 15V16.8M3.2 10H5M15 10H16.8M5.2 5.2L6.5 6.5M13.5 13.5L14.8 14.8M14.8 5.2L13.5 6.5M6.5 13.5L5.2 14.8" stroke-linecap="round"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Tri-State Mode Drawer (Mid-State — NO 4-Tab Bar!) -->
+          <div class="mode-drawer">
+            <div class="drawer-handle"></div>
+            <div class="drawer-header-row">
+              <h3>探索地图集</h3>
+              <div class="playstyle-seg" id="playstyleSeg" role="group" aria-label="作答方式">
+                <button type="button" class="active" aria-pressed="true" onclick="togglePlayStyle(this)">点图作答</button>
+                <button type="button" aria-pressed="false" onclick="togglePlayStyle(this)">选名速答</button>
+              </div>
+            </div>
+
+            <div class="mode-grid">
+              <div class="mode-card featured">
+                <div class="mc-top">
+                  <span class="mc-title">欧洲 44 国</span>
+                  <span class="mc-pill pill-free">免费畅玩</span>
+                </div>
+                <div class="mc-sub">在地图上找出国家</div>
+              </div>
+
+              <div class="mode-card">
+                <div class="mc-top">
+                  <span class="mc-title">世界 195 国</span>
+                  <span class="mc-pill pill-pro">PRO</span>
+                </div>
+                <div class="mc-sub">六大洲完整主权图集</div>
+              </div>
+
+              <div class="mode-card">
+                <div class="mc-top">
+                  <span class="mc-title">首都定位</span>
+                  <span class="mc-pill pill-pro">PRO</span>
+                </div>
+                <div class="mc-sub">由首都反推国家位置</div>
+              </div>
+
+              <div class="mode-card">
+                <div class="mc-top">
+                  <span class="mc-title">国旗识图</span>
+                  <span class="mc-pill pill-free">30 免费</span>
+                </div>
+                <div class="mc-sub">高清矢量旗帜辨认</div>
+              </div>
+
+              <div class="mode-card">
+                <div class="mc-top">
+                  <span class="mc-title">中国 34 省</span>
+                  <span class="mc-pill pill-cn">MapKit 合规</span>
+                </div>
+                <div class="mc-sub">省份 · 简称 · 省会定位</div>
+              </div>
+
+              <div class="mode-card">
+                <div class="mc-top">
+                  <span class="mc-title">FSRS 错题本</span>
+
+                </div>
+                <div class="mc-sub">智能间隔巩固易忘地区</div>
+              </div>
+            </div>
+
+          </div>
+
+          <div class="home-indicator-overlay"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== SCREEN 2: 点图作答实战态（核心画布） ==================== -->
+    <article class="screen-unit" id="screen-2">
+      <div class="frame-meta">
+        <span class="label">02 · 点图作答实战态（方位连线引导）</span>
+        <span class="code">VectorAtlasCanvasView + QuizOverlay</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status-bar overlay">
+            <span class="ios-time">9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-indicators">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="0.8"/><rect x="4" y="5" width="2.6" height="6" rx="0.8"/><rect x="8" y="2.5" width="2.6" height="8.5" rx="0.8"/><rect x="12" y="0" width="2.6" height="11" rx="0.8"/></svg>
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 3.6C4.8 0.6 10.2 0.6 13.5 3.6"/><path d="M3.8 6.2C5.9 4.2 9.1 4.2 11.2 6.2"/><circle cx="7.5" cy="9.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.7" y="0.7" width="19.6" height="9.6" rx="2.6" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.2" height="6.2" rx="1.2" fill="currentColor"/><path d="M21.8 3.6V7.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <!-- ZOOMED-IN CENTRAL EUROPE INTERACTIVE QUIZ SVG -->
+          <div class="full-map-bg">
+            <svg viewBox="0 0 393 852" width="393" height="852" style="display:block;">
+              <defs>
+                <marker id="brassArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+                  <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#C48B28"/>
+                </marker>
+              </defs>
+
+              <!-- Ocean Slate -->
+              <rect width="393" height="852" fill="#CBD8DE"/>
+
+              <!-- Fine Atlas Graticule -->
+              <g stroke="#5E6B64" stroke-opacity="0.2" stroke-width="0.8" fill="none">
+                <line x1="0" y1="260" x2="393" y2="260"/>
+                <line x1="0" y1="440" x2="393" y2="440"/>
+                <line x1="0" y1="620" x2="393" y2="620"/>
+                <line x1="95" y1="0" x2="95" y2="852"/>
+                <line x1="210" y1="0" x2="210" y2="852"/>
+                <line x1="325" y1="0" x2="325" y2="852"/>
+              </g>
+
+              <!-- Zoomed Central Europe Countries -->
+              <g stroke="#5E6B64" stroke-width="1.15" stroke-linejoin="round">
+                <!-- France (Answered Correct: Emerald #2E7D5B) -->
+                <path d="M -20 350 L 76 332 L 122 380 L 116 474 L 96 544 L -15 552 Z" fill="#2E7D5B" fill-opacity="0.72"/>
+
+                <!-- Benelux -->
+                <path d="M 62 276 L 116 268 L 122 356 L 76 332 Z" fill="#EFE7D6"/>
+
+                <!-- Germany (Answered Correct: Emerald) -->
+                <path d="M 118 220 L 240 208 L 266 306 L 236 420 L 124 426 L 116 336 Z" fill="#2E7D5B" fill-opacity="0.72"/>
+
+                <!-- Poland (Unanswered Parchment) -->
+                <path d="M 240 208 L 386 196 L 395 344 L 278 358 L 262 302 Z" fill="#EFE7D6"/>
+
+                <!-- Czechia (Answered Correct: Emerald) -->
+                <path d="M 228 344 L 316 346 L 328 408 L 242 414 Z" fill="#2E7D5B" fill-opacity="0.72"/>
+
+                <!-- Slovakia -->
+                <path d="M 318 378 L 396 368 L 398 430 L 314 434 Z" fill="#EFE7D6"/>
+
+                <!-- Switzerland (WRONGLY TAPPED: Soft Brick Tint!) -->
+                <path d="M 118 434 L 188 430 L 194 484 L 120 492 Z" fill="rgba(184, 67, 54, 0.24)" stroke="#B84336" stroke-width="1.8"/>
+
+                <!-- Austria (TARGET — Highlighted subtly with brass contour hint on 1st hint) -->
+                <path d="M 192 432 L 244 416 L 314 414 L 322 478 L 270 498 L 214 486 L 194 468 Z" fill="#EFE7D6" stroke="#C48B28" stroke-width="1.6" stroke-dasharray="4 3"/>
+
+                <!-- Hungary -->
+                <path d="M 314 434 L 396 430 L 395 520 L 308 518 Z" fill="#EFE7D6"/>
+
+                <!-- Slovenia & Croatia -->
+                <path d="M 244 494 L 306 492 L 302 532 L 248 530 Z" fill="#EFE7D6"/>
+                <path d="M 254 532 L 340 526 L 348 594 L 284 624 L 250 562 Z" fill="#EFE7D6"/>
+
+                <!-- Italy (Answered Correct: Emerald) -->
+                <path d="M 102 496 L 196 490 L 246 508 L 242 548 L 276 626 L 316 704 L 274 756 L 236 694 L 178 606 L 116 566 Z" fill="#2E7D5B" fill-opacity="0.72"/>
+              </g>
+
+              <!-- Micro-State Helper Ring (Liechtenstein / Luxembourg demo for zoomScale < 4.0x) -->
+              <g transform="translate(192, 456)">
+                <circle cx="0" cy="0" r="8" fill="rgba(196,139,40,0.16)" stroke="#C48B28" stroke-width="1.2"/>
+                <circle cx="0" cy="0" r="2.2" fill="#C48B28"/>
+              </g>
+              <g transform="translate(114, 356)">
+                <circle cx="0" cy="0" r="8" fill="rgba(196,139,40,0.16)" stroke="#C48B28" stroke-width="1.2"/>
+                <circle cx="0" cy="0" r="2.2" fill="#C48B28"/>
+              </g>
+
+              <!-- Unlocked Country Micro-Labels (mapLabel token) -->
+              <g font-family="SF Pro Rounded, sans-serif" font-size="11" font-weight="700" fill="#F8F3E8" letter-spacing="0.8">
+                <text x="48" y="458">法国 · FR</text>
+                <text x="166" y="330">德国 · DE</text>
+                <text x="260" y="384">捷克</text>
+                <text x="192" y="614">意大利 · IT</text>
+              </g>
+
+              <!-- WRONG TAP RIPPLE ON SWITZERLAND (wrongBrick #B84336) -->
+              <g transform="translate(154, 462)">
+                <circle cx="0" cy="0" r="28" fill="rgba(184, 67, 54, 0.14)" stroke="#B84336" stroke-width="1.2" stroke-opacity="0.45"/>
+                <circle cx="0" cy="0" r="15" fill="rgba(184, 67, 54, 0.24)" stroke="#B84336" stroke-width="1.5"/>
+                <circle cx="0" cy="0" r="5.5" fill="#B84336" stroke="#F8F3E8" stroke-width="1.8"/>
+                <rect x="-24" y="13" width="48" height="17" rx="8.5" fill="#B84336"/>
+                <text x="0" y="24.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="#FFFFFF">瑞士 ✕</text>
+              </g>
+
+              <!-- BRASS DASHED GREAT-CIRCLE GUIDANCE ARC -> EAST 420 KM -->
+              <path d="M 162 460 Q 214 424 266 454" fill="none" stroke="#C48B28" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round" marker-end="url(#brassArrow)"/>
+
+              <!-- Floating Midpoint Bearing HUD Capsule -->
+              <g transform="translate(216, 412)">
+                <rect x="-56" y="-14" width="112" height="27" rx="13.5" fill="#232B27" stroke="#C48B28" stroke-width="1.5"/>
+                <text x="0" y="3.5" text-anchor="middle" font-family="SF Mono, monospace" font-size="11.5" font-weight="700" fill="#F8F3E8">→ 向东 420 km</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Top Floating Parchment Quiz Card -->
+          <div class="quiz-top-card">
+            <div class="qt-meta-row">
+              <div class="qt-left-grp">
+                <div class="mini-back">←</div>
+                <span class="qt-progress">欧洲点图 · 3 / 15</span>
+              </div>
+              <span class="streak-pill">连击 ×6</span>
+            </div>
+            <div class="qt-prompt">
+              <div>
+                <span class="ask">请点选：</span>
+                <span class="target">奥地利</span>
+              </div>
+              <span class="en-sub">Austria</span>
+            </div>
+          </div>
+
+          <!-- Right-Bottom Zoom Controls -->
+          <div class="map-controls-br">
+            <span class="zoom-pill">3.4×</span>
+            <div class="glass-circle-btn" title="复位视口">
+              <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="10" cy="10" r="6"/><circle cx="10" cy="10" r="1.8" fill="currentColor"/><path d="M10 2V4.5M10 15.5V18M2 10H4.5M15.5 10H18" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <!-- Bottom Spatial Feedback Toast -->
+          <div class="bearing-bottom-toast">
+            <div class="bt-left">
+              <div class="bt-icon">✕</div>
+              <div>
+                <div class="bt-title">误点瑞士 · 再试一次（余 1 次机会）</div>
+                <div class="bt-sub">沿黄铜虚线向正东方向寻找内陆邻国</div>
+              </div>
+            </div>
+            <span class="bt-bearing">E · 420km</span>
+          </div>
+
+          <div class="home-indicator-overlay"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== SCREEN 3: 中国 34 省 MAPKIT 合规模式态 ==================== -->
+    <article class="screen-unit" id="screen-3">
+      <div class="frame-meta">
+        <span class="label">03 · 中国 34 省 MapKit 合规模式</span>
+        <span class="code">CompliantMapKitCanvasView (.nativeCompliantMapKit)</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen" style="background:#EEF1EC;">
+          <div class="ios-status-bar overlay">
+            <span class="ios-time">9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-indicators">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="0.8"/><rect x="4" y="5" width="2.6" height="6" rx="0.8"/><rect x="8" y="2.5" width="2.6" height="8.5" rx="0.8"/><rect x="12" y="0" width="2.6" height="11" rx="0.8"/></svg>
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 3.6C4.8 0.6 10.2 0.6 13.5 3.6"/><path d="M3.8 6.2C5.9 4.2 9.1 4.2 11.2 6.2"/><circle cx="7.5" cy="9.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.7" y="0.7" width="19.6" height="9.6" rx="2.6" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.2" height="6.2" rx="1.2" fill="currentColor"/><path d="M21.8 3.6V7.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <!-- APPLE MAPKIT NATIVE FLAT BASEMAP REPRESENTATION (ZERO SELF-DRAWN BORDERS!) -->
+          <div class="full-map-bg">
+            <svg viewBox="0 0 393 852" width="393" height="852" style="display:block;">
+              <!-- Native Apple Maps Light Flat Terrain Backdrop -->
+              <rect width="393" height="852" fill="#ECEFE9"/>
+
+              <!-- Soft Natural Terrain Elevation Blobs (Tibetan Plateau, Sichuan Basin, Coastal Sea) -->
+              <ellipse cx="62" cy="462" rx="125" ry="155" fill="#E3E6DB"/>
+              <ellipse cx="186" cy="488" rx="68" ry="54" fill="#DFE9DC"/>
+              <path d="M 332 220 C 350 320, 376 410, 393 485 L 393 852 L 298 852 C 325 760, 344 680, 360 580 C 370 500, 355 370, 332 220 Z" fill="#CFE3F0"/>
+
+              <!-- Natural River Hints (Yangtze & Yellow River — Apple Maps Clean Blue Style) -->
+              <g fill="none" stroke="#B7D4E8" stroke-width="2.4" stroke-linecap="round">
+                <path d="M 48 415 Q 112 460 170 510 T 275 496 T 364 468"/>
+                <path d="M 88 338 Q 168 308 232 356 T 335 344"/>
+              </g>
+
+              <!-- Subtle Apple Maps Major Highway Network Lines -->
+              <g fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.82">
+                <path d="M 184 484 L 238 412 L 298 310"/>
+                <path d="M 184 484 L 292 496 L 352 478"/>
+                <path d="M 184 484 L 166 604 L 245 648"/>
+                <path d="M 184 484 L 106 392"/>
+              </g>
+
+              <!-- Clean System-Style City Reference Labels (No Custom Political Border Polygons Drawn!) -->
+              <g font-family="-apple-system, PingFang SC, sans-serif" font-size="10" font-weight="500" fill="#7D8781">
+                <text x="292" y="298">北京</text>
+                <text x="348" y="464">上海</text>
+                <text x="266" y="668">广州</text>
+                <text x="218" y="514">重庆</text>
+                <text x="148" y="346">兰州</text>
+              </g>
+
+              <!-- Mastered Neighboring Province Pins (Compliant Overlay Pins ONLY) -->
+              <g>
+                <!-- Shaanxi -->
+                <circle cx="238" cy="408" r="14" fill="rgba(46, 125, 91, 0.14)"/>
+                <circle cx="238" cy="408" r="5" fill="#2E7D5B" stroke="#FFFFFF" stroke-width="1.8"/>
+                <text x="249" y="411" font-size="10.5" font-weight="700" fill="#2F5249">陕西</text>
+
+                <!-- Yunnan -->
+                <circle cx="158" cy="612" r="14" fill="rgba(46, 125, 91, 0.14)"/>
+                <circle cx="158" cy="612" r="5" fill="#2E7D5B" stroke="#FFFFFF" stroke-width="1.8"/>
+                <text x="169" y="616" font-size="10.5" font-weight="700" fill="#2F5249">云南</text>
+
+                <!-- Hubei -->
+                <circle cx="294" cy="494" r="14" fill="rgba(46, 125, 91, 0.14)"/>
+                <circle cx="294" cy="494" r="5" fill="#2E7D5B" stroke="#FFFFFF" stroke-width="1.8"/>
+                <text x="305" y="498" font-size="10.5" font-weight="700" fill="#2F5249">湖北</text>
+
+                <!-- Qinghai -->
+                <circle cx="106" cy="388" r="14" fill="rgba(46, 125, 91, 0.14)"/>
+                <circle cx="106" cy="388" r="5" fill="#2E7D5B" stroke="#FFFFFF" stroke-width="1.8"/>
+                <text x="117" y="392" font-size="10.5" font-weight="700" fill="#2F5249">青海</text>
+              </g>
+
+              <!-- ACTIVE CORRECT HIT ON SICHUAN (Interactive Pin + Dual Emerald Pulse Ring — Zero Self-Drawn Border!) -->
+              <g transform="translate(182, 488)">
+                <circle cx="0" cy="0" r="52" fill="rgba(46, 125, 91, 0.11)" stroke="#2E7D5B" stroke-width="1.2" stroke-dasharray="4 3"/>
+                <circle cx="0" cy="0" r="28" fill="rgba(46, 125, 91, 0.22)" stroke="#2E7D5B" stroke-width="1.6"/>
+                <!-- Brass & Emerald Cartographer Pin -->
+                <path d="M 0 -30 C 11 -30 18 -22 18 -12 C 18 -2 0 12 0 12 C 0 12 -18 -2 -18 -12 C -18 -22 -11 -30 0 -30 Z" fill="#2E7D5B" stroke="#F8F3E8" stroke-width="2.2"/>
+                <circle cx="0" cy="-12" r="5.5" fill="#C48B28" stroke="#F8F3E8" stroke-width="1.4"/>
+
+                <!-- Floating Province Callout Tag -->
+                <g transform="translate(0, 26)">
+                  <rect x="-54" y="-11" width="108" height="24" rx="12" fill="#2F5249" stroke="#C48B28" stroke-width="1.3"/>
+                  <text x="0" y="4.5" text-anchor="middle" font-size="11.5" font-weight="700" fill="#F8F3E8">✓ 四川省 · 成都</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Compliance Status Pill -->
+          <div class="cn-compliance-chip">
+            <svg width="11" height="11" viewBox="0 0 14 14" fill="none" stroke="#F7D488" stroke-width="1.6"><path d="M7 1.5L12 3.5V7C12 10 9.8 11.8 7 12.8C4.2 11.8 2 10 2 7V3.5L7 1.5Z"/><path d="M4.8 7.2L6.3 8.7L9.4 5.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            CN 合规底图模式 · Apple MapKit
+          </div>
+
+          <!-- Top Floating Quiz Card (Shifted slightly below compliance pill) -->
+          <div class="quiz-top-card" style="top:88px;">
+            <div class="qt-meta-row">
+              <div class="qt-left-grp">
+                <div class="mini-back">←</div>
+                <span class="qt-progress">中国 34 省 · 8 / 34</span>
+              </div>
+              <span class="streak-pill">连击 ×5</span>
+            </div>
+            <div class="qt-prompt">
+              <div>
+                <span class="ask">请点选：</span>
+                <span class="target">四川省</span>
+              </div>
+              <span class="en-sub">省会：成都 · 川/蜀</span>
+            </div>
+          </div>
+
+          <div class="mapkit-watermark"> Maps · 系统合规底图（零自绘国界）</div>
+
+          <!-- Bottom Correct Feedback Toast -->
+          <div class="cn-success-toast">
+            <div style="flex:1;">
+              <div class="bt-title" style="color:var(--emerald);">✓ 精准命中四川省！+15 XP</div>
+              <div class="bt-sub">天府之国，地跨青藏高原与四川盆地</div>
+            </div>
+            <button class="btn-forest-sm">下一题 →</button>
+          </div>
+
+          <div class="home-indicator-overlay"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== SCREEN 4: 结算与 FSRS 错题本 ==================== -->
+    <article class="screen-unit" id="screen-4">
+      <div class="frame-meta">
+        <span class="label">04 · 回合结算与 FSRS 错题本</span>
+        <span class="code">RoundSummarySheet + MistakeReview</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status-bar">
+            <span class="ios-time">9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-indicators">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="0.8"/><rect x="4" y="5" width="2.6" height="6" rx="0.8"/><rect x="8" y="2.5" width="2.6" height="8.5" rx="0.8"/><rect x="12" y="0" width="2.6" height="11" rx="0.8"/></svg>
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 3.6C4.8 0.6 10.2 0.6 13.5 3.6"/><path d="M3.8 6.2C5.9 4.2 9.1 4.2 11.2 6.2"/><circle cx="7.5" cy="9.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.7" y="0.7" width="19.6" height="9.6" rx="2.6" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.2" height="6.2" rx="1.2" fill="currentColor"/><path d="M21.8 3.6V7.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="sheet-body">
+            <div class="summary-header">
+              <h3>勘测回合结算</h3>
+              <div class="close-btn-round">×</div>
+            </div>
+
+            <!-- Explorer Crest Card -->
+            <div class="expedition-crest-card">
+              <div class="crest-left">
+                <div class="brass-seal">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3L14.5 9.2L21 12L14.5 14.8L12 21L9.5 14.8L3 12L9.5 9.2Z" fill="#F7D488" stroke="#C48B28" stroke-width="1"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="crest-title">欧洲点图 · 探险完成</div>
+                  <div class="crest-sub">当前段位：大洲勘测师（Lv.3）</div>
+                </div>
+              </div>
+              <span class="xp-pill">+180 XP</span>
+            </div>
+
+            <!-- 3 Metrics -->
+            <div class="metrics-3col">
+              <div class="metric-card">
+                <div class="val" style="color:var(--emerald);">87%</div>
+                <div class="lbl">准确率 (13/15)</div>
+              </div>
+              <div class="metric-card">
+                <div class="val">2.4s</div>
+                <div class="lbl">平均反应耗时</div>
+              </div>
+              <div class="metric-card">
+                <div class="val" style="color:var(--brass);">×8</div>
+                <div class="lbl">最高连击</div>
+              </div>
+            </div>
+
+            <!-- Rank Progress -->
+            <div class="rank-progress-box">
+              <div class="rp-top">
+                <span style="font-weight:700;color:var(--forest);">晋级进度 → 皇家制图官</span>
+                <span style="font-family:var(--font-mono);color:var(--ink-secondary);">1,020 / 1,500 XP</span>
+              </div>
+              <div class="rp-track"><div class="rp-fill"></div></div>
+            </div>
+
+            <!-- FSRS Mistake Notebook Section -->
+            <div class="fsrs-section-head">
+              <h4>FSRS 智能错题本 · 新增 2 题</h4>
+              <span class="mc-pill pill-brick">EduSRS 调度</span>
+            </div>
+
+            <div class="mistake-list">
+              <!-- Mistake 1: Slovenia -->
+              <div class="mistake-card">
+                <div class="mk-left">
+                  <div class="flag-frame">
+                    <svg viewBox="0 0 42 28" width="42" height="28">
+                      <rect width="42" height="9.3" y="0" fill="#FFFFFF"/>
+                      <rect width="42" height="9.4" y="9.3" fill="#005DA4"/>
+                      <rect width="42" height="9.3" y="18.7" fill="#ED1C24"/>
+                      <path d="M 9 6.5 L 15 6.5 L 15 11.5 C 15 14 12 15.5 12 15.5 C 12 15.5 9 14 9 11.5 Z" fill="#005DA4" stroke="#ED1C24" stroke-width="0.9"/>
+                      <path d="M 10.2 12.2 L 11.4 10.2 L 12 11.2 L 12.6 10.2 L 13.8 12.2 Z" fill="#FFFFFF"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="mk-name">斯洛文尼亚 <span style="font-size:11px;font-weight:500;color:var(--ink-secondary);">Slovenia</span></div>
+                    <div class="mk-meta">首都：卢布尔雅那 · 误点斯洛伐克</div>
+                    <div class="mk-meta" style="color:var(--brick);font-weight:600;">FSRS：10 分钟后复训</div>
+                  </div>
+                </div>
+                <div class="mk-map-thumb">
+                  <svg viewBox="0 0 48 36" width="48" height="36">
+                    <path d="M 8 18 L 19 10 L 35 12 L 41 8 L 37 22 L 24 27 L 12 25 Z" fill="#EFE7D6" stroke="#B84336" stroke-width="1.4"/>
+                    <circle cx="22" cy="18" r="2.2" fill="#B84336"/>
+                  </svg>
+                </div>
+              </div>
+
+              <!-- Mistake 2: Estonia -->
+              <div class="mistake-card">
+                <div class="mk-left">
+                  <div class="flag-frame">
+                    <svg viewBox="0 0 42 28" width="42" height="28">
+                      <rect width="42" height="9.3" y="0" fill="#0072CE"/>
+                      <rect width="42" height="9.4" y="9.3" fill="#181818"/>
+                      <rect width="42" height="9.3" y="18.7" fill="#FFFFFF"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <div class="mk-name">爱沙尼亚 <span style="font-size:11px;font-weight:500;color:var(--ink-secondary);">Estonia</span></div>
+                    <div class="mk-meta">首都：塔林 · 误点拉脱维亚</div>
+                    <div class="mk-meta" style="color:var(--brick);font-weight:600;">FSRS：今日到期强化</div>
+                  </div>
+                </div>
+                <div class="mk-map-thumb">
+                  <svg viewBox="0 0 48 36" width="48" height="36">
+                    <path d="M 14 14 L 38 11 L 39 24 L 28 28 L 17 24 Z" fill="#EFE7D6" stroke="#B84336" stroke-width="1.4"/>
+                    <ellipse cx="10" cy="20" rx="3" ry="4" fill="#EFE7D6" stroke="#B84336" stroke-width="1.1"/>
+                    <circle cx="24" cy="14" r="2.2" fill="#B84336"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-actions">
+              <div class="btn-forest-full">立即强化复习错题（6 题到期）</div>
+              <div class="btn-parchment-full">返回全屏地图集</div>
+            </div>
+          </div>
+
+          <div class="home-indicator-overlay"></div>
+        </div>
+      </div>
+    </article>
+
+    <!-- ==================== SCREEN 5: ATLASGO PRO 复古票券买断墙 ==================== -->
+    <article class="screen-unit" id="screen-5">
+      <div class="frame-meta">
+        <span class="label">05 · AtlasGo Pro 复古票券买断墙</span>
+        <span class="code">AtlasPaywallSheet (StoreKit 2)</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status-bar overlay" style="color:#F8F3E8;">
+            <span class="ios-time">9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-indicators">
+              <svg width="16" height="11" viewBox="0 0 16 11" fill="currentColor"><rect x="0" y="7" width="2.6" height="4" rx="0.8"/><rect x="4" y="5" width="2.6" height="6" rx="0.8"/><rect x="8" y="2.5" width="2.6" height="8.5" rx="0.8"/><rect x="12" y="0" width="2.6" height="11" rx="0.8"/></svg>
+              <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 3.6C4.8 0.6 10.2 0.6 13.5 3.6"/><path d="M3.8 6.2C5.9 4.2 9.1 4.2 11.2 6.2"/><circle cx="7.5" cy="9.2" r="1.2" fill="currentColor" stroke="none"/></svg>
+              <svg width="24" height="11" viewBox="0 0 24 11" fill="none"><rect x="0.7" y="0.7" width="19.6" height="9.6" rx="2.6" stroke="currentColor" stroke-width="1.2"/><rect x="2.4" y="2.4" width="14.2" height="6.2" rx="1.2" fill="currentColor"/><path d="M21.8 3.6V7.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <!-- Deep Forest Engraved Banner -->
+          <div class="pw-banner">
+            <div class="pw-banner-close">×</div>
+            <svg width="44" height="44" viewBox="0 0 44 44" fill="none" style="margin:0 auto;">
+              <circle cx="22" cy="22" r="19" stroke="#C48B28" stroke-width="1.4"/>
+              <circle cx="22" cy="22" r="15" stroke="#C48B28" stroke-width="0.7" stroke-dasharray="2.5 2"/>
+              <path d="M22 6L25.5 18.5L38 22L25.5 25.5L22 38L18.5 25.5L6 22L18.5 18.5Z" fill="#EFE7D6" stroke="#C48B28" stroke-width="1"/>
+              <circle cx="22" cy="22" r="2.6" fill="#2F5249"/>
+            </svg>
+            <h2>解锁整座世界地图集</h2>
+            <p>一次买断，离线畅游全球 195 主权国与中国 34 省</p>
+          </div>
+
+          <div class="pw-body">
+            <!-- Free Baseline Comparison -->
+            <div class="free-compare-strip">
+              <strong>免费版已开放：</strong>欧洲完整 44 国（点图/选名无限畅玩）+ 30 面基础国旗 + 方位距离引导。
+            </div>
+
+            <!-- Main Vintage Expedition Pass Ticket -->
+            <div class="ticket-card">
+              <span class="ticket-kicker">EXPEDITION PASS · 永久通行证 · 无订阅</span>
+              <div class="ticket-top-row">
+                <div class="ticket-name">AtlasGo Pro 买断版</div>
+                <div class="ticket-price">
+                  <div class="cny">¥38</div>
+                  <div class="usd">US $9.99</div>
+                </div>
+              </div>
+
+              <ul class="benefit-list">
+                <li><span class="chk-emerald">✓</span> 全部 6 大洲 <strong>195 主权国家</strong>离线高清矢量图集</li>
+                <li><span class="chk-emerald">✓</span> <strong>中国 34 省级行政区</strong>（系统合规 MapKit 模式）</li>
+                <li><span class="chk-emerald">✓</span> 195 国<strong>首都定位</strong>与全量矢量<strong>国旗识图</strong></li>
+                <li><span class="chk-emerald">✓</span> <strong>FSRS-6 智能错题本</strong>与全 6 级测绘段位统计</li>
+              </ul>
+
+              <div class="btn-forest-full" style="padding:11px;">立即买断解锁 · ¥38</div>
+            </div>
+
+            <!-- Two Optional Expansion Packs -->
+            <div style="font-size:11px;font-weight:700;color:var(--ink-secondary);margin:2px 0 7px;">可选专题扩展包（独立买断）</div>
+            <div class="exp-grid">
+              <div class="exp-ticket">
+                <div class="et">世界河流与山脉</div>
+                <div class="es">50 大河流 · 40 座山脉高原</div>
+                <span class="ep">¥18 / $2.99</span>
+              </div>
+              <div class="exp-ticket">
+                <div class="et">世界历史古都</div>
+                <div class="es">60 座古代文明与历史名城</div>
+                <span class="ep">¥18 / $2.99</span>
+              </div>
+            </div>
+
+            <div class="pw-footer">
+              <span>恢复购买</span>
+              <span>·</span>
+              <span>零权限零广告</span>
+              <span>·</span>
+              <span>隐私声明</span>
+            </div>
+          </div>
+
+          <div class="home-indicator-overlay"></div>
+        </div>
+      </div>
+    </article>
+
+  </main>
+
+  <!-- ==================== DESIGN SYSTEM SPEC SHEET ==================== -->
+  <section class="spec-sheet" id="spec-sheet">
+    <div class="spec-card">
+      <div class="spec-card-header">
+        <div>
+          <h2>AtlasGo Design System Spec Sheet（SwiftUI 与合规交付规格）</h2>
+          <p>严格对齐 <code>docs/DESIGN.md §2 &amp; §5</code> 与 <code>AtlasTokens.swift</code>，供 Codex 工程实现直接映射。</p>
+        </div>
+        <span class="spec-pill">Vintage Cartographer's Atlas · Full-Screen Map Root</span>
+      </div>
+
+      <!-- 1. Color Palette -->
+      <div class="spec-section">
+        <h3>1. 色彩系统（<code>AtlasTokens.Colors</code> · 经典羊皮纸浅色 + 夜航星图深色圆点）</h3>
+        <div class="swatch-grid">
+          <div class="swatch">
+            <div class="swatch-color" style="background:#EFE7D6;"><span class="swatch-hex">#EFE7D6</span><span class="swatch-dark-chip" style="background:#2B2A24;" title="Dark: #2B2A24"></span></div>
+            <div class="swatch-body"><div class="swatch-token">parchmentLand</div><div class="swatch-desc">默认陆地填充、抽屉与票券底色；夜航 #2B2A24</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#CBD8DE;"><span class="swatch-hex">#CBD8DE</span><span class="swatch-dark-chip" style="background:#17222B;" title="Dark: #17222B"></span></div>
+            <div class="swatch-body"><div class="swatch-token">oceanSlate</div><div class="swatch-desc">海洋底色、全屏矢量地图画布背景；夜航 #17222B</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#2F5249;"><span class="swatch-hex">#2F5249</span><span class="swatch-dark-chip" style="background:#6FA898;" title="Dark: #6FA898"></span></div>
+            <div class="swatch-body"><div class="swatch-token">contourForest</div><div class="swatch-desc">等高线森林暗绿、主视觉徽章与已掌握染色</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#C48B28;"><span class="swatch-hex">#C48B28</span><span class="swatch-dark-chip" style="background:#E0AA46;" title="Dark: #E0AA46"></span></div>
+            <div class="swatch-body"><div class="swatch-token">brassAccent</div><div class="swatch-desc">黄铜高亮：选中边界、大圆引导虚线、小国辅助圈、段位</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#2E7D5B;"><span class="swatch-hex">#2E7D5B</span><span class="swatch-dark-chip" style="background:#46B586;" title="Dark: #46B586"></span></div>
+            <div class="swatch-body"><div class="swatch-token">correctEmerald</div><div class="swatch-desc">答对脉冲扩散涟漪、正确国家/省份高亮着色</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#B84336;"><span class="swatch-hex">#B84336</span><span class="swatch-dark-chip" style="background:#E06658;" title="Dark: #E06658"></span></div>
+            <div class="swatch-body"><div class="swatch-token">wrongBrick</div><div class="swatch-desc">误点涟漪图钉、FSRS 错题角标与提醒卡边框</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#5E6B64;"><span class="swatch-hex">#5E6B64</span><span class="swatch-dark-chip" style="background:#809188;" title="Dark: #809188"></span></div>
+            <div class="swatch-body"><div class="swatch-token">coastlineInk</div><div class="swatch-desc">海岸线描边（0.75–1.1pt）与经纬网细线</div></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#F8F3E8;"><span class="swatch-hex">#F8F3E8 94%</span><span class="swatch-dark-chip" style="background:#22252A;" title="Dark: #22252A"></span></div>
+            <div class="swatch-body"><div class="swatch-token">cardSurface</div><div class="swatch-desc">地图上方毛玻璃悬浮题卡与底部三态抽屉底面</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Typography Scale -->
+      <div class="spec-section">
+        <h3>2. 字体排版规格（<code>AtlasTokens.Typography</code>）</h3>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>Token 角色</th>
+              <th>SwiftUI 字体规格</th>
+              <th>实渲染样本</th>
+              <th>适用场景</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="token-code">promptTarget</span></td>
+              <td><code>.system(size: 26, weight: .bold, design: .serif)</code></td>
+              <td style="font-family:var(--font-serif);font-size:22px;font-weight:700;">奥地利 · 四川省</td>
+              <td>顶部悬浮题卡当前要寻找的国家 / 首都 / 省份</td>
+            </tr>
+            <tr>
+              <td><span class="token-code">atlasTitle</span></td>
+              <td><code>.system(size: 22, weight: .bold, design: .serif)</code></td>
+              <td style="font-family:var(--font-serif);font-size:18px;font-weight:700;color:var(--forest);">图行 AtlasGo · 皇家制图官</td>
+              <td>地图集标题、段位称号、结算与买断票券主标题</td>
+            </tr>
+            <tr>
+              <td><span class="token-code">bearingHUD</span></td>
+              <td><code>.system(size: 13, weight: .semibold, design: .monospaced)</code></td>
+              <td style="font-family:var(--font-mono);font-size:13px;font-weight:700;color:#9A6813;">→ 向东 · 420 km &nbsp;|&nbsp; ×6</td>
+              <td>误差方位角距离 HUD、连击数、缩放倍率与耗时</td>
+            </tr>
+            <tr>
+              <td><span class="token-code">mapLabel</span></td>
+              <td><code>.system(size: 11, weight: .semibold, design: .rounded)</code>, +0.8</td>
+              <td style="font-family:var(--font-rounded);font-size:11.5px;font-weight:700;letter-spacing:0.8px;color:var(--forest);">FRANCE · 德国 DE</td>
+              <td>地图上已答对解锁的地名小标</td>
+            </tr>
+            <tr>
+              <td><span class="token-code">drawerItem</span></td>
+              <td><code>.system(size: 15, weight: .medium)</code></td>
+              <td style="font-size:14px;font-weight:600;">欧洲 44 国 · 中国 34 省 · FSRS 错题本</td>
+              <td>底部三态模式抽屉卡片与设置项</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 3. Dual-Renderer Compliance, Gestures & Haptics -->
+      <div class="spec-section">
+        <h3>3. 双底图合规红线、手势容差与触感规范</h3>
+        <div class="tokens-3col">
+          <div class="token-box">
+            <h4>双底图合规开关（绝对红线）</h4>
+            <ul>
+              <li><strong>规则 1（34 省）</strong>：全球任意地区强制 <code>.nativeCompliantMapKit</code></li>
+              <li><strong>规则 2（中国区）</strong>：<code>storefront == "CHN"</code> 或 <code>locale == "CN"</code> 全局强制 <code>.nativeCompliantMapKit</code></li>
+              <li><strong>规则 3（海外世界）</strong>：启用 <code>.offlineVectorAtlas</code>（Natural Earth 1:50m 抽稀 &lt; 1.8MB）</li>
+              <li><strong>MapKit 禁令</strong>：仅叠透明热区/Pin/航线，绝不自绘国界/省界多边形</li>
+            </ul>
+          </div>
+          <div class="token-box">
+            <h4>60fps 手势与微型国容差公式</h4>
+            <ul>
+              <li><strong>zoomRange: 1.0× – 18.0×</strong>（双指捏合 + 双击放大）</li>
+              <li><strong>tapGuard: 位移 &lt; 8pt</strong>（且非缩放态，防拖拽误判答错）</li>
+              <li><strong>容差公式</strong>：<code>max(0.25, 2.2 / zoomScale)</code> 度</li>
+              <li><strong>微型国热区</strong>：<code>zoomScale &lt; 4.0×</code> 渲染黄铜圆环辅助点</li>
+              <li><strong>飞地排除</strong>：<code>EduGeo</code> 射线法支持 MultiPolygon 内环 Hole</li>
+            </ul>
+          </div>
+          <div class="token-box">
+            <h4>动效、间距与触感反馈</h4>
+            <ul>
+              <li><strong>drawerDetents</strong>：收起 <code>140pt</code> / 中态 <code>48%</code> / 展开 <code>86%</code></li>
+              <li><strong>答对涟漪</strong>：2 圈 <code>correctEmerald</code> 扩散 <code>0.45s</code> + <code>.success</code> 触感</li>
+              <li><strong>误点引导</strong>：第 1 次提示距离方位，第 2 次揭示并写入 <code>EduSRS</code></li>
+              <li><strong>权限策略</strong>：零定位、零相机、零麦克风、零 ATT 追踪</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Codex SwiftUI Mapping -->
+      <div class="spec-section">
+        <h3>4. Codex SwiftUI 工程映射清单</h3>
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>设计屏 / 组件</th>
+              <th>SwiftUI View 路径</th>
+              <th>AtlasGoCore 纯逻辑依赖</th>
+              <th>红线验收点</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Screen 01 · 全屏地图 + 抽屉</td>
+              <td><span class="token-code">Features/Home/AtlasHomeView.swift</span><br><span class="token-code">Features/Drawer/ModeDrawerView.swift</span></td>
+              <td><code>RegionMapCompliancePolicy</code>, <code>ExplorerRank</code>, <code>AtlasQuotaPolicy</code></td>
+              <td>全屏地图即根视图，严禁传统列表首页与 4-Tab 底栏</td>
+            </tr>
+            <tr>
+              <td>Screen 02 · 点图实战画布</td>
+              <td><span class="token-code">MapRendering/VectorAtlasCanvasView.swift</span><br><span class="token-code">Features/Quiz/QuizOverlayView.swift</span></td>
+              <td><code>AtlasHitResolver</code>, <code>GeoDistanceCalculator</code>, <code>AtlasQuizEngine</code></td>
+              <td>60fps Canvas 矢量缩放；跨 ±180° 经线最短距离与莱索托飞地测试全绿</td>
+            </tr>
+            <tr>
+              <td>Screen 03 · 中国 34 省 MapKit</td>
+              <td><span class="token-code">MapRendering/CompliantMapKitCanvasView.swift</span></td>
+              <td><code>RegionMapCompliancePolicy</code>, <code>china_provinces_34.json</code></td>
+              <td><code>.standard(elevation: .flat, pointsOfInterest: .excludingAll)</code>；零自绘边界</td>
+            </tr>
+            <tr>
+              <td>Screen 04 · 结算与 FSRS 错题</td>
+              <td><span class="token-code">Features/Summary/RoundSummarySheet.swift</span><br><span class="token-code">Features/Mistakes/MistakeReviewSheet.swift</span></td>
+              <td><code>MistakeSRSScheduler</code> → <code>EduSRS.FSRSScheduler</code></td>
+              <td>2 次未命中自动入本；复习答对按 <code>.good</code> 推后 <code>due</code></td>
+            </tr>
+            <tr>
+              <td>Screen 05 · 复古票券买断墙</td>
+              <td><span class="token-code">Features/Paywall/AtlasPaywallSheet.swift</span></td>
+              <td><code>EduStore</code> (<code>pro.lifetime</code> ¥38 + 2 扩展包 ¥18)</td>
+              <td>欧洲 44 国 + 30 基础国旗免费；2 扩展包独立门控；含恢复购买</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+<script>
+  function togglePlayStyle(el) {
+    document.querySelectorAll('#playstyleSeg button').forEach(button => {
+      const selected = button === el;
+      button.classList.toggle('active', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+  }
+</script>
+</body>
+</html>

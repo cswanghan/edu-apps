@@ -1,7 +1,7 @@
 # AGENTS.md — 耳界 (Earscape)
 
 > 定位：以「模拟硬件合成器控制台美学 + 实时合成钢琴听辨 + YIN 麦克风视唱音准表 + 矢量五线谱快读识谱（含 Core MIDI）」为核心的原生 iOS 视唱练耳与识谱训练器。
-> 请同时遵守父级通用规范 [`../AGENTS.md`](../AGENTS.md)，详细规格见 [`docs/DESIGN.md`](./docs/DESIGN.md)，开源与音频合规声明见 [`docs/NOTICE.md`](./docs/NOTICE.md)。
+> 请同时遵守父级通用规范 [`../AGENTS.md`](../AGENTS.md)，详细规格见 [`docs/DESIGN.md`](./docs/DESIGN.md)，竞品与行业标杆方案见 [`docs/COMPETITOR_RESEARCH.md`](./docs/COMPETITOR_RESEARCH.md)，高保真视觉规范与交互原型见 [`docs/design-mockup.html`](./docs/design-mockup.html)，开源与音频合规声明见 [`docs/NOTICE.md`](./docs/NOTICE.md)。
 
 ## 1. 工程基线
 
@@ -23,7 +23,7 @@
 2. **音频零版权风险铁律**：
    - **严禁打包任何第三方受版权保护的钢琴/乐器采样 SoundFont / WAV / SF2**。所有音程、和弦、音阶与参考基准音一律通过 `AVAudioEngine` + `EduAudio.SynthToneGenerator` 实时合成（基频 + 2~6 次衰减谐波 + ADSR 包络 + `AVAudioUnitReverb` 轻混响），总包体极轻且 100% 无版权隐患。
 3. **视觉签名（防 4.3）**：
-   - 模拟硬件合成器与精密音频仪表面板美学：暖胡桃木深底 `#1A1613`、面板炭黑 `#26211D`、琥珀 LED 电平表与指针 `#F5A623`、精准音准薄荷绿 `#34D399`、琴键象牙白 `#F4EFE6`、等宽频率与音分读数（如 `440.0 Hz · +2¢`）。
+   - 模拟硬件合成器与精密音频仪表面板美学：暖胡桃木深底 `#1A1613`、面板炭黑 `#26211D`、琥珀 LED 电平表与指针 `#F5A623`、精准音准薄荷绿 `#34D399`、琴键象牙白 `#F4EFE6`、等宽频率与音分读数（如 `440.0 Hz · +2¢`）。实现 UI 时严格对齐 [`docs/design-mockup.html`](./docs/design-mockup.html) 的五屏设计稿与底部 Design System Spec Sheet。
 4. **权限红线**：
    - 麦克风权限（`NSMicrophoneUsageDescription`）**仅在用户进入「视唱」Tab 并首次点击「开始视唱监听」时触发申请**；拒绝权限时仅影响视唱麦克风实时判音，听辨、识谱与虚拟琴键全部正常可用。
 

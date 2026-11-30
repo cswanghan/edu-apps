@@ -1,0 +1,2491 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="paperLight">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>疾读 Zipp — iOS Design System &amp; High-Fidelity Multi-Screen Prototype</title>
+<style>
+  /* ============================================================
+     ZIPP DESIGN TOKENS — Exact Match to zipp/docs/DESIGN.md
+     ============================================================ */
+  :root,
+  [data-theme="paperLight"] {
+    --canvas: #FFFFFF;
+    --surface: #F7F7F7;
+    --ink-primary: #111111;
+    --ink-secondary: #6B7280;
+    --hairline: #E5E7EB;
+    --orp: #E11D48;
+    --inv-bg: #111111;
+    --inv-ink: #FFFFFF;
+    --page-bg: #F2F2F0;
+    --page-surface: #FFFFFF;
+    --page-border: #DFDFDC;
+    --bezel: #141416;
+    --bezel-ring: #2C2C30;
+    --shadow-phone: 0 28px 64px rgba(0, 0, 0, 0.14), 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+
+  [data-theme="oledDark"] {
+    --canvas: #000000;
+    --surface: #121212;
+    --ink-primary: #F5F5F5;
+    --ink-secondary: #9CA3AF;
+    --hairline: #262626;
+    --orp: #E11D48;
+    --inv-bg: #F5F5F5;
+    --inv-ink: #000000;
+    --page-bg: #0B0B0C;
+    --page-surface: #141416;
+    --page-border: #26262A;
+    --bezel: #1A1A1E;
+    --bezel-ring: #38383E;
+    --shadow-phone: 0 28px 64px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+
+  [data-theme="warmSepia"] {
+    --canvas: #F4F1EA;
+    --surface: #EAE5DA;
+    --ink-primary: #1C1917;
+    --ink-secondary: #78716C;
+    --hairline: #D6CFC2;
+    --orp: #E11D48;
+    --inv-bg: #1C1917;
+    --inv-ink: #F4F1EA;
+    --page-bg: #E7E1D4;
+    --page-surface: #F4F1EA;
+    --page-border: #D0C7B7;
+    --bezel: #1A1816;
+    --bezel-ring: #38332E;
+    --shadow-phone: 0 28px 64px rgba(28, 25, 23, 0.16), 0 4px 14px rgba(28, 25, 23, 0.08);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background: var(--page-bg);
+    color: var(--ink-primary);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.25s ease, color 0.25s ease;
+    line-height: 1.45;
+  }
+
+  .mono {
+    font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .serif {
+    font-family: "New York", "Songti SC", "STSong", Georgia, serif;
+  }
+
+  /* ============================================================
+     STUDIO SHOWCASE HEADER & LIVE 3-THEME SWITCHER
+     ============================================================ */
+  .studio-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: color-mix(in srgb, var(--page-surface) 92%, transparent);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--page-border);
+    padding: 16px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand-lockup {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+
+  .brand-wordmark {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-orp-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--orp);
+    display: inline-block;
+  }
+
+  .brand-meta {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .theme-switcher {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    border-radius: 999px;
+  }
+
+  .theme-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    transition: all 0.2s ease;
+    font-family: inherit;
+  }
+
+  .theme-btn .swatch-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1px solid rgba(128, 128, 128, 0.4);
+  }
+
+  .theme-btn.active {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+  }
+
+  .header-note {
+    font-size: 11px;
+    color: var(--ink-secondary);
+  }
+
+  /* ============================================================
+     HERO INTRO BAR
+     ============================================================ */
+  .hero-strip {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 36px 32px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+  }
+
+  .hero-strip h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+
+  .hero-strip h1 span {
+    color: var(--orp);
+  }
+
+  .hero-strip p {
+    max-width: 680px;
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ink-secondary);
+  }
+
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .hero-pill {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border: 1px solid var(--hairline);
+    background: var(--page-surface);
+    color: var(--ink-primary);
+    border-radius: 6px;
+  }
+
+  /* ============================================================
+     IPHONE 16 PRO FRAME GRID (393x852pt exact logical canvas)
+     ============================================================ */
+  .screens-stage {
+    max-width: 1760px;
+    margin: 0 auto;
+    padding: 20px 32px 56px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 44px 36px;
+  }
+
+  .screen-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 417px;
+  }
+
+  .screen-caption {
+    width: 393px;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .screen-caption .idx {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--orp);
+    letter-spacing: 0.08em;
+  }
+
+  .screen-caption h2 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .screen-caption .swift-id {
+    font-size: 11px;
+    color: var(--ink-secondary);
+  }
+
+  .iphone-bezel {
+    width: 417px;
+    height: 876px;
+    padding: 12px;
+    border-radius: 56px;
+    background: var(--bezel);
+    box-shadow: var(--shadow-phone), inset 0 0 0 2px var(--bezel-ring);
+    position: relative;
+  }
+
+  .iphone-screen {
+    width: 393px;
+    height: 852px;
+    border-radius: 44px;
+    background: var(--canvas);
+    color: var(--ink-primary);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  /* Status bar + Dynamic Island */
+  .ios-status {
+    height: 54px;
+    padding: 14px 26px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    flex-shrink: 0;
+    z-index: 10;
+  }
+
+  .ios-status .time {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .dynamic-island {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 122px;
+    height: 34px;
+    border-radius: 20px;
+    background: #000000;
+  }
+
+  .ios-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--ink-primary);
+  }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 136px;
+    height: 5px;
+    border-radius: 99px;
+    background: var(--ink-primary);
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  /* ============================================================
+     SCREEN 1: MINIMAL BOOKSHELF
+     ============================================================ */
+  .s1-body {
+    flex: 1;
+    padding: 8px 20px 26px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden;
+  }
+
+  .s1-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .s1-title-group {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .s1-logo {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+
+  .s1-logo-dot {
+    color: var(--orp);
+  }
+
+  .s1-sub {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .s1-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .icon-btn {
+    height: 32px;
+    padding: 0 10px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--ink-primary);
+    font-size: 11px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .icon-btn.square {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  /* Hero Resume Card */
+  .resume-card {
+    border: 1.5px solid var(--ink-primary);
+    background: var(--canvas);
+    padding: 16px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .resume-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .resume-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--orp);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .resume-eyebrow::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--orp);
+  }
+
+  .resume-speed {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-primary);
+  }
+
+  .resume-main {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+  }
+
+  .resume-book-title {
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+
+  .resume-book-ch {
+    font-size: 12px;
+    color: var(--ink-secondary);
+    margin-top: 3px;
+  }
+
+  .resume-cta {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 13px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .resume-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hairline-bar {
+    flex: 1;
+    height: 2px;
+    background: var(--hairline);
+    position: relative;
+  }
+
+  .hairline-bar-fill {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 2px;
+    background: var(--ink-primary);
+  }
+
+  .resume-pct {
+    font-size: 11px;
+    color: var(--ink-secondary);
+  }
+
+  /* Filter tabs */
+  .seg-tabs {
+    display: flex;
+    gap: 16px;
+    border-bottom: 1px solid var(--hairline);
+    padding-bottom: 8px;
+  }
+
+  .seg-tab {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-secondary);
+    position: relative;
+  }
+
+  .seg-tab.active {
+    color: var(--ink-primary);
+    font-weight: 700;
+  }
+
+  .seg-tab.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -9px;
+    height: 2px;
+    background: var(--ink-primary);
+  }
+
+  /* Book List */
+  .book-list {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .book-row {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .book-row:last-child {
+    border-bottom: none;
+  }
+
+  .book-cover-mono {
+    width: 40px;
+    height: 54px;
+    border: 1px solid var(--ink-primary);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 5px;
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .book-cover-mono.dark-cover {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+  }
+
+  .book-cover-num {
+    font-size: 9px;
+    font-weight: 700;
+    opacity: 0.7;
+  }
+
+  .book-cover-glyph {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .book-cover-rule {
+    width: 100%;
+    height: 1.5px;
+    background: var(--orp);
+  }
+
+  .book-info {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .book-title-line {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .book-name {
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .book-author {
+    font-size: 11.5px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .book-meta-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .badge-free {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border: 1px solid var(--ink-primary);
+    color: var(--ink-primary);
+    border-radius: 2px;
+    letter-spacing: 0.04em;
+  }
+
+  .badge-pro {
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--ink-secondary);
+    border-radius: 2px;
+    letter-spacing: 0.06em;
+  }
+
+  .book-ewpm {
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+  }
+
+  /* ============================================================
+     SCREEN 2: FULLSCREEN DISTRACTION-FREE RSVP STAGE (CORE CANVAS)
+     ============================================================ */
+  .s2-screen {
+    justify-content: space-between;
+  }
+
+  .s2-top-quiet {
+    padding: 10px 22px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    opacity: 0.42;
+    font-size: 11.5px;
+  }
+
+  .s2-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding: 0 18px;
+  }
+
+  /* Precision Reticle Box */
+  .orp-reticle-box {
+    position: relative;
+    width: 100%;
+    height: 132px;
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+  }
+
+  /* Top & bottom crimson vertical ORP ticks */
+  .orp-tick-top,
+  .orp-tick-bottom {
+    position: absolute;
+    left: var(--anchor-x, 152px);
+    width: 1.5px;
+    height: 14px;
+    background: var(--orp);
+    transform: translateX(-50%);
+  }
+
+  .orp-tick-top { top: 0; }
+  .orp-tick-bottom { bottom: 0; }
+
+  .orp-center-dot {
+    position: absolute;
+    left: var(--anchor-x, 152px);
+    top: -4px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--orp);
+    transform: translateX(-50%);
+  }
+
+  /* Mathematical ORP 3-column grid locking pivot center to exact anchor-x */
+  .orp-word-grid {
+    position: relative;
+    width: 100%;
+    display: grid;
+    grid-template-columns: calc(var(--anchor-x, 152px) - 0.52em) auto 1fr;
+    align-items: baseline;
+    font-size: 44px;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    user-select: none;
+  }
+
+  .orp-word-grid.en-mode {
+    font-size: 38px;
+    letter-spacing: -0.01em;
+    grid-template-columns: calc(var(--anchor-x, 140px) - 0.28em) auto 1fr;
+  }
+
+  .orp-prefix {
+    text-align: right;
+    color: var(--ink-primary);
+    white-space: pre;
+  }
+
+  .orp-pivot {
+    color: var(--orp);
+    text-align: center;
+    font-weight: 600;
+  }
+
+  .orp-suffix {
+    text-align: left;
+    color: var(--ink-primary);
+    white-space: pre;
+  }
+
+  .orp-axis-guide {
+    position: absolute;
+    left: var(--anchor-x, 152px);
+    top: 16px;
+    bottom: 16px;
+    width: 1px;
+    border-left: 1px dashed var(--orp);
+    opacity: 0.14;
+    pointer-events: none;
+  }
+
+  .s2-token-meta {
+    margin-top: 22px;
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    font-size: 11px;
+    color: var(--ink-secondary);
+    opacity: 0.55;
+  }
+
+  .s2-bottom {
+    padding: 0 22px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .s2-progress-row {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .s2-hairline-track {
+    width: 100%;
+    height: 1.5px;
+    background: var(--hairline);
+    position: relative;
+  }
+
+  .s2-hairline-fill {
+    width: 42%;
+    height: 1.5px;
+    background: var(--ink-primary);
+    opacity: 0.65;
+  }
+
+  .s2-progress-nums {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    opacity: 0.7;
+  }
+
+  .s2-controls-row {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .wpm-capsule {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 7px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+  }
+
+  .wpm-step-btn {
+    border: none;
+    background: transparent;
+    color: var(--ink-secondary);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 2px 6px;
+    font-family: inherit;
+  }
+
+  .wpm-step-btn:hover {
+    color: var(--ink-primary);
+  }
+
+  .wpm-readout {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    min-width: 82px;
+    text-align: center;
+  }
+
+  .gesture-hints {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    opacity: 0.6;
+  }
+
+  .gesture-sep {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--ink-secondary);
+  }
+
+  /* Interactive Demo Strip below Screen 2 Bezel */
+  .demo-bar {
+    width: 393px;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--page-border);
+    background: var(--page-surface);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .demo-btn {
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    color: var(--ink-primary);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .demo-btn.primary {
+    background: var(--orp);
+    border-color: var(--orp);
+    color: #FFFFFF;
+  }
+
+  .demo-btn.active {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    border-color: var(--inv-bg);
+  }
+
+  /* ============================================================
+     SCREEN 3: CHAPTER COMPREHENSION QUIZ (3 QUESTIONS LOOP)
+     ============================================================ */
+  .s3-body {
+    flex: 1;
+    padding: 10px 22px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .s3-head {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .s3-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .s3-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .s3-label-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--orp);
+  }
+
+  .s3-step-bars {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .s3-step {
+    height: 3px;
+    background: var(--hairline);
+  }
+
+  .s3-step.done { background: var(--ink-primary); }
+  .s3-step.current { background: var(--orp); }
+
+  .s3-context-strip {
+    display: flex;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    font-size: 11px;
+    color: var(--ink-secondary);
+  }
+
+  .s3-question {
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
+    margin-top: 8px;
+  }
+
+  .s3-options {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .quiz-opt {
+    padding: 13px 14px;
+    border: 1px solid var(--hairline);
+    background: var(--canvas);
+    border-radius: 4px;
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+
+  .quiz-opt-key {
+    font-size: 11px;
+    font-weight: 700;
+    width: 20px;
+    height: 20px;
+    border: 1px solid var(--hairline);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .quiz-opt.selected-correct {
+    border: 1.5px solid var(--ink-primary);
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+  }
+
+  .quiz-opt.selected-correct .quiz-opt-key {
+    border-color: var(--orp);
+    background: var(--orp);
+    color: #FFFFFF;
+  }
+
+  .s3-feedback {
+    padding: 12px 14px;
+    border-left: 2.5px solid var(--orp);
+    background: var(--surface);
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-primary);
+  }
+
+  .s3-feedback strong {
+    display: block;
+    font-size: 11.5px;
+    margin-bottom: 3px;
+    color: var(--orp);
+  }
+
+  .btn-solid {
+    width: 100%;
+    height: 48px;
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* ============================================================
+     SCREEN 4: EFFECTIVE WPM DUAL-AXIS REPORT
+     ============================================================ */
+  .s4-body {
+    flex: 1;
+    padding: 8px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .s4-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .s4-head h3 {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .s4-range {
+    display: flex;
+    border: 1px solid var(--hairline);
+    border-radius: 4px;
+    overflow: hidden;
+    font-size: 11px;
+  }
+
+  .s4-range span {
+    padding: 4px 9px;
+    color: var(--ink-secondary);
+  }
+
+  .s4-range span.active {
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+    font-weight: 700;
+  }
+
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .kpi-box {
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    padding: 11px 10px;
+    border-radius: 4px;
+  }
+
+  .kpi-label {
+    font-size: 10px;
+    color: var(--ink-secondary);
+    letter-spacing: 0.03em;
+  }
+
+  .kpi-val {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-top: 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 3px;
+  }
+
+  .kpi-unit {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  .chart-panel {
+    border: 1px solid var(--hairline);
+    background: var(--canvas);
+    padding: 14px 12px 10px;
+    border-radius: 4px;
+  }
+
+  .chart-legend {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+  }
+
+  .legend-items {
+    display: flex;
+    gap: 12px;
+  }
+
+  .legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .line-dash {
+    width: 14px;
+    border-top: 1.5px dashed var(--ink-secondary);
+  }
+
+  .line-solid {
+    width: 14px;
+    border-top: 2px solid var(--ink-primary);
+  }
+
+  .dot-orp {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--orp);
+  }
+
+  .coach-banner {
+    padding: 11px 13px;
+    border: 1px solid var(--ink-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border-radius: 4px;
+  }
+
+  .coach-title {
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .coach-sub {
+    font-size: 11px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .coach-pill {
+    font-size: 11px;
+    font-weight: 700;
+    color: #FFFFFF;
+    background: var(--orp);
+    padding: 5px 9px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+
+  .session-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .session-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 12px;
+  }
+
+  .session-row:last-child { border-bottom: none; }
+
+  .session-book { font-weight: 600; }
+  .session-meta { font-size: 10.5px; color: var(--ink-secondary); margin-top: 2px; }
+  .session-score { text-align: right; }
+  .session-ewpm { font-size: 13px; font-weight: 700; }
+  .session-comp { font-size: 10.5px; color: var(--orp); font-weight: 600; }
+
+  /* ============================================================
+     SCREEN 5: ZIPP PRO PAYWALL (SWISS POSTER MINIMALISM)
+     ============================================================ */
+  .s5-body {
+    flex: 1;
+    padding: 8px 22px 26px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .s5-close-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .s5-tag {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--orp);
+  }
+
+  .s5-close {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 1px solid var(--hairline);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: var(--ink-secondary);
+  }
+
+  .s5-poster {
+    margin-top: 6px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--ink-primary);
+  }
+
+  .s5-poster h3 {
+    font-size: 36px;
+    font-weight: 900;
+    letter-spacing: -0.05em;
+    line-height: 0.95;
+  }
+
+  .s5-poster h3 span {
+    color: var(--orp);
+  }
+
+  .s5-poster p {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--ink-secondary);
+  }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 11.5px;
+  }
+
+  .compare-table th {
+    text-align: left;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--ink-secondary);
+    padding: 6px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .compare-table th:last-child,
+  .compare-table td:last-child {
+    text-align: right;
+  }
+
+  .compare-table td {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .compare-table td.pro-col {
+    font-weight: 700;
+    color: var(--ink-primary);
+  }
+
+  .plan-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 12px;
+  }
+
+  .plan-card {
+    border: 1px solid var(--hairline);
+    background: var(--surface);
+    padding: 11px 14px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .plan-card.recommended {
+    border: 1.5px solid var(--ink-primary);
+    background: var(--inv-bg);
+    color: var(--inv-ink);
+  }
+
+  .plan-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .plan-badge {
+    font-size: 9.5px;
+    font-weight: 700;
+    background: var(--orp);
+    color: #FFFFFF;
+    padding: 2px 6px;
+    border-radius: 2px;
+  }
+
+  .plan-sub {
+    font-size: 10.5px;
+    opacity: 0.72;
+    margin-top: 2px;
+  }
+
+  .plan-price {
+    text-align: right;
+  }
+
+  .plan-price-main {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  .plan-price-us {
+    font-size: 10px;
+    opacity: 0.65;
+  }
+
+  .s5-footer {
+    margin-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .s5-legal {
+    font-size: 9.5px;
+    color: var(--ink-secondary);
+    text-align: center;
+    line-height: 1.45;
+  }
+
+  .s5-links {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+  }
+
+  /* ============================================================
+     BOTTOM DESIGN SYSTEM SPEC SHEET
+     ============================================================ */
+  .spec-sheet {
+    max-width: 1440px;
+    margin: 0 auto 80px;
+    padding: 0 32px;
+  }
+
+  .spec-container {
+    background: var(--page-surface);
+    border: 1px solid var(--page-border);
+    border-radius: 16px;
+    padding: 36px;
+  }
+
+  .spec-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--ink-primary);
+    margin-bottom: 28px;
+  }
+
+  .spec-header h2 {
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+
+  .spec-header span {
+    font-size: 12px;
+    color: var(--ink-secondary);
+  }
+
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+  }
+
+  .spec-block h3 {
+    font-size: 13px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--orp);
+    margin-bottom: 14px;
+  }
+
+  .theme-swatch-group {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .theme-swatch-row {
+    border: 1px solid var(--hairline);
+    border-radius: 8px;
+    padding: 12px;
+    background: var(--surface);
+  }
+
+  .theme-swatch-title {
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+  }
+
+  .swatch-chips {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .swatch-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10.5px;
+    background: var(--page-surface);
+    padding: 5px 7px;
+    border-radius: 5px;
+    border: 1px solid var(--hairline);
+  }
+
+  .swatch-box {
+    width: 16px;
+    height: 16px;
+    border-radius: 3px;
+    border: 1px solid rgba(128, 128, 128, 0.35);
+    flex-shrink: 0;
+  }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .spec-table th,
+  .spec-table td {
+    text-align: left;
+    padding: 9px 8px;
+    border-bottom: 1px solid var(--hairline);
+    vertical-align: top;
+  }
+
+  .spec-table th {
+    font-size: 10.5px;
+    color: var(--ink-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .code-pill {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    background: var(--surface);
+    border: 1px solid var(--hairline);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--ink-primary);
+  }
+
+  .formula-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: var(--surface);
+    border-left: 3px solid var(--orp);
+    font-size: 12px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============================================================
+       STUDIO TOP BAR WITH LIVE 3-THEME SWITCHER
+       ============================================================ -->
+  <header class="studio-header">
+    <div class="brand-lockup">
+      <div class="brand-wordmark">
+        <span class="brand-orp-dot"></span>
+        ZIPP <span style="font-weight:400;opacity:.45">/</span> 疾读
+      </div>
+    </div>
+
+    <div class="theme-switcher" role="group" aria-label="实时三主题切换">
+      <button class="theme-btn active" data-set-theme="paperLight" aria-pressed="true">
+        <span class="swatch-dot" style="background:#FFFFFF"></span>纯白纸面
+      </button>
+      <button class="theme-btn" data-set-theme="oledDark" aria-pressed="false">
+        <span class="swatch-dot" style="background:#000000"></span>OLED 纯黑
+      </button>
+      <button class="theme-btn" data-set-theme="warmSepia" aria-pressed="false">
+        <span class="swatch-dot" style="background:#F4F1EA"></span>护眼暖灰
+      </button>
+    </div>
+
+  </header>
+
+  <!-- HERO INTRO -->
+  <section class="hero-strip">
+    <div>
+      <h1>疾读界面预览</h1>
+      <p>从书架选读一篇，播放时随红色焦点阅读词组，读完可以做三道理解题。上方按钮切换纸面底色。</p>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       5 IPHONE 16 PRO SCREENS SHOWCASE
+       ============================================================ -->
+  <main class="screens-stage">
+
+    <!-- ==================== SCREEN 1: MINIMAL BOOKSHELF ==================== -->
+    <div class="screen-unit">
+      <div class="screen-caption">
+        <div>
+          <span class="idx mono">SCREEN 01</span>
+          <h2>极简书架首页</h2>
+        </div>
+        <span class="swift-id mono">MinimalBookshelfView</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status">
+            <span class="time mono">9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-icons">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="11" rx="0.8"/></svg>
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.8" width="14.5" height="6.4" rx="1.2" fill="currentColor"/><path d="M22.2 4.2V7.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+            </div>
+          </div>
+
+          <div class="s1-body">
+            <!-- Top Title & Action Strip -->
+            <div class="s1-topbar">
+              <div class="s1-title-group">
+                <span class="s1-logo">ZIPP<span class="s1-logo-dot">.</span></span>
+                <span class="s1-sub">疾读</span>
+              </div>
+              <div class="s1-actions">
+                <span class="icon-btn">+ 导入 TXT/EPUB</span>
+                <span class="icon-btn square" title="有效速读曲线">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="2,12 6,8 9,10 14,4"/><circle cx="14" cy="4" r="1.4" fill="#E11D48" stroke="none"/></svg>
+                </span>
+                <span class="icon-btn square" title="阅读设置">
+                  <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="2" y1="5" x2="14" y2="5"/><circle cx="6" cy="5" r="1.6" fill="var(--canvas)"/><line x1="2" y1="11" x2="14" y2="11"/><circle cx="11" cy="11" r="1.6" fill="var(--canvas)"/></svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- Continue Reading Hero Card -->
+            <div class="resume-card">
+              <div class="resume-top">
+                <span class="resume-eyebrow">正在训练 · CONTINUE</span>
+                <span class="resume-speed mono">420 WPM</span>
+              </div>
+              <div class="resume-main">
+                <div>
+                  <div class="resume-book-title">《呐喊》精选</div>
+                  <div class="resume-book-ch">鲁迅 · 第三章《孔乙己》</div>
+                </div>
+                <span class="resume-cta">继续阅读 →</span>
+              </div>
+              <div class="resume-progress-wrap">
+                <div class="hairline-bar">
+                  <div class="hairline-bar-fill" style="width:42%"></div>
+                </div>
+                <span class="resume-pct mono">42%</span>
+              </div>
+            </div>
+
+            <!-- Language Segmented Filter -->
+            <div class="seg-tabs">
+              <span class="seg-tab active">全部 (20)</span>
+              <span class="seg-tab">中文经典</span>
+              <span class="seg-tab">English</span>
+              <span class="seg-tab">我的导入</span>
+            </div>
+
+            <!-- Minimalist Monochrome Book List -->
+            <div class="book-list">
+              <div class="book-row">
+                <div class="book-cover-mono">
+
+                  <span class="book-cover-glyph serif">背</span>
+                  <span class="book-cover-rule"></span>
+                </div>
+                <div class="book-info">
+                  <div class="book-title-line"><span class="book-name">背影与荷塘月色精选</span></div>
+                  <div class="book-author">朱自清 · 中文公版 · 4 章 / 12 题</div>
+                </div>
+                <div class="book-meta-right">
+                  <span class="badge-free">免费</span>
+
+                </div>
+              </div>
+
+              <div class="book-row">
+                <div class="book-cover-mono dark-cover">
+
+                  <span class="book-cover-glyph serif">M</span>
+                  <span class="book-cover-rule"></span>
+                </div>
+                <div class="book-info">
+                  <div class="book-title-line"><span class="book-name">The Gift of the Magi</span></div>
+                  <div class="book-author">O. Henry · English · 3 Ch / 9 Q</div>
+                </div>
+                <div class="book-meta-right">
+                  <span class="badge-free">免费</span>
+
+                </div>
+              </div>
+
+              <div class="book-row">
+                <div class="book-cover-mono">
+
+                  <span class="book-cover-glyph serif">A</span>
+                  <span class="book-cover-rule"></span>
+                </div>
+                <div class="book-info">
+                  <div class="book-title-line"><span class="book-name">Alice in Wonderland</span></div>
+                  <div class="book-author">Lewis Carroll · English · 4 Ch / 12 Q</div>
+                </div>
+                <div class="book-meta-right">
+                  <span class="badge-free">免费</span>
+
+                </div>
+              </div>
+
+              <div class="book-row">
+                <div class="book-cover-mono dark-cover">
+
+                  <span class="book-cover-glyph serif">呐</span>
+                  <span class="book-cover-rule"></span>
+                </div>
+                <div class="book-info">
+                  <div class="book-title-line"><span class="book-name">呐喊（精选集）</span></div>
+                  <div class="book-author">鲁迅 · 中文公版 · 5 章 / 15 题</div>
+                </div>
+                <div class="book-meta-right">
+                  <span class="badge-pro mono">PRO</span>
+
+                </div>
+              </div>
+
+              <div class="book-row">
+                <div class="book-cover-mono">
+
+                  <span class="book-cover-glyph serif">G</span>
+                  <span class="book-cover-rule"></span>
+                </div>
+                <div class="book-info">
+                  <div class="book-title-line"><span class="book-name">The Great Gatsby</span></div>
+                  <div class="book-author">F. Scott Fitzgerald · English · 5 Ch</div>
+                </div>
+                <div class="book-meta-right">
+                  <span class="badge-pro mono">PRO</span>
+
+                </div>
+              </div>
+
+              <div class="book-row">
+                <div class="book-cover-mono">
+
+                  <span class="book-cover-glyph serif">呼</span>
+                  <span class="book-cover-rule"></span>
+                </div>
+                <div class="book-info">
+                  <div class="book-title-line"><span class="book-name">呼兰河传（精选）</span></div>
+                  <div class="book-author">萧红 · 中文公版 · 4 章 / 12 题</div>
+                </div>
+                <div class="book-meta-right">
+                  <span class="badge-pro mono">PRO</span>
+
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 2: FULLSCREEN RSVP STAGE ==================== -->
+    <div class="screen-unit">
+      <div class="screen-caption">
+        <div>
+          <span class="idx mono">SCREEN 02 · CORE</span>
+          <h2>全屏无干扰 RSVP 播放台</h2>
+        </div>
+        <span class="swift-id mono">RSVPStageView</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen s2-screen">
+          <div class="ios-status" style="opacity:0.35">
+            <span class="time mono">9:41</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-icons">
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.8" width="14.5" height="6.4" rx="1.2" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="s2-top-quiet">
+            <span id="rsvpBookLabel">《呐喊》· 孔乙己</span>
+            <span class="mono" id="rsvpChunkTag">自然意群 2–4 字</span>
+          </div>
+
+          <!-- CORE ORP RETICLE STAGE -->
+          <div class="s2-stage">
+            <div class="orp-reticle-box" id="orpReticle" style="--anchor-x: 158px;">
+              <div class="orp-center-dot"></div>
+              <div class="orp-tick-top"></div>
+              <div class="orp-axis-guide"></div>
+              <div class="orp-tick-bottom"></div>
+
+              <div class="orp-word-grid" id="orpWordGrid">
+                <span class="orp-prefix" id="orpPrefix">不可</span>
+                <span class="orp-pivot" id="orpPivot">思</span>
+                <span class="orp-suffix" id="orpSuffix">议</span>
+              </div>
+            </div>
+
+            <div class="s2-token-meta mono">
+              <span id="orpCoordLabel">ORP INDEX: 2 · X=38%</span>
+              <span id="orpPauseLabel">标点系数 1.00×</span>
+            </div>
+          </div>
+
+          <!-- ULTRA-MINIMAL FOOTER CONTROLS -->
+          <div class="s2-bottom">
+            <div class="s2-progress-row">
+              <div class="s2-hairline-track">
+                <div class="s2-hairline-fill" id="rsvpProgressBar"></div>
+              </div>
+              <div class="s2-progress-nums mono">
+                <span id="rsvpWordCount">284 / 676 意群</span>
+                <span id="rsvpEta">剩余 01:18</span>
+              </div>
+            </div>
+
+            <div class="s2-controls-row">
+              <div class="wpm-capsule">
+                <button class="wpm-step-btn mono" id="wpmMinus" title="降速 25">−25</button>
+                <span class="wpm-readout mono" id="wpmDisplay">450 字/分</span>
+                <button class="wpm-step-btn mono" id="wpmPlus" title="提速 25">+25</button>
+              </div>
+            </div>
+
+            <div class="gesture-hints">
+              <span>轻触暂停</span>
+              <span class="gesture-sep"></span>
+              <span>左滑回退一句</span>
+              <span class="gesture-sep"></span>
+              <span>右滑下一句</span>
+            </div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Prototype Controls (Outside iPhone Bezel for Pure Screenshot) -->
+      <div class="demo-bar">
+        <div style="display:flex;gap:5px;">
+          <button class="demo-btn active" id="btnLangZh">中文：不可「思」议</button>
+          <button class="demo-btn" id="btnLangEn">EN: comp「r」ehension</button>
+        </div>
+        <button class="demo-btn primary" id="btnPlayDemo">▶ 播放演示</button>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 3: COMPREHENSION QUIZ ==================== -->
+    <div class="screen-unit">
+      <div class="screen-caption">
+        <div>
+          <span class="idx mono">SCREEN 03</span>
+          <h2>章节理解力检测（3 题闭环）</h2>
+        </div>
+        <span class="swift-id mono">ChapterComprehensionView</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status">
+            <span class="time mono">9:44</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-icons">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="11" rx="0.8"/></svg>
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.8" width="14.5" height="6.4" rx="1.2" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="s3-body">
+            <div>
+              <div class="s3-head">
+                <div class="s3-bar">
+                  <span class="s3-label"><span class="s3-label-dot"></span>理解检测 · <span class="mono">2 / 3</span></span>
+                  <span class="mono" style="font-size:11px;color:var(--ink-secondary)">RAW 450 字/分</span>
+                </div>
+                <div class="s3-step-bars">
+                  <div class="s3-step done"></div>
+                  <div class="s3-step current"></div>
+                  <div class="s3-step"></div>
+                </div>
+                <div class="s3-context-strip">
+                  <span>《呐喊》· 第三章《孔乙己》</span>
+                  <span class="mono">用时 01:30</span>
+                </div>
+              </div>
+
+              <div class="s3-question">
+                鲁迅在《孔乙己》中反复描写咸亨酒店客人们的「哄笑」，其核心艺术用意是什么？
+              </div>
+
+              <div class="s3-options">
+                <div class="quiz-opt">
+                  <span class="quiz-opt-key mono">A</span>
+                  <span>渲染江南小镇茶余饭后的轻松市井氛围</span>
+                </div>
+                <div class="quiz-opt selected-correct">
+                  <span class="quiz-opt-key mono">✓</span>
+                  <span>以众人的冷漠麻木反衬孔乙己悲剧命运的凄凉</span>
+                </div>
+                <div class="quiz-opt">
+                  <span class="quiz-opt-key mono">C</span>
+                  <span>表现孔乙己擅长讲笑话、深受酒客喜爱</span>
+                </div>
+                <div class="quiz-opt">
+                  <span class="quiz-opt-key mono">D</span>
+                  <span>说明科举制度废除后读书人地位反而提升</span>
+                </div>
+              </div>
+
+              <div class="s3-feedback" style="margin-top:14px;">
+                <strong>回答正确 · 2 / 2 已命中</strong>
+                鲁迅通过「以乐景写哀」的冷峻反差，揭示封建科举受害者遭社会集体冷漠围观的深层悲剧。
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink-secondary)" class="mono">
+                <span>当前预估有效速读</span>
+                <span style="color:var(--ink-primary);font-weight:700">450 eWPM (100%)</span>
+              </div>
+              <button class="btn-solid">下一题 (3 / 3) →</button>
+            </div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 4: EFFECTIVE WPM REPORT ==================== -->
+    <div class="screen-unit">
+      <div class="screen-caption">
+        <div>
+          <span class="idx mono">SCREEN 04</span>
+          <h2>有效速读曲线报告</h2>
+        </div>
+        <span class="swift-id mono">EffectiveWPMChartView</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status">
+            <span class="time mono">9:46</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-icons">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="11" rx="0.8"/></svg>
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.8" width="14.5" height="6.4" rx="1.2" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="s4-body">
+            <div class="s4-head">
+              <h3>有效速读曲线</h3>
+              <div class="s4-range mono">
+                <span class="active">7 次</span>
+                <span>30 天</span>
+                <span>全部</span>
+              </div>
+            </div>
+
+            <!-- Monospace KPI Grid -->
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label">标称峰值</div>
+                <div class="kpi-val mono">540<span class="kpi-unit">WPM</span></div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">有效峰值</div>
+                <div class="kpi-val mono" style="color:var(--orp)">486<span class="kpi-unit">eWPM</span></div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">连续训练</div>
+                <div class="kpi-val mono">12<span class="kpi-unit">天</span></div>
+              </div>
+            </div>
+
+            <!-- Precision Inline SVG Dual-Axis Chart -->
+            <div class="chart-panel">
+              <div class="chart-legend">
+                <div class="legend-items">
+                  <span class="legend-item"><i class="line-dash"></i>标称 WPM</span>
+                  <span class="legend-item"><i class="line-solid"></i>有效 eWPM</span>
+                  <span class="legend-item"><i class="dot-orp"></i>理解率</span>
+                </div>
+                <span class="mono">eWPM = WPM × %</span>
+              </div>
+
+              <svg viewBox="0 0 326 196" width="100%" height="196" style="display:block;overflow:visible">
+                <!-- Horizontal Grid Hairlines -->
+                <g stroke="var(--hairline)" stroke-width="1">
+                  <line x1="30" y1="24" x2="296" y2="24"/>
+                  <line x1="30" y1="62" x2="296" y2="62"/>
+                  <line x1="30" y1="100" x2="296" y2="100"/>
+                  <line x1="30" y1="138" x2="296" y2="138"/>
+                  <line x1="30" y1="172" x2="296" y2="172"/>
+                </g>
+
+                <!-- Left Y-Axis (WPM) -->
+                <g fill="var(--ink-secondary)" font-size="9" class="mono" text-anchor="end">
+                  <text x="24" y="27">600</text>
+                  <text x="24" y="65">500</text>
+                  <text x="24" y="103">400</text>
+                  <text x="24" y="141">300</text>
+                  <text x="24" y="175">200</text>
+                </g>
+
+                <!-- Right Y-Axis (Comprehension %) -->
+                <g fill="var(--orp)" font-size="8.5" class="mono" text-anchor="start" opacity="0.85">
+                  <text x="301" y="27">100%</text>
+                  <text x="301" y="103">67%</text>
+                  <text x="301" y="175">33%</text>
+                </g>
+
+                <!-- Subtle Area Under Effective WPM -->
+                <path d="M40,127 L82,115 L124,132 L166,94 L208,82 L250,67 L288,73 L288,172 L40,172 Z" fill="var(--ink-primary)" opacity="0.06"/>
+
+                <!-- Dashed Line: Raw WPM (标称速度) -->
+                <!-- Points: 320(130), 360(115), 480(69), 420(92), 450(81), 540(47), 450(81) -->
+                <polyline fill="none" stroke="var(--ink-secondary)" stroke-width="1.5" stroke-dasharray="4 3.5"
+                  points="40,127 82,115 124,69 166,92 208,81 250,47 288,81"/>
+
+                <!-- Solid Line: Effective WPM (有效速读率) -->
+                <!-- Points: 320(100%), 360(100%), 322(67%), 420(100%), 450(100%), 486(90%/3-of-3 avg), 450(100%) -->
+                <polyline fill="none" stroke="var(--ink-primary)" stroke-width="2.2" stroke-linejoin="round"
+                  points="40,127 82,115 124,126 166,92 208,81 250,67 288,81"/>
+
+                <!-- Drop Callout on Session 3 (Over-speeding warning: 480 raw -> 322 effective) -->
+                <line x1="124" y1="69" x2="124" y2="126" stroke="var(--orp)" stroke-width="1" stroke-dasharray="2 2"/>
+
+                <!-- Crimson Comprehension Dots & Annotations -->
+                <g>
+                  <circle cx="40" cy="127" r="3" fill="var(--canvas)" stroke="var(--ink-primary)" stroke-width="1.8"/>
+                  <circle cx="82" cy="115" r="3" fill="var(--canvas)" stroke="var(--ink-primary)" stroke-width="1.8"/>
+                  <circle cx="124" cy="126" r="4" fill="var(--orp)"/>
+                  <text x="124" y="143" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--orp)" class="mono">67%</text>
+
+                  <circle cx="166" cy="92" r="3" fill="var(--canvas)" stroke="var(--ink-primary)" stroke-width="1.8"/>
+                  <circle cx="208" cy="81" r="3" fill="var(--canvas)" stroke="var(--ink-primary)" stroke-width="1.8"/>
+
+                  <circle cx="250" cy="67" r="4.2" fill="var(--orp)"/>
+                  <text x="250" y="57" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--orp)" class="mono">486</text>
+
+                  <circle cx="288" cy="81" r="4" fill="var(--orp)"/>
+                  <text x="288" y="71" text-anchor="middle" font-size="8.5" font-weight="700" fill="var(--orp)" class="mono">100%</text>
+                </g>
+
+                <!-- X-Axis Labels -->
+                <g fill="var(--ink-secondary)" font-size="9" class="mono" text-anchor="middle">
+                  <text x="40" y="188">S1</text>
+                  <text x="82" y="188">S2</text>
+                  <text x="124" y="188">S3</text>
+                  <text x="166" y="188">S4</text>
+                  <text x="208" y="188">S5</text>
+                  <text x="250" y="188">S6</text>
+                  <text x="288" y="188">今日</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Adaptive Speed Coach -->
+            <div class="coach-banner">
+              <div>
+                <div class="coach-title">稳固提速窗口已开启</div>
+                <div class="coach-sub">近 3 章理解率均 ≥ 83%，具备提速条件</div>
+              </div>
+              <span class="coach-pill mono">+25 WPM</span>
+            </div>
+
+            <!-- Recent Sessions -->
+            <div class="session-list">
+              <div class="session-row">
+                <div>
+                  <div class="session-book">《呐喊》· 第三章《孔乙己》</div>
+                  <div class="session-meta mono">今天 09:44 · 标称 450 字/分</div>
+                </div>
+                <div class="session-score">
+                  <div class="session-ewpm mono">450 eWPM</div>
+                  <div class="session-comp mono">3/3 (100%)</div>
+                </div>
+              </div>
+              <div class="session-row">
+                <div>
+                  <div class="session-book">The Great Gatsby · Ch.2</div>
+                  <div class="session-meta mono">昨天 22:15 · 标称 540 WPM</div>
+                </div>
+                <div class="session-score">
+                  <div class="session-ewpm mono">486 eWPM</div>
+                  <div class="session-comp mono">90% 均率</div>
+                </div>
+              </div>
+              <div class="session-row">
+                <div>
+                  <div class="session-book">《背影与荷塘月色》· 荷塘月色</div>
+                  <div class="session-meta mono">11/28 · 标称 480 字/分</div>
+                </div>
+                <div class="session-score">
+                  <div class="session-ewpm mono">322 eWPM</div>
+                  <div class="session-comp mono">2/3 (67%)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== SCREEN 5: ZIPP PRO PAYWALL ==================== -->
+    <div class="screen-unit">
+      <div class="screen-caption">
+        <div>
+          <span class="idx mono">SCREEN 05</span>
+          <h2>Zipp Pro 订阅与买断页</h2>
+        </div>
+        <span class="swift-id mono">ZippPaywallView</span>
+      </div>
+      <div class="iphone-bezel">
+        <div class="iphone-screen">
+          <div class="ios-status">
+            <span class="time mono">9:48</span>
+            <div class="dynamic-island"></div>
+            <div class="ios-icons">
+              <svg width="17" height="11" viewBox="0 0 17 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="0.8"/><rect x="4.5" y="5" width="3" height="6" rx="0.8"/><rect x="9" y="2.5" width="3" height="8.5" rx="0.8"/><rect x="13.5" y="0" width="3" height="11" rx="0.8"/></svg>
+              <svg width="24" height="12" viewBox="0 0 24 12" fill="none"><rect x="0.7" y="1" width="20" height="10" rx="2.5" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.8" width="14.5" height="6.4" rx="1.2" fill="currentColor"/></svg>
+            </div>
+          </div>
+
+          <div class="s5-body">
+            <div>
+              <div class="s5-close-row">
+                <span class="s5-tag mono">MEMBERSHIP · 疾读专业版</span>
+                <span class="s5-close">✕</span>
+              </div>
+
+              <!-- Swiss Poster Header -->
+              <div class="s5-poster">
+                <h3>ZIPP <span>PRO</span></h3>
+                <p>解除速度与书库边界，构建你的私人极简速读训练场。</p>
+              </div>
+
+              <!-- Crisp Monochrome Comparison -->
+              <table class="compare-table">
+                <thead>
+                  <tr>
+                    <th>核心能力</th>
+                    <th>免费版</th>
+                    <th>Zipp Pro</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>精选双语公版书</td>
+                    <td class="mono" style="color:var(--ink-secondary)">3 本</td>
+                    <td class="pro-col mono">全部 20 本</td>
+                  </tr>
+                  <tr>
+                    <td>TXT / EPUB 本地导入</td>
+                    <td style="color:var(--ink-secondary)">—</td>
+                    <td class="pro-col">无限导入</td>
+                  </tr>
+                  <tr>
+                    <td>RSVP 速度上限</td>
+                    <td class="mono" style="color:var(--ink-secondary)">350 WPM</td>
+                    <td class="pro-col mono" style="color:var(--orp)">1000 WPM</td>
+                  </tr>
+                  <tr>
+                    <td>有效速读双轴曲线</td>
+                    <td style="color:var(--ink-secondary)">近 3 次</td>
+                    <td class="pro-col">完整历史+建议</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <!-- 3 StoreKit 2 Pricing Tiers -->
+              <div class="plan-stack">
+                <div class="plan-card">
+                  <div>
+                    <div class="plan-name">月度订阅</div>
+                    <div class="plan-sub">按月灵活续订，随时取消</div>
+                  </div>
+                  <div class="plan-price mono">
+                    <div class="plan-price-main">¥12<span style="font-size:11px;font-weight:500">/月</span></div>
+                    <div class="plan-price-us">US $1.99/mo</div>
+                  </div>
+                </div>
+
+                <div class="plan-card recommended">
+                  <div>
+                    <div class="plan-name">年度订阅 <span class="plan-badge">主推</span></div>
+                    <div class="plan-sub">折合 ¥5.7 / 月 · 节省 53%</div>
+                  </div>
+                  <div class="plan-price mono">
+                    <div class="plan-price-main">¥68<span style="font-size:11px;font-weight:500">/年</span></div>
+                    <div class="plan-price-us">US $9.99/yr</div>
+                  </div>
+                </div>
+
+                <div class="plan-card">
+                  <div>
+                    <div class="plan-name">永久买断</div>
+                    <div class="plan-sub">一次付费，永久解锁全部 Pro 权益</div>
+                  </div>
+                  <div class="plan-price mono">
+                    <div class="plan-price-main">¥98</div>
+                    <div class="plan-price-us">US $14.99 once</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA + App Store 3.1.2 Transparent Compliance Footer -->
+            <div class="s5-footer">
+              <button class="btn-solid">开启年度 Pro · ¥68/年</button>
+              <div class="s5-legal">
+                订阅将通过您的 Apple ID 账户自动续期，您可随时在「系统设置 → Apple ID → 订阅」中取消。三套纯色阅读主题永久免费。
+              </div>
+              <div class="s5-links">
+                <span>恢复购买</span>
+                <span>·</span>
+                <span>隐私政策</span>
+                <span>·</span>
+                <span>使用条款 (EULA)</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="home-indicator"></div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ============================================================
+       DESIGN SYSTEM SPEC SHEET (FOR CODEX SWIFTUI IMPLEMENTATION)
+       ============================================================ -->
+  <section class="spec-sheet">
+    <div class="spec-container">
+      <div class="spec-header">
+        <h2>Design System Spec Sheet · ZippTokens &amp; Codex SwiftUI 映射规范</h2>
+        <span class="mono">Bundle: com.hanwang.zipp · Swift 6.0 · iOS 17.0+</span>
+      </div>
+
+      <div class="spec-grid">
+        <!-- 1. Color Swatches -->
+        <div class="spec-block">
+          <h3>01 · 三主题色彩 Token（ZippTokens.Theme）</h3>
+          <div class="theme-swatch-group">
+            <div class="theme-swatch-row">
+              <div class="theme-swatch-title"><span>纯白纸面 paperLight</span><span class="mono" style="color:var(--orp)">ORP #E11D48</span></div>
+              <div class="swatch-chips mono">
+                <div class="swatch-chip"><span class="swatch-box" style="background:#FFFFFF"></span>#FFFFFF</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#F7F7F7"></span>#F7F7F7</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#111111"></span>#111111</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#6B7280"></span>#6B7280</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#E5E7EB"></span>#E5E7EB</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#E11D48"></span>#E11D48</div>
+              </div>
+            </div>
+
+            <div class="theme-swatch-row">
+              <div class="theme-swatch-title"><span>OLED 纯黑 oledDark</span><span class="mono" style="color:var(--orp)">ORP #E11D48</span></div>
+              <div class="swatch-chips mono">
+                <div class="swatch-chip"><span class="swatch-box" style="background:#000000"></span>#000000</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#121212"></span>#121212</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#F5F5F5"></span>#F5F5F5</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#9CA3AF"></span>#9CA3AF</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#262626"></span>#262626</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#E11D48"></span>#E11D48</div>
+              </div>
+            </div>
+
+            <div class="theme-swatch-row">
+              <div class="theme-swatch-title"><span>护眼暖灰 warmSepia</span><span class="mono" style="color:var(--orp)">ORP #E11D48</span></div>
+              <div class="swatch-chips mono">
+                <div class="swatch-chip"><span class="swatch-box" style="background:#F4F1EA"></span>#F4F1EA</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#EAE5DA"></span>#EAE5DA</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#1C1917"></span>#1C1917</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#78716C"></span>#78716C</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#D6CFC2"></span>#D6CFC2</div>
+                <div class="swatch-chip"><span class="swatch-box" style="background:#E11D48"></span>#E11D48</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Typography & Spacing/Haptics -->
+        <div class="spec-block">
+          <h3>02 · 排版标尺、间距与触觉 Token</h3>
+          <table class="spec-table">
+            <thead>
+              <tr><th>层级</th><th>字体 / 规格</th><th>用途</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>RSVP Stage</strong></td>
+                <td class="mono">36–56pt (默认 44pt) Medium</td>
+                <td>SF Pro / PingFang SC 或 New York / Songti SC 可切换</td>
+              </tr>
+              <tr>
+                <td><strong>Display Title</strong></td>
+                <td class="mono">28pt Bold, -0.04em</td>
+                <td>极简书架主标题 ZIPP / 疾读</td>
+              </tr>
+              <tr>
+                <td><strong>Metric Digits</strong></td>
+                <td class="mono">.monospacedDigit()</td>
+                <td>WPM、eWPM、进度百分比、倒计时（防跳动）</td>
+              </tr>
+              <tr>
+                <td><strong>Reticle Rail</strong></td>
+                <td class="mono">1pt hairline + 1.5pt ORP tick</td>
+                <td>固定 X 轴锚线，严禁阴影与渐变</td>
+              </tr>
+              <tr>
+                <td><strong>Corner Radius</strong></td>
+                <td class="mono">3pt–4pt (卡片) / 999pt (胶囊)</td>
+                <td>瑞士印刷锋利边界，禁用大圆角拟物卡片</td>
+              </tr>
+              <tr>
+                <td><strong>Haptics</strong></td>
+                <td class="mono">UISelectionFeedbackGenerator</td>
+                <td>±25 WPM 变速、句首回退、测验判分反馈</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="formula-box mono">
+            <strong>CoreText 亚像素 ORP 对齐公式（误差 &lt; 0.5pt）：</strong><br/>
+            anchorX = containerWidth * 0.38 (中文宽屏可选 0.45)<br/>
+            originX = anchorX - prefixWidth - (pivotWidth / 2.0)
+          </div>
+        </div>
+
+        <!-- 3. Codex SwiftUI Mapping -->
+        <div class="spec-block">
+          <h3>03 · Codex SwiftUI 视图与核心引擎映射</h3>
+          <table class="spec-table">
+            <thead>
+              <tr><th>设计稿界面</th><th>SwiftUI View / 引擎文件</th><th>关键实现约束</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Screen 01</td>
+                <td><span class="code-pill">MinimalBookshelfView</span><br/><span class="code-pill">ImportDocumentPicker</span></td>
+                <td>无 4-Tab 底栏；内置 20 本公版书（前 3 免费）；系统 UIDocumentPicker 拷贝导入</td>
+              </tr>
+              <tr>
+                <td>Screen 02</td>
+                <td><span class="code-pill">RSVPStageView</span><br/><span class="code-pill">ORPFocusWordView</span></td>
+                <td>fullScreenCover 隐藏状态栏；ContinuousClock 无漂移调度；单击暂停/左滑回退一句</td>
+              </tr>
+              <tr>
+                <td>Screen 03</td>
+                <td><span class="code-pill">ChapterComprehensionView</span></td>
+                <td>内置书章末自动触发 3 题；答完即时写入 ReadingSessionRecord 与 eWPM</td>
+              </tr>
+              <tr>
+                <td>Screen 04</td>
+                <td><span class="code-pill">EffectiveWPMChartView</span><br/><span class="code-pill">EffectiveWPMCalculator</span></td>
+                <td>Apple Charts 双轴折线（虚线 Raw WPM vs 实线 eWPM）+ ≥67% 提速建议</td>
+              </tr>
+              <tr>
+                <td>Screen 05</td>
+                <td><span class="code-pill">ZippPaywallView</span><br/><span class="code-pill">EduStore</span></td>
+                <td>月 ¥12 / 年 ¥68(主推) / 买断 ¥98；QuotaGate 免费 3 本 + 350 WPM</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       INTERACTIVE THEME SWITCHER + LIVE RSVP ORP DEMO ENGINE
+       ============================================================ -->
+  <script>
+    // 1. Live 3-Theme Switcher
+    const themeBtns = document.querySelectorAll('[data-set-theme]');
+    themeBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const theme = btn.getAttribute('data-set-theme');
+        document.documentElement.setAttribute('data-theme', theme);
+        themeBtns.forEach(choice => {
+          const selected = choice === btn;
+          choice.classList.toggle('active', selected);
+          choice.setAttribute('aria-pressed', String(selected));
+        });
+      });
+    });
+
+    // 2. Live Interactive ORP RSVP Preview on Screen 2
+    const samplesZh = [
+      { pre: '不可', piv: '思', suf: '议', pause: 1.00, idx: 2 },
+      { pre: '咸', piv: '亨', suf: '酒店的', pause: 1.25, idx: 1 },
+      { pre: '格', piv: '局，', suf: '', pause: 1.45, idx: 1 },
+      { pre: '是和', piv: '别', suf: '处不同', pause: 1.50, idx: 2 },
+      { pre: '的：', piv: '', suf: '', pause: 1.45, idx: 0 },
+      { pre: '都是', piv: '当', suf: '街一个', pause: 1.50, idx: 2 },
+      { pre: '曲', piv: '尺', suf: '形的大', pause: 1.50, idx: 1 },
+      { pre: '柜', piv: '台，', suf: '', pause: 1.45, idx: 1 },
+      { pre: '孔', piv: '乙', suf: '己是站着', pause: 1.50, idx: 1 },
+      { pre: '喝', piv: '酒', suf: '而穿长衫', pause: 1.50, idx: 1 },
+      { pre: '的', piv: '唯', suf: '一的人。', pause: 1.95, idx: 1 }
+    ];
+
+    const samplesEn = [
+      { pre: 'comp', piv: 'r', suf: 'ehension', pause: 1.28, idx: 4 },
+      { pre: 'I', piv: 'n', suf: '', pause: 1.00, idx: 1 },
+      { pre: 'm', piv: 'y', suf: '', pause: 1.00, idx: 1 },
+      { pre: 'yo', piv: 'u', suf: 'nger', pause: 1.12, idx: 2 },
+      { pre: 'a', piv: 'n', suf: 'd', pause: 1.00, idx: 1 },
+      { pre: 'm', piv: 'o', suf: 're', pause: 1.00, idx: 1 },
+      { pre: 'vul', piv: 'n', suf: 'erable', pause: 1.28, idx: 3 },
+      { pre: 'y', piv: 'e', suf: 'ars,', pause: 1.45, idx: 1 },
+      { pre: 'fa', piv: 't', suf: 'her', pause: 1.12, idx: 2 },
+      { pre: 'g', piv: 'a', suf: 've', pause: 1.00, idx: 1 },
+      { pre: 'ad', piv: 'v', suf: 'ice.', pause: 1.95, idx: 2 }
+    ];
+
+    let lang = 'zh';
+    let wpm = 450;
+    let playing = false;
+    let timer = null;
+    let cursor = 0;
+
+    const elGrid = document.getElementById('orpWordGrid');
+    const elReticle = document.getElementById('orpReticle');
+    const elPre = document.getElementById('orpPrefix');
+    const elPiv = document.getElementById('orpPivot');
+    const elSuf = document.getElementById('orpSuffix');
+    const elCoord = document.getElementById('orpCoordLabel');
+    const elPause = document.getElementById('orpPauseLabel');
+    const elWpm = document.getElementById('wpmDisplay');
+    const elBook = document.getElementById('rsvpBookLabel');
+    const elChunk = document.getElementById('rsvpChunkTag');
+    const elBar = document.getElementById('rsvpProgressBar');
+    const elBtnZh = document.getElementById('btnLangZh');
+    const elBtnEn = document.getElementById('btnLangEn');
+    const elBtnPlay = document.getElementById('btnPlayDemo');
+
+    function renderToken(tok) {
+      elPre.textContent = tok.pre;
+      elPiv.textContent = tok.piv || tok.pre.slice(-1);
+      if (!tok.piv) {
+        elPre.textContent = tok.pre.slice(0, -1);
+      }
+      elSuf.textContent = tok.suf;
+      elCoord.textContent = `ORP INDEX: ${tok.idx} · X=${lang === 'zh' ? '44%' : '38%'}`;
+      elPause.textContent = `标点/词长系数 ${tok.pause.toFixed(2)}×`;
+    }
+
+    function setLang(next) {
+      lang = next;
+      cursor = 0;
+      elBtnZh.classList.toggle('active', lang === 'zh');
+      elBtnEn.classList.toggle('active', lang === 'en');
+      elGrid.classList.toggle('en-mode', lang === 'en');
+      elReticle.style.setProperty('--anchor-x', lang === 'zh' ? '158px' : '142px');
+      elBook.textContent = lang === 'zh' ? '《呐喊》· 孔乙己' : 'The Great Gatsby · Ch.1';
+      elChunk.textContent = lang === 'zh' ? '自然意群 2–4 字' : 'Single Word ORP';
+      elWpm.textContent = lang === 'zh' ? `${wpm} 字/分` : `${wpm} WPM`;
+      renderToken(lang === 'zh' ? samplesZh[0] : samplesEn[0]);
+    }
+
+    function stepPlayback() {
+      if (!playing) return;
+      const list = lang === 'zh' ? samplesZh : samplesEn;
+      const tok = list[cursor];
+      renderToken(tok);
+      const pct = 38 + Math.round((cursor / list.length) * 18);
+      elBar.style.width = `${pct}%`;
+      cursor = (cursor + 1) % list.length;
+      const delay = Math.round((60000 / wpm) * tok.pause);
+      timer = setTimeout(stepPlayback, Math.max(90, delay));
+    }
+
+    elBtnZh.addEventListener('click', () => setLang('zh'));
+    elBtnEn.addEventListener('click', () => setLang('en'));
+
+    elBtnPlay.addEventListener('click', () => {
+      playing = !playing;
+      elBtnPlay.textContent = playing ? '⏸ 暂停演示' : '▶ 播放演示';
+      if (playing) {
+        stepPlayback();
+      } else {
+        clearTimeout(timer);
+      }
+    });
+
+    document.getElementById('wpmMinus').addEventListener('click', () => {
+      wpm = Math.max(150, wpm - 25);
+      elWpm.textContent = lang === 'zh' ? `${wpm} 字/分` : `${wpm} WPM`;
+    });
+
+    document.getElementById('wpmPlus').addEventListener('click', () => {
+      wpm = Math.min(1000, wpm + 25);
+      elWpm.textContent = lang === 'zh' ? `${wpm} 字/分` : `${wpm} WPM`;
+    });
+  </script>
+</body>
+</html>

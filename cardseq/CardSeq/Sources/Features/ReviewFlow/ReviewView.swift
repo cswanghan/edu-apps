@@ -1,0 +1,131 @@
+import CardSeqCore
+import SwiftUI
+
+struct ReviewView: View {
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var turn = 0
+    @State private var showingBack = false
+    @State private var saveFailed = false
+
+    let cards: [StudyCard]
+    let store: IndexStore
+
+    var body: some View {
+        VStack(spacing: 14) {
+            HStack {
+                Text("cardseq.review")
+                    .font(.headline)
+                Spacer()
+                Button("cardseq.close", systemImage: "xmark") { dismiss() }
+                    .labelStyle(.iconOnly)
+                    .frame(minWidth: 44, minHeight: 44)
+            }
+            ProgressView(value: Double(turn), total: Double(max(1, cards.count)))
+                .tint(theme.accent)
+                .accessibilityLabel("cardseq.review")
+            if cards.indices.contains(turn) {
+                Text("\(turn + 1) / \(cards.count)")
+                    .font(.system(.caption, design: .monospaced))
+                    .foregroundStyle(theme.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                ScrollView {
+                    Button {
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.17)) { showingBack.toggle() }
+                    } label: {
+                        indexCard(cards[turn])
+                    }
+                    .buttonStyle(.plain)
+                    .keyboardShortcut(.space, modifiers: [])
+                    .accessibilityHint(showingBack ? "cardseq.hide" : "cardseq.reveal")
+                }
+                .defaultScrollAnchor(.center)
+                if showingBack {
+                    ViewThatFits(in: .horizontal) {
+                        HStack(spacing: 0) { ratingButtons }
+                        VStack(spacing: 0) { ratingButtons }
+                    }
+                } else {
+                    Button("cardseq.reveal") { showingBack = true }
+                        .buttonStyle(.borderedProminent)
+                        .tint(theme.ink)
+                        .foregroundStyle(theme.canvas)
+                        .keyboardShortcut(.return, modifiers: [])
+                        .frame(minHeight: 44)
+                }
+            } else {
+                Spacer()
+                Text("cardseq.completed")
+                    .font(.largeTitle.bold())
+                    .accessibilityAddTraits(.isHeader)
+                Text("cardseq.reviewed \(cards.count)")
+                    .foregroundStyle(theme.secondary)
+                Button("cardseq.done") { dismiss() }
+                    .buttonStyle(.bordered)
+                    .frame(minHeight: 44)
+                Spacer()
+            }
+        }
+        .padding(21)
+        .frame(maxWidth: 660)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .foregroundStyle(theme.ink)
+        .background(theme.canvas.ignoresSafeArea())
+        .alert("cardseq.saveError", isPresented: $saveFailed) {
+            Button("cardseq.ok", role: .cancel) {}
+        }
+    }
+
+    private var theme: SwissTheme { SwissTheme(isDark: colorScheme == .dark) }
+
+    private func indexCard(_ card: StudyCard) -> some View {
+        VStack(alignment: .leading, spacing: 0) {
+            Rectangle().fill(theme.accent).frame(height: 2)
+            VStack(alignment: .leading, spacing: 16) {
+                Text("cardseq.front")
+                    .font(.system(.caption, design: .monospaced))
+                    .foregroundStyle(theme.secondary)
+                Text(card.front)
+                    .font(.title2.weight(.semibold))
+                if showingBack {
+                    Divider()
+                    Text("cardseq.back")
+                        .font(.system(.caption, design: .monospaced))
+                        .foregroundStyle(theme.secondary)
+                    Text(card.back).font(.title3)
+                }
+            }
+            .padding(23)
+            .frame(maxWidth: .infinity, minHeight: 240, alignment: .topLeading)
+        }
+        .background(theme.paper)
+        .overlay { Rectangle().strokeBorder(theme.rule) }
+    }
+
+    private var ratingButtons: some View {
+        ForEach(Array(StudyRating.allCases.enumerated()), id: \.element) { index, rating in
+            Button {
+                guard cards.indices.contains(turn) else { return }
+                do {
+                    try store.rate(card: cards[turn].id, rating)
+                    turn += 1
+                    showingBack = false
+                } catch {
+                    saveFailed = true
+                }
+            } label: {
+                Text(LocalizedStringKey("cardseq.rating." + rating.rawValue))
+                    .font(.subheadline.weight(.semibold))
+                    .fixedSize(horizontal: true, vertical: false)
+                    .padding(.horizontal, 8)
+                    .frame(maxWidth: .infinity, minHeight: 44)
+                    .foregroundStyle(rating == .good ? theme.canvas : rating == .again ? theme.accent : theme.ink)
+                    .background(rating == .good ? theme.ink : theme.paper)
+                    .overlay { Rectangle().strokeBorder(theme.rule) }
+            }
+            .buttonStyle(.plain)
+            .keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: [])
+        }
+    }
+}

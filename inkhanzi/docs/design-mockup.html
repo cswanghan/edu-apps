@@ -1,0 +1,2089 @@
+<!DOCTYPE html>
+<html lang="zh-Hans" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>墨字 InkHanzi · iOS 高保真前端视觉与交互设计稿 (iPhone 16 Pro)</title>
+<style>
+  /* =========================================================
+     1. Design Tokens — InkPalette (Exact Match to DESIGN.md)
+     ========================================================= */
+  :root {
+    /* Studio Backdrop */
+    --studio-bg: #EAE4D7;
+    --studio-surface: #F7F3EA;
+    --studio-border: rgba(23, 19, 14, 0.12);
+    --studio-text: #1F1A14;
+    --studio-muted: #655B4F;
+
+    /* InkPalette — Light (宣纸日间 · 默认) */
+    --paperCanvas: #F5EFE3;
+    --paperSheet: #FCF8F0;
+    --paperElevated: #EFE7D8;
+    --inkPrimary: #17130E;
+    --inkSecondary: #5C5349;
+    --inkGhost: #D8D0C3;
+    --cinnabar: #B03A2B;
+    --cinnabarSoft: rgba(176, 58, 43, 0.10);
+    --cinnabarBorder: rgba(176, 58, 43, 0.35);
+    --celadonGrid: #C7D2CC;
+    --celadonBorder: #AEBEB5;
+    --jadeSuccess: #3D6B59;
+    --jadeSoft: rgba(61, 107, 89, 0.12);
+    --hairline: rgba(23, 19, 14, 0.10);
+    --shadowCard: 0 2px 10px rgba(23, 19, 14, 0.06);
+    --overlayMask: rgba(23, 19, 14, 0.36);
+
+    /* Typography */
+    --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", Georgia, "Times New Roman", serif;
+    --font-kai: "Kaiti SC", "STKaiti", "BiauKai", "DFKai-SB", "Songti SC", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    --font-mono: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  }
+
+  html[data-theme="dark"] {
+    --studio-bg: #11100E;
+    --studio-surface: #1B1814;
+    --studio-border: rgba(239, 232, 218, 0.12);
+    --studio-text: #EFE8DA;
+    --studio-muted: #A89F91;
+
+    /* InkPalette — Dark (松烟夜读 · 可选) */
+    --paperCanvas: #181613;
+    --paperSheet: #23201B;
+    --paperElevated: #2C2822;
+    --inkPrimary: #EFE8DA;
+    --inkSecondary: #A89F91;
+    --inkGhost: #3A352E;
+    --cinnabar: #D45B4B;
+    --cinnabarSoft: rgba(212, 91, 75, 0.16);
+    --cinnabarBorder: rgba(212, 91, 75, 0.45);
+    --celadonGrid: #35403B;
+    --celadonBorder: #46544E;
+    --jadeSuccess: #5FA188;
+    --jadeSoft: rgba(95, 161, 136, 0.16);
+    --hairline: rgba(239, 232, 218, 0.10);
+    --shadowCard: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --overlayMask: rgba(0, 0, 0, 0.62);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--studio-bg);
+    color: var(--studio-text);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  /* =========================================================
+     2. Studio Showcase Header
+     ========================================================= */
+  .studio-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    background: color-mix(in srgb, var(--studio-surface) 88%, transparent);
+    border-bottom: 1px solid var(--studio-border);
+    padding: 14px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .app-icon-mini {
+    width: 44px;
+    height: 44px;
+    border-radius: 11px;
+    box-shadow: 0 4px 12px rgba(176, 58, 43, 0.25);
+    flex-shrink: 0;
+  }
+  .brand-title {
+    font-family: var(--font-serif);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .brand-badge {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--cinnabarSoft);
+    color: var(--cinnabar);
+    border: 1px solid var(--cinnabarBorder);
+    letter-spacing: 0;
+  }
+  .brand-sub {
+    font-size: 12px;
+    color: var(--studio-muted);
+    margin-top: 2px;
+  }
+  .studio-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+  .segmented-pill {
+    display: inline-flex;
+    background: var(--studio-bg);
+    border: 1px solid var(--studio-border);
+    border-radius: 999px;
+    padding: 3px;
+    gap: 2px;
+  }
+  .segmented-pill button {
+    border: none;
+    background: transparent;
+    color: var(--studio-muted);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 5px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .segmented-pill button.active {
+    background: var(--cinnabar);
+    color: #FCF8F0;
+    box-shadow: 0 2px 6px rgba(176, 58, 43, 0.28);
+  }
+  .nav-anchors {
+    display: flex;
+    gap: 8px;
+  }
+  .nav-anchors a {
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--studio-muted);
+    padding: 6px 10px;
+    border-radius: 8px;
+    border: 1px solid var(--studio-border);
+    background: var(--studio-surface);
+    transition: all 0.15s ease;
+  }
+  .nav-anchors a:hover {
+    color: var(--cinnabar);
+    border-color: var(--cinnabarBorder);
+  }
+
+  /* =========================================================
+     3. Artboard Container & 5-Screen Grid
+     ========================================================= */
+  .main-wrap {
+    max-width: 1680px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+  .section-intro {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--studio-border);
+  }
+  .section-intro h2 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+  }
+  .section-intro p {
+    font-size: 13px;
+    color: var(--studio-muted);
+    max-width: 720px;
+  }
+  .artboard-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 36px 28px;
+    margin-bottom: 64px;
+  }
+  .screen-column {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .screen-caption {
+    width: 393px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 0 6px;
+  }
+  .screen-caption .idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--cinnabar);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .screen-caption .name {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--studio-text);
+  }
+  .screen-caption .swift-id {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--studio-muted);
+  }
+
+  /* =========================================================
+     4. iPhone 16 Pro Hardware Shell (393 × 852 pt 1:1 Fidelity)
+     ========================================================= */
+  .iphone-shell {
+    width: 413px;
+    height: 872px;
+    padding: 10px;
+    border-radius: 56px;
+    background: linear-gradient(145deg, #4B463F 0%, #23201C 45%, #3B3732 100%);
+    box-shadow:
+      0 28px 60px rgba(17, 13, 8, 0.24),
+      0 8px 20px rgba(17, 13, 8, 0.14),
+      inset 0 0 0 1.5px rgba(255, 255, 255, 0.22),
+      inset 0 0 0 4px #12110F;
+    position: relative;
+    transition: transform 0.25s ease;
+  }
+  html[data-zoom="compact"] .screen-column {
+    width: 356px;
+  }
+  html[data-zoom="compact"] .screen-caption {
+    width: 350px;
+  }
+  html[data-zoom="compact"] .iphone-shell {
+    transform: scale(0.85);
+    transform-origin: top center;
+    margin-bottom: -130px;
+  }
+
+  .iphone-screen {
+    width: 393px;
+    height: 852px;
+    border-radius: 47px;
+    background: var(--paperCanvas);
+    color: var(--inkPrimary);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+  /* Subtle Rice Paper Fiber Grain */
+  .iphone-screen::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image:
+      radial-gradient(rgba(92, 83, 73, 0.45) 0.6px, transparent 0.6px),
+      repeating-linear-gradient(125deg, rgba(92, 83, 73, 0.12) 0px, rgba(92, 83, 73, 0.12) 1px, transparent 1px, transparent 9px);
+    background-size: 16px 16px, 24px 24px;
+    z-index: 1;
+  }
+  .iphone-screen > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Dynamic Island & iOS Status Bar */
+  .status-bar {
+    height: 54px;
+    padding: 15px 26px 0;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .dynamic-island {
+    position: absolute;
+    top: 11px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 122px;
+    height: 35px;
+    border-radius: 20px;
+    background: #090909;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+  }
+  .dynamic-island::after {
+    content: "";
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #273A54 0%, #0A101A 65%, #020305 100%);
+  }
+  .status-time {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--inkPrimary);
+  }
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    border-radius: 999px;
+    background: var(--inkPrimary);
+    opacity: 0.25;
+    z-index: 30;
+    pointer-events: none;
+  }
+
+  /* =========================================================
+     5. Shared App UI Primitives (宣纸笺牍 × 朱砂印章)
+     ========================================================= */
+  .screen-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 18px 16px;
+    overflow: hidden;
+  }
+  .serif { font-family: var(--font-serif); }
+  .kai { font-family: var(--font-kai); }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  .seal-stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1.5px solid var(--cinnabar);
+    color: var(--cinnabar);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    border-radius: 4px;
+    position: relative;
+    background: color-mix(in srgb, var(--cinnabar) 7%, transparent);
+    line-height: 1;
+  }
+  .seal-stamp.solid {
+    background: var(--cinnabar);
+    color: #FCF8F0;
+    border-color: var(--cinnabar);
+    box-shadow: 0 2px 6px rgba(176, 58, 43, 0.28);
+  }
+  .paper-card {
+    background: var(--paperSheet);
+    border: 1px solid var(--celadonGrid);
+    border-radius: 12px;
+    box-shadow: var(--shadowCard);
+  }
+  .pill-tab-row {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .pill-chip {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--celadonGrid);
+    background: var(--paperSheet);
+    color: var(--inkSecondary);
+  }
+  .pill-chip.active {
+    background: var(--inkPrimary);
+    color: var(--paperSheet);
+    border-color: var(--inkPrimary);
+    font-weight: 600;
+  }
+  .cta-cinnabar {
+    background: var(--cinnabar);
+    color: #FCF8F0;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 4px 12px rgba(176, 58, 43, 0.24);
+    cursor: pointer;
+  }
+  .cta-outline {
+    background: var(--paperSheet);
+    color: var(--inkPrimary);
+    border: 1px solid var(--celadonBorder);
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 13px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  /* Bottom 3-Tab Bar (宣纸定制底栏) */
+  .tab-bar {
+    height: 78px;
+    padding: 8px 16px 24px;
+    background: color-mix(in srgb, var(--paperSheet) 92%, var(--paperCanvas));
+    border-top: 1px solid var(--celadonGrid);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: center;
+    flex-shrink: 0;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--inkSecondary);
+  }
+  .tab-item.active {
+    color: var(--cinnabar);
+    font-weight: 600;
+  }
+
+  /* =========================================================
+     6. Screen-Specific Fine Craftsmanship
+     ========================================================= */
+  /* Screen 1: Today Queue */
+  .today-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .today-date {
+    font-size: 11px;
+    color: var(--inkSecondary);
+    letter-spacing: 0.06em;
+  }
+  .today-title {
+    font-family: var(--font-serif);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    margin-top: 1px;
+  }
+  .streak-seal-box {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    background: var(--paperSheet);
+    border: 1px solid var(--cinnabarBorder);
+    border-radius: 8px;
+  }
+  .progress-strip {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .progress-track {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--paperElevated);
+    overflow: hidden;
+    border: 1px solid var(--hairline);
+  }
+  .progress-fill {
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(90deg, var(--cinnabar), #C84D3C);
+    border-radius: 999px;
+  }
+  .char-scroll-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+    margin-bottom: 14px;
+  }
+  .mini-char-tile {
+    background: var(--paperSheet);
+    border: 1px solid var(--celadonGrid);
+    border-radius: 10px;
+    padding: 7px 4px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+  }
+  .mini-char-tile.current {
+    border: 1.5px solid var(--cinnabar);
+    background: color-mix(in srgb, var(--cinnabar) 5%, var(--paperSheet));
+    box-shadow: 0 3px 10px rgba(176, 58, 43, 0.14);
+  }
+  .mini-char-tile .glyph {
+    font-family: var(--font-kai);
+    font-size: 26px;
+    line-height: 1.15;
+    color: var(--inkPrimary);
+  }
+  .mini-char-tile .py {
+    font-size: 10px;
+    color: var(--inkSecondary);
+    margin-top: 1px;
+  }
+  .mini-char-tile .badge {
+    margin-top: 4px;
+    font-size: 9px;
+    font-weight: 600;
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+  .badge-done {
+    background: var(--jadeSoft);
+    color: var(--jadeSuccess);
+  }
+  .badge-review {
+    background: var(--cinnabarSoft);
+    color: var(--cinnabar);
+  }
+  .badge-new {
+    background: var(--paperElevated);
+    color: var(--inkSecondary);
+  }
+  .mini-seal-corner {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: 14px;
+    height: 14px;
+    font-size: 9px;
+    border-radius: 2px;
+  }
+
+  .featured-sheet {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px 14px;
+    margin-bottom: 10px;
+  }
+  .featured-meta {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .copybook-quick-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: var(--paperSheet);
+    border: 1px dashed var(--celadonBorder);
+  }
+
+  /* Screen 2: Fullscreen Practice Canvas */
+  .canvas-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 4px 0 10px;
+  }
+  .icon-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    border: 1px solid var(--celadonGrid);
+    background: var(--paperSheet);
+    color: var(--inkPrimary);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .mode-seg {
+    display: inline-flex;
+    background: var(--paperElevated);
+    border: 1px solid var(--celadonGrid);
+    border-radius: 8px;
+    padding: 2px;
+  }
+  .mode-seg span {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: var(--inkSecondary);
+  }
+  .mode-seg span.active {
+    background: var(--paperSheet);
+    color: var(--inkPrimary);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .canvas-stage {
+    width: 357px;
+    height: 357px;
+    background: var(--paperSheet);
+    border: 2px solid var(--celadonBorder);
+    border-radius: 8px;
+    position: relative;
+    box-shadow: inset 0 0 24px rgba(176, 152, 118, 0.08), var(--shadowCard);
+    margin: 0 auto 10px;
+  }
+  .stroke-hint-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 12px;
+    background: var(--cinnabarSoft);
+    border: 1px solid var(--cinnabarBorder);
+    border-radius: 9px;
+    margin-bottom: 12px;
+    font-size: 12px;
+  }
+  .stroke-dots-strip {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+  .s-dot {
+    width: 34px;
+    height: 22px;
+    border-radius: 5px;
+    border: 1px solid var(--celadonGrid);
+    background: var(--paperSheet);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--inkSecondary);
+  }
+  .s-dot.done {
+    background: var(--inkPrimary);
+    color: var(--paperSheet);
+    border-color: var(--inkPrimary);
+  }
+  .s-dot.active {
+    background: var(--cinnabar);
+    color: #FCF8F0;
+    border-color: var(--cinnabar);
+  }
+  .canvas-toolbar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tool-btn {
+    background: var(--paperSheet);
+    border: 1px solid var(--celadonGrid);
+    border-radius: 10px;
+    padding: 9px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--inkPrimary);
+    cursor: pointer;
+  }
+  .drawer-peek {
+    margin-top: auto;
+    background: var(--paperSheet);
+    border: 1px solid var(--celadonGrid);
+    border-radius: 14px 14px 8px 8px;
+    padding: 8px 14px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Animated Pulse for Active Stroke Start Dot */
+  @keyframes pulseRing {
+    0% { r: 7; opacity: 0.85; }
+    100% { r: 19; opacity: 0; }
+  }
+  .pulse-ring {
+    animation: pulseRing 1.5s cubic-bezier(0.2, 0.7, 0.4, 1) infinite;
+  }
+  @keyframes dashFlow {
+    to { stroke-dashoffset: -28; }
+  }
+  .dash-guide {
+    animation: dashFlow 1.2s linear infinite;
+  }
+
+  /* Screen 3: Score & Dictionary */
+  .score-hero {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 12px;
+    margin-bottom: 10px;
+  }
+  .score-breakdown {
+    padding: 11px 13px;
+    margin-bottom: 10px;
+  }
+  .stroke-bar-row {
+    display: grid;
+    grid-template-columns: 76px 1fr 34px 36px;
+    align-items: center;
+    gap: 8px;
+    font-size: 11.5px;
+    padding: 4px 0;
+  }
+  .mini-bar-track {
+    height: 6px;
+    background: var(--paperElevated);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .mini-bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--jadeSuccess);
+  }
+  .dict-card {
+    padding: 12px 13px;
+    margin-bottom: 10px;
+  }
+  .word-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+  }
+  .word-chip {
+    font-family: var(--font-serif);
+    font-size: 13px;
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: var(--paperCanvas);
+    border: 1px solid var(--celadonGrid);
+    color: var(--inkPrimary);
+  }
+  .fsrs-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-top: 8px;
+    margin-bottom: 10px;
+  }
+  .fsrs-btn {
+    background: var(--paperSheet);
+    border: 1px solid var(--celadonGrid);
+    border-radius: 9px;
+    padding: 7px 4px;
+    text-align: center;
+  }
+  .fsrs-btn.recommended {
+    border: 1.5px solid var(--jadeSuccess);
+    background: var(--jadeSoft);
+  }
+  .fsrs-btn .lbl {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--inkPrimary);
+  }
+  .fsrs-btn .intv {
+    font-size: 10px;
+    color: var(--inkSecondary);
+    font-family: var(--font-mono);
+  }
+
+  /* Screen 4: A4 Copybook Preview */
+  .a4-preview-frame {
+    background: #FFFFFF;
+    border: 1px solid #D5CFC4;
+    border-radius: 6px;
+    box-shadow: 0 10px 24px rgba(23, 19, 14, 0.14);
+    padding: 12px 12px 10px;
+    margin: 4px auto 12px;
+    width: 326px;
+    color: #17130E;
+  }
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-bottom: 1px solid var(--hairline);
+    font-size: 12.5px;
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .seg-mini {
+    display: inline-flex;
+    background: var(--paperElevated);
+    border-radius: 7px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg-mini span {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 5px;
+    color: var(--inkSecondary);
+    font-weight: 500;
+  }
+  .seg-mini span.active {
+    background: var(--paperSheet);
+    color: var(--inkPrimary);
+    font-weight: 600;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+  }
+
+  /* Screen 5: Paywall + Parental Gate Overlay */
+  .paywall-compare {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 8px;
+    margin: 8px 0 10px;
+  }
+  .plan-col {
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid var(--celadonGrid);
+    background: var(--paperSheet);
+    font-size: 11px;
+  }
+  .plan-col.pro {
+    border: 1.5px solid var(--cinnabar);
+    background: color-mix(in srgb, var(--cinnabar) 5%, var(--paperSheet));
+  }
+  .plan-col ul {
+    list-style: none;
+    margin-top: 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--inkSecondary);
+  }
+  .plan-col.pro ul { color: var(--inkPrimary); }
+  .parental-sheet {
+    margin-top: auto;
+    background: var(--paperSheet);
+    border: 1.5px solid var(--cinnabarBorder);
+    border-radius: 22px 22px 14px 14px;
+    padding: 10px 16px 16px;
+    box-shadow: 0 -10px 30px rgba(23, 19, 14, 0.16);
+    position: relative;
+  }
+  .sheet-grabber {
+    width: 36px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--celadonBorder);
+    margin: 0 auto 10px;
+  }
+  .gate-equation {
+    font-family: var(--font-mono);
+    font-size: 26px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-align: center;
+    padding: 10px;
+    margin: 8px 0 10px;
+    background: var(--paperCanvas);
+    border: 1px dashed var(--celadonBorder);
+    border-radius: 10px;
+    color: var(--inkPrimary);
+  }
+  .gate-answers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .gate-btn {
+    border: 1px solid var(--celadonBorder);
+    background: var(--paperCanvas);
+    color: var(--inkPrimary);
+    border-radius: 10px;
+    padding: 10px 0;
+    font-family: var(--font-mono);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .gate-btn.correct-demo {
+    border-color: var(--jadeSuccess);
+    background: var(--jadeSoft);
+    color: var(--jadeSuccess);
+  }
+  .gate-btn:hover {
+    border-color: var(--cinnabar);
+  }
+
+  /* =========================================================
+     7. Bottom Design System Spec Sheet (For Codex)
+     ========================================================= */
+  .spec-section {
+    background: var(--studio-surface);
+    border: 1px solid var(--studio-border);
+    border-radius: 18px;
+    padding: 28px 30px;
+    margin-bottom: 28px;
+  }
+  .spec-section h3 {
+    font-family: var(--font-serif);
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .spec-section .spec-sub {
+    font-size: 13px;
+    color: var(--studio-muted);
+    margin-bottom: 20px;
+  }
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+  }
+  .swatch-card {
+    background: var(--studio-bg);
+    border: 1px solid var(--studio-border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .swatch-split {
+    height: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .swatch-half {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 6px 8px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+  .swatch-meta {
+    padding: 10px 12px;
+  }
+  .swatch-token {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--cinnabar);
+  }
+  .swatch-role {
+    font-size: 12px;
+    color: var(--studio-muted);
+    margin-top: 3px;
+  }
+
+  .spec-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .spec-table th {
+    text-align: left;
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--studio-muted);
+    padding: 10px 12px;
+    border-bottom: 1.5px solid var(--studio-border);
+  }
+  .spec-table td {
+    padding: 11px 12px;
+    border-bottom: 1px solid var(--studio-border);
+    vertical-align: top;
+  }
+  .spec-table code {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    background: var(--studio-bg);
+    padding: 2px 6px;
+    border-radius: 5px;
+    border: 1px solid var(--studio-border);
+    color: var(--cinnabar);
+  }
+  .mapping-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 14px;
+  }
+  .mapping-card {
+    background: var(--studio-bg);
+    border: 1px solid var(--studio-border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .mapping-card h4 {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--cinnabar);
+    margin-bottom: 6px;
+  }
+  .mapping-card p {
+    font-size: 12.5px;
+    color: var(--studio-muted);
+    line-height: 1.6;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== TOP STUDIO BAR ==================== -->
+<header class="studio-header">
+  <div class="brand-block">
+    <svg class="app-icon-mini" viewBox="0 0 88 88" xmlns="http://www.w3.org/2000/svg" aria-label="墨字图标">
+      <rect width="88" height="88" rx="20" fill="#F5EFE3"/>
+      <rect x="6" y="6" width="76" height="76" rx="14" fill="none" stroke="#C7D2CC" stroke-width="2"/>
+      <line x1="44" y1="6" x2="44" y2="82" stroke="#C7D2CC" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <line x1="6" y1="44" x2="82" y2="44" stroke="#C7D2CC" stroke-width="1.2" stroke-dasharray="4 4"/>
+      <text x="44" y="60" text-anchor="middle" font-family="Songti SC, Kaiti SC, serif" font-size="48" font-weight="700" fill="#17130E">墨</text>
+      <rect x="60" y="58" width="18" height="18" rx="3" fill="#B03A2B"/>
+      <text x="69" y="71" text-anchor="middle" font-family="Songti SC, serif" font-size="11" font-weight="700" fill="#FCF8F0">印</text>
+    </svg>
+    <div>
+      <div class="brand-title">
+        墨字 · InkHanzi
+        <span class="brand-badge">宣纸笺牍 × 朱砂印章</span>
+        <span class="brand-badge">iPhone 16 Pro · 393×852 pt · iOS 17+</span>
+      </div>
+      <div class="brand-sub">高保真 SwiftUI 前端设计规范与交互原型 · 唯一视觉事实来源（对接 docs/DESIGN.md 与 AGENTS.md）</div>
+    </div>
+  </div>
+  <div class="studio-controls">
+    <div class="segmented-pill" role="group" aria-label="主题切换">
+      <button id="btnLight" class="active" onclick="setTheme('light')">宣纸日间 Light</button>
+      <button id="btnDark" onclick="setTheme('dark')">松烟夜读 Dark</button>
+    </div>
+    <div class="segmented-pill" role="group" aria-label="缩放比例">
+      <button id="btn100" class="active" onclick="setZoom('full')">100% (393pt)</button>
+      <button id="btn85" onclick="setZoom('compact')">85% 紧凑总览</button>
+    </div>
+    <nav class="nav-anchors">
+      <a href="#screens">5 屏原型</a>
+      <a href="#colors">色彩 Token</a>
+      <a href="#typography">字体排版</a>
+      <a href="#swiftui">SwiftUI 映射</a>
+    </nav>
+  </div>
+</header>
+
+<main class="main-wrap">
+
+  <!-- ==================== 5 IPHONE ARTBOARDS ==================== -->
+  <section id="screens">
+    <div class="section-intro">
+      <div>
+        <h2>核心界面高保真原型（5 Screens · 1:1 iOS Safe Area）</h2>
+        <p>采用「字帖即界面」独立视觉体系，零模板卡片堆砌，全屏宣纸纤维质感与淡青格线主导。点击第 2 屏内「田/米切换」或第 5 屏家长验证数字键可实时体验微交互状态。</p>
+      </div>
+      <div class="mono" style="font-size:12px; color:var(--studio-muted);">3-Tab 导航 + 全屏宣纸画布 · Bundle: com.hanwang.inkhanzi</div>
+    </div>
+
+    <div class="artboard-grid">
+
+      <!-- ==================================================
+           SCREEN 1: 今日练字首页 (TodayPracticeView)
+           ================================================== -->
+      <div class="screen-column">
+        <div class="screen-caption">
+          <div><span class="idx">Screen 01</span> <span class="name">今日练字首页</span></div>
+          <span class="swift-id">TodayPracticeView</span>
+        </div>
+        <div class="iphone-shell">
+          <div class="iphone-screen">
+            <div class="status-bar">
+              <span class="status-time">9:41</span>
+              <div class="dynamic-island"></div>
+              <div class="status-icons">
+                <svg width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 9.8a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm-3.2-2a4.6 4.6 0 0 1 6.4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2.2 5.2a8.2 8.2 0 0 1 11.6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M0.6 2.8a10.6 10.6 0 0 1 14.8 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity="0.45"/></svg>
+                <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" fill="none" opacity="0.45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="currentColor"/><path d="M23 4v4a1.5 1.5 0 0 0 0-4z" fill="currentColor" opacity="0.5"/></svg>
+              </div>
+            </div>
+
+            <div class="screen-body">
+              <div class="today-header">
+                <div>
+                  <div class="today-date">十一月三十 · 农历十月廿一</div>
+                  <div class="today-title">今日练字</div>
+                </div>
+              </div>
+
+              <!-- 今日 5 字进度条 -->
+              <div class="progress-strip">
+                <span style="font-size:12px;font-weight:600;color:var(--inkSecondary);">今日 5 字进度</span>
+                <div class="progress-track"><div class="progress-fill"></div></div>
+                <span class="mono" style="font-size:12px;font-weight:700;color:var(--cinnabar);">2 / 5</span>
+              </div>
+
+              <!-- 横向卷轴 5 字队列 -->
+              <div class="char-scroll-row">
+                <div class="mini-char-tile">
+                  <span class="seal-stamp mini-seal-corner">精</span>
+                  <div class="glyph">永</div>
+                  <div class="py">yǒng</div>
+                  <span class="badge badge-done">94分</span>
+                </div>
+                <div class="mini-char-tile">
+                  <span class="seal-stamp mini-seal-corner">佳</span>
+                  <div class="glyph">春</div>
+                  <div class="py">chūn</div>
+                  <span class="badge badge-done">86分</span>
+                </div>
+                <div class="mini-char-tile current">
+                  <div class="glyph" style="color:var(--cinnabar);">明</div>
+                  <div class="py">míng</div>
+                  <span class="badge badge-review">复习</span>
+                </div>
+                <div class="mini-char-tile">
+                  <div class="glyph">水</div>
+                  <div class="py">shuǐ</div>
+                  <span class="badge badge-new">新字</span>
+                </div>
+                <div class="mini-char-tile">
+                  <div class="glyph">和</div>
+                  <div class="py">hé</div>
+                  <span class="badge badge-new">新字</span>
+                </div>
+              </div>
+
+              <!-- 主区域：首字宣纸米字格预览 -->
+              <div class="paper-card featured-sheet">
+                <div class="featured-meta">
+                  <div style="display:flex;align-items:baseline;gap:8px;">
+                    <span class="mono" style="font-size:16px;font-weight:700;color:var(--inkPrimary);">míng</span>
+                    <span style="font-size:11px;color:var(--inkSecondary);">日部 · 8 画</span>
+                  </div>
+                  <span class="icon-btn" style="width:28px;height:28px;" title="离线朗读">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                  </span>
+                </div>
+
+                <!-- 预览宣纸米字格 SVG（汉字：明） -->
+                <svg width="204" height="204" viewBox="0 0 204 204" style="margin:6px 0;">
+                  <rect x="2" y="2" width="200" height="200" rx="6" fill="var(--paperCanvas)" stroke="var(--celadonBorder)" stroke-width="2"/>
+                  <line x1="102" y1="2" x2="102" y2="202" stroke="var(--celadonGrid)" stroke-width="1.2" stroke-dasharray="5 5"/>
+                  <line x1="2" y1="102" x2="202" y2="102" stroke="var(--celadonGrid)" stroke-width="1.2" stroke-dasharray="5 5"/>
+                  <line x1="2" y1="2" x2="202" y2="202" stroke="var(--celadonGrid)" stroke-width="1" stroke-dasharray="4 6" opacity="0.75"/>
+                  <line x1="202" y1="2" x2="2" y2="202" stroke="var(--celadonGrid)" stroke-width="1" stroke-dasharray="4 6" opacity="0.75"/>
+                  <text x="102" y="148" text-anchor="middle" font-family="Kaiti SC, STKaiti, Songti SC, serif" font-size="132" fill="var(--inkPrimary)">明</text>
+                  <!-- 起笔示意小朱点 -->
+                  <circle cx="49" cy="64" r="5" fill="var(--cinnabar)"/>
+                  <circle cx="49" cy="64" r="9" fill="none" stroke="var(--cinnabar)" stroke-width="1.2" opacity="0.5"/>
+                </svg>
+
+                <button class="cta-cinnabar" style="width:100%;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/></svg>
+                  练习「明」
+                </button>
+              </div>
+
+              <!-- 底部导出今日字帖快捷入口 -->
+              <div class="copybook-quick-bar">
+                <div style="display:flex;align-items:center;gap:9px;">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--cinnabar)" stroke-width="1.8" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+                  <div>
+                    <div style="font-size:12.5px;font-weight:600;">导出今日 5 字 A4 字帖 PDF</div>
+                    <div style="font-size:10.5px;color:var(--inkSecondary);">18mm 标准田字格 · 支持 AirPrint 直打</div>
+                  </div>
+                </div>
+                <span class="mono" style="font-size:10.5px;color:var(--jadeSuccess);background:var(--jadeSoft);padding:3px 7px;border-radius:6px;font-weight:700;">免费 1/1</span>
+              </div>
+            </div>
+
+            <!-- 底部 3-Tab 导航 -->
+            <div class="tab-bar">
+              <div class="tab-item active">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>
+                <span>今日练字</span>
+              </div>
+              <div class="tab-item">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+                <span>查字帖</span>
+              </div>
+              <div class="tab-item">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 14v2M12 10v6M16 7v9"/></svg>
+                <span>进度</span>
+              </div>
+            </div>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================
+           SCREEN 2: 全屏宣纸练字台 (StrokePracticeView)
+           ================================================== -->
+      <div class="screen-column">
+        <div class="screen-caption">
+          <div><span class="idx">Screen 02</span> <span class="name">全屏宣纸练字台（核心画布）</span></div>
+          <span class="swift-id">StrokePracticeView</span>
+        </div>
+        <div class="iphone-shell">
+          <div class="iphone-screen">
+            <div class="status-bar">
+              <span class="status-time">9:41</span>
+              <div class="dynamic-island"></div>
+              <div class="status-icons">
+                <svg width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 9.8a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm-3.2-2a4.6 4.6 0 0 1 6.4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2.2 5.2a8.2 8.2 0 0 1 11.6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" fill="none" opacity="0.45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="currentColor"/><path d="M23 4v4a1.5 1.5 0 0 0 0-4z" fill="currentColor" opacity="0.5"/></svg>
+              </div>
+            </div>
+
+            <div class="screen-body" style="padding-bottom:26px;">
+              <!-- 顶部精简导航 -->
+              <div class="canvas-topbar">
+                <span class="icon-btn" title="返回">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </span>
+                <div style="text-align:center;">
+                  <div style="display:flex;align-items:center;justify-content:center;gap:8px;">
+                    <span class="mono" style="font-size:18px;font-weight:700;">yǒng</span>
+                    <span class="mono" style="font-size:11px;font-weight:700;color:var(--cinnabar);background:var(--cinnabarSoft);padding:2px 7px;border-radius:999px;">第 4 / 5 笔</span>
+                  </div>
+                  <div style="font-size:10.5px;color:var(--inkSecondary);margin-top:1px;">永字八法 · Apple Pencil 压感已就绪</div>
+                </div>
+                <span class="icon-btn" title="离线普通话朗读">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--cinnabar)" stroke-width="2" stroke-linecap="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </span>
+              </div>
+
+              <!-- 模式 & 田/米格线切换 -->
+              <div class="mode-bar">
+                <div class="mode-seg">
+                  <span class="active">描红</span>
+                  <span>半临</span>
+                  <span>默写</span>
+                </div>
+                <button id="gridToggleBtn" class="pill-chip" style="cursor:pointer;font-weight:600;color:var(--inkPrimary);" onclick="toggleGridMode()">
+                  格线：<span id="gridModeLabel">米字格</span> ⇄
+                </button>
+              </div>
+
+              <!-- 核心 1:1 宣纸练字画布：真实矢量汉字「永」5 笔拆分 -->
+              <div class="canvas-stage">
+                <svg width="353" height="353" viewBox="0 0 360 360" xmlns="http://www.w3.org/2000/svg">
+                  <!-- 内衬边界框 -->
+                  <rect x="8" y="8" width="344" height="344" fill="none" stroke="var(--celadonGrid)" stroke-width="1" opacity="0.65"/>
+                  <!-- 田字格主十字虚线 -->
+                  <line x1="180" y1="8" x2="180" y2="352" stroke="var(--celadonGrid)" stroke-width="1.3" stroke-dasharray="6 6"/>
+                  <line x1="8" y1="180" x2="352" y2="180" stroke="var(--celadonGrid)" stroke-width="1.3" stroke-dasharray="6 6"/>
+                  <!-- 米字格对角虚线（可一键切换隐藏） -->
+                  <g id="miDiagonals" opacity="0.85">
+                    <line x1="8" y1="8" x2="352" y2="352" stroke="var(--celadonGrid)" stroke-width="1.1" stroke-dasharray="5 7"/>
+                    <line x1="352" y1="8" x2="8" y2="352" stroke="var(--celadonGrid)" stroke-width="1.1" stroke-dasharray="5 7"/>
+                  </g>
+
+                  <!-- ================= 矢量汉字「永」(5 笔楷体笔锋轮廓) ================= -->
+                  <!-- 第 5 笔（未写 · 捺）：淡灰描红骨架 #D8D0C3 -->
+                  <path d="M188 182 C202 204, 224 236, 250 264 C272 287, 294 298, 316 303 C319 304, 318 309, 311 311 C295 316, 276 318, 263 314 C252 310, 240 296, 224 272 C206 245, 192 216, 180 192 Z"
+                        fill="var(--inkGhost)"/>
+
+                  <!-- 第 4 笔（当前待写 · 短撇）：淡灰轮廓 + 朱砂红虚线中轴轨迹 + 起笔脉动点 + 箭头 -->
+                  <path d="M266 132 C274 136, 277 144, 269 151 C254 162, 228 180, 196 196 C191 198, 188 194, 192 190 C215 172, 238 151, 252 135 C256 130, 261 129, 266 132 Z"
+                        fill="var(--inkGhost)" stroke="var(--cinnabarBorder)" stroke-width="1.2"/>
+
+                  <!-- 第 1 笔（已写 · 侧点）：松烟墨黑 -->
+                  <path d="M161 50 C174 53, 192 64, 200 75 C206 83, 204 94, 195 96 C188 97, 181 90, 174 79 C168 70, 161 61, 155 55 C152 52, 156 49, 161 50 Z"
+                        fill="var(--inkPrimary)"/>
+
+                  <!-- 第 2 笔（已写 · 横折钩）：松烟墨黑 -->
+                  <path d="M126 123 C144 119, 167 113, 178 109 C185 106, 192 108, 198 114 C204 120, 203 125, 199 132 C196 138, 195 160, 195 198 L195 274 C195 296, 192 312, 184 322 C179 328, 173 328, 169 321 C164 313, 153 301, 141 292 C137 289, 139 285, 144 287 C155 291, 165 294, 170 293 C174 292, 176 284, 176 268 L176 135 C176 127, 172 125, 165 127 C154 129, 141 134, 132 136 C125 137, 118 134, 116 129 C115 125, 120 124, 126 123 Z"
+                        fill="var(--inkPrimary)"/>
+
+                  <!-- 第 3 笔（已写 · 横撇）：松烟墨黑 -->
+                  <path d="M72 192 C92 188, 116 181, 131 175 C138 172, 145 174, 151 180 C156 186, 155 192, 149 199 C136 218, 116 247, 94 270 C77 288, 60 299, 45 306 C40 308, 38 303, 43 299 C64 282, 86 258, 104 234 C115 219, 124 203, 127 195 C129 191, 126 190, 121 192 C107 197, 92 202, 81 205 C73 207, 65 203, 64 198 C64 194, 67 193, 72 192 Z"
+                        fill="var(--inkPrimary)"/>
+
+                  <!-- 第 4 笔朱砂红动态引导层（起笔圆点 + 虚线轨迹 + 终点箭头） -->
+                  <defs>
+                    <marker id="cinnabarArrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                      <path d="M 1 1 L 9 5 L 1 9 z" fill="var(--cinnabar)"/>
+                    </marker>
+                  </defs>
+                  <path d="M262 141 Q235 166 199 191" fill="none" stroke="var(--cinnabar)" stroke-width="3.2" stroke-dasharray="7 6" stroke-linecap="round" marker-end="url(#cinnabarArrow)" class="dash-guide"/>
+                  <circle cx="262" cy="141" r="10" fill="none" stroke="var(--cinnabar)" stroke-width="2" class="pulse-ring"/>
+                  <circle cx="262" cy="141" r="7" fill="var(--cinnabar)" stroke="#FCF8F0" stroke-width="2"/>
+                  <text x="275" y="138" font-family="SF Mono, monospace" font-size="12" font-weight="700" fill="var(--cinnabar)">4</text>
+                  <!-- 未写第 5 笔淡灰提示编号 -->
+                  <text x="285" y="294" font-family="SF Mono, monospace" font-size="11" font-weight="600" fill="var(--inkSecondary)" opacity="0.65">5</text>
+                </svg>
+              </div>
+
+              <!-- 实时笔顺引导提示 -->
+              <div class="stroke-hint-banner">
+                <div style="display:flex;align-items:center;gap:7px;color:var(--cinnabar);font-weight:600;">
+                  <span style="width:8px;height:8px;border-radius:50%;background:var(--cinnabar);display:inline-block;"></span>
+                  第 4 笔「撇」：从右上朱点起笔，向左下轻快撇出
+                </div>
+                <span class="mono" style="font-size:11px;color:var(--cinnabar);font-weight:700;">DTW 实时</span>
+              </div>
+
+              <!-- 5 笔进度点列 -->
+              <div class="stroke-dots-strip">
+                <span class="s-dot done">1·点</span>
+                <span class="s-dot done">2·折</span>
+                <span class="s-dot done">3·撇</span>
+                <span class="s-dot active">4·撇</span>
+                <span class="s-dot">5·捺</span>
+              </div>
+
+              <!-- 底部 4 键工具栏 -->
+              <div class="canvas-toolbar">
+                <div class="tool-btn">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="var(--cinnabar)" stroke-width="2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                  <span>演示动画</span>
+                </div>
+                <div class="tool-btn">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+                  <span>重写此字</span>
+                </div>
+                <div class="tool-btn" onclick="toggleGridMode()">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="12" y1="3" x2="12" y2="21"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="4" y1="4" x2="20" y2="20" stroke-dasharray="2 2"/></svg>
+                  <span>田米切换</span>
+                </div>
+                <div class="tool-btn">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  <span>导出字帖</span>
+                </div>
+              </div>
+
+              <!-- 词义抽屉微把手 -->
+              <div class="drawer-peek">
+                <span style="font-size:12px;color:var(--inkSecondary);">部首 <strong style="color:var(--inkPrimary);">水</strong> · 组词：永远 / 永恒 / 永垂不朽</span>
+                <span style="font-size:11px;color:var(--cinnabar);font-weight:600;">展开精学 ↑</span>
+              </div>
+            </div>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================
+           SCREEN 3: 逐笔评分与组词释义卡 (Completed + FSRS)
+           ================================================== -->
+      <div class="screen-column">
+        <div class="screen-caption">
+          <div><span class="idx">Screen 03</span> <span class="name">逐笔评分与组词释义卡</span></div>
+          <span class="swift-id">StrokeFeedback + DictionarySheet</span>
+        </div>
+        <div class="iphone-shell">
+          <div class="iphone-screen">
+            <div class="status-bar">
+              <span class="status-time">9:41</span>
+              <div class="dynamic-island"></div>
+              <div class="status-icons">
+                <svg width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 9.8a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm-3.2-2a4.6 4.6 0 0 1 6.4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2.2 5.2a8.2 8.2 0 0 1 11.6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" fill="none" opacity="0.45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="currentColor"/><path d="M23 4v4a1.5 1.5 0 0 0 0-4z" fill="currentColor" opacity="0.5"/></svg>
+              </div>
+            </div>
+
+            <div class="screen-body" style="padding-bottom:24px;">
+              <div class="canvas-topbar" style="padding-bottom:6px;">
+                <span class="icon-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
+                </span>
+                <span class="serif" style="font-size:16px;font-weight:700;">练字评阅 · 永</span>
+                <span class="icon-btn">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--cinnabar)" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </span>
+              </div>
+
+              <!-- 顶部评阅卡：已写完的「永」+ 朱砂印章 + 94分 -->
+              <div class="paper-card score-hero">
+                <div style="position:relative;flex-shrink:0;">
+                  <svg width="96" height="96" viewBox="0 0 100 100">
+                    <rect x="2" y="2" width="96" height="96" rx="6" fill="var(--paperCanvas)" stroke="var(--celadonBorder)" stroke-width="1.5"/>
+                    <line x1="50" y1="2" x2="50" y2="98" stroke="var(--celadonGrid)" stroke-dasharray="4 4"/>
+                    <line x1="2" y1="50" x2="98" y2="50" stroke="var(--celadonGrid)" stroke-dasharray="4 4"/>
+                    <text x="50" y="72" text-anchor="middle" font-family="Kaiti SC, STKaiti, Songti SC, serif" font-size="64" fill="var(--inkPrimary)">永</text>
+                  </svg>
+                  <span class="seal-stamp solid" style="position:absolute;right:-5px;bottom:-5px;width:28px;height:28px;font-size:15px;transform:rotate(-5deg);">精</span>
+                </div>
+                <div style="flex:1;">
+                  <div style="display:flex;align-items:baseline;gap:8px;">
+                    <span class="mono" style="font-size:34px;font-weight:800;color:var(--cinnabar);line-height:1;">94</span>
+                    <span class="serif" style="font-size:15px;font-weight:700;color:var(--cinnabar);">分 · 优</span>
+                  </div>
+                  <div style="display:flex;gap:6px;margin-top:6px;">
+                    <span style="font-size:10.5px;font-weight:600;color:var(--jadeSuccess);background:var(--jadeSoft);padding:2px 7px;border-radius:999px;">✓ 零倒笔</span>
+                    <span style="font-size:10.5px;font-weight:600;color:var(--inkSecondary);background:var(--paperElevated);padding:2px 7px;border-radius:999px;">5/5 笔精准</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 逐笔得分细项条 -->
+              <div class="paper-card score-breakdown">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <span class="serif" style="font-size:13px;font-weight:700;">逐笔评阅</span>
+                  <span class="mono" style="font-size:10.5px;color:var(--inkSecondary);">方向 · 覆盖率 · 起收笔</span>
+                </div>
+                <div class="stroke-bar-row">
+                  <span>1. 点</span>
+                  <div class="mini-bar-track"><div class="mini-bar-fill" style="width:96%;"></div></div>
+                  <span class="mono" style="font-weight:700;">96</span>
+                  <span style="font-size:10px;color:var(--jadeSuccess);font-weight:600;">精准</span>
+                </div>
+                <div class="stroke-bar-row">
+                  <span>2. 横折钩</span>
+                  <div class="mini-bar-track"><div class="mini-bar-fill" style="width:92%;"></div></div>
+                  <span class="mono" style="font-weight:700;">92</span>
+                  <span style="font-size:10px;color:var(--jadeSuccess);font-weight:600;">精准</span>
+                </div>
+                <div class="stroke-bar-row">
+                  <span>3. 横撇</span>
+                  <div class="mini-bar-track"><div class="mini-bar-fill" style="width:95%;"></div></div>
+                  <span class="mono" style="font-weight:700;">95</span>
+                  <span style="font-size:10px;color:var(--jadeSuccess);font-weight:600;">精准</span>
+                </div>
+                <div class="stroke-bar-row">
+                  <span>4. 撇</span>
+                  <div class="mini-bar-track"><div class="mini-bar-fill" style="width:93%;"></div></div>
+                  <span class="mono" style="font-weight:700;">93</span>
+                  <span style="font-size:10px;color:var(--jadeSuccess);font-weight:600;">精准</span>
+                </div>
+                <div class="stroke-bar-row">
+                  <span>5. 捺</span>
+                  <div class="mini-bar-track"><div class="mini-bar-fill" style="width:94%;"></div></div>
+                  <span class="mono" style="font-weight:700;">94</span>
+                  <span style="font-size:10px;color:var(--jadeSuccess);font-weight:600;">精准</span>
+                </div>
+              </div>
+
+              <!-- 释义与常用组词卡 -->
+              <div class="paper-card dict-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <div style="display:flex;align-items:baseline;gap:8px;">
+                    <span class="mono" style="font-size:14px;font-weight:700;">yǒng</span>
+                    <span style="font-size:11px;color:var(--inkSecondary);">部首：水 · 5 画 · HSK 3</span>
+                  </div>
+                  <span style="font-size:10.5px;color:var(--inkSecondary);">forever / eternal</span>
+                </div>
+                <div style="font-size:12.5px;color:var(--inkPrimary);margin-top:6px;line-height:1.45;">
+                  本义指水流长，引申为时间长久、恒常不变。楷书「永字八法」涵盖汉字八种基本运笔。
+                </div>
+                <div class="word-chips">
+                  <span class="word-chip">永远</span>
+                  <span class="word-chip">永恒</span>
+                  <span class="word-chip">永垂不朽</span>
+                  <span class="word-chip">永久</span>
+                </div>
+              </div>
+
+              <!-- FSRS-6 间隔复习推荐 -->
+              <div style="margin-top:auto;">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <span style="font-size:11.5px;font-weight:600;color:var(--inkSecondary);">安排下次复习</span>
+                  <span style="font-size:11px;color:var(--jadeSuccess);font-weight:600;">推荐：简单</span>
+                </div>
+                <div class="fsrs-grid">
+                  <div class="fsrs-btn"><div class="lbl">重来</div><div class="intv">10 分钟</div></div>
+                  <div class="fsrs-btn"><div class="lbl">困难</div><div class="intv">明日</div></div>
+                  <div class="fsrs-btn"><div class="lbl">良好</div><div class="intv">2 天后</div></div>
+                  <div class="fsrs-btn recommended"><div class="lbl" style="color:var(--jadeSuccess);">简单 ★</div><div class="intv" style="color:var(--jadeSuccess);">4 天后</div></div>
+                </div>
+                <button class="cta-cinnabar" style="width:100%;">记入复习 · 练习下一字「明」 →</button>
+              </div>
+            </div>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================
+           SCREEN 4: A4 字帖 PDF 预览与导出 (CopybookPreviewSheet)
+           ================================================== -->
+      <div class="screen-column">
+        <div class="screen-caption">
+          <div><span class="idx">Screen 04</span> <span class="name">A4 字帖 PDF 预览与导出</span></div>
+          <span class="swift-id">CopybookPreviewSheet</span>
+        </div>
+        <div class="iphone-shell">
+          <div class="iphone-screen">
+            <div class="status-bar">
+              <span class="status-time">9:41</span>
+              <div class="dynamic-island"></div>
+              <div class="status-icons">
+                <svg width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 9.8a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm-3.2-2a4.6 4.6 0 0 1 6.4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2.2 5.2a8.2 8.2 0 0 1 11.6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" fill="none" opacity="0.45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="currentColor"/><path d="M23 4v4a1.5 1.5 0 0 0 0-4z" fill="currentColor" opacity="0.5"/></svg>
+              </div>
+            </div>
+
+            <div class="screen-body" style="padding-bottom:24px;">
+              <div class="canvas-topbar" style="padding-bottom:6px;">
+                <span style="font-size:13px;color:var(--inkSecondary);font-weight:500;">关闭</span>
+                <span class="serif" style="font-size:16px;font-weight:700;">A4 字帖预览</span>
+                <span class="mono" style="font-size:11.5px;color:var(--inkSecondary);">1 / 1 页</span>
+              </div>
+
+              <!-- 真实 A4 纸张矢量预览 SVG -->
+              <div class="a4-preview-frame">
+                <svg width="300" height="364" viewBox="0 0 300 364" xmlns="http://www.w3.org/2000/svg">
+                  <!-- A4 页眉 -->
+                  <text x="6" y="16" font-family="Songti SC, serif" font-size="11" font-weight="700" fill="#17130E">墨字 · 小学一年级同步练字帖</text>
+                  <text x="176" y="16" font-family="PingFang SC, sans-serif" font-size="8.5" fill="#5C5349">姓名：_______  日期：11/30</text>
+                  <line x1="6" y1="23" x2="294" y2="23" stroke="#B03A2B" stroke-width="1" opacity="0.7"/>
+
+                  <!-- Helper: Row 1 「永」 (8 cells across 288px -> 36px each) -->
+                  <g transform="translate(6, 32)">
+                    <text x="2" y="10" font-family="SF Mono, monospace" font-size="8.5" fill="#5C5349">yǒng · 5画 · 水部</text>
+                    <text x="224" y="10" font-family="PingFang SC, sans-serif" font-size="7.5" fill="#8A8073">点 横折钩 横撇 撇 捺</text>
+                    <g transform="translate(0, 15)">
+                      <!-- 8 田字格 -->
+                      <rect x="0" y="0" width="288" height="36" fill="#FCF8F0" stroke="#7A9486" stroke-width="1"/>
+                      <!-- 竖分隔与田字虚线 -->
+                      <g stroke="#9EB2A7" stroke-width="0.6">
+                        <line x1="36" y1="0" x2="36" y2="36"/><line x1="72" y1="0" x2="72" y2="36"/><line x1="108" y1="0" x2="108" y2="36"/>
+                        <line x1="144" y1="0" x2="144" y2="36"/><line x1="180" y1="0" x2="180" y2="36"/><line x1="216" y1="0" x2="216" y2="36"/><line x1="252" y1="0" x2="252" y2="36"/>
+                      </g>
+                      <g stroke="#C7D2CC" stroke-width="0.5" stroke-dasharray="2 2">
+                        <line x1="0" y1="18" x2="288" y2="18"/>
+                        <line x1="18" y1="0" x2="18" y2="36"/><line x1="54" y1="0" x2="54" y2="36"/><line x1="90" y1="0" x2="90" y2="36"/><line x1="126" y1="0" x2="126" y2="36"/>
+                        <line x1="162" y1="0" x2="162" y2="36"/><line x1="198" y1="0" x2="198" y2="36"/><line x1="234" y1="0" x2="234" y2="36"/><line x1="270" y1="0" x2="270" y2="36"/>
+                      </g>
+                      <!-- 范字 + 3 级渐变描红 -->
+                      <text x="18" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E">永</text>
+                      <text x="54" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.28">永</text>
+                      <text x="90" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.19">永</text>
+                      <text x="126" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.12">永</text>
+                    </g>
+                  </g>
+
+                  <!-- Row 2 「春」 -->
+                  <g transform="translate(6, 94)">
+                    <text x="2" y="10" font-family="SF Mono, monospace" font-size="8.5" fill="#5C5349">chūn · 9画 · 日部</text>
+                    <g transform="translate(0, 15)">
+                      <rect x="0" y="0" width="288" height="36" fill="#FCF8F0" stroke="#7A9486" stroke-width="1"/>
+                      <g stroke="#9EB2A7" stroke-width="0.6">
+                        <line x1="36" y1="0" x2="36" y2="36"/><line x1="72" y1="0" x2="72" y2="36"/><line x1="108" y1="0" x2="108" y2="36"/>
+                        <line x1="144" y1="0" x2="144" y2="36"/><line x1="180" y1="0" x2="180" y2="36"/><line x1="216" y1="0" x2="216" y2="36"/><line x1="252" y1="0" x2="252" y2="36"/>
+                      </g>
+                      <g stroke="#C7D2CC" stroke-width="0.5" stroke-dasharray="2 2">
+                        <line x1="0" y1="18" x2="288" y2="18"/>
+                        <line x1="18" y1="0" x2="18" y2="36"/><line x1="54" y1="0" x2="54" y2="36"/><line x1="90" y1="0" x2="90" y2="36"/><line x1="126" y1="0" x2="126" y2="36"/>
+                        <line x1="162" y1="0" x2="162" y2="36"/><line x1="198" y1="0" x2="198" y2="36"/><line x1="234" y1="0" x2="234" y2="36"/><line x1="270" y1="0" x2="270" y2="36"/>
+                      </g>
+                      <text x="18" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E">春</text>
+                      <text x="54" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.28">春</text>
+                      <text x="90" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.19">春</text>
+                      <text x="126" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.12">春</text>
+                    </g>
+                  </g>
+
+                  <!-- Row 3 「明」 -->
+                  <g transform="translate(6, 156)">
+                    <text x="2" y="10" font-family="SF Mono, monospace" font-size="8.5" fill="#5C5349">míng · 8画 · 日部</text>
+                    <g transform="translate(0, 15)">
+                      <rect x="0" y="0" width="288" height="36" fill="#FCF8F0" stroke="#7A9486" stroke-width="1"/>
+                      <g stroke="#9EB2A7" stroke-width="0.6">
+                        <line x1="36" y1="0" x2="36" y2="36"/><line x1="72" y1="0" x2="72" y2="36"/><line x1="108" y1="0" x2="108" y2="36"/>
+                        <line x1="144" y1="0" x2="144" y2="36"/><line x1="180" y1="0" x2="180" y2="36"/><line x1="216" y1="0" x2="216" y2="36"/><line x1="252" y1="0" x2="252" y2="36"/>
+                      </g>
+                      <g stroke="#C7D2CC" stroke-width="0.5" stroke-dasharray="2 2">
+                        <line x1="0" y1="18" x2="288" y2="18"/>
+                        <line x1="18" y1="0" x2="18" y2="36"/><line x1="54" y1="0" x2="54" y2="36"/><line x1="90" y1="0" x2="90" y2="36"/><line x1="126" y1="0" x2="126" y2="36"/>
+                        <line x1="162" y1="0" x2="162" y2="36"/><line x1="198" y1="0" x2="198" y2="36"/><line x1="234" y1="0" x2="234" y2="36"/><line x1="270" y1="0" x2="270" y2="36"/>
+                      </g>
+                      <text x="18" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E">明</text>
+                      <text x="54" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.28">明</text>
+                      <text x="90" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.19">明</text>
+                      <text x="126" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.12">明</text>
+                    </g>
+                  </g>
+
+                  <!-- Row 4 「水」 -->
+                  <g transform="translate(6, 218)">
+                    <text x="2" y="10" font-family="SF Mono, monospace" font-size="8.5" fill="#5C5349">shuǐ · 4画 · 水部</text>
+                    <g transform="translate(0, 15)">
+                      <rect x="0" y="0" width="288" height="36" fill="#FCF8F0" stroke="#7A9486" stroke-width="1"/>
+                      <g stroke="#9EB2A7" stroke-width="0.6">
+                        <line x1="36" y1="0" x2="36" y2="36"/><line x1="72" y1="0" x2="72" y2="36"/><line x1="108" y1="0" x2="108" y2="36"/>
+                        <line x1="144" y1="0" x2="144" y2="36"/><line x1="180" y1="0" x2="180" y2="36"/><line x1="216" y1="0" x2="216" y2="36"/><line x1="252" y1="0" x2="252" y2="36"/>
+                      </g>
+                      <g stroke="#C7D2CC" stroke-width="0.5" stroke-dasharray="2 2">
+                        <line x1="0" y1="18" x2="288" y2="18"/>
+                        <line x1="18" y1="0" x2="18" y2="36"/><line x1="54" y1="0" x2="54" y2="36"/><line x1="90" y1="0" x2="90" y2="36"/><line x1="126" y1="0" x2="126" y2="36"/>
+                        <line x1="162" y1="0" x2="162" y2="36"/><line x1="198" y1="0" x2="198" y2="36"/><line x1="234" y1="0" x2="234" y2="36"/><line x1="270" y1="0" x2="270" y2="36"/>
+                      </g>
+                      <text x="18" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E">水</text>
+                      <text x="54" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.28">水</text>
+                      <text x="90" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.19">水</text>
+                      <text x="126" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.12">水</text>
+                    </g>
+                  </g>
+
+                  <!-- Row 5 「和」 -->
+                  <g transform="translate(6, 280)">
+                    <text x="2" y="10" font-family="SF Mono, monospace" font-size="8.5" fill="#5C5349">hé · 8画 · 口部</text>
+                    <g transform="translate(0, 15)">
+                      <rect x="0" y="0" width="288" height="36" fill="#FCF8F0" stroke="#7A9486" stroke-width="1"/>
+                      <g stroke="#9EB2A7" stroke-width="0.6">
+                        <line x1="36" y1="0" x2="36" y2="36"/><line x1="72" y1="0" x2="72" y2="36"/><line x1="108" y1="0" x2="108" y2="36"/>
+                        <line x1="144" y1="0" x2="144" y2="36"/><line x1="180" y1="0" x2="180" y2="36"/><line x1="216" y1="0" x2="216" y2="36"/><line x1="252" y1="0" x2="252" y2="36"/>
+                      </g>
+                      <g stroke="#C7D2CC" stroke-width="0.5" stroke-dasharray="2 2">
+                        <line x1="0" y1="18" x2="288" y2="18"/>
+                        <line x1="18" y1="0" x2="18" y2="36"/><line x1="54" y1="0" x2="54" y2="36"/><line x1="90" y1="0" x2="90" y2="36"/><line x1="126" y1="0" x2="126" y2="36"/>
+                        <line x1="162" y1="0" x2="162" y2="36"/><line x1="198" y1="0" x2="198" y2="36"/><line x1="234" y1="0" x2="234" y2="36"/><line x1="270" y1="0" x2="270" y2="36"/>
+                      </g>
+                      <text x="18" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E">和</text>
+                      <text x="54" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.28">和</text>
+                      <text x="90" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.19">和</text>
+                      <text x="126" y="27" text-anchor="middle" font-family="Kaiti SC, Songti SC, serif" font-size="25" fill="#17130E" opacity="0.12">和</text>
+                    </g>
+                  </g>
+
+                  <!-- A4 页脚 -->
+                  <text x="6" y="356" font-family="PingFang SC, sans-serif" font-size="7.5" fill="#8A8073">墨字 InkHanzi · A4 595×842pt 矢量印刷级 · KoseFont 楷体</text>
+                  <text x="274" y="356" font-family="SF Mono, monospace" font-size="7.5" fill="#8A8073">P.1</text>
+                </svg>
+              </div>
+
+              <!-- 字帖参数调节面板 -->
+              <div class="paper-card" style="margin-bottom:12px;">
+                <div class="setting-row">
+                  <span style="font-weight:600;">方格样式</span>
+                  <div class="seg-mini">
+                    <span class="active">田字格</span>
+                    <span>米字格</span>
+                    <span>空框</span>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <span style="font-weight:600;">描红灰度梯度</span>
+                  <div class="seg-mini">
+                    <span>浅描</span>
+                    <span class="active">渐浅 3 格</span>
+                    <span>全描</span>
+                  </div>
+                </div>
+                <div class="setting-row">
+                  <span style="font-weight:600;">每行格数</span>
+                  <div class="seg-mini">
+                    <span>8 格</span>
+                    <span class="active">10 格 (18mm)</span>
+                    <span>12 格</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 底部打印与分享动作 -->
+              <div style="margin-top:auto;">
+                <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--inkSecondary);margin-bottom:8px;padding:0 2px;">
+                  <span>免费额度：今日剩余 <strong style="color:var(--jadeSuccess);">1 / 1 页</strong></span>
+                  <span>Pro 解锁无限页与姓名定制</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:8px;">
+                  <button class="cta-cinnabar" style="font-size:13.5px;padding:11px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                    AirPrint 打印
+                  </button>
+                  <button class="cta-outline" style="font-size:13.5px;">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                    分享 PDF
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================================================
+           SCREEN 5: 墨字 Pro 买断墙 + 家长门控 (InkPaywallView + ParentalGate)
+           ================================================== -->
+      <div class="screen-column">
+        <div class="screen-caption">
+          <div><span class="idx">Screen 05</span> <span class="name">墨字 Pro 买断墙 + 家长门控</span></div>
+          <span class="swift-id">InkPaywallView + ParentalGateSheet</span>
+        </div>
+        <div class="iphone-shell">
+          <div class="iphone-screen">
+            <div class="status-bar">
+              <span class="status-time">9:41</span>
+              <div class="dynamic-island"></div>
+              <div class="status-icons">
+                <svg width="17" height="12" viewBox="0 0 17 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="currentColor"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="currentColor"/><rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+                <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 9.8a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm-3.2-2a4.6 4.6 0 0 1 6.4 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2.2 5.2a8.2 8.2 0 0 1 11.6 0" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="0.5" width="21" height="11" rx="3" stroke="currentColor" fill="none" opacity="0.45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="currentColor"/><path d="M23 4v4a1.5 1.5 0 0 0 0-4z" fill="currentColor" opacity="0.5"/></svg>
+              </div>
+            </div>
+
+            <div class="screen-body" style="padding-bottom:22px;">
+              <!-- 上半区：清晰买断对比墙 -->
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <span class="seal-stamp solid" style="padding:3px 7px;font-size:11px;">墨字 Pro</span>
+                <span style="font-size:11.5px;color:var(--inkSecondary);">恢复购买</span>
+              </div>
+              <div class="serif" style="font-size:21px;font-weight:700;line-height:1.25;">一次买断，永久练遍九千字</div>
+              <div style="font-size:11.5px;color:var(--inkSecondary);margin-top:2px;">无自动续费订阅 · 100% 离线可用 · iPhone 与 iPad 通用</div>
+
+              <!-- 免费 vs Pro 买断对比 -->
+              <div class="paywall-compare">
+                <div class="plan-col">
+                  <div style="font-weight:700;font-size:12px;color:var(--inkSecondary);">免费体验版</div>
+                  <ul>
+                    <li>• 100 高频基础汉字</li>
+                    <li>• 完整 3 秒笔顺演示</li>
+                    <li>• 逐笔 DTW 跟写判定</li>
+                    <li>• 每日 1 页 A4 字帖</li>
+                  </ul>
+                </div>
+                <div class="plan-col pro">
+                  <div style="display:flex;justify-content:space-between;align-items:center;">
+                    <span style="font-weight:700;font-size:12.5px;color:var(--cinnabar);">墨字 Pro 永久</span>
+                    <span class="mono" style="font-size:12px;font-weight:800;color:var(--cinnabar);">¥38</span>
+                  </div>
+                  <ul>
+                    <li>✓ 全部 <strong>9,000</strong> 离线字库</li>
+                    <li>✓ 小学同步 + HSK + 姓名帖</li>
+                    <li>✓ <strong>无限</strong> A4 字帖 PDF 导出</li>
+                    <li>✓ 家长学情周报 PDF</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- 买断价格主卡片 -->
+              <div class="paper-card" style="padding:10px 12px;border:1.5px solid var(--cinnabar);margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:13.5px;font-weight:700;">永久买断 · 全量解锁</div>
+                  <div style="font-size:10.5px;color:var(--inkSecondary);">US $9.99 · 含 3 个单买字帖包（原价 ¥30）</div>
+                </div>
+                <div class="mono" style="font-size:20px;font-weight:800;color:var(--cinnabar);">¥38</div>
+              </div>
+
+              <!-- 下半区：家长门控半屏弹窗视觉态 (ParentalGateSheet) -->
+              <div class="parental-sheet">
+                <div class="sheet-grabber"></div>
+                <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px;">
+                  <span class="seal-stamp" style="width:26px;height:26px;font-size:13px;">护</span>
+                  <div>
+                    <div class="serif" style="font-size:15px;font-weight:700;">家长验证（Parental Gate）</div>
+                    <div style="font-size:11px;color:var(--inkSecondary);">为防止儿童误购，请家长完成下方口算后继续</div>
+                  </div>
+                </div>
+
+                <div class="gate-equation">7 × 8 = ?</div>
+
+                <div class="gate-answers">
+                  <button class="gate-btn" onclick="checkGate(this, false)">54</button>
+                  <button class="gate-btn correct-demo" onclick="checkGate(this, true)">56</button>
+                  <button class="gate-btn" onclick="checkGate(this, false)">63</button>
+                  <button class="gate-btn" onclick="checkGate(this, false)">48</button>
+                </div>
+
+                <div id="gateFeedback" style="font-size:11px;text-align:center;color:var(--jadeSuccess);font-weight:600;margin-bottom:8px;">
+                  ✓ 验证示意：答对「56」后调起 StoreKit 2 系统确认付款
+                </div>
+
+                <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--inkSecondary);border-top:1px solid var(--hairline);padding-top:7px;">
+                  <span>可单独选字帖包：小学 ¥12 · HSK ¥12 · 姓名 ¥6</span>
+                  <span>无广告零追踪</span>
+                </div>
+              </div>
+            </div>
+            <div class="home-indicator"></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== DESIGN SYSTEM SPEC SHEET ==================== -->
+  <section id="colors" class="spec-section">
+    <h3>1. 色彩系统规范（<code>InkPalette</code> · Light / Dark 双态）</h3>
+    <p class="spec-sub">所有颜色 100% 对齐 <code>docs/DESIGN.md §2.1</code>，严禁引入低龄高饱和彩虹卡片色，确保「宣纸笺牍 × 朱砂印章」独立 4.3 视觉辨识度。</p>
+    <div class="swatch-grid">
+      <div class="swatch-card">
+        <div class="swatch-split">
+          <div class="swatch-half" style="background:#F5EFE3;color:#17130E;"><span>L</span><span>#F5EFE3</span></div>
+          <div class="swatch-half" style="background:#181613;color:#EFE8DA;"><span>D</span><span>#181613</span></div>
+        </div>
+        <div class="swatch-meta">
+          <div class="swatch-token">InkPalette.paperCanvas</div>
+          <div class="swatch-role">全局宣纸米白 / 暖墨底，叠加 2% 细微纸纤维纹理</div>
+        </div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-split">
+          <div class="swatch-half" style="background:#FCF8F0;color:#17130E;"><span>L</span><span>#FCF8F0</span></div>
+          <div class="swatch-half" style="background:#23201B;color:#EFE8DA;"><span>D</span><span>#23201B</span></div>
+        </div>
+        <div class="swatch-meta">
+          <div class="swatch-token">InkPalette.paperSheet</div>
+          <div class="swatch-role">练字格素笺纸面、单字精学卡、字帖预览容器</div>
+        </div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-split">
+          <div class="swatch-half" style="background:#17130E;color:#FCF8F0;"><span>L</span><span>#17130E</span></div>
+          <div class="swatch-half" style="background:#EFE8DA;color:#17130E;"><span>D</span><span>#EFE8DA</span></div>
+        </div>
+        <div class="swatch-meta">
+          <div class="swatch-token">InkPalette.inkPrimary</div>
+          <div class="swatch-role">松烟墨黑 / 霜宣白：已完成笔画、范字正文、主标题</div>
+        </div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-split">
+          <div class="swatch-half" style="background:#5C5349;color:#FCF8F0;"><span>L</span><span>#5C5349</span></div>
+          <div class="swatch-half" style="background:#A89F91;color:#17130E;"><span>D</span><span>#A89F91</span></div>
+        </div>
+        <div class="swatch-meta">
+          <div class="swatch-token">InkPalette.inkSecondary</div>
+          <div class="swatch-role">淡烟灰 / 浅烟灰：拼音、部首笔画说明、辅助文案</div>
+        </div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-split">
+          <div class="swatch-half" style="background:#D8D0C3;color:#17130E;"><span>L</span><span>#D8D0C3</span></div>
+          <div class="swatch-half" style="background:#3A352E;color:#EFE8DA;"><span>D</span><span>#3A352E</span></div>
+        </div>
+        <div class="swatch-meta">
+          <div class="swatch-token">InkPalette.inkGhost</div>
+          <div class="swatch-role">描红浅灰 / 暗描灰：临摹模式下的底字轮廓骨架</div>
+        </div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-split">
+          <div class="swatch-half" style="background:#B03A2B;color:#FCF8F0;"><span>L</span><span>#B03A2B</span></div>
+          <div class="swatch-half" style="background:#D45B4B;color:#17130E;"><span>D</span><span>#D45B4B</span></div>
+        </div>
+        <div class="swatch-meta">
+          <div class="swatch-token">InkPalette.cinnabar</div>
+          <div class="swatch-role">朱砂印红 / 亮朱砂：打卡印章、起笔脉动点、错笔提醒、主 CTA</div>
+        </div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-split">
+          <div class="swatch-half" style="background:#C7D2CC;color:#17130E;"><span>L</span><span>#C7D2CC</span></div>
+          <div class="swatch-half" style="background:#35403B;color:#EFE8DA;"><span>D</span><span>#35403B</span></div>
+        </div>
+        <div class="swatch-meta">
+          <div class="swatch-token">InkPalette.celadonGrid</div>
+          <div class="swatch-role">淡青格线 / 青灰暗线：田字格与米字格虚线、卡片外框</div>
+        </div>
+      </div>
+      <div class="swatch-card">
+        <div class="swatch-split">
+          <div class="swatch-half" style="background:#3D6B59;color:#FCF8F0;"><span>L</span><span>#3D6B59</span></div>
+          <div class="swatch-half" style="background:#5FA188;color:#17130E;"><span>D</span><span>#5FA188</span></div>
+        </div>
+        <div class="swatch-meta">
+          <div class="swatch-token">InkPalette.jadeSuccess</div>
+          <div class="swatch-role">松石绿 / 翠青：逐笔精准通过、FSRS 推荐高亮、达标反馈</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="typography" class="spec-section">
+    <h3>2. 字体排版与间距 / 触觉反馈规范（<code>InkTypography</code> &amp; Haptics）</h3>
+    <p class="spec-sub">兼顾古籍笺牍审美、儿童清晰识字与 Dynamic Type 无障碍缩放。</p>
+    <table class="spec-table" style="margin-bottom:24px;">
+      <thead>
+        <tr>
+          <th>层级 Role</th>
+          <th>字体家族 Font Family</th>
+          <th>字号 / 行高</th>
+          <th>字重 / 字距</th>
+          <th>SwiftUI 映射</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>页面主标题 &amp; 印章字</td>
+          <td><code>Songti SC</code> / System Serif</td>
+          <td><code>24pt / 30pt</code></td>
+          <td>Semibold · <code>+0.04em</code></td>
+          <td><code>.font(.system(.title2, design: .serif).weight(.semibold))</code></td>
+        </tr>
+        <tr>
+          <td>练字范字 &amp; PDF 字帖</td>
+          <td><code>KoseFont.ttf</code> (OFL-1.1) + SVG 缺字兜底</td>
+          <td>动态占格 <code>72%</code></td>
+          <td>Regular</td>
+          <td><code>Font.custom("KosefontP-JP", size:)</code> / <code>CGPath</code></td>
+        </tr>
+        <tr>
+          <td>拼音与声调</td>
+          <td>SF Mono / SF Pro Rounded</td>
+          <td><code>16–18pt / 22pt</code></td>
+          <td>Bold · <code>.monospacedDigit()</code></td>
+          <td><code>.font(.system(size: 18, weight: .bold, design: .monospaced))</code></td>
+        </tr>
+        <tr>
+          <td>词义正文与说明</td>
+          <td>SF Pro Text / PingFang SC</td>
+          <td><code>13–15pt / 21pt</code></td>
+          <td>Regular / Medium</td>
+          <td><code>.font(.subheadline)</code>（支持 Dynamic Type）</td>
+        </tr>
+        <tr>
+          <td>评分与笔顺序号</td>
+          <td>SF Mono</td>
+          <td><code>11–34pt</code></td>
+          <td>Bold · 等宽数字防抖</td>
+          <td><code>.monospacedDigit()</code></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="spec-table">
+      <thead>
+        <tr>
+          <th>规范维度</th>
+          <th>设计值（pt）</th>
+          <th>SwiftUI / 触觉（<code>sensoryFeedback</code>）实现细节</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>页面外边距 &amp; 卡片内边距</td>
+          <td><code>18pt</code> 水平安全距 · <code>12–14pt</code> 卡片内距</td>
+          <td>全屏练字画布在 iPhone 维持 <code>357×357pt</code> 1:1 正方形，iPad 居中自适应上限 <code>520pt</code></td>
+        </tr>
+        <tr>
+          <td>圆角体系（克制笺纸感）</td>
+          <td>画布 <code>8pt</code> · 卡片 <code>12pt</code> · 印章 <code>4pt</code> · 按钮 <code>10pt</code></td>
+          <td>严格避免 <code>24pt+</code> 气泡大圆角卡片堆砌，所有描边统一 <code>1pt</code>（激活态 <code>1.5pt</code>）</td>
+        </tr>
+        <tr>
+          <td>单笔判定通过（<code>.excellent</code>）</td>
+          <td>平滑吸附动画 <code>180ms easeOut</code></td>
+          <td><code>.sensoryFeedback(.impact(flexibility: .soft, intensity: 0.65), trigger: strokePassed)</code></td>
+        </tr>
+        <tr>
+          <td>倒笔 / 越界重来（<code>.retry</code>）</td>
+          <td>朱砂闪退 <code>260ms</code> + 起笔脉动 <code>1.2s</code></td>
+          <td><code>.sensoryFeedback(.error, trigger: strokeRejected)</code> 或 <code>UIImpactFeedbackGenerator(style: .rigid)</code></td>
+        </tr>
+        <tr>
+          <td>整字完成盖下朱砂印章</td>
+          <td>印章缩放入场 <code>1.35x → 1.0x</code> 弹性阻尼</td>
+          <td><code>.sensoryFeedback(.success, trigger: characterCompleted)</code></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="swiftui" class="spec-section">
+    <h3>3. Codex SwiftUI 组件与状态映射清单</h3>
+    <p class="spec-sub">将上方 5 个高保真界面直接映射到 <code>InkHanzi/Sources/</code> 目录中的 SwiftUI 视图与 <code>InkHanziCore</code> 模型。</p>
+    <div class="mapping-grid">
+      <div class="mapping-card">
+        <h4>Screen 01 → TodayPracticeView</h4>
+        <p>使用 <code>VStack(spacing: 12)</code> + <code>RicePaperBackground()</code>。横向 5 字队列用 <code>HStack(spacing: 7)</code>（超过 5 字切 <code>ScrollView(.horizontal)</code>）；中央预览格复用 <code>GridOverlay(style: .mi)</code>，点击以 <code>.fullScreenCover</code> 推入全屏练字台。</p>
+      </div>
+      <div class="mapping-card">
+        <h4>Screen 02 → StrokePracticeView</h4>
+        <p>核心画布由三层 <code>ZStack</code> 构成：① <code>GridOverlay</code> 淡青格线层；② <code>StrokeAnimationLayer</code>（<code>makemeahanzi</code> SVG 轮廓 <code>mask</code> + <code>medians</code> 推进）；③ <code>PencilInputView</code>（<code>UIViewRepresentable</code> 支持 Apple Pencil <code>force</code> 与手指速度反比笔锋），禁用边缘返回手势。</p>
+      </div>
+      <div class="mapping-card">
+        <h4>Screen 03 → StrokeFeedbackBadge + DictionaryCard</h4>
+        <p>整字完成后触发朱砂 <code>SealStamp(grade:)</code>（≥90「精」、≥75「佳」、&lt;75「善」），展开 <code>StrokeEvaluator</code> 逐笔分项条，底部嵌入 4 档 <code>EduSRS.Rating</code> 按钮并自动高亮推荐项。</p>
+      </div>
+      <div class="mapping-card">
+        <h4>Screen 04 → CopybookPreviewSheet</h4>
+        <p>内嵌 <code>PDFKit.PDFView</code> 包装器渲染 <code>CopybookPDFGenerator</code> 产出的 A4 矢量 <code>Data</code>；下方 <code>Picker(..., selection:).pickerStyle(.segmented)</code> 实时重绘预览；点击打印调用 <code>UIPrintInteractionController</code>，分享调用 <code>ShareLink</code>。</p>
+      </div>
+      <div class="mapping-card">
+        <h4>Screen 05 → InkPaywallView + ParentalGateSheet</h4>
+        <p>所有购买、恢复购买与外部分享先经 <code>ParentalGateSheet</code> 动态口算校验（随机两位数加/乘法，4 选 1，答错换题）；通过后展示 <code>InkPaywallView</code> 对接 <code>EduStore.StoreEngine</code>（¥38/$9.99 永久买断 + 3 可选单包）。</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    document.getElementById('btnLight').classList.toggle('active', theme === 'light');
+    document.getElementById('btnDark').classList.toggle('active', theme === 'dark');
+  }
+  function setZoom(mode) {
+    document.documentElement.setAttribute('data-zoom', mode);
+    document.getElementById('btn100').classList.toggle('active', mode === 'full');
+    document.getElementById('btn85').classList.toggle('active', mode === 'compact');
+  }
+  let isMiGrid = true;
+  function toggleGridMode() {
+    isMiGrid = !isMiGrid;
+    document.getElementById('miDiagonals').style.display = isMiGrid ? 'inline' : 'none';
+    document.getElementById('gridModeLabel').textContent = isMiGrid ? '米字格' : '田字格';
+  }
+  function checkGate(btn, isCorrect) {
+    const all = btn.parentElement.querySelectorAll('.gate-btn');
+    all.forEach(b => b.classList.remove('correct-demo'));
+    const fb = document.getElementById('gateFeedback');
+    if (isCorrect) {
+      btn.classList.add('correct-demo');
+      fb.style.color = 'var(--jadeSuccess)';
+      fb.textContent = '✓ 验证通过！即将拉起 StoreKit 2 系统支付确认弹窗';
+    } else {
+      fb.style.color = 'var(--cinnabar)';
+      fb.textContent = '× 答案不正确，真实 App 中将立即触发轻震并自动更换新口算题';
+    }
+  }
+</script>
+</body>
+</html>

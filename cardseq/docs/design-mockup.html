@@ -1,0 +1,1706 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>卡序 CardSeq · iOS 17 瑞士网格高保真设计规范与交互原型 (393×852pt)</title>
+<style>
+  :root {
+    --canvas-bg: #F7F7F5;
+    --card-surface: #FFFFFF;
+    --surface-muted: #EFEFEA;
+    --grid-hairline: #E2E2DD;
+    --ink-primary: #111111;
+    --ink-secondary: #5E5E5A;
+    --ink-tertiary: #94948E;
+    --accent-vermilion: #D92B2B;
+    --state-good: #111111;
+    --hm-1: #E6E6E0;
+    --hm-2: #B8B8B0;
+    --hm-3: #6E6E68;
+    --hm-4: #111111;
+    --desk-bg: #ECECE7;
+    --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+    --font-text: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    --font-mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background-color: var(--desk-bg);
+    background-image:
+      linear-gradient(to right, rgba(17,17,17,0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(17,17,17,0.035) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--ink-primary);
+    font-family: var(--font-text);
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding-bottom: 96px;
+  }
+
+  /* Swiss Editorial Sticky Header */
+  .swiss-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(247, 247, 245, 0.94);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--ink-primary);
+    padding: 14px 32px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .brand-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .swiss-mark {
+    width: 38px;
+    height: 38px;
+    background: var(--card-surface);
+    border: 1.5px solid var(--ink-primary);
+    position: relative;
+    display: grid;
+    place-items: center;
+  }
+
+  .swiss-mark::before {
+    content: "";
+    position: absolute;
+    top: 7px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--accent-vermilion);
+  }
+
+  .brand-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .brand-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent-vermilion);
+    border: 1px solid var(--accent-vermilion);
+    padding: 1px 6px;
+    letter-spacing: 0.08em;
+  }
+
+  .brand-sub {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-secondary);
+    margin-top: 2px;
+  }
+
+  .nav-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .nav-btn {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    background: var(--card-surface);
+    border: 1px solid var(--grid-hairline);
+    padding: 6px 10px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.14s ease;
+  }
+
+  .nav-btn:hover {
+    border-color: var(--ink-primary);
+    color: var(--ink-primary);
+  }
+
+  .nav-btn.active {
+    background: var(--ink-primary);
+    color: var(--card-surface);
+    border-color: var(--ink-primary);
+  }
+
+  /* Section Intro */
+  .section-intro {
+    max-width: 1520px;
+    margin: 28px auto 12px;
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--accent-vermilion);
+    text-transform: uppercase;
+  }
+
+  .intro-h1 {
+    font-family: var(--font-display);
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    margin-top: 4px;
+  }
+
+  .intro-desc {
+    max-width: 630px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-secondary);
+  }
+
+  .intro-desc code {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-primary);
+    background: var(--card-surface);
+    border: 1px solid var(--grid-hairline);
+    padding: 0 5px;
+  }
+
+  /* Screens Stage */
+  .screens-stage {
+    max-width: 1680px;
+    margin: 22px auto 56px;
+    padding: 0 28px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 36px 28px;
+  }
+
+  .screens-stage.focus-mode .screen-col { display: none; }
+  .screens-stage.focus-mode .screen-col.is-focused { display: flex; }
+
+  .screen-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .screen-meta {
+    width: 393px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    border-bottom: 1px solid var(--ink-primary);
+    padding-bottom: 6px;
+  }
+
+  .screen-idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent-vermilion);
+    letter-spacing: 0.08em;
+  }
+
+  .screen-title {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-top: 2px;
+  }
+
+  .screen-swift {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-secondary);
+  }
+
+  /* iPhone 16 Pro Frame (393x852pt exact) */
+  .iphone-shell {
+    width: 417px;
+    padding: 12px;
+    border-radius: 58px;
+    background: linear-gradient(155deg, #2D2D2B 0%, #151514 50%, #0A0A09 100%);
+    box-shadow:
+      0 28px 60px rgba(17, 17, 17, 0.24),
+      0 6px 18px rgba(17, 17, 17, 0.14),
+      inset 0 1px 1px rgba(255, 255, 255, 0.2);
+  }
+
+  .iphone-viewport {
+    width: 393px;
+    height: 852px;
+    border-radius: 47px;
+    background: var(--canvas-bg);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Status Bar */
+  .ios-status {
+    height: 54px;
+    padding: 14px 26px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    flex-shrink: 0;
+    background: var(--canvas-bg);
+    z-index: 5;
+  }
+
+  .ios-time {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .dynamic-island {
+    position: absolute;
+    left: 50%;
+    top: 11px;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 34px;
+    border-radius: 20px;
+    background: #0B0B0A;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 12px;
+  }
+
+  .di-lens {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #2B364A, #090C11 72%);
+  }
+
+  .ios-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(17, 17, 17, 0.25);
+    z-index: 20;
+  }
+
+  /* Swiss Atomic Primitives */
+  .hairline-b { border-bottom: 1px solid var(--grid-hairline); }
+  .hairline-t { border-top: 1px solid var(--grid-hairline); }
+  .hairline-r { border-right: 1px solid var(--grid-hairline); }
+  .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+  .swiss-topbar {
+    padding: 6px 18px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--grid-hairline);
+    background: var(--canvas-bg);
+    flex-shrink: 0;
+  }
+
+  .swiss-wordmark {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    color: var(--ink-primary);
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .tb-chip {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 4px 8px;
+    background: var(--card-surface);
+    border: 1px solid var(--grid-hairline);
+    color: var(--ink-primary);
+  }
+
+  .tb-chip.primary {
+    background: var(--ink-primary);
+    color: var(--card-surface);
+    border-color: var(--ink-primary);
+  }
+
+  /* Screen 1 — Swiss Deck Index */
+  .due-summary-band {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    border-bottom: 1px solid var(--grid-hairline);
+    background: var(--card-surface);
+  }
+
+  .due-hero {
+    padding: 16px 18px 14px;
+    border-right: 1px solid var(--grid-hairline);
+  }
+
+  .due-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-tertiary);
+    letter-spacing: 0.1em;
+  }
+
+  .due-big {
+    font-family: var(--font-mono);
+    font-size: 40px;
+    font-weight: 800;
+    color: var(--accent-vermilion);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    margin-top: 4px;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .due-unit {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+  }
+
+  .kpi-stack {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .kpi-cell {
+    padding: 9px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .kpi-cell:first-child { border-bottom: 1px solid var(--grid-hairline); }
+
+  .quick-cta {
+    margin: 12px 18px;
+    background: var(--ink-primary);
+    color: var(--card-surface);
+    padding: 13px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .deck-col-header {
+    display: grid;
+    grid-template-columns: 1fr 118px;
+    padding: 6px 18px;
+    border-top: 1px solid var(--grid-hairline);
+    border-bottom: 1px solid var(--grid-hairline);
+    background: var(--surface-muted);
+    font-family: var(--font-mono);
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--ink-tertiary);
+    letter-spacing: 0.08em;
+  }
+
+  .deck-row {
+    display: grid;
+    grid-template-columns: 28px 1fr 118px;
+    align-items: center;
+    padding: 13px 18px;
+    border-bottom: 1px solid var(--grid-hairline);
+    background: var(--card-surface);
+  }
+
+  .deck-row.subdeck {
+    background: var(--canvas-bg);
+    padding: 10px 18px 10px 30px;
+    grid-template-columns: 18px 1fr 118px;
+  }
+
+  .deck-idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--ink-tertiary);
+  }
+
+  .deck-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink-primary);
+    letter-spacing: -0.015em;
+  }
+
+  .deck-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .ret-bar {
+    width: 44px;
+    height: 3px;
+    background: var(--grid-hairline);
+    position: relative;
+  }
+
+  .ret-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: var(--ink-primary);
+  }
+
+  .nlr-cols {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: right;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .c-new { color: var(--ink-tertiary); }
+  .c-lrn { color: var(--ink-primary); }
+  .c-due { color: var(--accent-vermilion); }
+
+  .free-status-bar {
+    margin-top: auto;
+    padding: 10px 18px 26px;
+    background: var(--surface-muted);
+    border-top: 1px solid var(--grid-hairline);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--ink-secondary);
+  }
+
+  /* Screen 2 — Fullscreen Physical Index Card */
+  .review-progress {
+    height: 2.5px;
+    background: var(--grid-hairline);
+    display: flex;
+  }
+
+  .rp-done { width: 22%; background: var(--ink-primary); }
+  .rp-again { width: 4%; background: var(--accent-vermilion); }
+
+  .index-card {
+    background: var(--card-surface);
+    border: 1px solid var(--grid-hairline);
+    border-radius: 4px;
+    box-shadow: 0 12px 28px rgba(17, 17, 17, 0.08), 0 2px 5px rgba(17, 17, 17, 0.04);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card-top-meta {
+    padding: 10px 16px 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1.5px solid var(--accent-vermilion);
+    background: var(--card-surface);
+  }
+
+  .card-lined-body {
+    flex: 1;
+    padding: 18px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      rgba(226, 226, 221, 0.55) 31px,
+      rgba(226, 226, 221, 0.55) 32px
+    );
+  }
+
+  .cloze-revealed {
+    display: inline-block;
+    padding: 0 5px;
+    background: rgba(217, 43, 43, 0.07);
+    border-bottom: 2px solid var(--accent-vermilion);
+    color: var(--ink-primary);
+    font-weight: 700;
+  }
+
+  .cloze-hidden {
+    display: inline-block;
+    padding: 0 10px;
+    background: var(--canvas-bg);
+    border: 1px solid var(--ink-primary);
+    font-family: var(--font-mono);
+    font-size: 14px;
+    color: var(--accent-vermilion);
+    font-weight: 700;
+  }
+
+  .rating-dock {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--grid-hairline);
+    background: var(--card-surface);
+    padding-bottom: 22px;
+  }
+
+  .rate-btn {
+    padding: 12px 4px 11px;
+    border: none;
+    border-right: 1px solid var(--grid-hairline);
+    background: var(--card-surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.12s ease;
+  }
+
+  .rate-btn:last-child { border-right: none; }
+  .rate-btn:active { opacity: 0.72; }
+
+  .rate-btn.again::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2.5px;
+    background: var(--accent-vermilion);
+  }
+
+  .rate-btn.good {
+    background: var(--ink-primary);
+    color: var(--card-surface);
+  }
+
+  .rate-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+  }
+
+  .rate-ivl {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    opacity: 0.85;
+  }
+
+  /* Screen 3 — Multimodal Editor & .apkg Import Drawer */
+  .mode-tabs-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-bottom: 1px solid var(--grid-hairline);
+    background: var(--card-surface);
+  }
+
+  .mode-tab {
+    padding: 10px 2px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    border-right: 1px solid var(--grid-hairline);
+    cursor: pointer;
+    position: relative;
+  }
+
+  .mode-tab:last-child { border-right: none; }
+
+  .mode-tab.active {
+    color: var(--ink-primary);
+    font-weight: 800;
+    background: var(--canvas-bg);
+  }
+
+  .mode-tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px; left: 0; right: 0;
+    height: 2px;
+    background: var(--accent-vermilion);
+  }
+
+  .apkg-drawer {
+    margin-top: auto;
+    background: var(--card-surface);
+    border-top: 2px solid var(--ink-primary);
+    padding: 14px 16px 26px;
+    box-shadow: 0 -10px 26px rgba(17, 17, 17, 0.09);
+  }
+
+  /* Screen 4 — Analytics Grid */
+  .stat-grid-4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--grid-hairline);
+    background: var(--card-surface);
+  }
+
+  .stat-cell {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--grid-hairline);
+  }
+
+  .stat-cell:nth-child(odd) { border-right: 1px solid var(--grid-hairline); }
+  .stat-cell:nth-child(3), .stat-cell:nth-child(4) { border-bottom: none; }
+
+  /* Screen 5 — Swiss Paywall */
+  .swiss-plan {
+    background: var(--card-surface);
+    border: 1px solid var(--grid-hairline);
+    padding: 11px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.14s ease;
+  }
+
+  .swiss-plan.selected {
+    border: 1.5px solid var(--ink-primary);
+    border-top: 3px solid var(--accent-vermilion);
+    background: #FFFFFF;
+    box-shadow: 0 6px 16px rgba(17, 17, 17, 0.07);
+  }
+
+  /* Design System Spec Sheet */
+  .spec-wrap {
+    max-width: 1520px;
+    margin: 44px auto 0;
+    padding: 0 32px;
+  }
+
+  .spec-card {
+    background: var(--card-surface);
+    border: 1px solid var(--ink-primary);
+    padding: 32px;
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1px;
+    background: var(--grid-hairline);
+    border: 1px solid var(--grid-hairline);
+    margin-top: 18px;
+  }
+
+  .swatch {
+    background: var(--card-surface);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .swatch-chip {
+    height: 50px;
+    border-bottom: 1px solid var(--grid-hairline);
+  }
+
+  .swatch-body {
+    padding: 10px 12px;
+  }
+
+  .spec-3col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1px;
+    background: var(--grid-hairline);
+    border: 1px solid var(--grid-hairline);
+    margin-top: 24px;
+  }
+
+  .spec-col {
+    background: var(--canvas-bg);
+    padding: 20px;
+  }
+
+  .spec-col h3 {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    color: var(--accent-vermilion);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .spec-ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--ink-primary);
+  }
+
+  .spec-ul code {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    background: var(--card-surface);
+    border: 1px solid var(--grid-hairline);
+    padding: 1px 5px;
+  }
+
+  input[type="range"].swiss-slider {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 3px;
+    background: var(--grid-hairline);
+    outline: none;
+  }
+
+  input[type="range"].swiss-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    background: var(--accent-vermilion);
+    border: 2px solid var(--card-surface);
+    box-shadow: 0 0 0 1px var(--ink-primary);
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<header class="swiss-header">
+  <div class="brand-row">
+    <div class="swiss-mark">
+      <span class="mono" style="font-size:11px; font-weight:800; margin-top:7px;">CS</span>
+    </div>
+    <div>
+      <div class="brand-title">卡序 · CardSeq</div>
+    </div>
+  </div>
+  <nav class="nav-controls">
+    <button class="nav-btn active" onclick="setView('all', this)">ALL 5 SCREENS</button>
+    <button class="nav-btn" onclick="setView('focus', this, 'c1')">01 牌组索引</button>
+    <button class="nav-btn" onclick="setView('focus', this, 'c2')">02 物理卡片复习</button>
+    <button class="nav-btn" onclick="setView('focus', this, 'c3')">03 建卡与 .apkg</button>
+    <button class="nav-btn" onclick="setView('focus', this, 'c4')">04 FSRS 统计</button>
+    <button class="nav-btn" onclick="setView('focus', this, 'c5')">05 Pro 付费墙</button>
+    <a class="nav-btn" href="#spec-sheet">SPEC SHEET ↓</a>
+  </nav>
+</header>
+
+<section class="section-intro">
+  <div>
+    <h1 class="intro-h1">牌组与复习卡预览</h1>
+  </div>
+  <p class="intro-desc">
+    严格遵循 <code>#F7F7F5</code> 暖纸灰白、<code>#FFFFFF</code> 纯白索引卡、<code>0.5pt #E2E2DD</code> 极细网格线、<code>#111111</code> 印刷墨黑与唯一强调色瑞士朱红 <code>#D92B2B</code>，全站等宽数字由 <code>SF Mono</code> 驱动。可交互体验：点击 Screen 02 卡片切换翻面/隐藏态、拖动 Screen 04 期望保留率滑块、切换 Screen 05 方案。
+  </p>
+</section>
+
+<main id="screens-stage" class="screens-stage">
+
+  <!-- ==================== SCREEN 1: 瑞士网格牌组索引主页 ==================== -->
+  <article class="screen-col is-focused" id="c1">
+    <div class="screen-meta">
+      <div>
+        <div class="screen-idx">SCREEN 01 · INDEX DRAWER</div>
+        <div class="screen-title">瑞士网格牌组索引主页</div>
+      </div>
+      <span class="screen-swift">DeckIndexView</span>
+    </div>
+
+    <div class="iphone-shell">
+      <div class="iphone-viewport">
+        <!-- Status Bar -->
+        <div class="ios-status">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"><span class="di-lens"></span></div>
+          <div class="ios-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="#111111"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.8C4.8 0.6 10.2 0.6 14 3.8"/><path d="M3.5 6.6C5.8 4.6 9.2 4.6 11.5 6.6"/><circle cx="7.5" cy="9.5" r="1.1" fill="#111111" stroke="none"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="1" width="21" height="10" rx="2.8" fill="none" stroke="#111111" stroke-opacity="0.4"/><rect x="2.2" y="2.6" width="16.2" height="6.8" rx="1.6" fill="#111111"/><path d="M23 4.2V7.8C24 7.5 24 4.5 23 4.2Z" fill="#111111" fill-opacity="0.45"/></svg>
+          </div>
+        </div>
+
+        <!-- Minimal Swiss Top Bar -->
+        <div class="swiss-topbar">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="swiss-wordmark">CARDSEQ</span>
+          </div>
+          <div class="topbar-actions">
+            <span class="tb-chip">+ 新建</span>
+            <span class="tb-chip">导入 .apkg</span>
+            <span class="tb-chip" style="padding:4px 7px;">≡</span>
+          </div>
+        </div>
+
+        <!-- Today Due Swiss Summary Band -->
+        <div class="due-summary-band">
+          <div class="due-hero">
+            <div class="due-label">今日待复习（示例）</div>
+            <div class="due-big">42 <span class="due-unit">张</span></div>
+          </div>
+        </div>
+
+        <!-- Quick Continue CTA -->
+        <div class="quick-cta">
+          <div>
+            <span>开始今日复习 · </span>
+            <span class="mono">42</span>
+            <span> 张</span>
+          </div>
+          <span class="mono" style="font-size:15px;">→</span>
+        </div>
+
+        <!-- Swiss Precision Deck Index Table -->
+        <div class="deck-col-header">
+          <span>IDX · DECK HIERARCHY</span>
+          <div class="nlr-cols" style="font-size:9.5px; color:var(--ink-tertiary);">
+            <span>新</span><span>学</span><span>复</span>
+          </div>
+        </div>
+
+        <!-- Row 01 -->
+        <div class="deck-row">
+          <span class="deck-idx">01</span>
+          <div>
+            <div class="deck-name">医学英语核心词根</div>
+            <div class="deck-meta">
+              <span class="mono" style="font-size:9.5px; color:var(--ink-tertiary);">186 CARDS</span>
+              <span class="ret-bar"><span class="ret-fill" style="width:93%;"></span></span>
+              <span class="mono" style="font-size:9.5px; color:var(--ink-secondary);">93%</span>
+            </div>
+          </div>
+          <div class="nlr-cols">
+            <span class="c-new">12</span>
+            <span class="c-lrn">04</span>
+            <span class="c-due">18</span>
+          </div>
+        </div>
+
+        <!-- Row 01.1 Subdeck -->
+        <div class="deck-row subdeck">
+          <span class="mono" style="color:var(--ink-tertiary); font-size:11px;">└</span>
+          <div>
+            <div class="deck-name" style="font-size:13px; font-weight:600; color:var(--ink-secondary);">心血管与解剖词缀</div>
+            <div class="deck-meta" style="margin-top:2px;">
+              <span class="mono" style="font-size:9px; color:var(--ink-tertiary);">64 CARDS · R 90%</span>
+            </div>
+          </div>
+          <div class="nlr-cols" style="font-size:12px;">
+            <span class="c-new">04</span>
+            <span class="c-lrn">02</span>
+            <span class="c-due">08</span>
+          </div>
+        </div>
+
+        <!-- Row 02 -->
+        <div class="deck-row">
+          <span class="deck-idx">02</span>
+          <div>
+            <div class="deck-name">Swift 并发与内存模型</div>
+            <div class="deck-meta">
+              <span class="mono" style="font-size:9.5px; color:var(--ink-tertiary);">124 CARDS</span>
+              <span class="ret-bar"><span class="ret-fill" style="width:89%;"></span></span>
+              <span class="mono" style="font-size:9.5px; color:var(--ink-secondary);">89%</span>
+            </div>
+          </div>
+          <div class="nlr-cols">
+            <span class="c-new">06</span>
+            <span class="c-lrn">03</span>
+            <span class="c-due">14</span>
+          </div>
+        </div>
+
+        <!-- Row 03 -->
+        <div class="deck-row">
+          <span class="deck-idx">03</span>
+          <div>
+            <div class="deck-name">日本史时间节点</div>
+            <div class="deck-meta">
+              <span class="mono" style="font-size:9.5px; color:var(--ink-tertiary);">118 CARDS</span>
+              <span class="ret-bar"><span class="ret-fill" style="width:91%;"></span></span>
+              <span class="mono" style="font-size:9.5px; color:var(--ink-secondary);">91%</span>
+            </div>
+          </div>
+          <div class="nlr-cols">
+            <span class="c-new">05</span>
+            <span class="c-lrn">01</span>
+            <span class="c-due">10</span>
+          </div>
+        </div>
+
+        <!-- Row 04 Completed Deck -->
+        <div class="deck-row" style="opacity:0.72;">
+          <span class="deck-idx">04</span>
+          <div>
+            <div class="deck-name">认识卡序与 FSRS-6</div>
+            <div class="deck-meta">
+              <span class="mono" style="font-size:9.5px; color:var(--ink-tertiary);">8 CARDS · STARTER</span>
+              <span class="ret-bar"><span class="ret-fill" style="width:98%;"></span></span>
+              <span class="mono" style="font-size:9.5px; color:var(--ink-secondary);">98%</span>
+            </div>
+          </div>
+          <div class="nlr-cols">
+            <span class="c-new">00</span>
+            <span class="c-lrn">00</span>
+            <span class="c-new">00</span>
+          </div>
+        </div>
+
+        <!-- Inline Quick Tools Strip (No 4-Tab Bar!) -->
+        <div style="padding:12px 18px; display:flex; justify-content:space-between; align-items:center; font-family:var(--font-mono); font-size:10.5px; color:var(--ink-secondary);">
+          <span>↗ 365D 热力图与统计</span>
+          <span>iCLOUD PRIVATE · 静默同步</span>
+        </div>
+
+        <!-- Bottom Ultra-Thin Quota Strip (Zero Tab Bar) -->
+        <div class="free-status-bar">
+          <span>FREE INDEX · 74 / 100 CARDS · 1 / 1 DECK</span>
+          <span style="color:var(--accent-vermilion); font-weight:800;">升级 PRO →</span>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== SCREEN 2: 全屏物理索引卡复习（翻面态） ==================== -->
+  <article class="screen-col" id="c2">
+    <div class="screen-meta">
+      <div>
+        <div class="screen-idx">SCREEN 02 · CORE CANVAS</div>
+        <div class="screen-title">全屏物理索引卡复习（翻面态）</div>
+      </div>
+      <span class="screen-swift">ReviewSessionView</span>
+    </div>
+
+    <div class="iphone-shell">
+      <div class="iphone-viewport">
+        <div class="ios-status">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"><span class="di-lens"></span></div>
+          <div class="ios-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="#111111"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.8C4.8 0.6 10.2 0.6 14 3.8"/><path d="M3.5 6.6C5.8 4.6 9.2 4.6 11.5 6.6"/><circle cx="7.5" cy="9.5" r="1.1" fill="#111111" stroke="none"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="1" width="21" height="10" rx="2.8" fill="none" stroke="#111111" stroke-opacity="0.4"/><rect x="2.2" y="2.6" width="16.2" height="6.8" rx="1.6" fill="#111111"/><path d="M23 4.2V7.8C24 7.5 24 4.5 23 4.2Z" fill="#111111" fill-opacity="0.45"/></svg>
+          </div>
+        </div>
+
+        <!-- 2pt Swiss Progress Bar -->
+        <div class="review-progress">
+          <div class="rp-done"></div>
+          <div class="rp-again"></div>
+        </div>
+
+        <!-- Minimal Review Header -->
+        <div class="swiss-topbar" style="padding:8px 16px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span class="mono" style="font-size:12px; font-weight:800;">08 / 42</span>
+            <span style="color:var(--grid-hairline);">|</span>
+            <span style="font-size:12px; color:var(--ink-secondary); font-weight:600;">Swift 并发与内存模型</span>
+          </div>
+          <div class="topbar-actions">
+            <button class="tb-chip" onclick="toggleCardFlip()" style="cursor:pointer;" id="c2-flip-btn" aria-controls="c2-back-section" aria-expanded="true">隐藏答案</button>
+            <span class="tb-chip" style="padding:4px 7px;">✕</span>
+          </div>
+        </div>
+
+        <!-- Fullscreen Physical Index Card Canvas -->
+        <div style="flex:1; padding:16px 16px 12px; display:flex; flex-direction:column; gap:10px;">
+          <div class="index-card" onclick="toggleCardFlip()" style="cursor:pointer;" title="点击体验翻面切换">
+            <!-- Signature 1pt Vermilion Index Top Rule -->
+            <div class="card-top-meta">
+              <span class="mono" style="font-size:10px; font-weight:800; color:var(--accent-vermilion); letter-spacing:0.1em;">CLOZE C1 · CARD #104</span>
+              <span class="mono" style="font-size:10px; color:var(--ink-tertiary);" id="c2-side-tag">背面</span>
+            </div>
+
+            <div class="card-lined-body">
+              <!-- Front Question Context -->
+              <div>
+                <div class="mono" style="font-size:9.5px; color:var(--ink-tertiary); letter-spacing:0.1em; margin-bottom:10px;">PROMPT · 挖空题干</div>
+                <div style="font-size:19px; line-height:1.68; font-weight:500; color:var(--ink-primary); letter-spacing:-0.01em;">
+                  FSRS-6 uses a power-law forgetting curve controlled by stability <span class="mono" style="font-weight:700;">S</span> and
+                  <span id="c2-cloze-span" class="cloze-revealed">retrievability R</span>.
+                </div>
+              </div>
+
+              <!-- Back Explanation (toggled on flip) -->
+              <div id="c2-back-section" style="border-top:1px solid var(--ink-primary); padding-top:14px; margin-top:16px;">
+                <div class="mono" style="font-size:9.5px; color:var(--accent-vermilion); font-weight:700; letter-spacing:0.1em; margin-bottom:8px;">ANSWER &amp; NOTES · 背面解析</div>
+                <div style="font-size:14px; line-height:1.65; color:var(--ink-primary);">
+                  可提取性 <span class="mono" style="font-weight:700;">R(t, S)</span> 表示间隔 <span class="mono">t</span> 天后成功回忆的概率；稳定性 <span class="mono" style="font-weight:700;">S</span> 定义为 <span class="mono">R</span> 从 100% 衰减至 90% 所需的天数。
+                </div>
+
+                <!-- Tags -->
+                <div style="display:flex; gap:6px; margin-top:14px;">
+                  <span class="mono" style="font-size:10px; padding:2px 7px; background:var(--surface-muted); border:1px solid var(--grid-hairline); color:var(--ink-secondary);">#FSRS-6</span>
+                  <span class="mono" style="font-size:10px; padding:2px 7px; background:var(--surface-muted); border:1px solid var(--grid-hairline); color:var(--ink-secondary);">#DSR-Model</span>
+                </div>
+              </div>
+
+              <!-- Monospace FSRS-6 Diagnostics Footer -->
+              <div style="border-top:1px solid var(--grid-hairline); padding-top:10px; margin-top:14px; display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="font-size:11px; font-weight:700; color:var(--ink-secondary);">
+                  R = <span style="color:var(--ink-primary);">91%</span> · D = <span style="color:var(--ink-primary);">4.8</span> · S = <span style="color:var(--ink-primary);">14.2d</span>
+                </span>
+                <span class="mono" style="font-size:9.5px; color:var(--ink-tertiary);">REPS 04</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Way Gesture Micro Legend -->
+          <div style="display:flex; justify-content:space-between; padding:0 4px; font-family:var(--font-mono); font-size:9.5px; color:var(--ink-tertiary);">
+            <span>← AGAIN (&gt;88pt)</span>
+            <span>↓ HARD</span>
+            <span>→ GOOD (&gt;88pt)</span>
+            <span>↑ EASY</span>
+          </div>
+        </div>
+
+        <!-- Bottom 4-Tier Swiss Grid Rating Dock -->
+        <div class="rating-dock">
+          <button class="rate-btn again" onclick="flashRate('AGAIN · 10m')">
+            <span class="rate-label" style="color:var(--accent-vermilion);">AGAIN</span>
+            <span class="rate-ivl" style="color:var(--accent-vermilion);">10m</span>
+          </button>
+          <button class="rate-btn" onclick="flashRate('HARD · 2d')">
+            <span class="rate-label" style="color:var(--ink-secondary);">HARD</span>
+            <span class="rate-ivl" style="color:var(--ink-secondary);">2d</span>
+          </button>
+          <button class="rate-btn good" onclick="flashRate('GOOD · 6d')">
+            <span class="rate-label">GOOD</span>
+            <span class="rate-ivl">6d</span>
+          </button>
+          <button class="rate-btn" onclick="flashRate('EASY · 14d')">
+            <span class="rate-label" style="color:var(--ink-primary);">EASY</span>
+            <span class="rate-ivl" style="color:var(--ink-secondary);">14d</span>
+          </button>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== SCREEN 3: 多模态建卡与 .apkg 导入工作台 ==================== -->
+  <article class="screen-col" id="c3">
+    <div class="screen-meta">
+      <div>
+        <div class="screen-idx">SCREEN 03 · MULTIMODAL STUDIO</div>
+        <div class="screen-title">多模态建卡与 .apkg 导入工作台</div>
+      </div>
+      <span class="screen-swift">CardEditorView + ImportCenter</span>
+    </div>
+
+    <div class="iphone-shell">
+      <div class="iphone-viewport">
+        <div class="ios-status">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"><span class="di-lens"></span></div>
+          <div class="ios-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="#111111"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.8C4.8 0.6 10.2 0.6 14 3.8"/><path d="M3.5 6.6C5.8 4.6 9.2 4.6 11.5 6.6"/><circle cx="7.5" cy="9.5" r="1.1" fill="#111111" stroke="none"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="1" width="21" height="10" rx="2.8" fill="none" stroke="#111111" stroke-opacity="0.4"/><rect x="2.2" y="2.6" width="16.2" height="6.8" rx="1.6" fill="#111111"/><path d="M23 4.2V7.8C24 7.5 24 4.5 23 4.2Z" fill="#111111" fill-opacity="0.45"/></svg>
+          </div>
+        </div>
+
+        <!-- Top Bar -->
+        <div class="swiss-topbar">
+          <span class="mono" style="font-size:11px; color:var(--ink-secondary);">取消</span>
+          <span class="mono" style="font-size:11.5px; font-weight:800; letter-spacing:0.06em;">CARD EDITOR · 建卡</span>
+          <span class="tb-chip primary">保存</span>
+        </div>
+
+        <!-- 4-Mode Multimodal Switcher -->
+        <div class="mode-tabs-4">
+          <div class="mode-tab">基础卡</div>
+          <div class="mode-tab active">挖空 {{c1::}}</div>
+          <div class="mode-tab">Pencil 手写</div>
+          <div class="mode-tab">拍照 OCR</div>
+        </div>
+
+        <!-- Deck & Cloze Canvas -->
+        <div style="padding:12px 16px; display:flex; flex-direction:column; gap:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; background:var(--card-surface); border:1px solid var(--grid-hairline); padding:8px 11px;">
+            <span class="mono" style="font-size:10px; color:var(--ink-tertiary);">DECK</span>
+            <span style="font-size:12px; font-weight:700;">02 Swift 并发与内存模型 ▾</span>
+          </div>
+
+          <!-- Cloze Physical Card Input -->
+          <div style="background:var(--card-surface); border:1px solid var(--grid-hairline); border-top:2px solid var(--accent-vermilion); padding:12px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:8px;">
+              <span class="mono" style="font-size:9.5px; color:var(--ink-tertiary);">CLOZE SOURCE · 正文模板</span>
+              <span class="mono" style="font-size:9.5px; color:var(--accent-vermilion); font-weight:700;">派生 2 张卡</span>
+            </div>
+            <div style="font-size:13.5px; line-height:1.7; color:var(--ink-primary);">
+              Swift 6 Actor 隔离通过
+              <span class="mono" style="background:var(--surface-muted); border-bottom:1.5px solid var(--accent-vermilion); padding:1px 4px; font-size:12px;">{{c1::编译期 Sendable 检查}}</span>
+              消除数据竞争，跨隔离域访问需显式标注
+              <span class="mono" style="background:var(--surface-muted); border-bottom:1.5px solid var(--ink-primary); padding:1px 4px; font-size:12px;">{{c2::await::异步挂起点}}</span>。
+            </div>
+
+            <!-- Cloze Helper Bar -->
+            <div style="display:flex; gap:6px; margin-top:12px; padding-top:9px; border-top:1px solid var(--grid-hairline);">
+              <span class="tb-chip primary">+ {{c1::}}</span>
+              <span class="tb-chip">+ {{c2::}}</span>
+              <span class="tb-chip">::提示</span>
+              <span class="tb-chip" style="margin-left:auto;">#Swift6</span>
+            </div>
+          </div>
+
+          <!-- Dual Multimodal Quick Cards (PencilKit + Vision OCR) -->
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <div style="background:var(--card-surface); border:1px solid var(--grid-hairline); padding:9px 10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="font-size:9.5px; font-weight:700;">PENCILKIT 手写</span>
+                <span class="mono" style="font-size:9px; color:var(--accent-vermilion);">PRO</span>
+              </div>
+              <svg viewBox="0 0 140 42" width="100%" height="42" style="margin-top:6px; background:var(--canvas-bg); border:1px solid var(--grid-hairline); display:block;">
+                <g fill="#C8C8C0">
+                  <circle cx="14" cy="12" r="0.8"/><circle cx="34" cy="12" r="0.8"/><circle cx="54" cy="12" r="0.8"/><circle cx="74" cy="12" r="0.8"/><circle cx="94" cy="12" r="0.8"/><circle cx="114" cy="12" r="0.8"/>
+                  <circle cx="14" cy="28" r="0.8"/><circle cx="34" cy="28" r="0.8"/><circle cx="54" cy="28" r="0.8"/><circle cx="74" cy="28" r="0.8"/><circle cx="94" cy="28" r="0.8"/><circle cx="114" cy="28" r="0.8"/>
+                </g>
+                <path d="M 16 28 C 24 10, 32 34, 42 18 C 52 8, 60 32, 74 20 L 92 20 M 84 14 L 94 20 L 84 26" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="114" cy="20" r="7" fill="none" stroke="#D92B2B" stroke-width="1.5"/>
+              </svg>
+            </div>
+
+            <div style="background:var(--card-surface); border:1px solid var(--grid-hairline); padding:9px 10px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span class="mono" style="font-size:9.5px; font-weight:700;">VISION 端侧 OCR</span>
+                <span class="mono" style="font-size:9px; color:var(--ink-secondary);">离线</span>
+              </div>
+              <svg viewBox="0 0 140 42" width="100%" height="42" style="margin-top:6px; background:var(--canvas-bg); border:1px solid var(--grid-hairline); display:block;">
+                <path d="M 12 12 V 6 H 20 M 120 6 H 128 V 12 M 12 30 V 36 H 20 M 120 36 H 128 V 30" fill="none" stroke="#111111" stroke-width="1.5"/>
+                <rect x="24" y="13" width="64" height="5" fill="#111111" fill-opacity="0.78"/>
+                <rect x="24" y="23" width="88" height="5" fill="#D92B2B" fill-opacity="0.22" stroke="#D92B2B" stroke-width="0.9"/>
+                <line x1="18" y1="21" x2="122" y2="21" stroke="#D92B2B" stroke-width="1" stroke-dasharray="3 2"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <!-- Native .apkg Import Progress Drawer (Zero forbidden trademark copy) -->
+        <div class="apkg-drawer">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;">
+            <div>
+              <div class="mono" style="font-size:9.5px; color:var(--accent-vermilion); font-weight:800; letter-spacing:0.1em;">NATIVE .APKG PACKAGE IMPORTER</div>
+              <div style="font-size:14px; font-weight:800; margin-top:2px;">导入 .apkg 牌组包</div>
+            </div>
+            <span class="mono" style="font-size:18px; font-weight:800; color:var(--accent-vermilion);">84%</span>
+          </div>
+
+          <div class="mono" style="font-size:10.5px; color:var(--ink-secondary); margin-top:6px;">
+            Clinical_Roots_v2.apkg · 18.4 MB · 本地免账号直解
+          </div>
+
+          <!-- Progress Bar -->
+          <div style="height:4px; background:var(--grid-hairline); margin:10px 0 12px; position:relative;">
+            <div style="width:84%; height:100%; background:var(--ink-primary);"></div>
+            <div style="position:absolute; left:84%; top:-2px; width:4px; height:8px; background:var(--accent-vermilion);"></div>
+          </div>
+
+          <!-- 3-Col Parsed Counters -->
+          <div style="display:grid; grid-template-columns:repeat(3, 1fr); border:1px solid var(--grid-hairline); background:var(--canvas-bg);">
+            <div style="padding:8px; border-right:1px solid var(--grid-hairline);">
+              <div class="mono" style="font-size:9px; color:var(--ink-tertiary);">DECKS 牌组</div>
+              <div class="mono" style="font-size:15px; font-weight:800; margin-top:2px;">03</div>
+            </div>
+            <div style="padding:8px; border-right:1px solid var(--grid-hairline);">
+              <div class="mono" style="font-size:9px; color:var(--ink-tertiary);">CARDS 卡片</div>
+              <div class="mono" style="font-size:15px; font-weight:800; margin-top:2px;">428</div>
+            </div>
+            <div style="padding:8px;">
+              <div class="mono" style="font-size:9px; color:var(--ink-tertiary);">MEDIA 媒体</div>
+              <div class="mono" style="font-size:15px; font-weight:800; margin-top:2px;">36</div>
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:11px; color:var(--ink-secondary);">
+            <span>☑ 保留历史间隔并映射至 FSRS-6</span>
+            <span class="mono" style="font-size:9.5px; color:var(--ink-tertiary);">SHA-256 去重</span>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== SCREEN 4: FSRS 记忆统计与 365 天热力图 ==================== -->
+  <article class="screen-col" id="c4">
+    <div class="screen-meta">
+      <div>
+        <div class="screen-idx">SCREEN 04 · ANALYTICS</div>
+        <div class="screen-title">FSRS 记忆统计与 365 天热力图</div>
+      </div>
+      <span class="screen-swift">AnalyticsView</span>
+    </div>
+
+    <div class="iphone-shell">
+      <div class="iphone-viewport">
+        <div class="ios-status">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"><span class="di-lens"></span></div>
+          <div class="ios-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="#111111"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.8C4.8 0.6 10.2 0.6 14 3.8"/><path d="M3.5 6.6C5.8 4.6 9.2 4.6 11.5 6.6"/><circle cx="7.5" cy="9.5" r="1.1" fill="#111111" stroke="none"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="1" width="21" height="10" rx="2.8" fill="none" stroke="#111111" stroke-opacity="0.4"/><rect x="2.2" y="2.6" width="16.2" height="6.8" rx="1.6" fill="#111111"/><path d="M23 4.2V7.8C24 7.5 24 4.5 23 4.2Z" fill="#111111" fill-opacity="0.45"/></svg>
+          </div>
+        </div>
+
+        <div class="swiss-topbar">
+          <span class="mono" style="font-size:11px; color:var(--ink-secondary);">← 索引</span>
+          <span class="mono" style="font-size:11.5px; font-weight:800; letter-spacing:0.06em;">FSRS ANALYTICS</span>
+          <span class="tb-chip">ALL DECKS</span>
+        </div>
+
+        <!-- 4-Cell Swiss KPI Grid -->
+        <div class="stat-grid-4">
+          <div class="stat-cell">
+            <div class="due-label">TOTAL CARDS</div>
+            <div class="mono" style="font-size:21px; font-weight:800; margin-top:2px;">428</div>
+          </div>
+          <div class="stat-cell">
+            <div class="due-label">MATURE (S ≥ 21D)</div>
+            <div class="mono" style="font-size:21px; font-weight:800; margin-top:2px;">186 <span style="font-size:11px; color:var(--ink-secondary);">43%</span></div>
+          </div>
+          <div class="stat-cell">
+            <div class="due-label">30D RETENTION</div>
+            <div class="mono" style="font-size:21px; font-weight:800; color:var(--accent-vermilion); margin-top:2px;">91.4%</div>
+          </div>
+          <div class="stat-cell">
+            <div class="due-label">LONGEST STREAK</div>
+            <div class="mono" style="font-size:21px; font-weight:800; margin-top:2px;">28D</div>
+          </div>
+        </div>
+
+        <div style="flex:1; padding:12px 16px 24px; display:flex; flex-direction:column; gap:11px; overflow:hidden;">
+
+          <!-- 365-Day Monochrome + Vermilion Matrix Heatmap SVG -->
+          <div style="background:var(--card-surface); border:1px solid var(--grid-hairline); padding:11px 12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:7px;">
+              <span class="mono" style="font-size:10px; font-weight:800; letter-spacing:0.06em;">365-DAY REVIEW MATRIX</span>
+              <span class="mono" style="font-size:9.5px; color:var(--ink-secondary);">3,842 REVIEWS · 今日 <span style="color:var(--accent-vermilion); font-weight:700;">■</span></span>
+            </div>
+            <svg id="c4-heatmap" viewBox="0 0 338 66" width="100%" height="66" style="display:block;"></svg>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:5px;">
+              <span class="mono" style="font-size:8.5px; color:var(--ink-tertiary);">DEC · FEB · APR · JUN · AUG · OCT · NOV</span>
+              <div style="display:flex; align-items:center; gap:3px;">
+                <span class="mono" style="font-size:8.5px; color:var(--ink-tertiary);">LESS</span>
+                <span style="width:7px; height:7px; background:#E6E6E0;"></span>
+                <span style="width:7px; height:7px; background:#B8B8B0;"></span>
+                <span style="width:7px; height:7px; background:#6E6E68;"></span>
+                <span style="width:7px; height:7px; background:#111111;"></span>
+                <span style="width:7px; height:7px; background:#D92B2B;"></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 30-Day Due Forecast Bar Chart SVG -->
+          <div style="background:var(--card-surface); border:1px solid var(--grid-hairline); padding:11px 12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+              <span class="mono" style="font-size:10px; font-weight:800; letter-spacing:0.06em;">NEXT 30D DUE FORECAST · 到期负载</span>
+              <span class="mono" style="font-size:9.5px; color:var(--accent-vermilion); font-weight:700;">PEAK D+4: 64</span>
+            </div>
+            <svg id="c4-forecast" viewBox="0 0 338 88" width="100%" height="88" style="display:block;"></svg>
+          </div>
+
+          <!-- FSRS-6 Power-Law Forgetting Curve + Desired Retention Slider -->
+          <div style="background:var(--card-surface); border:1px solid var(--grid-hairline); padding:11px 12px; flex:1; display:flex; flex-direction:column; justify-content:space-between;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="mono" style="font-size:10px; font-weight:800; letter-spacing:0.06em;">FSRS-6 FORGETTING CURVE</span>
+              <span class="mono" style="font-size:10px; color:var(--ink-secondary);" id="c4-load-mult">复习量倍率 1.00×</span>
+            </div>
+
+            <svg viewBox="0 0 338 86" width="100%" height="86" style="display:block; margin:4px 0;">
+              <!-- Gridlines -->
+              <g stroke="#E2E2DD" stroke-width="0.7">
+                <line x1="28" y1="12" x2="328" y2="12"/>
+                <line x1="28" y1="32" x2="328" y2="32"/>
+                <line x1="28" y1="52" x2="328" y2="52"/>
+                <line x1="28" y1="72" x2="328" y2="72" stroke="#111111" stroke-width="1"/>
+                <line x1="28" y1="12" x2="28" y2="72" stroke="#111111" stroke-width="1"/>
+              </g>
+              <!-- Desired Retention Target Line (default 90% -> y = 18) -->
+              <line id="c4-ret-line" x1="28" y1="18" x2="328" y2="18" stroke="#D92B2B" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <!-- Power-law Curve R(t, S) -->
+              <path d="M 28 12 C 66 14, 108 18, 148 25 C 194 33, 252 44, 326 55" fill="none" stroke="#111111" stroke-width="2.2"/>
+              <!-- Stability Intersection Dot -->
+              <circle id="c4-ret-dot" cx="106" cy="18" r="3.8" fill="#D92B2B"/>
+              <line id="c4-ret-drop" x1="106" y1="18" x2="106" y2="72" stroke="#D92B2B" stroke-width="0.9" stroke-dasharray="2 2"/>
+              <g font-family="SF Mono, monospace" font-size="8" fill="#94948E">
+                <text x="4" y="15">100%</text>
+                <text x="7" y="45">80%</text>
+                <text x="7" y="74">60%</text>
+                <text x="28" y="83">0d</text>
+                <text x="98" y="83" fill="#D92B2B" font-weight="700">S=14.2d</text>
+                <text x="200" y="83">30d</text>
+                <text x="305" y="83">60d</text>
+              </g>
+            </svg>
+
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
+                <span style="font-size:11px; font-weight:700;">期望保留率 Desired Retention</span>
+                <span class="mono" id="c4-ret-val" style="font-size:14px; font-weight:800; color:var(--accent-vermilion);">90%</span>
+              </div>
+              <input type="range" class="swiss-slider" min="75" max="97" value="90" oninput="updateRetention(this.value)"/>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </article>
+
+  <!-- ==================== SCREEN 5: CardSeq Pro 订阅与买断墙 ==================== -->
+  <article class="screen-col" id="c5">
+    <div class="screen-meta">
+      <div>
+        <div class="screen-idx">SCREEN 05 · PAYWALL</div>
+        <div class="screen-title">CardSeq Pro 订阅与买断墙</div>
+      </div>
+      <span class="screen-swift">CardSeqPaywallView</span>
+    </div>
+
+    <div class="iphone-shell">
+      <div class="iphone-viewport">
+        <div class="ios-status">
+          <span class="ios-time">9:41</span>
+          <div class="dynamic-island"><span class="di-lens"></span></div>
+          <div class="ios-icons">
+            <svg width="17" height="11" viewBox="0 0 17 11" fill="#111111"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="4.5" y="5" width="3" height="6" rx="1"/><rect x="9" y="2.5" width="3" height="8.5" rx="1"/><rect x="13.5" y="0" width="3" height="11" rx="1"/></svg>
+            <svg width="15" height="11" viewBox="0 0 15 11" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round"><path d="M1 3.8C4.8 0.6 10.2 0.6 14 3.8"/><path d="M3.5 6.6C5.8 4.6 9.2 4.6 11.5 6.6"/><circle cx="7.5" cy="9.5" r="1.1" fill="#111111" stroke="none"/></svg>
+            <svg width="25" height="12" viewBox="0 0 25 12"><rect x="0.5" y="1" width="21" height="10" rx="2.8" fill="none" stroke="#111111" stroke-opacity="0.4"/><rect x="2.2" y="2.6" width="16.2" height="6.8" rx="1.6" fill="#111111"/><path d="M23 4.2V7.8C24 7.5 24 4.5 23 4.2Z" fill="#111111" fill-opacity="0.45"/></svg>
+          </div>
+        </div>
+
+        <div style="flex:1; padding:8px 18px 26px; display:flex; flex-direction:column; justify-content:space-between;">
+          <!-- Editorial Poster Header -->
+          <div style="border-bottom:2px solid var(--ink-primary); padding-bottom:12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span class="mono" style="font-size:10px; font-weight:800; color:var(--accent-vermilion); letter-spacing:0.12em;">INDEX 01 / FULL ACCESS</span>
+              <span class="tb-chip" style="padding:3px 7px;">✕</span>
+            </div>
+            <div style="display:flex; align-items:baseline; justify-content:space-between; margin-top:8px;">
+              <div style="font-family:var(--font-display); font-size:34px; font-weight:900; letter-spacing:-0.04em; line-height:1;">CARDSEQ <span style="color:var(--accent-vermilion);">PRO</span></div>
+            </div>
+            <div style="font-size:12px; color:var(--ink-secondary); margin-top:6px;">
+              瑞士网格索引卡盒 · 完整 FSRS-6 与数据导出永久不锁死
+            </div>
+          </div>
+
+          <!-- 0.5pt Precision Comparison Matrix -->
+          <div style="background:var(--card-surface); border:1px solid var(--grid-hairline);">
+            <div style="display:grid; grid-template-columns:1.55fr 0.72fr 0.72fr; padding:7px 11px; background:var(--surface-muted); border-bottom:1px solid var(--grid-hairline); font-family:var(--font-mono); font-size:9.5px; font-weight:800;">
+              <span>SPECIFICATION</span>
+              <span style="text-align:center; color:var(--ink-secondary);">FREE</span>
+              <span style="text-align:center; color:var(--accent-vermilion);">PRO</span>
+            </div>
+            <div style="font-size:11.5px;">
+              <div style="display:grid; grid-template-columns:1.55fr 0.72fr 0.72fr; padding:8px 11px; border-bottom:1px solid var(--grid-hairline); align-items:center;">
+                <span>牌组与活跃卡片</span>
+                <span class="mono" style="text-align:center; font-size:10px; color:var(--ink-secondary);">1 组 / 100 卡</span>
+                <span class="mono" style="text-align:center; font-size:10.5px; font-weight:800;">无限</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1.55fr 0.72fr 0.72fr; padding:8px 11px; border-bottom:1px solid var(--grid-hairline); align-items:center;">
+                <span>完整 FSRS-6 &amp; JSON/CSV 导出</span>
+                <span class="mono" style="text-align:center; font-size:10.5px; font-weight:700;">✓ 永久</span>
+                <span class="mono" style="text-align:center; font-size:10.5px; font-weight:800;">✓ 永久</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1.55fr 0.72fr 0.72fr; padding:8px 11px; border-bottom:1px solid var(--grid-hairline); align-items:center;">
+                <span>.apkg 牌组包完整导入</span>
+                <span class="mono" style="text-align:center; font-size:10px; color:var(--ink-tertiary);">仅预览</span>
+                <span class="mono" style="text-align:center; font-size:10.5px; font-weight:800; color:var(--accent-vermilion);">✓ 含媒体</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1.55fr 0.72fr 0.72fr; padding:8px 11px; border-bottom:1px solid var(--grid-hairline); align-items:center;">
+                <span>iCloud Private 无账号同步</span>
+                <span class="mono" style="text-align:center; font-size:10px; color:var(--ink-tertiary);">仅本机</span>
+                <span class="mono" style="text-align:center; font-size:10.5px; font-weight:800;">✓ 全设备</span>
+              </div>
+              <div style="display:grid; grid-template-columns:1.55fr 0.72fr 0.72fr; padding:8px 11px; align-items:center;">
+                <span>Apple Pencil 手写 &amp; OCR</span>
+                <span class="mono" style="text-align:center; font-size:10px; color:var(--ink-tertiary);">3 次/日</span>
+                <span class="mono" style="text-align:center; font-size:10.5px; font-weight:800;">✓ 无限制</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3 Swiss Pricing Cards -->
+          <div style="display:flex; flex-direction:column; gap:8px;" id="c5-plans">
+            <div class="swiss-plan selected" onclick="pickSwissPlan(this, '¥68 / 年')">
+              <div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span style="font-size:14px; font-weight:800;">年度订阅 PRO</span>
+                  <span class="mono" style="font-size:9px; font-weight:800; color:#FFFFFF; background:var(--accent-vermilion); padding:1px 6px;">推荐 · 省 53%</span>
+                </div>
+                <div class="mono" style="font-size:10px; color:var(--ink-secondary); margin-top:3px;">含 7 天免费试用 · US $9.99/yr</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="mono" style="font-size:19px; font-weight:800; color:var(--accent-vermilion);">¥68</div>
+                <div class="mono" style="font-size:9.5px; color:var(--ink-secondary);">/ 年</div>
+              </div>
+            </div>
+
+            <div class="swiss-plan" onclick="pickSwissPlan(this, '¥12 / 月')">
+              <div>
+                <div style="font-size:14px; font-weight:800;">月度订阅 PRO</div>
+                <div class="mono" style="font-size:10px; color:var(--ink-secondary); margin-top:2px;">随时取消 · US $1.99/mo</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="mono" style="font-size:19px; font-weight:800;">¥12</div>
+                <div class="mono" style="font-size:9.5px; color:var(--ink-secondary);">/ 月</div>
+              </div>
+            </div>
+
+            <div class="swiss-plan" onclick="pickSwissPlan(this, '¥198 终身买断')">
+              <div>
+                <div style="font-size:14px; font-weight:800;">终身买断 LIFETIME</div>
+                <div class="mono" style="font-size:10px; color:var(--ink-secondary); margin-top:2px;">一次付费永久拥有 · US $29.99</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="mono" style="font-size:19px; font-weight:800;">¥198</div>
+                <div class="mono" style="font-size:9.5px; color:var(--ink-secondary);">买断</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Primary CTA & Transparent Legal Footer -->
+          <div>
+            <button id="c5-cta" style="width:100%; background:var(--ink-primary); color:#FFFFFF; border:none; padding:14px; font-family:var(--font-display); font-size:14px; font-weight:800; letter-spacing:0.02em; cursor:pointer;">
+              解锁 CardSeq Pro · ¥68 / 年 →
+            </button>
+            <div class="mono" style="display:flex; justify-content:center; gap:12px; margin-top:9px; font-size:10px; color:var(--ink-secondary);">
+              <span>恢复购买</span><span>·</span><span>隐私政策</span><span>·</span><span>使用条款</span>
+            </div>
+            <div style="text-align:center; font-size:9px; color:var(--ink-tertiary); margin-top:5px; line-height:1.45;">
+              到期后仍永久保留已有全部卡片的复习与 JSON/CSV 导出权限。订阅将通过 Apple ID 自动续期，可随时在系统设置中取消。
+            </div>
+          </div>
+        </div>
+
+        <div class="home-indicator"></div>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<!-- ==================== BOTTOM DESIGN SYSTEM SPEC SHEET ==================== -->
+<section id="spec-sheet" class="spec-wrap">
+  <div class="spec-card">
+    <div class="kicker">DESIGN SYSTEM SPECIFICATION · SWISSTHEME.SWIFT</div>
+    <h2 style="font-family:var(--font-display); font-size:24px; font-weight:800; letter-spacing:-0.02em; margin-top:4px;">卡序 (CardSeq) 瑞士网格视觉规范与 Codex SwiftUI 映射表</h2>
+
+    <!-- Exact Color Tokens -->
+    <div class="swatch-grid">
+      <div class="swatch"><div class="swatch-chip" style="background:#F7F7F5;"></div><div class="swatch-body"><div class="mono" style="font-size:11.5px; font-weight:800;">canvasBg</div><div class="mono" style="font-size:10.5px; color:var(--accent-vermilion);">#F7F7F5 / Dark #111110</div><div style="font-size:11px; color:var(--ink-secondary); margin-top:3px;">全局暖纸灰白底色与索引抽屉</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#FFFFFF;"></div><div class="swatch-body"><div class="mono" style="font-size:11.5px; font-weight:800;">cardSurface</div><div class="mono" style="font-size:10.5px; color:var(--accent-vermilion);">#FFFFFF / Dark #1B1B19</div><div style="font-size:11px; color:var(--ink-secondary); margin-top:3px;">物理纯白索引卡、输入画布</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#EFEFEA;"></div><div class="swatch-body"><div class="mono" style="font-size:11.5px; font-weight:800;">surfaceMuted</div><div class="mono" style="font-size:10.5px; color:var(--accent-vermilion);">#EFEFEA / Dark #242421</div><div style="font-size:11px; color:var(--ink-secondary); margin-top:3px;">表头底板、标签胶囊、免费状态栏</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#E2E2DD;"></div><div class="swatch-body"><div class="mono" style="font-size:11.5px; font-weight:800;">gridHairline</div><div class="mono" style="font-size:10.5px; color:var(--accent-vermilion);">#E2E2DD / Dark #2E2E2A</div><div style="font-size:11px; color:var(--ink-secondary); margin-top:3px;">0.5pt 像素对齐瑞士精密网格线</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#111111;"></div><div class="swatch-body"><div class="mono" style="font-size:11.5px; font-weight:800;">inkPrimary</div><div class="mono" style="font-size:10.5px; color:var(--accent-vermilion);">#111111 / Dark #F4F4F0</div><div style="font-size:11px; color:var(--ink-secondary); margin-top:3px;">印刷墨黑正文、Good 主按钮</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#5E5E5A;"></div><div class="swatch-body"><div class="mono" style="font-size:11.5px; font-weight:800;">inkSecondary</div><div class="mono" style="font-size:10.5px; color:var(--accent-vermilion);">#5E5E5A / Dark #9B9B94</div><div style="font-size:11px; color:var(--ink-secondary); margin-top:3px;">石墨灰副标题、间隔预览、面包屑</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#94948E;"></div><div class="swatch-body"><div class="mono" style="font-size:11.5px; font-weight:800;">inkTertiary</div><div class="mono" style="font-size:10.5px; color:var(--accent-vermilion);">#94948E / Dark #63635E</div><div style="font-size:11px; color:var(--ink-secondary); margin-top:3px;">淡铅灰索引号 IDX、占位提示</div></div></div>
+      <div class="swatch"><div class="swatch-chip" style="background:#D92B2B;"></div><div class="swatch-body"><div class="mono" style="font-size:11.5px; font-weight:800;">accentVermilion</div><div class="mono" style="font-size:10.5px; color:var(--accent-vermilion);">#D92B2B / Dark #F04444</div><div style="font-size:11px; color:var(--ink-secondary); margin-top:3px;">全站唯一强调色：到期数、Again、装订线</div></div></div>
+    </div>
+
+    <div class="spec-3col">
+      <div class="spec-col">
+        <h3>Typography · 瑞士排版阶梯</h3>
+        <ul class="spec-ul">
+          <li><strong>标题系统</strong>：<code>SF Pro Display Bold/Heavy</code>，紧凑字距 <code>-0.02em</code>，严格左对齐与 8pt 基线网格。</li>
+          <li><strong>数据与索引（强制等宽）</strong>：<code>SF Mono + .monospacedDigit()</code>，用于 <code>IDX 01</code>、<code>42 DUE</code>、<code>R 91% · D 4.8 · S 14.2d</code> 与 4 档间隔 <code>10m / 2d / 6d / 14d</code>。</li>
+          <li><strong>卡片正文</strong>：<code>SF Pro Text 18–22pt</code>，行距 <code>1.55x–1.68x</code>；挖空未翻面采用 <code>1pt #111111</code> 描边盒，翻面切换 <code>2pt #D92B2B</code> 朱红下划线。</li>
+        </ul>
+      </div>
+
+      <div class="spec-col">
+        <h3>Grid · Gestures · Haptics</h3>
+        <ul class="spec-ul">
+          <li><strong>0.5pt 像素对齐网格</strong>：通过 <code>@Environment(\.displayScale)</code> 计算 <code>1 / displayScale</code> 绘制卡片分隔线与顶部 <code>1pt #D92B2B</code> 物理装订红线。</li>
+          <li><strong>全屏物理翻面与四向手势</strong>：<code>0.24s</code> 微透视 3D 翻面（<code>response: 0.28, dampingFraction: 0.86</code>）；拖拽阈值左/右 <code>&gt;88pt</code>（Again `.rigid` / Good `.light`），上/下 <code>&gt;72pt</code>（Easy `.soft` / Hard `.medium`）。</li>
+          <li><strong>无传统底栏 + iPad 快捷键</strong>：iPhone 单栈 <code>NavigationStack</code>，iPad <code>NavigationSplitView</code>；外接键盘支持 <code>Space</code>、<code>1-4</code>、<code>⌘Z</code> 撤销。</li>
+        </ul>
+      </div>
+
+      <div class="spec-col">
+        <h3>Codex SwiftUI &amp; Core Mapping</h3>
+        <ul class="spec-ul">
+          <li><code>SwissTheme.swift</code>：集中导出全套浅/深双色 Token、0.5pt Hairline Modifier 与物理卡片装订边框样式。</li>
+          <li><code>CardSeqCore</code>（纯 Swift 6）：<code>GRDB</code> WAL SQLite、<code>ClozeParser</code>、<code>APKGImporter</code>（MIT <code>ZIPFoundation</code> + <code>GRDB</code> 只读，零 GPL）、<code>CardSeqFSRSEngine</code> 封装 <code>EduSRS</code>。</li>
+          <li><strong>合规红线</strong>：UI/文案/截图零 "Anki" 品牌违规词，统一称「导入 <code>.apkg</code> 牌组包」；免费用户 100 卡/1 牌组，但完整 FSRS-6 与 JSON/CSV 导出永久不锁死。</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  function setView(mode, btn, id) {
+    document.querySelectorAll('.nav-controls .nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const stage = document.getElementById('screens-stage');
+    if (mode === 'all') {
+      stage.classList.remove('focus-mode');
+      document.querySelectorAll('.screen-col').forEach(c => c.classList.add('is-focused'));
+    } else {
+      stage.classList.add('focus-mode');
+      document.querySelectorAll('.screen-col').forEach(c => c.classList.toggle('is-focused', c.id === id));
+    }
+  }
+
+  let isFlipped = true;
+  function toggleCardFlip() {
+    isFlipped = !isFlipped;
+    const cloze = document.getElementById('c2-cloze-span');
+    const back = document.getElementById('c2-back-section');
+    const tag = document.getElementById('c2-side-tag');
+    const toggle = document.getElementById('c2-flip-btn');
+    back.hidden = !isFlipped;
+    toggle.textContent = isFlipped ? '隐藏答案' : '显示答案';
+    toggle.setAttribute('aria-expanded', String(isFlipped));
+    if (isFlipped) {
+      cloze.className = 'cloze-revealed';
+      cloze.textContent = 'retrievability R';
+      tag.textContent = '背面';
+    } else {
+      cloze.className = 'cloze-hidden';
+      cloze.textContent = '[ ... ]';
+      tag.textContent = '正面';
+    }
+  }
+
+  function flashRate(txt) {
+    const tag = document.getElementById('c2-side-tag');
+    tag.textContent = 'RATED: ' + txt;
+    tag.style.color = '#D92B2B';
+    setTimeout(() => { tag.style.color = '#94948E'; }, 900);
+  }
+
+  function pickSwissPlan(card, label) {
+    document.querySelectorAll('#c5-plans .swiss-plan').forEach(p => p.classList.remove('selected'));
+    card.classList.add('selected');
+    document.getElementById('c5-cta').textContent = '解锁 CardSeq Pro · ' + label + ' →';
+  }
+
+  function updateRetention(val) {
+    document.getElementById('c4-ret-val').textContent = val + '%';
+    const ratio = (100 - val) / 40; // 100% -> y=12, 60% -> y=72
+    const y = Math.max(14, Math.min(68, 12 + ratio * 60));
+    const x = Math.max(42, Math.min(280, 28 + (97 - val) * 10.5));
+    const mult = (Math.pow(0.90 / (1 - (100 - val) / 100), 1.4) * (val >= 90 ? (1 + (val - 90) * 0.14) : (1 - (90 - val) * 0.032))).toFixed(2);
+    document.getElementById('c4-load-mult').textContent = '预期复习量 ' + mult + '×';
+    document.getElementById('c4-ret-line').setAttribute('y1', y);
+    document.getElementById('c4-ret-line').setAttribute('y2', y);
+    document.getElementById('c4-ret-dot').setAttribute('cy', y);
+    document.getElementById('c4-ret-dot').setAttribute('cx', x);
+    document.getElementById('c4-ret-drop').setAttribute('x1', x);
+    document.getElementById('c4-ret-drop').setAttribute('x2', x);
+    document.getElementById('c4-ret-drop').setAttribute('y1', y);
+  }
+
+  // Deterministic museum-grade SVG generators for 365-Day Heatmap & 30-Day Due Forecast
+  (function renderAnalyticsSVGs() {
+    const hm = document.getElementById('c4-heatmap');
+    const levels = ['#EFEFEA', '#E6E6E0', '#B8B8B0', '#6E6E68', '#111111'];
+    let hmHtml = '';
+    const cols = 48, rows = 7, size = 5.4, gap = 1.65;
+    for (let c = 0; c < cols; c++) {
+      for (let r = 0; r < rows; r++) {
+        const idx = c * 7 + r;
+        const wave = Math.sin(c * 0.42 + r * 0.85) + Math.cos(c * 0.19 - r * 0.4);
+        let lvl = 0;
+        if (c > 32) lvl = wave > 0.7 ? 4 : wave > 0.0 ? 3 : wave > -0.7 ? 2 : 1;
+        else if (c > 12) lvl = wave > 0.9 ? 4 : wave > 0.2 ? 3 : wave > -0.5 ? 2 : wave > -1.0 ? 1 : 0;
+        else lvl = wave > 0.6 ? 3 : wave > -0.1 ? 2 : wave > -0.8 ? 1 : 0;
+        let fill = levels[lvl];
+        if (c === cols - 1 && r === 5) fill = '#D92B2B'; // Today Vermilion dot
+        if (c === cols - 1 && r === 6) continue;
+        const x = (c * (size + gap)).toFixed(1);
+        const y = (r * (size + gap) + 4).toFixed(1);
+        hmHtml += `<rect x="${x}" y="${y}" width="${size}" height="${size}" fill="${fill}"/>`;
+      }
+    }
+    hm.innerHTML = hmHtml;
+
+    const fc = document.getElementById('c4-forecast');
+    const dueData = [42, 34, 38, 29, 64, 46, 31, 28, 36, 40, 58, 33, 27, 24, 30, 35, 26, 22, 49, 25, 21, 19, 24, 28, 18, 17, 22, 16, 15, 19];
+    const maxV = 68, chartH = 66;
+    let fcHtml = `<line x1="0" y1="${chartH}" x2="338" y2="${chartH}" stroke="#111111" stroke-width="1"/>`;
+    // Average dashed line (36 -> y)
+    const avgY = (chartH - (36 / maxV) * (chartH - 8)).toFixed(1);
+    fcHtml += `<line x1="0" y1="${avgY}" x2="338" y2="${avgY}" stroke="#94948E" stroke-width="0.9" stroke-dasharray="3 3"/>`;
+    fcHtml += `<text x="292" y="${(avgY - 3).toFixed(1)}" fill="#94948E" font-family="SF Mono, monospace" font-size="8">AVG 36</text>`;
+
+    dueData.forEach((v, i) => {
+      const bw = 7.4, step = 11.2;
+      const bh = Math.max(4, (v / maxV) * (chartH - 8));
+      const x = (i * step + 2).toFixed(1);
+      const y = (chartH - bh).toFixed(1);
+      const isPeak = v >= 54;
+      const color = isPeak ? '#D92B2B' : '#111111';
+      fcHtml += `<rect x="${x}" y="${y}" width="${bw}" height="${bh.toFixed(1)}" fill="${color}"/>`;
+    });
+    fcHtml += `<g font-family="SF Mono, monospace" font-size="8" fill="#94948E">
+      <text x="2" y="80">TODAY</text>
+      <text x="108" y="80">+10D</text>
+      <text x="218" y="80">+20D</text>
+      <text x="312" y="80">+30D</text>
+    </g>`;
+    fc.innerHTML = fcHtml;
+  })();
+</script>
+</body>
+</html>

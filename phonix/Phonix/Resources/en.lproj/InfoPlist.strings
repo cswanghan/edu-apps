@@ -1,1 +1,2 @@
 "CFBundleDisplayName" = "Phonix";
+"NSMicrophoneUsageDescription" = "Phonix records your voice on this device so you can compare it with an example word.";
