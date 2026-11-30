@@ -1,6 +1,6 @@
 # 元物质 1.0.0 商店与审核资料
 
-来源为本次构建的原生工作台。发布前需在 App Store Connect 核对应用名可用性、地区、正式内购、隐私与支持地址，并替换为最终候选构建的截图。
+商店描述及审核步骤对应元物质 1.0.0 的原生工作台。Apple App ID 为 `6841002350`。
 
 ## 简体中文
 
@@ -47,4 +47,4 @@ Elementa puts an interactive periodic table, equation balancing, and chemistry c
 
 ## Privacy and support
 
-The workspace does not ask for camera, microphone, contacts, or location access. User preferences, daily quiz limits, and review progress are stored on device. StoreKit handles the in-app purchase. Final contact and reachable privacy and support URLs must be associated with the Elementa App Store record.
+The workspace stores preferences, equation history, daily quiz limits and review progress on device. StoreKit handles the lifetime purchase. Both public pages include Chinese and English and list the developer’s support email. [Privacy policy](https://elementa-support.pages.dev/privacy) · [Technical support](https://elementa-support.pages.dev/)
