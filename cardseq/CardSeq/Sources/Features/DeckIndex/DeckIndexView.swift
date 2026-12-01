@@ -49,6 +49,8 @@ struct DeckIndexView: View {
                 NavigationStack { deckContents }
             }
         }
+        .task { try? await store.entitlements.refresh() }
+        .task { await store.entitlements.watchTransactions() }
         .sheet(isPresented: $adding) { NewCardView(deck: currentDeck, store: store) }
         .sheet(isPresented: $addingDeck) {
             DeckEditor(store: store) { selectedDeck = $0 }
@@ -199,6 +201,7 @@ struct DeckIndexView: View {
     private var settings: some View {
         NavigationStack {
             List {
+                NavigationLink("CardSeq Pro") { CardMembershipView(store: store.entitlements) }
                 if !store.loadFailed {
                     NavigationLink("cardseq.exchange") { CardExchangeView(store: store, theme: theme, deck: currentDeck) }
                 }
@@ -247,6 +250,7 @@ private extension CardDeck {
 private struct DeckEditor: View {
     @Environment(\.dismiss) private var dismiss
     @State private var title = ""
+    @State private var showingMembership = false
     @State private var error: LocalizedStringKey?
     let store: IndexStore
     let select: (CardDeck) -> Void
@@ -258,6 +262,7 @@ private struct DeckEditor: View {
                 Text("cardseq.decks.example").foregroundStyle(.secondary)
                 if let error { Text(error).foregroundStyle(.red) }
             }
+            .sheet(isPresented: $showingMembership) { NavigationStack { CardMembershipView(store: store.entitlements) } }
             .navigationTitle("cardseq.decks.create")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -277,6 +282,8 @@ private struct DeckEditor: View {
             dismiss()
         } catch CardLibraryError.invalidDeckName {
             error = "cardseq.decks.invalid"
+        } catch CardLibraryError.capacityReached {
+            showingMembership = true
         } catch CardLibraryError.duplicateDeck {
             error = "cardseq.decks.duplicate"
         } catch {

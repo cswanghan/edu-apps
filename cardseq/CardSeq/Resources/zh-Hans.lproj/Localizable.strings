@@ -67,3 +67,17 @@
 "cardseq.cloze.count %lld" = "将生成 %lld 张复习卡";
 "cardseq.cloze.help" = "选中文字后挖空，也可直接输入 {{c1::答案::提示}}。同组的空会同时隐藏。";
 "cardseq.cloze.invalid" = "请至少标出一处挖空，并填写每处答案。";
+"cardseq.pro.benefits" = "解锁更多牌组和子牌组，并取消 100 张卡片上限。";
+"cardseq.pro.active" = "CardSeq Pro 已启用";
+"cardseq.pro.monthly" = "月度订阅 · 每月";
+"cardseq.pro.yearly" = "年度订阅 · 每年";
+"cardseq.pro.lifetime" = "永久买断 · 一次付费";
+"cardseq.pro.renewal" = "订阅自动续订，可在 Apple 账户中管理。";
+"cardseq.pro.restore" = "恢复购买";
+"cardseq.pro.terms" = "使用条款";
+"cardseq.pro.restored" = "已恢复 CardSeq Pro。";
+"cardseq.pro.none" = "没有找到有效购买。";
+"cardseq.pro.failed" = "操作未完成，请再试一次。";
+"cardseq.pro.pending" = "购买正在等待确认。";
+"cardseq.pro.unavailable" = "暂时无法读取商品价格。";
+"cardseq.pro.reload" = "重新读取价格";

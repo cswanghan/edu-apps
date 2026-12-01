@@ -3,6 +3,7 @@ import SwiftUI
 
 struct NewCardView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var showingMembership = false
     @State private var front = ""
     @State private var back = ""
     @State private var isCloze = false
@@ -36,6 +37,7 @@ struct NewCardView: View {
                         .accessibilityAddTraits(.updatesFrequently)
                 }
             }
+            .sheet(isPresented: $showingMembership) { NavigationStack { CardMembershipView(store: store.entitlements) } }
             .navigationTitle("cardseq.add")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -103,6 +105,7 @@ struct NewCardView: View {
             error = "cardseq.missing"
         } catch CardLibraryError.capacityReached {
             error = "cardseq.capacity"
+            showingMembership = true
         } catch {
             self.error = "cardseq.saveError"
         }

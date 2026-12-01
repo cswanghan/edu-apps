@@ -5,6 +5,7 @@ import UniformTypeIdentifiers
 struct CardExchangeView: View {
     let store: IndexStore
     let theme: SwissTheme
+    @State private var showingMembership = false
     @State var deck: CardDeck
 
     @State private var reading = false
@@ -33,6 +34,7 @@ struct CardExchangeView: View {
             }
         }
         .tint(theme.ink)
+        .sheet(isPresented: $showingMembership) { NavigationStack { CardMembershipView(store: store.entitlements) } }
         .navigationTitle("cardseq.exchange")
         .navigationBarTitleDisplayMode(.inline)
         .fileImporter(isPresented: $reading, allowedContentTypes: [.json, .commaSeparatedText]) { result in
@@ -44,7 +46,7 @@ struct CardExchangeView: View {
                 let format: CardExchangeFormat = url.pathExtension.lowercased() == "csv" ? .csv : .json
                 imported = try store.importCards(data, format: format, csvDeck: deck)
             } catch CardLibraryError.capacityReached {
-                failure = "cardseq.exchange.limit"
+                showingMembership = true
             } catch {
                 failure = "cardseq.exchange.failure"
             }

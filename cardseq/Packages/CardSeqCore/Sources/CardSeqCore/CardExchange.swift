@@ -25,13 +25,14 @@ public enum CardExchange {
     }
 
     public static func importCards(
-        _ data: Data, format: CardExchangeFormat, into library: CardLibrary, csvDeck: CardDeck = .original
+        _ data: Data, format: CardExchangeFormat, into library: CardLibrary, csvDeck: CardDeck = .original,
+        capacity: Int = CardLibrary.capacity
     ) throws -> CardLibrary {
         var staged = library
         switch format {
         case .json:
             let imported = try JSONDecoder().decode(CardLibrary.self, from: data)
-            try staged.merge(from: imported)
+            try staged.merge(from: imported, capacity: capacity)
         case .csv:
             guard let text = String(data: data, encoding: .utf8) else { throw CardExchangeError.unsupportedEncoding }
             let rows = try parseCSV(text)
@@ -40,7 +41,7 @@ public enum CardExchange {
             for (index, fields) in rows.enumerated().dropFirst(hasHeader ? 1 : 0) {
                 if fields.count == 1, fields[0].trimmingCharacters(in: .whitespacesAndNewlines).isEmpty { continue }
                 guard fields.count == 2 else { throw CardExchangeError.missingFields(index + 1) }
-                try staged.add(front: fields[0], back: fields[1], in: csvDeck)
+                try staged.add(front: fields[0], back: fields[1], in: csvDeck, capacity: capacity)
             }
         }
         return staged

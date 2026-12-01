@@ -1,9 +1,17 @@
 import CardSeqCore
+import EduStore
 import Foundation
 import Observation
 
 @MainActor @Observable
 final class IndexStore {
+    let entitlements = EntitlementManager(catalog: [
+        .init(id: "com.hanwang.cardseq.pro.monthly", kind: .subscriptionMonthly, grantsPro: true),
+        .init(id: "com.hanwang.cardseq.pro.yearly", kind: .subscriptionYearly, grantsPro: true),
+        .init(id: "com.hanwang.cardseq.pro.lifetime", kind: .lifetime, grantsPro: true)
+    ])
+    private var cardLimit: Int { entitlements.snapshot.isPro ? .max : CardLibrary.capacity }
+
     private let storage = LocalCardLibrary(url: URL.applicationSupportDirectory.appending(path: "CardSeq/index.json"))
     private(set) var library: CardLibrary
     private(set) var loadFailed = false
@@ -23,19 +31,20 @@ final class IndexStore {
 
     func addCloze(_ source: String, in deck: CardDeck) throws {
         var updated = library
-        try updated.addCloze(source, in: deck)
+        try updated.addCloze(source, in: deck, capacity: cardLimit)
         try persist(updated)
     }
 
     func add(front: String, back: String, in deck: CardDeck) throws {
         var updated = library
-        try updated.add(front: front, back: back, in: deck)
+        try updated.add(front: front, back: back, in: deck, capacity: cardLimit)
         try persist(updated)
     }
 
     func createDeck(_ name: String) throws -> CardDeck {
         var updated = library
         let deck = try updated.createDeck(name)
+        guard entitlements.snapshot.isPro else { throw CardLibraryError.capacityReached }
         try persist(updated)
         return deck
     }
@@ -60,7 +69,10 @@ final class IndexStore {
     }
 
     func importCards(_ data: Data, format: CardExchangeFormat, csvDeck: CardDeck) throws -> Int {
-        let updated = try CardExchange.importCards(data, format: format, into: library, csvDeck: csvDeck)
+        let updated = try CardExchange.importCards(data, format: format, into: library, csvDeck: csvDeck, capacity: cardLimit)
+        if !entitlements.snapshot.isPro, !Set(updated.namedDecks).isSubset(of: Set(library.namedDecks)) {
+            throw CardLibraryError.capacityReached
+        }
         let count = updated.cards.count - library.cards.count
         try persist(updated)
         return count

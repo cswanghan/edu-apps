@@ -67,3 +67,17 @@
 "cardseq.cloze.count %lld" = "Review cards: %lld";
 "cardseq.cloze.help" = "Select a word and make a blank, or type {{c1::answer::hint}}. Blanks with the same number are hidden together.";
 "cardseq.cloze.invalid" = "Mark at least one nonempty answer before saving.";
+"cardseq.pro.benefits" = "Create additional decks and subdecks and remove the 100-card limit.";
+"cardseq.pro.active" = "CardSeq Pro is active";
+"cardseq.pro.monthly" = "Monthly subscription · per month";
+"cardseq.pro.yearly" = "Annual subscription · per year";
+"cardseq.pro.lifetime" = "Lifetime · one-time purchase";
+"cardseq.pro.renewal" = "Subscriptions renew automatically. Manage your plan in your Apple account.";
+"cardseq.pro.restore" = "Restore purchases";
+"cardseq.pro.terms" = "Terms of use";
+"cardseq.pro.restored" = "CardSeq Pro was restored.";
+"cardseq.pro.none" = "No active purchase was found.";
+"cardseq.pro.failed" = "The request could not be completed. Please try again.";
+"cardseq.pro.pending" = "The purchase is awaiting approval.";
+"cardseq.pro.unavailable" = "Prices are currently unavailable.";
+"cardseq.pro.reload" = "Reload prices";

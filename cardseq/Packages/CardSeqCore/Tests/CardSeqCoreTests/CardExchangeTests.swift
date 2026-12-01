@@ -31,3 +31,16 @@ import Testing
     #expect(restored == library)
     #expect(try CardExchange.importCards(data, format: .json, into: restored) == restored)
 }
+
+@Test func proCapacityIsUsedForCardsClozeAndImport() throws {
+    let full = CardLibrary(cards: (1...CardLibrary.capacity).map { StudyCard(front: "Question " + String($0), back: "Answer") })
+    var library = full
+    #expect(throws: CardLibraryError.capacityReached) { try library.add(front: "Cloud", back: "云") }
+    try library.add(front: "Cloud", back: "云", capacity: .max)
+    try library.addCloze("{{c1::red}} and {{c2::blue}}", capacity: .max)
+    let csv = Data("front,back\nSky,天空\n".utf8)
+    let imported = try CardExchange.importCards(csv, format: .csv, into: library, capacity: .max)
+    #expect(imported.cards.count == CardLibrary.capacity + 4)
+    let backup = try CardExchange.encode(imported, format: .json)
+    #expect(try CardExchange.importCards(backup, format: .json, into: imported) == imported)
+}

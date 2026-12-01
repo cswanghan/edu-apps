@@ -189,18 +189,18 @@ public struct CardLibrary: Codable, Equatable, Sendable {
         StudyMetrics(reviews: reviewLogs, cards: cards.map(\.schedule), now: now, calendar: calendar)
     }
 
-    public mutating func add(front: String, back: String, in deck: CardDeck = .original) throws {
+    public mutating func add(front: String, back: String, in deck: CardDeck = .original, capacity: Int = Self.capacity) throws {
         let front = front.trimmingCharacters(in: .whitespacesAndNewlines)
         let back = back.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !front.isEmpty, !back.isEmpty else { throw CardLibraryError.missingText }
-        guard cards.count < Self.capacity else { throw CardLibraryError.capacityReached }
+        guard cards.count < capacity else { throw CardLibraryError.capacityReached }
         cards.append(StudyCard(front: front, back: back, deckPath: try path(for: deck)))
     }
 
-    public mutating func addCloze(_ source: String, in deck: CardDeck = .original) throws {
+    public mutating func addCloze(_ source: String, in deck: CardDeck = .original, capacity: Int = Self.capacity) throws {
         let note = ClozeNote(source)
         guard !note.groups.isEmpty, !note.hasEmptyAnswers else { throw CardLibraryError.invalidCloze }
-        guard note.groups.count <= Self.capacity - cards.count else { throw CardLibraryError.capacityReached }
+        guard cards.count <= capacity, note.groups.count <= capacity - cards.count else { throw CardLibraryError.capacityReached }
         let deckPath = try path(for: deck)
         let noteID = UUID()
         let newCards = note.groups.map { group in
@@ -237,7 +237,7 @@ public struct CardLibrary: Codable, Equatable, Sendable {
         reviewLogs.removeLast()
     }
 
-    mutating func merge(from imported: CardLibrary) throws {
+    mutating func merge(from imported: CardLibrary, capacity: Int = Self.capacity) throws {
         var known = Set(cards.map(\.id))
         var incoming: [StudyCard] = []
         for card in imported.cards where known.insert(card.id).inserted {
@@ -246,7 +246,7 @@ public struct CardLibrary: Codable, Equatable, Sendable {
             else { throw CardLibraryError.missingText }
             incoming.append(card)
         }
-        guard incoming.count <= Self.capacity - cards.count else { throw CardLibraryError.capacityReached }
+        guard incoming.isEmpty || (cards.count <= capacity && incoming.count <= capacity - cards.count) else { throw CardLibraryError.capacityReached }
         let importedIDs = Set(incoming.map { $0.id.uuidString })
         namedDecks = Self.deckPaths(in: namedDecks + imported.namedDecks)
         cards.append(contentsOf: incoming)
