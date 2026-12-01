@@ -6,6 +6,8 @@
 
 六款专属的英文审核备注已保存至各自版本并逐字读回。图行和解剖各已附数据授权 PDF；墨字、诗芽和疾读各已附来源说明 ZIP，疾读包内另含导入示例。五件附件均由 Apple 返回 COMPLETE 并核对 MD5。墨字和疾读的中英文商店说明已更正免费范围，分别为 HSK 第一级开头的三个字、三部作品的九篇选文及两篇短练习。[审核资料和附件](../release/app-review/2.1/) · [Apple 补件回执](../release/app-review/2.1/apple-verification.json)
 
+14:03（北京时间），图行、疾读和解剖已用原构建重新提交，Apple 返回等待审核。每款的审核附件均含来自 iPhone 16 Pro Max（iOS 27.3 beta 2）的真机录屏，以及该款相关的来源或授权资料。疾读录到了沙盒购买后解锁的章节和 400 WPM 阅读，解剖录到了循环系统和交互式心脏 3D。[重新提交与视频回执](../release/app-review/2.1/resubmission-receipts.json)
+
 ## 12 月 1 日商店与构建状态
 
 截至 2026-12-01 10:43 CST，十款均已在 App Store Connect 建档，10 款的新图标版本已提交审核。元物质 1.0.0 已在美国商店公开，新图标随 1.0.1 提交。[美国商店](https://apps.apple.com/us/app/elementa-chemistry/id6841002350)

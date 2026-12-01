@@ -1,3 +1,5 @@
+Physical iPhone recording: open the App Review attachment zipp-1.0.0-build5-physical-demo-Review.zip and play zipp-1.0.0-build5-physical-demo.mp4. Captured on an iPhone 16 Pro Max running iOS 27.3 beta 2 (24C5049d), using the submitted archive, development-signed for this device. The demonstration follows a free reading exercise through its quiz, score and history, then opens the Pro offer. The second segment opens Pride and Prejudice and plays Chapter I at 400 WPM. A lifetime purchase in the Apple sandbox was confirmed between the two segments.
+
 Zipp 1.0.0 (5) for iPhone and iPad
 
 Zipp helps English and Chinese readers practise pacing and check whether they understood what they read. It displays successive words or Chinese phrases at a fixed point, measures reading time and combines measured speed with quiz accuracy. No developer account, demo credentials or external equipment are required.

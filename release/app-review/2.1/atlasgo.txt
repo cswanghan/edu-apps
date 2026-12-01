@@ -1,3 +1,5 @@
+Physical iPhone recording: open the App Review attachment AtlasGo-1.0.0-4-iPhone-Review.zip and play AtlasGo-1.0.0-4-iPhone.mp4. Captured on an iPhone 16 Pro Max running iOS 27.3 beta 2 (24C5049d), using the submitted archive, development-signed for this device. The recording starts at first launch and shows the capital map, a five-question flags round with feedback and a score, the provincial map, and the geography reference. All these activities are free.
+
 AtlasGo 1.0.0 (4) is a geography practice app for students and independent learners. Players locate capitals and countries, use distance and direction feedback to correct answers, and revisit missed locations. This build is free. All exercises are included. No purchase, developer account, demo credentials, location permission, accessory, or file import is required.
 
 1. Launch the app. In Europe · Capitals, read the country at the top and tap a numbered capital marker or the matching number below the map. A wrong first answer displays a distance and direction hint. Try a second location to resolve the question, then tap Next question.
