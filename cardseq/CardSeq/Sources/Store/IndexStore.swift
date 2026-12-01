@@ -13,6 +13,7 @@ final class IndexStore {
     private var cardLimit: Int { entitlements.snapshot.isPro ? .max : CardLibrary.capacity }
 
     private let storage = LocalCardLibrary(url: URL.applicationSupportDirectory.appending(path: "CardSeq/index.json"))
+    let media = CardMediaFiles()
     private(set) var library: CardLibrary
     private(set) var loadFailed = false
 
@@ -73,9 +74,18 @@ final class IndexStore {
         if !entitlements.snapshot.isPro, !Set(updated.namedDecks).isSubset(of: Set(library.namedDecks)) {
             throw CardLibraryError.capacityReached
         }
-        let count = updated.cards.count - library.cards.count
-        try persist(updated)
-        return count
+        let incoming = updated.cards.dropFirst(library.cards.count)
+        let assets = format == .json ? try CardExchange.backupMedia(from: data) : [:]
+        try media.install(assets, for: incoming) { try persist(updated) }
+        return incoming.count
+    }
+
+    func importPack(_ pack: APKGImport, keepSpacing: Bool) throws -> Int {
+        guard entitlements.snapshot.isPro else { throw CardLibraryError.capacityReached }
+        let updated = try pack.adding(to: library, keepSpacing: keepSpacing)
+        let incoming = updated.cards.dropFirst(library.cards.count)
+        try media.install(pack.images, for: incoming) { try persist(updated) }
+        return incoming.count
     }
 
     private func persist(_ updated: CardLibrary) throws {

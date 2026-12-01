@@ -1,5 +1,7 @@
 import CardSeqCore
+import ImageIO
 import SwiftUI
+import UIKit
 
 struct ReviewView: View {
     @Environment(\.dismiss) private var dismiss
@@ -101,14 +103,15 @@ struct ReviewView: View {
                 Text("cardseq.front")
                     .font(.system(.caption, design: .monospaced))
                     .foregroundStyle(theme.secondary)
-                cardText(card, revealed: false)
-                    .font(.title2.weight(.semibold))
+                if !card.front.isEmpty { cardText(card, revealed: false).font(.title2.weight(.semibold)) }
+                cardImages(card.images?.front)
                 if showingBack {
                     Divider()
                     Text("cardseq.back")
                         .font(.system(.caption, design: .monospaced))
                         .foregroundStyle(theme.secondary)
-                    cardText(card, revealed: true).font(.title3)
+                    if !card.back.isEmpty { cardText(card, revealed: true).font(.title3) }
+                    cardImages(card.images?.back)
                 }
             }
             .padding(23)
@@ -130,7 +133,18 @@ struct ReviewView: View {
             }
             text += run
         }
+        if revealed, let extra = target.extra {
+            text += AttributedString("\n\n" + extra)
+        }
         return Text(text)
+    }
+
+    private func cardImages(_ ids: [String]?) -> some View {
+        ForEach(ids ?? [], id: \.self) { id in
+            if let url = store.media.url(for: id) {
+                ImportedCardImage(url: url)
+            }
+        }
     }
 
     private static func intervalLabel(_ interval: TimeInterval) -> String {
@@ -172,5 +186,41 @@ struct ReviewView: View {
             .buttonStyle(.plain)
             .keyboardShortcut(KeyEquivalent(Character(String(index + 1))), modifiers: [])
         }
+    }
+}
+
+private struct ImportedCardImage: View {
+    let url: URL
+    @State private var image: UIImage?
+
+    var body: some View {
+        Group {
+            if let image {
+                Image(uiImage: image)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxHeight: 300)
+                    .accessibilityLabel("cardseq.apkg.image")
+            }
+        }
+        .task(id: url) {
+            image = nil
+            let source = url
+            let worker = Task.detached(priority: .userInitiated) { Self.loadThumbnail(from: source) }
+            let graphic = await worker.value
+            if !Task.isCancelled, let graphic {
+                image = UIImage(cgImage: graphic)
+            }
+        }
+    }
+
+    private nonisolated static func loadThumbnail(from url: URL) -> CGImage? {
+        let options = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,
+            kCGImageSourceThumbnailMaxPixelSize: 1200,
+        ] as CFDictionary
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, options)
     }
 }

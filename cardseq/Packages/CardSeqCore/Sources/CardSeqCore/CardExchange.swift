@@ -8,20 +8,45 @@ public enum CardExchangeFormat: String, CaseIterable, Sendable {
 public enum CardExchangeError: Error, Equatable {
     case unsupportedEncoding
     case malformedCSV
+    case malformedMedia
     case missingFields(Int)
 }
 
 public enum CardExchange {
-    public static func encode(_ library: CardLibrary, format: CardExchangeFormat, csvDeck: CardDeck = .all) throws -> Data {
+    public static func encode(
+        _ library: CardLibrary, format: CardExchangeFormat, csvDeck: CardDeck = .all, media: [String: Data] = [:]
+    ) throws -> Data {
         switch format {
         case .json:
             let encoder = JSONEncoder()
             encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
-            return try encoder.encode(library)
+            return try encoder.encode(Backup(library: library, media: media))
         case .csv:
             let lines = library.cards(in: csvDeck).map { quote($0.front) + "," + quote($0.back) }
             return Data((["front,back"] + lines).joined(separator: "\r\n").appending("\r\n").utf8)
         }
+    }
+
+    public static func backupMedia(from data: Data) throws -> [String: Data] {
+        try JSONDecoder().decode(BackupMedia.self, from: data).media ?? [:]
+    }
+
+    private struct BackupMedia: Decodable {
+        let media: [String: Data]?
+    }
+
+    private struct Backup: Encodable {
+        let library: CardLibrary
+        let media: [String: Data]
+
+        func encode(to encoder: any Encoder) throws {
+            try library.encode(to: encoder)
+            guard !media.isEmpty else { return }
+            var container = encoder.container(keyedBy: Key.self)
+            try container.encode(media, forKey: .media)
+        }
+
+        private enum Key: CodingKey { case media }
     }
 
     public static func importCards(

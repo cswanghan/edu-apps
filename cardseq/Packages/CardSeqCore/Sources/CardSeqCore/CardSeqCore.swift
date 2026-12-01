@@ -20,11 +20,25 @@ public struct StudyCard: Identifiable, Codable, Equatable, Sendable {
     public let back: String
     public let deckPath: String?
     public let cloze: ClozeTarget?
+    public let images: Images?
+
+    public struct Images: Codable, Equatable, Sendable {
+        public let front: [String]
+        public let back: [String]
+    }
 
     public struct ClozeTarget: Codable, Equatable, Sendable {
         public let noteID: UUID
         public let source: String
         public let group: Int
+        public let extra: String?
+
+        init(noteID: UUID, source: String, group: Int, extra: String? = nil) {
+            self.noteID = noteID
+            self.source = source
+            self.group = group
+            self.extra = extra
+        }
     }
 
     public private(set) var lastReview: Review?
@@ -35,12 +49,29 @@ public struct StudyCard: Identifiable, Codable, Equatable, Sendable {
         public let date: Date
     }
 
-    public init(id: UUID = UUID(), front: String, back: String, deckPath: String? = nil, cloze: ClozeTarget? = nil) {
+    public init(
+        id: UUID = UUID(), front: String, back: String, deckPath: String? = nil,
+        cloze: ClozeTarget? = nil, images: Images? = nil
+    ) {
         self.id = id
         self.front = front
         self.back = back
         self.deckPath = deckPath
         self.cloze = cloze
+        self.images = images
+    }
+
+    mutating func restoreReview(_ review: Review, intervalDays: Int, repetitions: Int, lapses: Int) {
+        var card = FSRSCard(id: id.uuidString, due: review.date.addingTimeInterval(Double(intervalDays) * 86_400))
+        card.stability = Double(intervalDays)
+        card.difficulty = 5
+        card.scheduledDays = intervalDays
+        card.reps = repetitions
+        card.lapses = lapses
+        card.state = .review
+        card.lastReview = review.date
+        lastReview = review
+        fsrs = card
     }
 
     var schedule: FSRSCard {
@@ -241,8 +272,8 @@ public struct CardLibrary: Codable, Equatable, Sendable {
         var known = Set(cards.map(\.id))
         var incoming: [StudyCard] = []
         for card in imported.cards where known.insert(card.id).inserted {
-            guard !card.front.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
-                  !card.back.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+            guard !card.front.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || card.images?.front.isEmpty == false,
+                  !card.back.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || card.images?.back.isEmpty == false
             else { throw CardLibraryError.missingText }
             incoming.append(card)
         }

@@ -14,7 +14,21 @@
 
 ---
 
-## MIT License 通用条款摘要
+## 2. APKG 文件导入
+
+### GRDB.swift 7.5.0
+
+- 只读查询用户牌组的 SQLite 集合。[项目与 MIT 许可](https://github.com/groue/GRDB.swift/blob/v7.5.0/LICENSE)
+- Copyright (C) 2015-2025 Gwendal Roué
+
+### ZIPFoundation 0.9.20
+
+- 读取 APKG 归档并分块校验内容。[项目与 MIT 许可](https://github.com/weichsel/ZIPFoundation/blob/0.9.20/LICENSE)
+- Copyright (c) 2017-2025 Thomas Zoechling (https://www.peakstep.com)
+
+---
+
+## MIT License
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 

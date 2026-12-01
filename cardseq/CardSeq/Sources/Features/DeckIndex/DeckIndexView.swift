@@ -133,7 +133,11 @@ struct DeckIndexView: View {
                         Rectangle().fill(theme.rule).frame(height: 1)
                         HStack(spacing: 14) {
                             VStack(alignment: .leading, spacing: 6) {
-                                Text(card.front).font(.body)
+                                if card.front.isEmpty {
+                                    Text("cardseq.apkg.image").font(.body)
+                                } else {
+                                    Text(card.front).font(.body)
+                                }
                                 if let due = card.nextReview {
                                     Text("cardseq.next \(due.formatted(date: .abbreviated, time: .shortened))")
                                         .font(.caption)

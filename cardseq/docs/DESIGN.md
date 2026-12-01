@@ -365,17 +365,12 @@ schemes:
 
 > **合规铁律**：绝对禁止参考或复制 GPL 代码。`.apkg` 本质是公开的 ZIP 归档，内含 SQLite 数据库与以数字命名的媒体文件。
 
-**解析管线**：
-1. **解压到临时沙盒目录**：使用 `ZIPFoundation.FileManager.unzipItem` 解压 `.apkg` 至 `FileManager.default.temporaryDirectory/apkg-<uuid>/`（导入完成或异常时 `defer` 清理）。
-2. **定位数据库文件**：
-   - 优先检查 `collection.anki21`，其次 `collection.anki2`；
-   - 若仅发现 `collection.anki21b`（zstd 压缩的新版二进制格式），抛出结构化错误 `.unsupportedCompressedSchema`，界面清晰提示用户导出兼容格式或 CSV（避免在 v1 引入额外 C 压缩库与复杂 protobuf 维护成本）。
-3. **只读打开 SQLite**：用 `GRDB.DatabaseQueue(path: dbPath, configuration: readonlyConfig)` 打开，防止误修改源文件。
-4. **提取表数据**：
-   - `col` 表：解析 `decks`（JSON 字典：`deckId -> {name, ...}`）与 `models`（JSON 字典：`modelId -> {name, type (0=standard, 1=cloze), flds, tmpls}`）。
-   - `notes` 表：读取 `id, mid, tags, flds`（字段以 `\u{001F}` ASCII 0x1F 分隔），按 `model.type` 映射为 CardSeq 的 `.basic` 或 `.cloze`；HTML 清洗器 `HTMLToPlainTextSanitizer` 将 `<br>`、`<div>` 转为换行、保留 `<img src="xxx">` 为内联 `![img](media/<id>)` 占位符，剥离 `<script>`/`<style>`。
-   - `cards` 表：关联 `nid -> did`，将笔记分配到对应层级牌组；若用户勾选「保留复习进度」，将旧队列的 `ivl`（间隔天数）与 `reps`/`lapses` 按启发式映射初始化 `FSRSCard`（`stability = max(1.0, Double(ivl))`, `difficulty = 5.0`）。
-   - `media` 文件：读取根目录 JSON 映射 `{"0": "heart.jpg", "1": "sound.mp3"}`，仅复制被卡片引用的图片媒体（`.png`/`.jpg`/`.webp`/`.svg`）到 App `Application Support/CardSeqMedia/` 并以 SHA-256 去重存储，限制单文件最大 15MB 防止恶意炸弹包（ZIP Bomb 防护：检查解压总字节上限 500MB）。
+用户可以在「设置 → 导入与导出」用系统文件选择器选取 `.apkg`。预览显示实际可导入的牌组、卡片、图片和跳过的卡片数量。所有用户均可预览，Pro 用户可以加入资料库和复习。同一批源卡重复导入时保留已有卡片与复习进度。
+
+- **归档和旧集合**。支持包含 `collection.anki21` 或 `collection.anki2` 的旧版 SQLite 归档。仅有 `collection.anki21b` 或同时附带旧占位集合时，提示重新导出旧版兼容包或使用 UTF-8 CSV。ZIPFoundation 只提取选中的数据库和受支持的引用媒体，拒绝危险路径、重复条目和符号链接，并分块校验长度与 CRC。数据库解至临时目录内的固定文件，解析结束后清理。归档文件和全部条目的声明解压总量各限 500 MiB，单个条目限 15 MiB，归档条目和卡片各限 50,000。
+- **基础卡与挖空卡**。GRDB 只读解析 `col.decks`、`col.models`、`notes` 和 `cards`，保留 `::` 牌组层级。基础卡使用前两个字段，支持识别标准反向卡。挖空卡按实际卡片序号还原目标，第二字段显示在揭晓后。字段中的常用 HTML 换行转为原生文本。自定义模板、脚本、音频和 SVG 不参与渲染。
+- **图片**。仅读取根目录 `media` JSON 指向的本地 PNG、JPEG、WebP 文件，单张限 16,777,216 像素，每边限 8192 像素，图片合计限 64 MiB。卡片按正反面显示图片，挖空卡的图片在揭晓后显示。图片以 SHA-256 为文件名保存至 `Application Support/CardSeqMedia/` 并随 JSON 备份一并导出。
+- **旧复习间隔**。用户可以选择从已进入复习队列的卡片还原近似间隔。使用最近有效的 `revlog` 评分时间及已有间隔、累计次数、遗忘次数初始化本地状态。新增复习使用 CardSeq 的 FSRS 调度，旧集合的逐次日志不写入本地历史。
 
 ### 5.4 CloudKit Private DB 无账号同步（`CloudKitSyncService`）
 
