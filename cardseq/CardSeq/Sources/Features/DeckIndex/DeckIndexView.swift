@@ -1,14 +1,18 @@
 import CardSeqCore
 import SwiftUI
 
+private struct ReviewSession: Identifiable {
+    let id = UUID()
+    let cards: [StudyCard]
+}
+
 struct DeckIndexView: View {
     @Environment(\.locale) private var locale
     @Environment(\.horizontalSizeClass) private var sizeClass
     @Environment(\.colorScheme) private var colorScheme
     @State private var adding = false
-    @State private var reviewing = false
     @State private var addingDeck = false
-    @State private var reviewQueue: [StudyCard] = []
+    @State private var reviewSession: ReviewSession?
     @State private var showingSettings = false
     @State private var selectedDeck: CardDeck? = .original
     @State private var cardToDelete: StudyCard?
@@ -50,8 +54,8 @@ struct DeckIndexView: View {
             DeckEditor(store: store) { selectedDeck = $0 }
         }
         .sheet(isPresented: $showingSettings) { settings }
-        .fullScreenCover(isPresented: $reviewing) {
-            ReviewView(cards: reviewQueue, store: store)
+        .fullScreenCover(item: $reviewSession) { session in
+            ReviewView(cards: session.cards, store: store)
         }
         .confirmationDialog("cardseq.delete", isPresented: Binding(
             get: { cardToDelete != nil },
@@ -107,8 +111,7 @@ struct DeckIndexView: View {
                             .padding(.bottom, 18)
                     } else {
                         Button {
-                            reviewQueue = due
-                            reviewing = true
+                            reviewSession = ReviewSession(cards: due)
                         } label: {
                             HStack {
                                 Text("cardseq.startDue \(due.count)").font(.headline)
