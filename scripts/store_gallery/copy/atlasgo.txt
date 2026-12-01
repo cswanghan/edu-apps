@@ -1,0 +1,8 @@
+地图练习|看地图／找欧洲首都|在地图标记间选出题目中的城市|Map practice|Find the country／on the map|Tap its borders on the offline world map.
+世界首都|首都在哪里／用手点出来|对照候选地点，判断正确位置|World capitals|Pinpoint a／world capital|Choose the city's location among the map markers.
+省级行政中心|从省到省会／在地图上定位|用系统地图练习中国省级行政中心|Provincial centers|Locate China's／provincial centers|Practice with locations on the native map.
+国旗练习|看到这面旗／你想到哪一国|从四个选项中匹配国家|Flag quiz|Which country／flies this flag?|Match the flag to one of four countries.
+距离与方位|差了多远／该往哪边找|答错时对照方位与距离修正判断|Map feedback|How far off／was your guess?|Use the distance and direction to find your bearings.
+地理资料|国家与城市／翻开就能查|按所选地区查看地理资料|Reference|Look up countries／and cities|Browse the reference for the region you selected.
+探索进度|练过哪些题／从这里回看|在进度页查看各项练习记录|Explorer progress|See where／you've practiced|Check progress across the geography exercises.
+错题复习|把错过的地点／留给下次再练|错题进入复习安排，按时间回看|Mistake review|Revisit a place／you missed|Check when a missed question is due for review.

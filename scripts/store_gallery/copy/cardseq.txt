@@ -1,0 +1,8 @@
+学习牌组|今天该复习什么／打开牌组就知道|从牌组列表查看待复习卡片|Study decks|See what's／due today|Check the cards waiting for review in each deck.
+分层牌组|大主题下面／再分小牌组|在编辑器里建立父子牌组|Nested decks|Give a subject／its own subdecks|Use the deck editor to organize related topics.
+制作卡片|正面留问题／背面写答案|写好正反两面，再选归属牌组|Basic cards|Put a question／on the front|Write the answer on the back and choose a deck.
+挖空卡片|留出一个空／回忆关键词|把原文中的重点标成挖空练习|Cloze cards|Leave a gap／for recall|Mark a key phrase in a passage to make a cloze card.
+主动回忆|先想一想／再翻开答案|先读卡片正面，给自己一点回忆时间|Recall|Pause to recall／before you flip|Read the prompt before revealing its answer.
+记忆评分|答案翻开后／评一评熟悉度|用四档评分安排下一次复习|Review rating|How well did／you remember?|Choose a rating to schedule your next review.
+复习小结|这一组练完了／看看本次结果|完成待复习卡片后查看小结|Session summary|Finish the deck／see your results|Review the summary after rating the cards in your session.
+牌组文件|整理好的牌组／可以带着走|在设置中找到文件导入与导出|Deck files|Take your decks／with you|Find the supported import and export options in Settings.

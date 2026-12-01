@@ -1,0 +1,8 @@
+方程式|写下反应式／看它配平|氧化铁与一氧化碳，系数一目了然|Equations|Write a reaction／and balance it|See the coefficients for iron oxide and carbon monoxide.
+配平步骤|系数从哪里来／沿矩阵看一遍|从元素守恒开始，跟着消元步骤推导|Balance steps|Follow the math／behind the balance|Trace the conservation matrix and its first elimination step.
+周期表|一张周期表／找到目标元素|按元素族辨色，再点开元素格|Periodic table|Find an element／in the table|Use the family colors, then open an element.
+元素资料|铁的资料／点开就能看|从原子序数找到铁，查看它的性质|Element details|Take a closer／look at iron|Look up iron by atomic number and inspect its properties.
+溶解性|这种盐／溶不溶于水|对照离子组合，查阅溶解性|Solubility|Will this salt／dissolve?|Read solubility at the intersection of the two ions.
+摩尔质量|输入化学式／算出摩尔质量|用元素组成核对计算结果|Molar mass|From formula／to molar mass|Check the calculation against the elements in the formula.
+溶液稀释|稀释到目标浓度／需要多少溶液|把原液浓度和目标浓度代入计算|Dilution|Work out the／dilution volume|Enter the stock and target concentrations.
+反应练习|换一道题／再配一次|从刚才的反应出发，做一道变式练习|Reaction practice|Try a variation／on the reaction|Apply the same balancing idea to a new question.

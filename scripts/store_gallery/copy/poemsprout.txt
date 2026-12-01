@@ -1,0 +1,8 @@
+今日一诗|每天打开／读一首古诗|在竖排诗笺上，从右往左读|Daily poem|Start the day／with a poem|Read the verse in traditional vertical columns.
+诗库|记得作者或诗句／都可以找诗|在选诗页按诗名、诗人或原句查找|Poem library|Find a poem／you remember|Search the collection by title, poet or line.
+横排注音|把诗横过来／跟着拼音读|在《静夜思》的字上方对照读音|Pinyin reading|Read each line／with pinyin|See the pronunciation above each character in 静夜思.
+接续诗句|记住了上句／下句是什么|读题，从备选诗句里找出答案|Verse practice|Remember what／comes next?|Read the prompt and choose the matching line.
+听背练习|背完一句／就记下一句|逐句勾选，把这次听背存起来|Recitation|Mark the lines／you can recite|Check each line as you go and save your practice.
+成长周报|这周读了什么／一起翻翻周报|查看这周记录过的古诗练习|Weekly report|Look back on／this week's poems|Review the poetry practice recorded this week.
+飞花令|带一个春字／你一句我一句|选一句春诗，看看书童怎样接令|Verse relay|Trade lines／about spring|Choose a verse containing 春 and see the reply.
+白话小译|诗句读通了／再看它的意思|展开白话小译，对照原诗理解|Poem meaning|Read the verse／then its meaning|Expand the plain-Chinese explanation beside the poem.

@@ -1,0 +1,8 @@
+时空对照|事情发生在哪／也发生在哪一年|在地图和时间轴之间对照历史地点|Map and timeline|Place an event／in space and time|Compare a historical location with its year on the timeline.
+时间刻度|放大十年／细看事件先后|切换刻度，在双轨时间轴上观察变化|Time scale|Zoom into／a single decade|Change the scale to explore the two timeline tracks.
+历史检索|输入关键词／回到历史现场|在设备上查找历史展签|Offline search|Search the past／by keyword|Look up historical exhibits on your device.
+历史展签|读一张展签／看事件的前后|从时代背景读到事件经过与后续|Event exhibit|Read the story／of an event|Explore its context, the event and what followed.
+事件关联|两件事之间／有什么关联|打开因果线索，查看对应史料|Connections|Follow a link／between events|Inspect a historical connection and its source.
+关联事件|顺着线索／走到下一年|跳至 1494 年，阅读《托尔德西里亚斯条约》|Linked event|Follow the trail／to 1494|Open the exhibit for the Treaty of Tordesillas.
+排序练习|哪件事先发生／排一排再看|按记忆把历史事件放进时间顺序|Ordering quiz|Which event／came first?|Put historical events in chronological order.
+答案核对|把答案和年份／放在一起看|检查排序，记住容易混淆的先后|Quiz feedback|Check each event／against its year|Compare your order with the historical chronology.

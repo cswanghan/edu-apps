@@ -1,0 +1,8 @@
+音程听辨|听两个音／辨它们的距离|播放题目，从候选音程中选择|Intervals|Hear two notes／name the interval|Listen to the prompt and choose the interval you hear.
+答题反馈|刚才听准了吗／选完就知道|查看这道音程题的作答反馈|Interval feedback|Check the interval／you just heard|See the feedback after you choose an answer.
+标准音|先找到标准音／再开口模唱|对照五线谱听参考音|Reference pitch|Hear the pitch／before you sing|Use the written note and its reference tone.
+看谱弹琴|看五线谱／在琴键上作答|观察音符，点按对应的虚拟琴键|Staff and keys|Read the staff／play the key|Match the written note to a key on the piano.
+组内练习|弹完这一题／接着读下一音|用题号和琴键反馈跟上练习进度|Practice set|Play a note／move to the next|Follow your place in the set and check keyboard feedback.
+本组成绩|十道题之后／看看听准了几题|完成一组练习后查看得分|Set score|Finish ten prompts／see your score|Check the result of the set you just completed.
+练习档案|今天练了多久／回到档案看|查看每日目标、训练记录和段位|Practice log|See the time／you put in|Review daily practice, your goal and your training history.
+音程表现|哪个音程熟悉／哪个还要再练|按已练音程查看正确率|Skill breakdown|Find the intervals／to revisit|Compare accuracy for the intervals you have practiced.

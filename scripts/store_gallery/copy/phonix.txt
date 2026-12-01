@@ -1,0 +1,8 @@
+音标矩阵|想练哪个音／从音标表找到它|在英式和美式音标系统间切换|Sound chart|Choose a sound／from the IPA chart|Switch between British and American sound systems.
+发音示范|听一段示范／留意它的发音|点开已收录的真人录音听示例|Recorded examples|Hear the sound／in a recording|Play an available recorded example and listen closely.
+舌位与唇形|这个音怎么发／先看口腔位置|观察图中舌位和唇形|Articulation|See where your／tongue belongs|Use the articulation diagram to check tongue and lip position.
+易混音对照|ship 和 sheep／差在哪个音|对照只差一个音的词，逐个试听|Minimal pairs|Hear ship／next to sheep|Compare words separated by just one sound.
+录音对照|听过示范／再录自己的一遍|用设备上的录音工具对照发音|Record and compare|Try the sound／in your own voice|Use the on-device recorder to compare your pronunciation.
+单词拼读|一个音标／放进单词里看|在 ship、bit 和 fish 中找出目标音|Sound and spelling|Find the sound／inside the word|See the highlighted spelling in ship, bit and fish.
+听音小测|播一段声音／选对应的音标|听完题目，再从选项中辨认|Listening check|Listen first／then choose|Play the prompt and pick the matching sound.
+小测结果|四次选择／回看辨音成绩|完成一轮听辨后查看结果|Results|Finish the round／check your score|See the outcome of four listening questions.

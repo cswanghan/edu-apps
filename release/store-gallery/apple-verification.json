@@ -1,0 +1,329 @@
+{
+  "verified": "2026-12-01T08:49:07+08:00",
+  "apps": 10,
+  "scenes_per_app": 8,
+  "scenes": 80,
+  "localized_device_assets": 320,
+  "sets": [
+    {
+      "app": "inkhanzi",
+      "locale": "zh-Hans",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "inkhanzi",
+      "locale": "zh-Hans",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "inkhanzi",
+      "locale": "en-US",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "inkhanzi",
+      "locale": "en-US",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "elementa",
+      "locale": "zh-Hans",
+      "device": "iphone",
+      "version": "1.0.1",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "elementa",
+      "locale": "zh-Hans",
+      "device": "ipad",
+      "version": "1.0.1",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "elementa",
+      "locale": "en-US",
+      "device": "iphone",
+      "version": "1.0.1",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "elementa",
+      "locale": "en-US",
+      "device": "ipad",
+      "version": "1.0.1",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "phonix",
+      "locale": "zh-Hans",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "phonix",
+      "locale": "zh-Hans",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "phonix",
+      "locale": "en-US",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "phonix",
+      "locale": "en-US",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "atlasgo",
+      "locale": "zh-Hans",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "atlasgo",
+      "locale": "zh-Hans",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "atlasgo",
+      "locale": "en-US",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "atlasgo",
+      "locale": "en-US",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "earscape",
+      "locale": "zh-Hans",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "earscape",
+      "locale": "zh-Hans",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "earscape",
+      "locale": "en-US",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "earscape",
+      "locale": "en-US",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "cardseq",
+      "locale": "zh-Hans",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "cardseq",
+      "locale": "zh-Hans",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "cardseq",
+      "locale": "en-US",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "cardseq",
+      "locale": "en-US",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "poemsprout",
+      "locale": "zh-Hans",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "poemsprout",
+      "locale": "zh-Hans",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "poemsprout",
+      "locale": "en-US",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "poemsprout",
+      "locale": "en-US",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "anatomia",
+      "locale": "zh-Hans",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "anatomia",
+      "locale": "zh-Hans",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "anatomia",
+      "locale": "en-US",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "anatomia",
+      "locale": "en-US",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "zipp",
+      "locale": "zh-Hans",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "zipp",
+      "locale": "zh-Hans",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "zipp",
+      "locale": "en-US",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "zipp",
+      "locale": "en-US",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "chrono",
+      "locale": "zh-Hans",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "chrono",
+      "locale": "zh-Hans",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "chrono",
+      "locale": "en-US",
+      "device": "iphone",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    },
+    {
+      "app": "chrono",
+      "locale": "en-US",
+      "device": "ipad",
+      "version": "1.0.0",
+      "screenshots": 8,
+      "state": "COMPLETE"
+    }
+  ]
+}

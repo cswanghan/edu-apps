@@ -1,0 +1,8 @@
+今日练字|今天的几个字／从哪一个开始|点选要练的汉字，先认字形和读音|Daily practice|Pick a character／for today|Choose a character and check its shape and reading.
+笔顺演示|起笔到收笔／看清先后顺序|在米字格里逐笔看示范|Stroke order|Watch the strokes／in sequence|Follow each stroke on the practice grid.
+描红字帖|把今天的字／排成一页字帖|预览 A4 描红页，自选格线和列数|Copybook|Take today's／practice to paper|Preview an A4 copybook and choose the grid and columns.
+查字帖|想练哪个字／翻开字帖找|浏览汉字、拼音和笔画信息|Character library|Browse characters／for practice|Compare characters, readings and stroke counts.
+分级字表|按 HSK 级别／安排练字|从一级到六级，选择适合的字表|HSK levels|Choose your／HSK level|Browse the character lists from level one to level six.
+一级字表|同一级的字／放在一起练|打开一级字表，点选一个汉字开始|Level one|Study one level／at a time|Pick a character from the first HSK list.
+跟写练习|从第一个点／落下第一笔|看起笔提示，在米字格里跟写「爱」|Guided writing|Start the stroke／at the guide dot|Follow the starting point and write the character 爱.
+拼音查询|记得读音／也能找到字|输入 shan，在字帖里找对应汉字|Pinyin search|Know the sound?／Look up the glyph.|Type shan to find matching characters.

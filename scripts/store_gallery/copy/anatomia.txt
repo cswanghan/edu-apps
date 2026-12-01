@@ -1,0 +1,8 @@
+胸廓前位|从正面／认识胸廓|点选胸骨，对照图中的轮廓|Front view|Explore the thorax／from the front|Select the sternum and trace its outline.
+胸廓后位|转到背面／再看骨骼|切换到后位，对照结构的位置|Back view|Turn to the back／of the thorax|Compare the position of the bones in a posterior view.
+组织分层|一层一层／看清组织|开启透视，观察血管层与周围结构|Tissue layers|Look through／the layers|Use the X-ray view to inspect the vascular layer.
+单独观察|只留一个结构／从侧面看|隐藏周围组织，聚焦所选部位|Isolate|Inspect a structure／from the side|Hide the surrounding anatomy to focus on the selection.
+术语检索|用一个编号／找准一个结构|输入 TA2-1058，检索对应术语|Term search|Find a structure／by its TA2 code|Look up TA2-1058 in the on-device index.
+结构说明|名称和拉丁学名／放在一处看|从胸骨详情查阅名称、说明与编号|Terminology|Read the name／and its Latin term|Open the detail sheet for the sternum.
+间隔复习|刚学过的结构／隔些日子再认|翻开复习卡，对照术语核对记忆|Spaced review|Revisit a structure／from memory|Reveal the anatomical term on its review card.
+识图练习|看高亮部位／说出它的名字|在胸廓图上辨认结构并选择答案|Identification|Name the structure／in the highlight|Identify the highlighted anatomy and choose your answer.

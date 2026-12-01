@@ -1,0 +1,8 @@
+离线书架|下一次阅读／从书架开始|浏览中文和英文选本，离线打开原文|Bookshelf|Pick your／next read|Browse the Chinese and English books available offline.
+原文选章|一本书／从一章读起|在《朝花夕拾》的原文选章间挑一篇|Chapters|Choose a chapter／to begin|Explore three selections from Dawn Blossoms Plucked at Dusk.
+逐词速读|把视线停住／让文字向前|调节播放速度，跟随屏幕中间的阅读行|Focus reader|Let the words／come to you|Set your pace and follow the central reading line.
+原文对照|需要上下文／就打开原文|在速读时随时查看整段文字|Full text|Step back into／the full passage|Open the complete text while reading at speed.
+阅读小测|刚才读懂了吗／做题看一看|在篇章结束后回答阅读理解题|Comprehension|How much／did you follow?|Answer questions about the passage you just read.
+有效读速|读得有多快／也看懂了多少|用阅读速度和理解表现看本次结果|Chapter results|See speed and／understanding|Check your pace alongside your comprehension score.
+阅读记录|读过的篇章／留下记录|从历史记录回看完成的一次阅读|Reading history|Revisit a／finished chapter|See the results from a completed reading session.
+阅读纸色|换一种纸色／继续读下去|在阅读设置中选择适合的背景|Reading paper|Choose your／reading paper|Change the background in reading preferences.
