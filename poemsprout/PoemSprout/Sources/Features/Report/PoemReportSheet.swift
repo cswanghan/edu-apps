@@ -123,6 +123,7 @@ struct PoemReportSheet: View {
                     }
                 }
                 .disabled(store.isBusy)
+                .accessibilityIdentifier("poem.purchase." + product.id)
             }
             if store.products.isEmpty {
                 Text("poem.report.productUnavailable").foregroundStyle(theme.secondary)
@@ -201,6 +202,7 @@ struct PoemGuardianCheck: View {
                 Text("poem.parent.prompt")
                 TextField("\(first) × \(second) =", text: $answer)
                     .keyboardType(.numberPad)
+                    .accessibilityIdentifier("poem.guardian.answer")
                 if incorrect { Text("poem.parent.retry").foregroundStyle(.secondary) }
                 Button("poem.parent.continue") {
                     if Int(answer.trimmingCharacters(in: .whitespacesAndNewlines)) == first * second {

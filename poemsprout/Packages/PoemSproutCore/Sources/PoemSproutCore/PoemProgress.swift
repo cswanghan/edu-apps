@@ -19,27 +19,29 @@ public struct PoemProgress: Codable, Equatable, Sendable {
 
     public func studied(_ poem: Poem) -> Bool { cards[poem.id] != nil }
 
-    public func todayPoem(at date: Date, calendar: Calendar = .current) -> Poem {
+    public func todayPoem(at date: Date, calendar: Calendar = .current, hasMembership: Bool = false) -> Poem {
+        let poems = Poem.accessible(hasMembership: hasMembership)
         let dayStart = calendar.startOfDay(for: date)
         let studiedToday = reviewLogs.first { log in
             log.previousState == .new && log.reviewedAt >= dayStart && log.reviewedAt <= date
+                && poems.contains { $0.id == log.cardID }
         }
         if let studiedToday,
-           let samePoem = Poem.library.first(where: { $0.id == studiedToday.cardID }) {
+           let samePoem = poems.first(where: { $0.id == studiedToday.cardID }) {
             return samePoem
         }
 
-        let suggested = Poem.daily(at: date, calendar: calendar)
-        let unseen = Poem.library.filter { cards[$0.id] == nil }
+        let suggested = Poem.daily(at: date, calendar: calendar, hasMembership: hasMembership)
+        let unseen = poems.filter { cards[$0.id] == nil }
         return unseen.first(where: { $0.id == suggested.id })
-            ?? unseen.first ?? duePoems(at: date).first ?? suggested
+            ?? unseen.first ?? duePoems(at: date, hasMembership: hasMembership).first ?? suggested
     }
 
-    public func duePoems(at date: Date, limit: Int = 3) -> [Poem] {
+    public func duePoems(at date: Date, limit: Int = 3, hasMembership: Bool = false) -> [Poem] {
         let due = cards.values.filter { $0.due <= date }.sorted { first, second in
             first.due == second.due ? first.id < second.id : first.due < second.due
         }
-        let byID = Dictionary(uniqueKeysWithValues: Poem.library.map { ($0.id, $0) })
+        let byID = Dictionary(uniqueKeysWithValues: Poem.accessible(hasMembership: hasMembership).map { ($0.id, $0) })
         return Array(due.compactMap { byID[$0.id] }.prefix(max(0, limit)))
     }
 

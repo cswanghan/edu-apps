@@ -16,7 +16,8 @@ let package = Package(
                 .product(name: "EduContent", package: "EduCoreKit"),
                 .product(name: "EduAudio", package: "EduCoreKit"),
                 .product(name: "EduPDF", package: "EduCoreKit"),
-            ]
+            ],
+            resources: [.process("Resources")]
         ),
         .testTarget(name: "PoemSproutCoreTests", dependencies: ["PoemSproutCore"]),
     ]

@@ -1,7 +1,7 @@
 import Foundation
 
 public struct Poem: Identifiable, Equatable, Sendable {
-    public struct Line: Equatable, Sendable {
+    public struct Line: Codable, Equatable, Sendable {
         public let text: String
         public let pinyin: [String]
     }
@@ -21,7 +21,7 @@ public struct Poem: Identifiable, Equatable, Sendable {
     public let gloss: String
     public let question: Question
 
-    public static let library: [Poem] = [
+    static let originalLibrary: [Poem] = [
         Poem(
             id: "mountain-path", title: "山行", author: "唐 · 杜牧",
             lines: [
@@ -57,7 +57,8 @@ public struct Poem: Identifiable, Equatable, Sendable {
         )
     ] + additionalClassics
 
-    public static func daily(at date: Date, calendar: Calendar = .current) -> Poem {
+    public static func daily(at date: Date, calendar: Calendar = .current, hasMembership: Bool = false) -> Poem {
+        let library = accessible(hasMembership: hasMembership)
         guard date.timeIntervalSinceReferenceDate.isFinite,
               let day = calendar.ordinality(of: .day, in: .era, for: calendar.startOfDay(for: date)),
               day > 0 else {

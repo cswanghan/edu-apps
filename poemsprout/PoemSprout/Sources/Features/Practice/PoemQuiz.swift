@@ -48,6 +48,7 @@ struct PoemQuiz: View {
                         .buttonStyle(.plain)
                         .disabled(nextReview != nil)
                         .accessibilityAddTraits(choice == option ? .isSelected : [])
+                        .accessibilityIdentifier("poem.quiz.option." + option)
                     }
                     if choice != nil {
                         Text(isCorrect ? "poem.correct" : "poem.retry")

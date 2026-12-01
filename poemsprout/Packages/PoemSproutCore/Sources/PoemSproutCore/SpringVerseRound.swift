@@ -21,9 +21,7 @@ public struct SpringVerseRound: Sendable {
         case repeated
     }
 
-    private static let library = Poem.library.flatMap { poem in
-        poem.lines.map { Verse(text: $0.text, source: poem.title + " · " + poem.author) }
-    } + [
+    private static let supplemental: [Verse] = [
         Verse(text: "当春乃发生", source: "春夜喜雨 · 杜甫"),
         Verse(text: "城春草木深", source: "春望 · 杜甫"),
         Verse(text: "春风吹又生", source: "赋得古原草送别 · 白居易"),
@@ -41,10 +39,13 @@ public struct SpringVerseRound: Sendable {
     public let theme: Theme
     private let verses: [Verse]
 
-    public init(theme: Theme = .spring) {
+    public init(theme: Theme = .spring, hasMembership: Bool = false) {
         self.theme = theme
+        let library = Poem.accessible(hasMembership: hasMembership).flatMap { poem in
+            poem.lines.map { Verse(text: $0.text, source: poem.title + " · " + poem.author) }
+        } + Self.supplemental
         var included = Set<String>()
-        verses = Self.library.filter { $0.text.contains(theme.rawValue) && included.insert($0.text).inserted }
+        verses = library.filter { $0.text.contains(theme.rawValue) && included.insert($0.text).inserted }
     }
 
     public var remaining: [Verse] { verses.filter { !used.contains($0) } }

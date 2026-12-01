@@ -109,10 +109,10 @@ struct SpringVerseSheet: View {
             if store.snapshot.isPro, let lockedTheme { start(lockedTheme) }
             lockedTheme = nil
         }) {
-            ThemeMembershipSheet(report: report, theme: theme, store: store)
+            PoemMembershipSheet(report: report, theme: theme, store: store)
         }
         .onChange(of: store.snapshot.isPro) { _, hasMembership in
-            if !round.theme.isAvailable(hasMembership: hasMembership) { start(.spring) }
+            start(round.theme.isAvailable(hasMembership: hasMembership) ? round.theme : .spring)
         }
     }
 
@@ -144,7 +144,7 @@ struct SpringVerseSheet: View {
     private func reset() { start(round.theme) }
 
     private func start(_ choice: SpringVerseRound.Theme) {
-        round = SpringVerseRound(theme: choice)
+        round = SpringVerseRound(theme: choice, hasMembership: store.snapshot.isPro)
         entry = ""
         result = nil
     }
@@ -165,7 +165,7 @@ struct SpringVerseSheet: View {
 }
 
 
-private struct ThemeMembershipSheet: View {
+struct PoemMembershipSheet: View {
     let report: WeeklyPoemReport
     let theme: SongPaper
     let store: EntitlementManager

@@ -8,11 +8,15 @@
 
 ### 1.1 古诗原文
 
-应用当前收录 20 首公有领域古诗，飞花令中另附 7 则唐宋诗句，采用简体字。原文参考《全唐诗》、《唐诗三百首》及宋代诗词的公版文本。逐字拼音、白话简释和练习由本项目编写。
+诗库收录 155 首公有领域古典诗词，按简体字分句呈现。原有 20 首免费，会员解锁其余 135 首。其中 75 篇对应教育部《义务教育语文课程标准（2022 年版）》附录 1 的 1～6 年级背诵推荐目录，另 80 首为诗芽选编的拓展阅读。课标用于确定推荐篇目，不用于编排到具体册次。本应用的正文底本、分句与版本可能与所在学校使用的教材不同。
 
-- 《唐诗三百首》：https://zh.wikisource.org/wiki/唐詩三百首
-- 杨万里《小池》：https://zh.wikisource.org/wiki/小池
-- 叶绍翁《游园不值》：https://zh.wikisource.org/wiki/遊園不值
+- [教育部 2022 年版语文课程标准](https://www.moe.gov.cn/srcsite/A26/s8001/202204/W020220420582344386456.pdf#page=65)，附录印刷页 58–61。推荐篇目根据篇名、作者和附录提示句识别。
+- 原文底本逐首显示在阅读页。《长歌行》《敕勒歌》等参考乐府诗集，唐诗参考全唐诗与唐诗三百首，宋诗词参考诚斋集、东坡全集、剑南诗稿、稼轩长短句等公版文集。原文采用可追溯的通行版本，别集中的组诗按注明的单篇独立收录。
+- 唐诗三百首的 62 项数字文本来自 [chinese-poetry 固定版本](https://github.com/chinese-poetry/chinese-poetry/blob/b8594f81a89752241442f2ce267d6f66f96704ee/%E5%85%A8%E5%94%90%E8%AF%97/%E5%94%90%E8%AF%97%E4%B8%89%E7%99%BE%E9%A6%96.json)，MIT License，Copyright (c) 2016 JackeyGao。底本异文和少数录入字修订保存在项目源目录。
+- 新增篇目的注音离线构建使用 [pypinyin 0.55.0](https://github.com/mozillazg/python-pinyin/blob/v0.55.0/LICENSE.txt) 的 MIT 数据与工具，Copyright (c) 2016 mozillazg、闲耘。项目按上下文补校多音字，拼音供普通话阅读参考。白话简释与练习由本项目编写。
+
+- [《唐诗三百首》](https://zh.wikisource.org/wiki/唐詩三百首)、[《古朗月行》](https://zh.wikisource.org/wiki/古朗月行)、[《小池》](https://zh.wikisource.org/wiki/小池)、[《游园不值》](https://zh.wikisource.org/wiki/遊園不值)。
+- [人民教育出版社统编语文教材答疑](https://www.pep.com.cn/xw/zt/hd/zjywjytbskjc/201905/t20190514_1938126.html) 提供古诗版本及现代普通话读音取舍的参考。
 
 ---
 

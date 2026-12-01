@@ -1,0 +1,13 @@
+{
+  "packId": "poemsprout.classics",
+  "version": 1,
+  "schemaVersion": 1,
+  "licenseSummary": "Public-domain poems. Selected Tang transcriptions: chinese-poetry b8594f81a89752241442f2ce267d6f66f96704ee (MIT).",
+  "entries": [
+    {
+      "file": "poems_155.json",
+      "itemCount": 155,
+      "sha256": "1640d6a8a95b2687ff82b5e0e45a378c8d894c7544138981207233423f15136a"
+    }
+  ]
+}

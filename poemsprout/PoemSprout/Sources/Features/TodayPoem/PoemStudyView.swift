@@ -3,6 +3,12 @@ import PoemSproutCore
 import SwiftUI
 
 struct PoemStudyView: View {
+    private enum LibraryScope: String, CaseIterable {
+        case all, recommended, additional, free, reviewed
+
+        var title: LocalizedStringKey { LocalizedStringKey("poem.library.scope." + rawValue) }
+    }
+
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.horizontalSizeClass) private var sizeClass
@@ -15,9 +21,12 @@ struct PoemStudyView: View {
     @State private var showsPinyin = true
     @State private var browsing = false
     @State private var libraryQuery = ""
+    @State private var libraryScope = LibraryScope.all
     @State private var showingSettings = false
-    @State private var practicing = false
-    @State private var reciting = false
+    @State private var practicingPoem: Poem?
+    @State private var recitingPoem: Poem?
+    @State private var pendingPoem: Poem?
+    @State private var showingMembership = false
     @State private var showingReport = false
     @State private var showingChallenge = false
     @State private var entitlements = EntitlementManager(catalog: [
@@ -61,6 +70,7 @@ struct PoemStudyView: View {
                     .frame(maxWidth: .infinity)
                 }
             }
+            .id(browsing)
             .safeAreaInset(edge: .bottom) { readingTabs }
             .background(theme.canvas)
             .foregroundStyle(theme.ink)
@@ -73,17 +83,19 @@ struct PoemStudyView: View {
                 Button("poem.settings", systemImage: "ellipsis.circle") { showingSettings = true }
             }
         }
-        .sheet(isPresented: $practicing) {
-            PoemQuiz(poem: poem, theme: theme) { mistakes in
-                currentDate = .now
-                return try study.record(poem, mistakes: mistakes, date: currentDate)
-            }
+        .sheet(item: $practicingPoem) { verse in
+            PoemQuiz(poem: verse, theme: theme) { mistakes in try record(verse, mistakes: mistakes) }
         }
-        .sheet(isPresented: $reciting) {
-            RecitationSheet(poem: poem, theme: theme) { mistakes in
-                currentDate = .now
-                return try study.record(poem, mistakes: mistakes, date: currentDate)
-            }
+        .sheet(item: $recitingPoem) { verse in
+            RecitationSheet(poem: verse, theme: theme) { mistakes in try record(verse, mistakes: mistakes) }
+        }
+        .sheet(isPresented: $showingMembership, onDismiss: {
+            if hasMembership, let pendingPoem { openPoem(pendingPoem) }
+            pendingPoem = nil
+        }) {
+            PoemMembershipSheet(
+                report: WeeklyPoemReport(progress: study.progress, now: .now), theme: theme, store: entitlements
+            )
         }
         .sheet(isPresented: $showingReport) {
             PoemReportSheet(
@@ -99,6 +111,13 @@ struct PoemStudyView: View {
         .sheet(isPresented: $showingSettings) {
             PoemSettingsSheet()
         }
+        .onChange(of: hasMembership) { _, active in
+            guard !active else { return }
+            narrator.stop()
+            if selectedPoem?.isFree == false { selectedPoem = nil }
+            if practicingPoem?.isFree == false { practicingPoem = nil }
+            if recitingPoem?.isFree == false { recitingPoem = nil }
+        }
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 currentDate = .now
@@ -108,12 +127,13 @@ struct PoemStudyView: View {
         }
     }
 
-    private var today: Poem { study.progress.todayPoem(at: currentDate) }
+    private var hasMembership: Bool { entitlements.snapshot.isPro }
+    private var today: Poem { study.progress.todayPoem(at: currentDate, hasMembership: hasMembership) }
     private var poem: Poem { selectedPoem ?? today }
     private var theme: SongPaper { SongPaper(isDark: colorScheme == .dark) }
 
     @ViewBuilder private var dueBookmarks: some View {
-        let due = study.progress.duePoems(at: currentDate).filter { $0.id != poem.id }
+        let due = study.progress.duePoems(at: currentDate, hasMembership: hasMembership).filter { $0.id != poem.id }
         if !due.isEmpty {
             VStack(alignment: .leading, spacing: 6) {
                 Text("poem.review.due")
@@ -122,8 +142,7 @@ struct PoemStudyView: View {
                     HStack(spacing: 8) {
                         ForEach(due) { verse in
                             Button {
-                                narrator.stop()
-                                selectedPoem = verse
+                                openPoem(verse)
                             } label: {
                                 Label(verse.title, systemImage: "bookmark")
                                     .padding(.horizontal, 10)
@@ -195,7 +214,7 @@ struct PoemStudyView: View {
     }
 
     private var libraryView: some View {
-        VStack(alignment: .leading, spacing: 12) {
+        LazyVStack(alignment: .leading, spacing: 12) {
             Text("poem.library")
                 .font(.largeTitle.weight(.semibold))
                 .padding(.bottom, 8)
@@ -205,33 +224,47 @@ struct PoemStudyView: View {
                 TextField("poem.library.search", text: $libraryQuery)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
+                    .accessibilityIdentifier("poem.library.search")
             }
             .padding(.horizontal, 10)
             .frame(minHeight: 44)
             .background(theme.paper, in: .rect(cornerRadius: 5))
             .overlay { RoundedRectangle(cornerRadius: 5).strokeBorder(theme.line) }
-            if filteredPoems.isEmpty {
+            libraryFilters
+            if !Poem.hasCompleteCatalogue {
+                Text("poem.library.unavailable").foregroundStyle(theme.secondary)
+            }
+            let poems = filteredPoems
+            if poems.isEmpty {
                 Text("poem.library.empty").foregroundStyle(theme.secondary)
             }
-            ForEach(filteredPoems) { verse in
+            ForEach(poems) { verse in
                 Rectangle().fill(theme.line).frame(height: 1)
                 Button {
-                    narrator.stop()
-                    selectedPoem = verse
-                    browsing = false
+                    openPoem(verse)
                 } label: {
                     HStack {
                         VStack(alignment: .leading, spacing: 5) {
                             Text(verse.title).font(.system(.title2, design: .serif))
                             Text(verse.author).font(.subheadline).foregroundStyle(theme.secondary)
+                            if let source = verse.reference {
+                                Text(source.recommendationNumber == nil ? "poem.library.extension" : "poem.library.recommended")
+                                    .font(.caption).foregroundStyle(theme.blue)
+                            }
                         }
                         Spacer()
-                        Image(systemName: "chevron.right").accessibilityHidden(true)
+                        if !verse.isAccessible(hasMembership: hasMembership) {
+                            Image(systemName: "lock").accessibilityLabel(Text("poem.library.locked"))
+                        } else {
+                            Image(systemName: study.progress.studied(verse) ? "bookmark.fill" : "chevron.right")
+                                .accessibilityHidden(true)
+                        }
                     }
                     .frame(minHeight: 52)
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityIdentifier("poem.catalogue." + verse.id)
             }
         }
         .frame(maxWidth: 680)
@@ -240,12 +273,54 @@ struct PoemStudyView: View {
     }
 
     private var filteredPoems: [Poem] {
-        let query = libraryQuery.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !query.isEmpty else { return Poem.library }
-        return Poem.library.filter { poem in
-            poem.title.localizedStandardContains(query) || poem.author.localizedStandardContains(query)
-                || poem.lines.contains { $0.text.localizedStandardContains(query) }
+        let candidates = Poem.library.filter { verse in
+            switch libraryScope {
+            case .all: true
+            case .recommended: verse.reference?.recommendationNumber != nil
+            case .additional: verse.reference?.recommendationNumber == nil
+            case .free: verse.isFree
+            case .reviewed: study.progress.studied(verse)
+            }
         }
+        return Poem.search(libraryQuery, in: candidates)
+    }
+
+    private var libraryFilters: some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) {
+                ForEach(LibraryScope.allCases, id: \.self) { scope in
+                    Button {
+                        libraryScope = scope
+                    } label: {
+                        Text(scope.title)
+                            .padding(.horizontal, 10)
+                            .frame(minHeight: 44)
+                            .background(libraryScope == scope ? theme.highlight : theme.paper, in: .rect(cornerRadius: 6))
+                            .contentShape(Rectangle())
+                    }
+                    .accessibilityAddTraits(libraryScope == scope ? .isSelected : [])
+                }
+            }
+            .buttonStyle(.plain)
+        }
+        .scrollIndicators(.hidden)
+    }
+
+    private func openPoem(_ verse: Poem) {
+        narrator.stop()
+        guard verse.isAccessible(hasMembership: hasMembership) else {
+            pendingPoem = verse
+            showingMembership = true
+            return
+        }
+        selectedPoem = verse
+        browsing = false
+    }
+
+    private func record(_ verse: Poem, mistakes: Int) throws -> Date {
+        guard verse.isAccessible(hasMembership: hasMembership) else { throw CocoaError(.userCancelled) }
+        currentDate = .now
+        return try study.record(verse, mistakes: mistakes, date: currentDate)
     }
 
     private var scripture: some View {
@@ -269,7 +344,19 @@ struct PoemStudyView: View {
         .overlay { RoundedRectangle(cornerRadius: 10).strokeBorder(theme.line) }
     }
 
-    private var verticalPaper: some View {
+    @ViewBuilder private var verticalPaper: some View {
+        if poem.lines.count <= 5 {
+            verticalColumns(minimumWidth: nil)
+        } else {
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal) { verticalColumns(minimumWidth: 48) }
+                    .onAppear { proxy.scrollTo("poem.heading", anchor: .trailing) }
+                    .onChange(of: poem.id) { _, _ in proxy.scrollTo("poem.heading", anchor: .trailing) }
+            }
+        }
+    }
+
+    private func verticalColumns(minimumWidth: CGFloat?) -> some View {
         HStack(alignment: .top, spacing: 1) {
             ForEach(Array(poem.lines.indices.reversed()), id: \.self) { index in
                 Button {
@@ -280,7 +367,7 @@ struct PoemStudyView: View {
                             Text(String(character)).font(.system(.title2, design: .serif))
                         }
                     }
-                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .top)
+                    .frame(minWidth: minimumWidth, maxWidth: .infinity, minHeight: 44, alignment: .top)
                     .padding(.vertical, 12)
                     .background(narrator.activeLine == index ? theme.highlight : .clear)
                     .overlay(alignment: .trailing) { Rectangle().fill(theme.line).frame(width: 1) }
@@ -301,12 +388,13 @@ struct PoemStudyView: View {
                     .padding(.top, 8)
             }
             .foregroundStyle(theme.blue)
-            .frame(maxWidth: .infinity)
+            .frame(minWidth: minimumWidth, maxWidth: .infinity)
             .padding(.vertical, 11)
             .accessibilityElement(children: .ignore)
             .accessibilityLabel("\(poem.title)，\(poem.author)")
             .accessibilityAddTraits(.isHeader)
             .accessibilitySortPriority(Double(poem.lines.count + 1))
+            .id("poem.heading")
         }
         .accessibilityElement(children: .contain)
     }
@@ -367,23 +455,28 @@ struct PoemStudyView: View {
             if narrator.unavailable {
                 Text("poem.noVoice").font(.subheadline).foregroundStyle(theme.secondary)
             }
-            DisclosureGroup("poem.gloss") {
-                Text(poem.gloss)
-                    .font(.body)
-                    .foregroundStyle(theme.ink)
-                    .lineSpacing(5)
-                    .padding(.top, 8)
+            if !poem.gloss.isEmpty {
+                DisclosureGroup("poem.gloss") {
+                    Text(poem.gloss)
+                        .font(.body)
+                        .foregroundStyle(theme.ink)
+                        .lineSpacing(5)
+                        .padding(.top, 8)
+                }
+                .padding(.vertical, 6)
             }
-            .padding(.vertical, 6)
+            if let reference = poem.reference {
+                Text("poem.source \(reference.textEdition)").font(.footnote).foregroundStyle(theme.secondary)
+            }
 
             Button("poem.recite", systemImage: "mic") {
                 narrator.stop()
-                reciting = true
+                recitingPoem = poem
             }
             .frame(minHeight: 44)
             Button("poem.practice", systemImage: "text.line.first.and.arrowtriangle.forward") {
                 narrator.stop()
-                practicing = true
+                practicingPoem = poem
             }
             .buttonStyle(.bordered)
             .controlSize(.large)
