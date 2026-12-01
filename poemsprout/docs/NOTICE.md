@@ -41,3 +41,7 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## 飞花令诗句出处
+
+六种令字为春、花、月、雪、山、水。题库从本机诗库逐行选句，并保留诗名和作者。雪令补入了高适《别董大》、祖咏《终南望余雪》和岑参《白雪歌送武判官归京》的公版诗句。对照文本见维基文库的[《别董大》](https://zh.wikisource.org/wiki/別董大)、[《终南望余雪》](https://zh.wikisource.org/wiki/終南望餘雪)和[《古今图书集成》影印页](https://zh.wikisource.org/wiki/Page:Gujin_Tushu_Jicheng,_Volume_014_(1700-1725).djvu/24)。

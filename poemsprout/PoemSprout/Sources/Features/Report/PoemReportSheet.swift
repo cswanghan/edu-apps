@@ -8,6 +8,7 @@ struct PoemReportSheet: View {
     let report: WeeklyPoemReport
     let theme: SongPaper
     let store: EntitlementManager
+    var membershipOnly = false
 
     private enum ParentAction: String, Identifiable {
         case export
@@ -32,13 +33,13 @@ struct PoemReportSheet: View {
     var body: some View {
         NavigationStack {
             Group {
-                if showingProducts {
+                if membershipOnly || showingProducts {
                     products
                 } else {
                     reportContents
                 }
             }
-            .navigationTitle(Text(showingProducts ? "poem.report.pro" : "poem.report.title"))
+            .navigationTitle(Text((membershipOnly || showingProducts) ? "poem.report.pro" : "poem.report.title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 Button("poem.done") {
@@ -104,12 +105,18 @@ struct PoemReportSheet: View {
     private var products: some View {
         List {
             Text("poem.report.proDescription").foregroundStyle(theme.secondary)
+            Text("poem.membership.renewal").font(.footnote).foregroundStyle(theme.secondary)
             ForEach(store.products) { product in
                 Button {
                     Task { await purchase(product.id) }
                 } label: {
                     HStack {
-                        Text(product.name)
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text(product.name)
+                            let cadence: LocalizedStringKey = product.id.hasSuffix(".monthly") ? "poem.membership.monthly" :
+                                product.id.hasSuffix(".yearly") ? "poem.membership.yearly" : "poem.membership.lifetime"
+                            Text(cadence).font(.caption).foregroundStyle(theme.secondary)
+                        }
                         Spacer()
                         Text(product.displayPrice)
                             .monospacedDigit()
@@ -121,6 +128,7 @@ struct PoemReportSheet: View {
                 Text("poem.report.productUnavailable").foregroundStyle(theme.secondary)
             }
             Section {
+                if membershipOnly { Button("poem.report.restore") { pending = .restore } }
                 Button("Privacy policy") { pending = .privacy }
                 Button("Terms of use") { pending = .terms }
             }
@@ -167,7 +175,8 @@ struct PoemReportSheet: View {
     private func purchase(_ id: String) async {
         do {
             switch try await store.purchase(id) {
-            case .purchased: showingProducts = false
+            case .purchased:
+                if membershipOnly { dismiss() } else { showingProducts = false }
             case .pending: message = "poem.report.pending"
             case .cancelled: break
             }

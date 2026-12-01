@@ -13,3 +13,20 @@ import PoemSproutCore
     #expect(round.remaining.isEmpty)
     #expect(Set(round.used.map(\.text)).count == 10)
 }
+
+@Test func eachThemeHasDistinctSourcedLinesAndChecksMembership() {
+    for theme in SpringVerseRound.Theme.allCases {
+        #expect(theme.isAvailable(hasMembership: true))
+        #expect(theme.isAvailable(hasMembership: false) == (theme == .spring))
+        var round = SpringVerseRound(theme: theme)
+        let verses = round.remaining
+        #expect(verses.count >= 2)
+        #expect(Set(verses.map(\.text)).count == verses.count)
+        for verse in verses {
+            #expect(verse.text.contains(theme.rawValue) && !verse.source.isEmpty)
+            #expect(round.submit(verse.text) == .accepted)
+            #expect(round.submit(verse.text) == .repeated)
+        }
+        #expect(round.remaining.isEmpty)
+    }
+}

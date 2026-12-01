@@ -92,7 +92,7 @@ struct PoemStudyView: View {
             )
         }
         .sheet(isPresented: $showingChallenge) {
-            SpringVerseSheet(theme: theme)
+            SpringVerseSheet(theme: theme, store: entitlements, report: WeeklyPoemReport(progress: study.progress, now: .now))
         }
         .task { try? await entitlements.refresh() }
         .task { await entitlements.watchTransactions() }
