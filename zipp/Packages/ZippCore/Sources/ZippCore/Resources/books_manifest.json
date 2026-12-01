@@ -6,7 +6,7 @@
     "US": "https://www.copyright.gov/circs/circ38b.pdf",
     "sourceTerms": "https://www.gutenberg.org/policy/license.html"
   },
-  "librarySHA256": "8f4234c78c893c759e10211f0f58a1e4a1942812b19c05445e48ff3bb1021ca0",
+  "librarySHA256": "aa0654a83a294e4b798acbdc35f5b472cae998a030beb7acab549acfc14b2551",
   "books": [
     {
       "id": "henry-selected",
@@ -524,11 +524,11 @@
           "textSHA256": "b91afbdedc05ab6a09a1c2b2a3f88cf2d63b4f69181c1678b534e942df3df3de"
         },
         {
-          "id": "water-margin-chapter-2",
-          "title": "第二回 鲁提辖拳打镇关西",
-          "start": "^第二回\\s+史大郎[^\\n]*$",
-          "end": "^第三回\\s+趙員外",
-          "textSHA256": "4e7f07391c005ca41bedf264adb4da5e0a3eaa13ebbf5a81f27861fc2603dade"
+          "id": "water-margin-chapter-3",
+          "title": "第三回 鲁智深大闹五台山",
+          "start": "^第三回\\s+趙員外[^\\n]*$",
+          "end": "^第四回\\s+小霸王",
+          "textSHA256": "bfcfd035729f6793539a5f7121ad459b042444cf724462be3d08686200499419"
         }
       ]
     },

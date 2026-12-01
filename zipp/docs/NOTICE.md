@@ -62,7 +62,7 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 | 朝花夕拾 | 鲁迅，1936 | 1928 结集出版 | [PG #25271](https://www.gutenberg.org/ebooks/25271) |
 | 呐喊 | 鲁迅，1936 | 1923 结集出版 | [PG #27166](https://www.gutenberg.org/ebooks/27166) |
 | 三国演义 | 传统署名罗贯中，约 1400 | 1522 年存世明刊本 | [PG #23950](https://www.gutenberg.org/ebooks/23950) |
-| 水浒传 | 传统署名施耐庵，约 1365 | 明刊。所选金圣叹七十回本源于明末旧本 | [PG #23863](https://www.gutenberg.org/ebooks/23863) |
+| 水浒传 | 传统署名施耐庵，约 1365 | 明刊。所用金圣叹七十回本选楔子、第一回与第三回 | [PG #23863](https://www.gutenberg.org/ebooks/23863) |
 | 西游记 | 传统署名吴承恩，约 1582 | 1592 年刊本 | [PG #23962](https://www.gutenberg.org/ebooks/23962) |
 | 聊斋志异 | 蒲松龄，1715 | 1766 年刊本 | [PG #51828](https://www.gutenberg.org/ebooks/51828) |
 | 史记 | 司马迁，约公元前 87 年 | 西汉成书。选前三篇本纪 | [PG #24226](https://www.gutenberg.org/ebooks/24226) |
