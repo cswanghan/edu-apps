@@ -2,7 +2,7 @@
 
 ## 12 月 1 日商店与构建状态
 
-截至 2026-12-01 09:43 CST，十款均已在 App Store Connect 建档，6 款的新图标版本已提交审核。元物质 1.0.0 已在美国商店公开，新图标随 1.0.1 提交。[美国商店](https://apps.apple.com/us/app/elementa-chemistry/id6841002350)
+截至 2026-12-01 10:43 CST，十款均已在 App Store Connect 建档，10 款的新图标版本已提交审核。元物质 1.0.0 已在美国商店公开，新图标随 1.0.1 提交。[美国商店](https://apps.apple.com/us/app/elementa-chemistry/id6841002350)
 
 十款 App 均使用展示图所对应的 1024 × 1024 原稿。各原稿缩小后与展示图内的图案逐像素匹配。从当前十个签名分发包中分别提取了实际图标，并核对 iPhone、iPad 的主图标设置。[图标总览](icon-showcase.png)
 
@@ -13,15 +13,24 @@
 | 墨字 InkHanzi | 6841003082 | 1.0.0（4） | VALID，已选定 | WAITING_FOR_REVIEW |
 | 元物质 Elementa | 6841002350 | 1.0.1（3） | VALID，已选定 | WAITING_FOR_REVIEW |
 | 音标 Phonix | 6841008128 | 1.0.0（4） | VALID，已选定 | WAITING_FOR_REVIEW |
-| 图行 AtlasGo | 6841010428 | 1.0.0（4） | VALID，已选定 | PREPARE_FOR_SUBMISSION |
+| 图行 AtlasGo | 6841010428 | 1.0.0（4） | VALID，已选定 | WAITING_FOR_REVIEW |
 | 耳界 Earscape | 6841010104 | 1.0.0（5） | VALID，已选定 | WAITING_FOR_REVIEW |
-| 卡序 CardSeq | 6841010107 | 1.0.0（6） | VALID，已选定 | PREPARE_FOR_SUBMISSION |
+| 卡序 CardSeq | 6841010107 | 1.0.0（6） | VALID，已选定 | WAITING_FOR_REVIEW |
 | 诗芽 PoemSprout | 6841017633 | 1.0.0（5） | VALID，已选定 | WAITING_FOR_REVIEW |
-| 解剖 Anatomia | 6841219485 | 1.0.0（3） | VALID，已选定 | PREPARE_FOR_SUBMISSION |
+| 解剖 Anatomia | 6841219485 | 1.0.0（3） | VALID，已选定 | WAITING_FOR_REVIEW |
 | 疾读 Zipp | 6841219216 | 1.0.0（5） | VALID，已选定 | WAITING_FOR_REVIEW |
-| 时序 Chrono | 6841219961 | 1.0.0（4） | VALID，已选定 | PREPARE_FOR_SUBMISSION |
+| 时序 Chrono | 6841219961 | 1.0.0（4） | VALID，已选定 | WAITING_FOR_REVIEW |
 
-WAITING_FOR_REVIEW 表示 Apple 已收到正式提交。图行、卡序、解剖和时序仍有中国大陆合规表单待在网页保存。其中图行、解剖和时序还需发布 App 隐私标签。
+上述十款均已正式提交，均设置为审核通过后自动发布。图行、卡序、解剖、时序已补齐中国大陆合规声明，图行、解剖和时序已发布隐私答复。
+
+### 本轮新增审核回执
+
+| 应用 | 提交时间（北京时间） | 提交内容 | Apple 审核提交编号 |
+| --- | --- | --- | --- |
+| 图行 AtlasGo | 2026-12-01 10:23:45 | App | c780f70c-73a8-4a07-b74c-43cc9be0dd68 |
+| 时序 Chrono | 2026-12-01 10:27:27 | App、月订阅、年订阅、终身买断、订阅组 | e0868c55-7fc8-43be-b4b8-d73f0f12d41a |
+| 卡序 CardSeq | 2026-12-01 10:35:51 | App、月订阅、年订阅、终身买断、订阅组 | b42c98fd-5d21-4389-a1dc-4a41aac45324 |
+| 解剖 Anatomia | 2026-12-01 10:43:14 | App、Pro 终身买断 | 90fb9e32-f325-4784-a507-34ba501a32ef |
 
 ## 11 月 30 日工程与提审记录
 
