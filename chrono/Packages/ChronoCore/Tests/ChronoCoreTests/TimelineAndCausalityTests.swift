@@ -8,11 +8,14 @@ import Testing
     let treaty = "Q180897"
     let voyage = "Q18280110"
     let connections = graph.subgraph(centeredAt: bull)
-    #expect(connections.map(\.event.id) == [voyage, treaty])
-    #expect(connections.map(\.depth) == [-1, 1])
-    #expect(connections.allSatisfy { $0.edge.sourceURL.host() == "whc.unesco.org" || $0.edge.sourceURL.host() == "www.unesco.org" })
-    #expect(graph.subgraph(centeredAt: voyage, maxHops: 1).map(\.event.id) == [bull])
-    #expect(graph.subgraph(centeredAt: voyage, maxHops: 2).map(\.event.id) == [bull, treaty])
+    #expect(connections.contains { $0.event.id == voyage && $0.depth == -1 })
+    #expect(connections.contains { $0.event.id == treaty && $0.depth == 1 })
+    #expect(connections.allSatisfy { $0.edge.sourceURL.scheme == "https" })
+    #expect(graph.subgraph(centeredAt: voyage, maxHops: 1).contains { $0.event.id == bull && $0.depth == 1 })
+    #expect(!graph.subgraph(centeredAt: voyage, maxHops: 1).contains { $0.event.id == treaty })
+    #expect(graph.subgraph(centeredAt: voyage, maxHops: 2).contains { $0.event.id == treaty && $0.depth == 2 })
+    let outgoing = HistoricalExhibit.events.flatMap { graph.subgraph(centeredAt: $0.id, maxHops: 1) }
+    #expect(outgoing.count { $0.depth == 1 } == 100)
     #expect(graph.subgraph(centeredAt: voyage, maxHops: 0).isEmpty)
     #expect(graph.subgraph(centeredAt: "missing").isEmpty)
 }
@@ -61,30 +64,42 @@ import Testing
 }
 
 @Test func indexedSearchTreatsInputAsTermsAndMatchesBothLanguagePrefixes() throws {
-    #expect(try HistoricalExhibit.searchIndexed("Tordesill").map(\.id) == ["Q180897"])
-    #expect(try HistoricalExhibit.searchIndexed("法国大革命").map(\.id) == ["Q6534"])
+    #expect(try HistoricalExhibit.searchIndexed("Tordesill").contains { $0.id == "Q180897" })
+    #expect(try HistoricalExhibit.searchIndexed("法国大革命").contains { $0.id == "Q6534" })
     #expect(try HistoricalExhibit.searchIndexed("田田田田").isEmpty)
     #expect(try HistoricalExhibit.searchIndexed("\"*) - :").isEmpty)
-    #expect(HistoricalExhibit.events.count == 11)
+    let bce = try HistoricalExhibit.searchIndexed("-221")
+    #expect(bce.allSatisfy { $0.year == -221 })
+    #expect(!bce.isEmpty)
 }
 
-@Test func quizEvaluatesOrderedEventsAndUsesTheVerifiedCause() throws {
-    let questions = VoyageQuiz.questions
-    #expect(questions.count == 3)
-    let first = try #require(questions.first)
-    #expect(first.evaluate(["Q80290", "Q160077", "Q18280110"]) == true)
-    #expect(first.evaluate(["Q160077", "Q80290", "Q18280110"]) == false)
-    #expect(first.evaluate(["Q80290", "Q80290", "Q18280110"]) == nil)
-    #expect(first.evaluate(["Q80290"]) == nil)
-    let second = try #require(questions.first { $0.id == "tordesillas" })
-    #expect(second.evaluate(["Q1134342"]) == true)
-    #expect(second.evaluate(["Q160077"]) == false)
-    guard case let .cause(effect, edge) = second.kind else {
-        Issue.record("Expected a question with a sourced cause")
-        return
+@Test func allEraQuizzesUseSourcedEventsAndEvaluateAnswers() throws {
+    let eras = HistoricalEra.catalog
+    #expect(eras.count == 12)
+    #expect(eras.filter(\.isFreeTier).count == 2)
+    #expect(zip(eras, eras.dropFirst()).allSatisfy { $0.endYear + 1 == $1.startYear })
+    let all = eras.flatMap(EraQuiz.questions(in:))
+    #expect(all.count == 36)
+    #expect(Set(all.map(\.id)).count == 36)
+    for era in eras {
+        let questions = EraQuiz.questions(in: era)
+        #expect(Set(questions.map(\.kind)) == [.alignment, .cause, .order])
+        for question in questions {
+            #expect(!question.sources.isEmpty)
+            #expect(question.choices.allSatisfy { era.years.contains($0.year) })
+            #expect(question.evaluate(question.correctIDs) == true)
+            #expect(question.evaluate([]) == nil)
+        }
     }
-    #expect(effect.id == edge.toID)
-    #expect(second.correctIDs == [edge.fromID])
+    let voyage = try #require(eras.first { $0.id == "oceanic-voyages" })
+    let questions = EraQuiz.questions(in: voyage)
+    let order = try #require(questions.first { $0.kind == .order })
+    #expect(order.evaluate(["Q80290", "Q160077", "Q18280110"]) == true)
+    #expect(order.evaluate(["Q160077", "Q80290", "Q18280110"]) == false)
+    #expect(order.evaluate(["Q80290", "Q80290", "Q18280110"]) == nil)
+    let cause = try #require(questions.first { $0.kind == .cause })
+    #expect(cause.evaluate(["Q1134342"]) == true)
+    #expect(cause.evaluate(["Q160077"]) == false)
 }
 
 private func sample(_ id: String, year: Int, track: HistoricalTrack = .world) -> HistoricalEvent {

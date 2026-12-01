@@ -16,5 +16,985 @@
       "english": "The treaty replaced the earlier demarcation with a line farther west after negotiation.",
       "chinese": "经过谈判，两国通过条约将此前的划界线向西调整。"
     }
+  },
+  {
+    "fromID": "Q731494",
+    "toID": "Q401",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/02/wam",
+    "explanation": {
+      "english": "Large administrative institutions created a need to record commodities and work. The earliest Uruk tablets are primarily accounts.",
+      "chinese": "大型行政机构需要记录物资和人力。乌鲁克最早的泥板多是账目。"
+    }
+  },
+  {
+    "fromID": "Q721840",
+    "toID": "Q368138",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/02/afe",
+    "explanation": {
+      "english": "The palette belongs to an established tradition of elaborate ceremonial objects. Its royal imagery makes use of forms developed in late Predynastic Egypt.",
+      "chinese": "调色板延续了复杂礼仪器物的制作传统。其王权图像使用了前王朝晚期发展的形式。"
+    }
+  },
+  {
+    "fromID": "Q192418",
+    "toID": "Q37200",
+    "relation": "enables",
+    "sourceURL": "https://whc.unesco.org/en/list/86/",
+    "explanation": {
+      "english": "Djoser's stone pyramid and enclosure preceded the later monumental royal tombs at Giza. The tombs show the development from stepped to smooth-sided pyramids.",
+      "chinese": "左塞尔的石质阶梯金字塔及围墙先于吉萨的大型王陵。两类遗存反映从阶梯到平面斜边的形制演变。"
+    }
+  },
+  {
+    "fromID": "Q723587",
+    "toID": "Q705693",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/02/wam",
+    "explanation": {
+      "english": "The ruling house at Ur administered its state through written records. The Sumerian legal collection belongs to this broader scribal and administrative setting.",
+      "chinese": "乌尔王朝运用成文记录治理国家。苏美尔语法典形成于这一书吏及行政传统中。"
+    }
+  },
+  {
+    "fromID": "Q1178509",
+    "toID": "Q1057935",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/02/eac",
+    "explanation": {
+      "english": "In the lower Yellow River region, the Longshan sequence follows Dawenkou and continues some earlier pottery forms while changing how they were produced.",
+      "chinese": "黄河下游龙山文化接续大汶口文化的地层序列，保留部分陶器形制并改变了制作方式。"
+    }
+  },
+  {
+    "fromID": "Q1051663",
+    "toID": "Q1151593",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/03/eac",
+    "explanation": {
+      "english": "Erlitou provides early evidence for organized bronze working in the Central Plains. Later Erligang centers developed bronze production and ritual vessels on a wider scale.",
+      "chinese": "二里头留有中原早期有组织青铜生产的证据。二里岗相关中心后来扩大了青铜生产和礼器制作的规模。"
+    }
+  },
+  {
+    "fromID": "Q128938",
+    "toID": "Q464904",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/03/eac",
+    "explanation": {
+      "english": "The late royal center at Yin continued practices of bronze ritual production developed in earlier Shang-era centers.",
+      "chinese": "殷都继续发展商代早期中心出现的青铜礼器制作传统。"
+    }
+  },
+  {
+    "fromID": "Q464904",
+    "toID": "Q270018",
+    "relation": "enables",
+    "sourceURL": "https://whc.unesco.org/en/list/1114/",
+    "explanation": {
+      "english": "The late Shang royal center established burial grounds and bronze workshops. Fu Hao's tomb preserves objects made within that royal context.",
+      "chinese": "晚商都城设置墓葬区和青铜作坊。妇好墓保留了这一王室体系下制作的器物。"
+    }
+  },
+  {
+    "fromID": "Q5406",
+    "toID": "Q770281",
+    "relation": "enables",
+    "sourceURL": "https://resources.metmuseum.org/resources/metpublications/pdf/Assyria_to_Iberia_Art_and_Culture_in_the_Iron_Age.pdf#page=17",
+    "explanation": {
+      "english": "After central Hittite administration ended, regional kingdoms such as Carchemish inherited elements of its political and artistic traditions.",
+      "chinese": "赫梯中央行政瓦解后，卡尔凯美什等区域政权承继了赫梯部分政治与艺术传统。"
+    }
+  },
+  {
+    "fromID": "Q1036947",
+    "toID": "Q932622",
+    "relation": "respondsTo",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/03/afe",
+    "explanation": {
+      "english": "Ramesses III's temple reliefs commemorate military actions including the campaigns against the people shown in Egyptian records as maritime opponents.",
+      "chinese": "拉美西斯三世神庙以浮雕纪念战事，其中包括埃及记载里来自海上的对手。"
+    }
+  },
+  {
+    "fromID": "Q10914393",
+    "toID": "Q237614",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/04/wam",
+    "explanation": {
+      "english": "With Assyria's expansion under Ashurnasirpal II, Kalhu became a new administrative and royal center, served by a large palace.",
+      "chinese": "阿淑尔纳西尔帕二世在位时亚述扩张，卡尔胡成为拥有大型宫殿的新王室行政中心。"
+    }
+  },
+  {
+    "fromID": "Q10914393",
+    "toID": "Q849474",
+    "relation": "triggers",
+    "sourceURL": "https://resources.metmuseum.org/resources/metpublications/pdf/Assyria_to_Iberia_Art_and_Culture_in_the_Iron_Age.pdf#page=17",
+    "explanation": {
+      "english": "Assyria's campaigns in the west met coalition resistance at Qarqar. The royal account records opponents that acted together against its advance.",
+      "chinese": "亚述向西进军在卡尔卡尔遇到联盟抵抗。亚述王室记载了为抵御其扩张而共同作战的政权。"
+    }
+  },
+  {
+    "fromID": "Q772613",
+    "toID": "Q913166",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/essays/la-venta",
+    "explanation": {
+      "english": "San Lorenzo supplied an earlier pattern of Olmec monumental sculpture. La Venta later became a major center, preserving and developing that regional tradition.",
+      "chinese": "圣洛伦索较早形成奥尔梅克大型雕刻传统。拉文塔后来成为重要中心，承继并发展了这一地区传统。"
+    }
+  },
+  {
+    "fromID": "Q26752",
+    "toID": "Q1972397",
+    "relation": "enables",
+    "sourceURL": "https://whc.unesco.org/en/list/295/",
+    "explanation": {
+      "english": "The Byblos sarcophagus uses an early Phoenician writing system. It is one archaeological example of how the script was used for royal commemoration.",
+      "chinese": "比布鲁斯石棺使用早期腓尼基文字，是王室纪念场合使用此书写体系的一项考古实例。"
+    }
+  },
+  {
+    "fromID": "Q1273506",
+    "toID": "Q1069609",
+    "relation": "triggers",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/03/eac",
+    "explanation": {
+      "english": "Victory over the Shang ruling house allowed the Zhou to install a new dynasty and organize a wider realm.",
+      "chinese": "战胜商王室使周人建立新王朝，并组织更广泛的统治。"
+    }
+  },
+  {
+    "fromID": "Q1273506",
+    "toID": "Q7256118",
+    "relation": "respondsTo",
+    "sourceURL": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202108/t20210802_250931.shtml",
+    "explanation": {
+      "english": "The inscribed bronze records the campaign and an award to Li. It was commissioned after the Zhou conquest.",
+      "chinese": "青铜簋的铭文记载征商与对利的赏赐，器物在周人克商后制作。"
+    }
+  },
+  {
+    "fromID": "Q1069609",
+    "toID": "Q468747",
+    "relation": "enables",
+    "sourceURL": "https://www.chnmuseum.cn/portals/0/web/zt/202008zzzg/",
+    "explanation": {
+      "english": "Authority in the newly founded dynasty passed to the young King Cheng. His uncle, the Duke of Zhou, helped govern while he was young.",
+      "chinese": "新王朝的权力传给年幼的周成王，由其叔父周公辅政。"
+    }
+  },
+  {
+    "fromID": "Q1069609",
+    "toID": "Q7797508",
+    "relation": "triggers",
+    "sourceURL": "https://www.chnmuseum.cn/portals/0/web/zt/202008zzzg/",
+    "explanation": {
+      "english": "The new Zhou order in the east included remnants of the Shang ruling house and officials appointed to supervise it. Its stability was challenged by the rebellion.",
+      "chinese": "西周新建立的东部秩序包括商王室遗部及负责监督的人员。反叛动摇了这一秩序。"
+    }
+  },
+  {
+    "fromID": "Q1279943",
+    "toID": "Q55247",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/04/eac",
+    "explanation": {
+      "english": "The governing interval after King Li's departure came to an end when King Xuan succeeded to the throne.",
+      "chinese": "周厉王离开后的摄政时期，随周宣王继位而告结束。"
+    }
+  },
+  {
+    "fromID": "Q31900",
+    "toID": "Q178850",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/04/eusb",
+    "explanation": {
+      "english": "The 490 BCE expedition did not end warfare between Persia and the Greek cities. Xerxes' later invasion placed a new fleet in Greek waters.",
+      "chinese": "前490年战事没有结束波斯与希腊城邦的冲突。薛西斯其后的入侵派出了新舰队。"
+    }
+  },
+  {
+    "fromID": "Q178850",
+    "toID": "Q193235",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/04/eusb",
+    "explanation": {
+      "english": "After the defeat of Xerxes' invasion, some Greek cities continued the conflict with Persia through the alliance led by Athens.",
+      "chinese": "薛西斯入侵失败后，一些希腊城邦通过雅典领导的同盟继续对抗波斯。"
+    }
+  },
+  {
+    "fromID": "Q193235",
+    "toID": "Q33745",
+    "relation": "accelerates",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/04/eusb",
+    "explanation": {
+      "english": "Athens' increasing control over allied resources contributed to rivalry with Sparta and its allies. It was one factor in the war that began in 431 BCE.",
+      "chinese": "雅典愈发控制同盟资源，加深与斯巴达及其盟友的竞争，是前431年战争爆发的原因之一。"
+    }
+  },
+  {
+    "fromID": "Q1195760",
+    "toID": "Q7183",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/04/eac",
+    "explanation": {
+      "english": "The loss of a major Zhao army weakened a rival to Qin. Unification followed only after additional campaigns against several states.",
+      "chinese": "赵国损失一支重要军队，削弱了秦的对手。随后秦还经过对若干国的战事才完成统一。"
+    }
+  },
+  {
+    "fromID": "Q7183",
+    "toID": "Q1151705",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/04/eac",
+    "explanation": {
+      "english": "The collapse of the empire founded by Qin left rival leaders contesting its former territories, including Xiang Yu and Liu Bang.",
+      "chinese": "秦建立的帝国瓦解后，项羽和刘邦等领袖争夺原秦统治下的地区。"
+    }
+  },
+  {
+    "fromID": "Q1151705",
+    "toID": "Q7209",
+    "relation": "triggers",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/04/eac",
+    "explanation": {
+      "english": "Liu Bang emerged victorious over Xiang Yu. He then assumed the imperial position and founded the Han dynasty.",
+      "chinese": "刘邦战胜项羽，此后即皇帝位并建立汉朝。"
+    }
+  },
+  {
+    "fromID": "Q25238182",
+    "toID": "Q1025466",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/04/eust",
+    "explanation": {
+      "english": "The civil war that followed the Rubicon crossing concentrated authority in Caesar's hands. Fear of that concentration helped motivate the conspiracy.",
+      "chinese": "越过卢比孔河后的内战使权力集中于凯撒之手。对权力集中的担心是促成刺杀计划的因素。"
+    }
+  },
+  {
+    "fromID": "Q1025466",
+    "toID": "Q160387",
+    "relation": "triggers",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/04/eust",
+    "explanation": {
+      "english": "Caesar's death left competing leaders and renewed civil wars. Octavian's defeat of Antony and Cleopatra at Actium was a later decisive contest in that struggle.",
+      "chinese": "凯撒死后，多个领袖竞争，内战再次发生。屋大维在亚克兴击败安东尼与克娄巴特拉，是这场斗争后期的决定性战事。"
+    }
+  },
+  {
+    "fromID": "Q160387",
+    "toID": "Q1405",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/04/eust",
+    "explanation": {
+      "english": "With his final military rivals defeated, Octavian could negotiate a permanent political position at Rome. The settlement included the title Augustus.",
+      "chinese": "击败最后的军事对手后，屋大维得以确立在罗马的长期政治地位。制度安排包括奥古斯都尊号。"
+    }
+  },
+  {
+    "fromID": "Q174450",
+    "toID": "Q180764",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/essays/byzantium-ca-330-1453",
+    "explanation": {
+      "english": "Disputes within the system of multiple emperors eventually brought Constantine and Licinius into leading positions. Their agreement addressed the religious policy of their territories.",
+      "chinese": "多帝共治体系的争端最终使君士坦丁和李锡尼成为主要统治者。二人的协议涉及各自地区的宗教政策。"
+    }
+  },
+  {
+    "fromID": "Q16869",
+    "toID": "Q41866",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/essays/byzantium-ca-330-1453",
+    "explanation": {
+      "english": "Constantinople became the enduring eastern imperial center. Its court and institutions supplied the base from which Justinian later governed.",
+      "chinese": "君士坦丁堡成为长期存在的东部帝国中心。宫廷与制度后来成为查士丁尼的执政基础。"
+    }
+  },
+  {
+    "fromID": "Q7225",
+    "toID": "Q197276",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/04/eac",
+    "explanation": {
+      "english": "Emperor Wu's court commissioned a mission in search of partners beyond the Xiongnu frontier. Zhang Qian carried out the mission and brought back new geographic information.",
+      "chinese": "汉武帝派出使团，希望越过匈奴边疆寻找盟友。张骞承担任务并带回新的地理资料。"
+    }
+  },
+  {
+    "fromID": "Q7225",
+    "toID": "Q280345",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/04/eac",
+    "explanation": {
+      "english": "Emperor Wu's sustained frontier campaigns provided the political and military context for the large expedition north of the Gobi.",
+      "chinese": "汉武帝持续推进边疆战事，使大规模出兵戈壁以北成为可能。"
+    }
+  },
+  {
+    "fromID": "Q751743",
+    "toID": "Q185043",
+    "relation": "accelerates",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/05/eac",
+    "explanation": {
+      "english": "The response to the uprising increased the importance of regional military commanders. Their rival power bases became important as Han authority weakened.",
+      "chinese": "应对黄巾起事的过程提高地方军事将领的地位。随着汉室权力衰退，各将领的区域根据地变得重要。"
+    }
+  },
+  {
+    "fromID": "Q830059",
+    "toID": "Q185043",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/05/eac",
+    "explanation": {
+      "english": "After Cao Cao was checked on the Yangtze, southern centers remained outside his rule and became a basis for the competing regimes.",
+      "chinese": "曹操在长江一带受阻后，南方中心仍在其统治之外，成为建立竞争政权的基础。"
+    }
+  },
+  {
+    "fromID": "Q185043",
+    "toID": "Q7352",
+    "relation": "respondsTo",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/05/eac",
+    "explanation": {
+      "english": "The Jin succeeded Wei and campaigned against Wu, the last of the divided kingdoms. Its victory ended the political division of this period.",
+      "chinese": "晋取代魏并进攻分立诸政权中最后一个吴国。胜利结束这一时期的政治分立。"
+    }
+  },
+  {
+    "fromID": "Q41866",
+    "toID": "Q187719",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/06/eusb",
+    "explanation": {
+      "english": "Justinian ordered legal commissions early in his reign. Their compilation and revision projects produced the code and related texts.",
+      "chinese": "查士丁尼在位初期设置法律委员会。汇编与修订工程产生法典和相关文本。"
+    }
+  },
+  {
+    "fromID": "Q41866",
+    "toID": "Q12506",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/essays/byzantium-ca-330-1453",
+    "explanation": {
+      "english": "The emperor's rebuilding program used court resources to construct the new Hagia Sophia and its large domed interior.",
+      "chinese": "皇帝的重建计划动用宫廷资源建造新的圣索菲亚大教堂及其穹顶空间。"
+    }
+  },
+  {
+    "fromID": "Q162665",
+    "toID": "Q12506",
+    "relation": "triggers",
+    "sourceURL": "https://www.metmuseum.org/essays/byzantium-ca-330-1453",
+    "explanation": {
+      "english": "The uprising destroyed an earlier church on the site. Its destruction created the immediate need for rebuilding.",
+      "chinese": "暴动毁掉原址教堂。教堂损毁直接产生重建需求。"
+    }
+  },
+  {
+    "fromID": "Q8575586",
+    "toID": "Q172077",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/06/wae",
+    "explanation": {
+      "english": "Umayyad authorities funded monumental works in their domains. Abd al-Malik's patronage made the Jerusalem project possible.",
+      "chinese": "倭马亚政权在统治区内资助大型工程。阿卜杜勒·马利克的资助使耶路撒冷建筑成为可能。"
+    }
+  },
+  {
+    "fromID": "Q8575586",
+    "toID": "Q5933860",
+    "relation": "triggers",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/06/wam",
+    "explanation": {
+      "english": "Organized opposition to Umayyad government grew in the eastern regions and supported the movement that replaced the dynasty.",
+      "chinese": "针对倭马亚统治的有组织反对力量在东部壮大，支持取代该王朝的运动。"
+    }
+  },
+  {
+    "fromID": "Q5933860",
+    "toID": "Q1191316",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/06/wam",
+    "explanation": {
+      "english": "The Abbasids shifted the political center toward Iraq after coming to power. Al-Mansur then commissioned a new seat of government at Baghdad.",
+      "chinese": "阿拔斯王朝执政后把政治中心转向伊拉克。曼苏尔随后命人在巴格达营建新的行政中心。"
+    }
+  },
+  {
+    "fromID": "Q7405",
+    "toID": "Q62454",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/06/eac",
+    "explanation": {
+      "english": "The Sui consolidated an imperial government in the north. It then used its resources to take the southern Chen capital.",
+      "chinese": "隋在北方建立并巩固帝国政府，继而动用资源攻取南方陈朝都城。"
+    }
+  },
+  {
+    "fromID": "Q62454",
+    "toID": "Q31347",
+    "relation": "enables",
+    "sourceURL": "https://whc.unesco.org/en/list/1443/",
+    "explanation": {
+      "english": "A unified court could coordinate transport across the northern and southern river basins. The expanded network linked earlier waterways over a longer distance.",
+      "chinese": "统一朝廷能够协调南北流域交通。扩展后的运河网把已有水道连接得更远。"
+    }
+  },
+  {
+    "fromID": "Q42063",
+    "toID": "Q1047061",
+    "relation": "enables",
+    "sourceURL": "https://whc.unesco.org/en/list/1442/",
+    "explanation": {
+      "english": "Texts and religious objects returned with Xuanzang supplied a purpose for building a pagoda at the Tang monastery.",
+      "chinese": "玄奘带回经籍与佛教物品，为唐代寺院修建佛塔提供用途。"
+    }
+  },
+  {
+    "fromID": "Q253774",
+    "toID": "Q783489",
+    "relation": "accelerates",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/06/eac",
+    "explanation": {
+      "english": "In the period following the An Lushan rebellion, stronger regional military rulers constrained the Tang court. One of those leaders eventually established Later Liang.",
+      "chinese": "安史之乱之后，地方军事领袖势力上升，对唐廷形成制约。后来其中一位领袖建立后梁。"
+    }
+  },
+  {
+    "fromID": "Q26493",
+    "toID": "Q200032",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/07/nc",
+    "explanation": {
+      "english": "The defeat of the Ghaznavids allowed the Seljuqs to establish wider rule. Their expansion eventually brought them into conflict with Byzantium in Anatolia.",
+      "chinese": "击败伽色尼王朝使塞尔柱人扩大统治。其扩张后来使他们在安纳托利亚与拜占庭发生冲突。"
+    }
+  },
+  {
+    "fromID": "Q200032",
+    "toID": "Q49964",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/07/waa",
+    "explanation": {
+      "english": "The Anatolian crisis contributed to later Byzantine appeals for western military support. Urban's 1095 call responded to that wider situation along with other concerns.",
+      "chinese": "安纳托利亚危机是后来拜占庭向西方求援的背景之一。乌尔班1095年的号召回应这一局势及其他关切。"
+    }
+  },
+  {
+    "fromID": "Q49964",
+    "toID": "Q456993",
+    "relation": "triggers",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/07/wae",
+    "explanation": {
+      "english": "The papal call helped recruit the expedition later known as the First Crusade. Its forces captured Jerusalem in 1099.",
+      "chinese": "教皇号召帮助组织后来的第一次十字军东征。十字军于1099年攻占耶路撒冷。"
+    }
+  },
+  {
+    "fromID": "Q1750892",
+    "toID": "Q1400402",
+    "relation": "triggers",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/07/waa",
+    "explanation": {
+      "english": "Latin occupation displaced the Byzantine court. Its successor state at Nicaea eventually recovered the capital.",
+      "chinese": "拉丁人占领导致拜占庭朝廷外迁。其尼西亚继承政权最终收复首都。"
+    }
+  },
+  {
+    "fromID": "Q12557",
+    "toID": "Q369560",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/07/nc",
+    "explanation": {
+      "english": "Mongol political unification enabled campaigns across Central and Western Asia. Hulegu's later campaign reached Baghdad.",
+      "chinese": "蒙古政治统一为横跨中亚与西亚的军事行动提供条件。旭烈兀后来的军事行动到达巴格达。"
+    }
+  },
+  {
+    "fromID": "Q12557",
+    "toID": "Q7313",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/07/eac",
+    "explanation": {
+      "english": "The imperial authority created after 1206 was the political framework inherited by Kublai. He adopted the Yuan dynastic name for his government.",
+      "chinese": "1206年之后建立的帝国权力构成忽必烈继承的政治制度。他为其政权定国号为元。"
+    }
+  },
+  {
+    "fromID": "Q5066",
+    "toID": "Q1326831",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/07/eac",
+    "explanation": {
+      "english": "Expansion by the new Jin state brought its forces into war with the Northern Song and eventually to Kaifeng.",
+      "chinese": "金朝新政权的扩张使其与北宋交战，最终进军开封。"
+    }
+  },
+  {
+    "fromID": "Q1326831",
+    "toID": "Q7489",
+    "relation": "triggers",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/07/eac",
+    "explanation": {
+      "english": "The capture of the former capital and reigning emperors forced surviving Song leaders to rebuild a court in the south.",
+      "chinese": "原都与皇帝被俘，使幸存宋室领袖在南方重建朝廷。"
+    }
+  },
+  {
+    "fromID": "Q7313",
+    "toID": "Q1078359",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/07/eac",
+    "explanation": {
+      "english": "The Yuan government pursued the conquest of remaining Song territory. The final Song force met defeat at Yamen in 1279.",
+      "chinese": "元朝继续征服宋朝余下地区。最后一支宋廷力量1279年在崖门战败。"
+    }
+  },
+  {
+    "fromID": "Q158075",
+    "toID": "Q157506",
+    "relation": "enables",
+    "sourceURL": "https://guides.loc.gov/martin-luther-priest-heretic-outlaw",
+    "explanation": {
+      "english": "Movable-type printing supported rapid reproduction of short texts. Decades later, printed copies helped spread the arguments of the Reformation.",
+      "chinese": "活字印刷支持快速复制短篇文字。数十年后，印本帮助宗教改革的论点广泛传播。"
+    }
+  },
+  {
+    "fromID": "Q130377",
+    "toID": "Q951383",
+    "relation": "enables",
+    "sourceURL": "https://www.marinha.pt/en/a-marinha/historia/servir-portugal/Pages/default.aspx",
+    "explanation": {
+      "english": "Dias' voyage showed European navigators a path around southern Africa. Da Gama used the route and continued across the Indian Ocean.",
+      "chinese": "迪亚士航行显示绕过非洲南端的可行路线。达·伽马循此线继续横跨印度洋。"
+    }
+  },
+  {
+    "fromID": "Q18280110",
+    "toID": "Q593267",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/08/cam",
+    "explanation": {
+      "english": "Early Spanish settlements after Columbus provided Caribbean bases for campaigns on the mainland. Indigenous alliances were also crucial to the specific outcome at Tenochtitlan.",
+      "chinese": "哥伦布远航后的早期西班牙聚落为大陆行动提供加勒比基地。原住民结盟也是特诺奇蒂特兰战局的重要因素。"
+    }
+  },
+  {
+    "fromID": "Q951383",
+    "toID": "Q3916279",
+    "relation": "enables",
+    "sourceURL": "https://whc.unesco.org/en/list/1110/",
+    "explanation": {
+      "english": "Portuguese ships entered existing Indian Ocean trade and gradually extended routes to East Asia. Macao became a port in this later network.",
+      "chinese": "葡萄牙船队进入已有的印度洋贸易，并逐步把航线扩展到东亚。澳门成为其后网络中的港口。"
+    }
+  },
+  {
+    "fromID": "Q3916279",
+    "toID": "Q233340",
+    "relation": "enables",
+    "sourceURL": "https://www.loc.gov/loc/lcib/1005/map.html",
+    "explanation": {
+      "english": "Macao served as an entry point for Jesuit visitors preparing to work in Ming China. Ricci later established a residence in Zhaoqing.",
+      "chinese": "澳门成为耶稣会人员进入明朝活动的入口。利玛窦后来在肇庆确立住处。"
+    }
+  },
+  {
+    "fromID": "Q233340",
+    "toID": "Q485541",
+    "relation": "enables",
+    "sourceURL": "https://www.loc.gov/loc/lcib/1005/map.html",
+    "explanation": {
+      "english": "Ricci's contacts with Chinese scholars developed over years of residence. Their exchange of knowledge supported the production of a Chinese world map.",
+      "chinese": "利玛窦在居住多年期间与中国学者建立联系。双方知识交流促成中文世界地图的制作。"
+    }
+  },
+  {
+    "fromID": "Q845981",
+    "toID": "Q1768303",
+    "relation": "enables",
+    "sourceURL": "https://www.rmg.co.uk/collections/objects/rmgc-object-14174",
+    "explanation": {
+      "english": "The earlier work provided a detailed Sun-centered model. Galileo used that model as one of the competing systems in his Dialogue.",
+      "chinese": "早前著作提供详细的日心模型。伽利略在《对话》中把它列为讨论的竞争体系之一。"
+    }
+  },
+  {
+    "fromID": "Q779311",
+    "toID": "Q205921",
+    "relation": "enables",
+    "sourceURL": "https://repository.si.edu/bitstream/handle/10088/7192/25years.pdf#page=56",
+    "explanation": {
+      "english": "Kepler's mathematical description of orbits posed a problem for later physics. Newton connected those regularities with his account of gravitation.",
+      "chinese": "开普勒关于轨道的数学描述为后来的物理学提出问题。牛顿用引力解释其中的规律。"
+    }
+  },
+  {
+    "fromID": "Q1457297",
+    "toID": "Q1768303",
+    "relation": "enables",
+    "sourceURL": "https://www.rmg.co.uk/collections/objects/rmgc-object-14174",
+    "explanation": {
+      "english": "Galileo's telescopic observations gave him new material for comparing astronomical systems. They became part of the evidence considered in his later work.",
+      "chinese": "望远镜观测给伽利略比较天文体系提供新材料，成为后续著作讨论的证据之一。"
+    }
+  },
+  {
+    "fromID": "Q1768303",
+    "toID": "Q2517983",
+    "relation": "triggers",
+    "sourceURL": "https://www.rmg.co.uk/collections/objects/rmgc-object-14174",
+    "explanation": {
+      "english": "The publication renewed the dispute over Galileo's treatment of the Copernican system. The Roman tribunal examined the case the following year.",
+      "chinese": "出版重新引发有关伽利略论述哥白尼体系的争议。罗马裁判机构于次年审理此案。"
+    }
+  },
+  {
+    "fromID": "Q374696",
+    "toID": "Q150995",
+    "relation": "triggers",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/09/euc",
+    "explanation": {
+      "english": "The Bohemian crisis helped open the Thirty Years' War. The later treaties ended that war after years of campaigns and negotiations.",
+      "chinese": "波希米亚危机促成三十年战争爆发。多年战事与谈判后，和约结束战争。"
+    }
+  },
+  {
+    "fromID": "Q80330",
+    "toID": "Q65088700",
+    "relation": "triggers",
+    "sourceURL": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/civilwar/key-dates/1640-1660/",
+    "explanation": {
+      "english": "The king's military defeat left him in the hands of opponents. A special court subsequently tried him.",
+      "chinese": "查理一世军事失利后落入对手之手。特别法庭其后对他进行审判。"
+    }
+  },
+  {
+    "fromID": "Q65088700",
+    "toID": "Q846848",
+    "relation": "enables",
+    "sourceURL": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/civilwar/key-dates/1640-1660/",
+    "explanation": {
+      "english": "Execution was followed by a period of republican government. Political difficulties after the Protectorate helped make the eventual Restoration possible.",
+      "chinese": "处决之后经历一段共和政体。护国政体之后的政治困难促成王政复辟成为可能。"
+    }
+  },
+  {
+    "fromID": "Q189508",
+    "toID": "Q219447",
+    "relation": "triggers",
+    "sourceURL": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/keydates/keydates1689-1714/",
+    "explanation": {
+      "english": "James II's exile opened a succession settlement. The resulting Parliament enacted limits and terms for the new monarchy.",
+      "chinese": "詹姆斯二世流亡使继承安排重新确定。该届议会以法律确立新君主制的条件与限制。"
+    }
+  },
+  {
+    "fromID": "Q1062546",
+    "toID": "Q488547",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/09/eac",
+    "explanation": {
+      "english": "A unified Later Jin state could concentrate resources on the northeastern frontier. Its forces defeated a Ming expedition at Sarhu.",
+      "chinese": "统一的后金能在东北边疆集中物资与人力。其军队在萨尔浒击败明军。"
+    }
+  },
+  {
+    "fromID": "Q1062546",
+    "toID": "Q8733",
+    "relation": "enables",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/09/eac",
+    "explanation": {
+      "english": "Hong Taiji inherited Later Jin institutions and extended their reach. He subsequently adopted the Qing dynastic name.",
+      "chinese": "皇太极继承后金制度并扩大其统治范围，随后改国号为清。"
+    }
+  },
+  {
+    "fromID": "Q2370784",
+    "toID": "Q4520158",
+    "relation": "triggers",
+    "sourceURL": "https://whc.unesco.org/en/list/439/",
+    "explanation": {
+      "english": "The capture of Beijing changed the military choices available to Wu Sangui. His alliance opened Shanhai Pass to Qing forces.",
+      "chinese": "北京失陷改变吴三桂的军事选择。他的结盟使清军得以通过山海关。"
+    }
+  },
+  {
+    "fromID": "Q33143",
+    "toID": "Q156211",
+    "relation": "triggers",
+    "sourceURL": "https://www.parliament.uk/about/living-heritage/transformingsociety/tradeindustry/slavetrade/key-dates/",
+    "explanation": {
+      "english": "Overseas and European warfare brought Britain, France and Spain into negotiations. Their settlement transferred several colonial possessions.",
+      "chinese": "海外与欧洲战事使英国、法国和西班牙进入谈判。和约涉及若干殖民地的转换。"
+    }
+  },
+  {
+    "fromID": "Q156211",
+    "toID": "Q1335777",
+    "relation": "enables",
+    "sourceURL": "https://www.archives.gov/milestone-documents/treaty-of-paris",
+    "explanation": {
+      "english": "Britain faced debt and new administrative costs after the peace settlement. Parliament sought new revenue in the North American colonies.",
+      "chinese": "和约后英国面对债务与新增行政开支。议会从北美殖民地寻求新收入。"
+    }
+  },
+  {
+    "fromID": "Q19024",
+    "toID": "Q127912",
+    "relation": "accelerates",
+    "sourceURL": "https://history.state.gov/milestones/all",
+    "explanation": {
+      "english": "British responses to the Boston protest helped strengthen coordinated colonial resistance. Independence was declared after the broader conflict became war.",
+      "chinese": "英国应对波士顿抗议的措施推动殖民地协调抵抗。更广泛的冲突发展成战争后，殖民地宣布独立。"
+    }
+  },
+  {
+    "fromID": "Q459447",
+    "toID": "Q217450",
+    "relation": "accelerates",
+    "sourceURL": "https://www.archives.gov/milestone-documents/treaty-of-paris",
+    "explanation": {
+      "english": "The surrender of Cornwallis weakened Britain's position in North America. Negotiations then led to a formal peace and recognition.",
+      "chinese": "康沃利斯投降削弱英国在北美的地位。随后谈判促成正式和平与承认。"
+    }
+  },
+  {
+    "fromID": "Q689128",
+    "toID": "Q17502440",
+    "relation": "triggers",
+    "sourceURL": "https://history.state.gov/milestones/all",
+    "explanation": {
+      "english": "The uprising began a sustained revolution which defeated renewed French control. Haitian leaders then declared independence.",
+      "chinese": "起事开启长期革命，并最终击败法国恢复统治的努力。海地领袖随后宣布独立。"
+    }
+  },
+  {
+    "fromID": "Q1825430",
+    "toID": "Q191282",
+    "relation": "triggers",
+    "sourceURL": "https://history.state.gov/milestones/1830-1860/china-1",
+    "explanation": {
+      "english": "The seizure and disposal of opium sharpened an existing dispute over trade. Britain cited it as a reason for intervention.",
+      "chinese": "查扣与销毁鸦片加剧已有通商争端。英国把它列为军事干预的理由。"
+    }
+  },
+  {
+    "fromID": "Q191282",
+    "toID": "Q238262",
+    "relation": "triggers",
+    "sourceURL": "https://history.state.gov/milestones/1830-1860/china-1",
+    "explanation": {
+      "english": "Military setbacks brought Qing officials and Britain to a peace settlement. The treaty set the main terms that ended the war.",
+      "chinese": "军事失利促使清朝官员与英国议和。条约规定结束战争的主要条件。"
+    }
+  },
+  {
+    "fromID": "Q238262",
+    "toID": "Q1326406",
+    "relation": "enables",
+    "sourceURL": "https://history.state.gov/milestones/1830-1860/china-1",
+    "explanation": {
+      "english": "The Treaty of Nanjing became a model for other treaty powers. The United States negotiated a separate treaty with comparable commercial terms.",
+      "chinese": "《南京条约》成为其他条约国的参照。美国单独谈判，取得相近通商条件。"
+    }
+  },
+  {
+    "fromID": "Q7169780",
+    "toID": "Q8707",
+    "relation": "accelerates",
+    "sourceURL": "https://history.state.gov/milestones/1830-1860/opening-to-japan",
+    "explanation": {
+      "english": "The opening to foreign shipping and later treaties raised political questions for the Tokugawa government. Those pressures contributed to the crisis preceding the Restoration.",
+      "chinese": "对外开放和后来签订的条约给德川幕府带来政治问题。这些压力是维新前危机的成因之一。"
+    }
+  },
+  {
+    "fromID": "Q8676",
+    "toID": "Q391358",
+    "relation": "enables",
+    "sourceURL": "https://www.archives.gov/milestone-documents/list",
+    "explanation": {
+      "english": "The Civil War gave Lincoln the wartime context for issuing the proclamation. It applied to designated areas in rebellion.",
+      "chinese": "美国内战为林肯发布战时宣言提供背景。宣言适用于指定的反叛地区。"
+    }
+  },
+  {
+    "fromID": "Q391358",
+    "toID": "Q175613",
+    "relation": "enables",
+    "sourceURL": "https://www.archives.gov/milestone-documents/list",
+    "explanation": {
+      "english": "The wartime proclamation made emancipation central to the Union cause. The later amendment created a nationwide constitutional rule.",
+      "chinese": "战时宣言使解放奴隶成为联邦的核心目标之一。后来的修正案确立全国适用的宪法规范。"
+    }
+  },
+  {
+    "fromID": "Q46083",
+    "toID": "Q154705",
+    "relation": "accelerates",
+    "sourceURL": "https://www.metmuseum.org/toah/ht/10/euwf",
+    "explanation": {
+      "english": "War strengthened agreement among German states to form a federation under Prussian leadership. The Empire was proclaimed before the fighting ended.",
+      "chinese": "战争强化德意志诸邦在普鲁士领导下组成联邦的共识。帝国在战事结束前宣告建立。"
+    }
+  },
+  {
+    "fromID": "Q418151",
+    "toID": "Q612577",
+    "relation": "triggers",
+    "sourceURL": "https://history.state.gov/milestones/1830-1860/china-2",
+    "explanation": {
+      "english": "Military pressure enabled several powers to demand new arrangements. Separate agreements were made at Tianjin.",
+      "chinese": "军事压力使数个列强得以要求新安排。各方在天津议定单独条约。"
+    }
+  },
+  {
+    "fromID": "Q178687",
+    "toID": "Q269655",
+    "relation": "triggers",
+    "sourceURL": "https://history.state.gov/milestones/1899-1913/portsmouth-treaty",
+    "explanation": {
+      "english": "Japan's military victory left the Qing negotiating from a weaker position. The treaty ended the war on the resulting terms.",
+      "chinese": "日本军事胜利使清朝处于较弱的谈判地位。条约按由此达成的条件结束战争。"
+    }
+  },
+  {
+    "fromID": "Q192050",
+    "toID": "Q917435",
+    "relation": "triggers",
+    "sourceURL": "https://www.iwm.org.uk/history/first-world-war",
+    "explanation": {
+      "english": "The assassination prompted Austria-Hungary to act against Serbia and drew other governments into a series of diplomatic decisions.",
+      "chinese": "刺杀事件促使奥匈帝国对塞尔维亚采取行动，并使其他政府卷入一系列外交决策。"
+    }
+  },
+  {
+    "fromID": "Q917435",
+    "toID": "Q190712",
+    "relation": "enables",
+    "sourceURL": "https://www.iwm.org.uk/history/first-world-war",
+    "explanation": {
+      "english": "The July Crisis turned into a wider war. German operations in France and the Allied counterattack followed as participants mobilized.",
+      "chinese": "七月危机演变为更广泛的战争。各方动员后，德军在法国行动，协约国展开反攻。"
+    }
+  },
+  {
+    "fromID": "Q253224",
+    "toID": "Q8736",
+    "relation": "enables",
+    "sourceURL": "https://history.state.gov/milestones/1914-1920/paris-peace",
+    "explanation": {
+      "english": "With fighting stopped by the armistice, delegates could negotiate a formal peace covering wider territorial and political questions.",
+      "chinese": "停战协定使战事停止，之后代表得以商谈处理更广泛领土与政治问题的正式和平。"
+    }
+  },
+  {
+    "fromID": "Q8736",
+    "toID": "Q38130",
+    "relation": "enables",
+    "sourceURL": "https://history.state.gov/milestones/1914-1920/league",
+    "explanation": {
+      "english": "The treaty incorporated the covenant of the League of Nations. Its ratification supplied part of the legal basis for the League's work.",
+      "chinese": "条约列入国际联盟盟约。批准程序为联盟运作提供部分法律基础。"
+    }
+  },
+  {
+    "fromID": "Q52418",
+    "toID": "Q16470",
+    "relation": "enables",
+    "sourceURL": "https://history.state.gov/milestones/1937-1945/war-time-conferences",
+    "explanation": {
+      "english": "The attack brought the United States into World War II. American forces subsequently participated in Allied planning and operations in western Europe.",
+      "chinese": "袭击使美国参加第二次世界大战。美军随后参加盟国在西欧的筹划与军事行动。"
+    }
+  },
+  {
+    "fromID": "Q696785",
+    "toID": "Q279790",
+    "relation": "enables",
+    "sourceURL": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ch/chinacountrystud00word/chinacountrystud00word.pdf#page=78",
+    "explanation": {
+      "english": "Japan had raised claims in Shandong in its earlier wartime demands. Those claims were contested at the Paris peace negotiations, whose decisions prompted the May Fourth protests.",
+      "chinese": "日本在战时提出二十一条时已主张山东权益。围绕这些权益的争议延续到巴黎和会，和会的处置引发五四抗议。"
+    }
+  },
+  {
+    "fromID": "Q219230",
+    "toID": "Q254599",
+    "relation": "triggers",
+    "sourceURL": "https://guides.loc.gov/sino-japanese-war-1937-1945/e-resources",
+    "explanation": {
+      "english": "The fighting following the Lugou Bridge clash spread beyond northern China. Shanghai then became a major battlefield.",
+      "chinese": "卢沟桥冲突后的战事扩大到华北以外，上海随后成为主要战场之一。"
+    }
+  },
+  {
+    "fromID": "Q161227",
+    "toID": "Q171328",
+    "relation": "enables",
+    "sourceURL": "https://history.state.gov/milestones/1937-1945/war-time-conferences",
+    "explanation": {
+      "english": "Allied leaders at Yalta agreed on arrangements for a forthcoming conference. Delegates later convened in San Francisco to finalize the Charter.",
+      "chinese": "盟国领袖在雅尔塔就筹备下一次会议达成安排。各国代表随后在旧金山完成宪章文本。"
+    }
+  },
+  {
+    "fromID": "Q151349",
+    "toID": "Q7184",
+    "relation": "accelerates",
+    "sourceURL": "https://history.state.gov/milestones/1945-1952/nato",
+    "explanation": {
+      "english": "The Berlin crisis intensified concerns about security in Western Europe. Several governments moved toward a collective defense agreement.",
+      "chinese": "柏林危机加剧对西欧安全的担忧。多个政府由此加快达成集体防御协议。"
+    }
+  },
+  {
+    "fromID": "Q4576",
+    "toID": "Q7184",
+    "relation": "enables",
+    "sourceURL": "https://history.state.gov/milestones/1945-1952/nato",
+    "explanation": {
+      "english": "Economic cooperation under the recovery program reinforced shared transatlantic interests. Parallel security initiatives eventually produced the treaty.",
+      "chinese": "恢复计划下的经济合作强化跨大西洋利益联系。并行的安全举措最终形成公约。"
+    }
+  },
+  {
+    "fromID": "Q69163529",
+    "toID": "Q56039",
+    "relation": "accelerates",
+    "sourceURL": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union",
+    "explanation": {
+      "english": "Once border crossings opened, negotiations and political changes moved more quickly toward reunification.",
+      "chinese": "边境口岸打开后，相关政治变化和谈判更快通向统一。"
+    }
+  },
+  {
+    "fromID": "Q862054",
+    "toID": "Q6269155",
+    "relation": "enables",
+    "sourceURL": "https://history.state.gov/milestones/1969-1976/rapprochement-china",
+    "explanation": {
+      "english": "The visit and the Shanghai Communiqué resumed senior political contact. Later negotiations established formal diplomatic relations.",
+      "chinese": "访问与《上海公报》恢复高级别政治往来。后续谈判建立正式外交关系。"
+    }
+  },
+  {
+    "fromID": "Q1205521",
+    "toID": "Q7494384",
+    "relation": "enables",
+    "sourceURL": "https://th.china-embassy.gov.cn/eng/ztbd/AboutChina/ChinaBriefing/EconomicDevelopment/200011/t20001115_1433266.htm",
+    "explanation": {
+      "english": "The reform program made experimentation with trade and investment policy possible. Shenzhen became a site for a special economic zone.",
+      "chinese": "改革使贸易与投资制度试验成为可能。深圳成为经济特区的一处试点。"
+    }
   }
 ]

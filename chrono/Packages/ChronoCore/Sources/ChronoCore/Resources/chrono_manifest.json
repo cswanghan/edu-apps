@@ -1,0 +1,21 @@
+{
+  "edition": "1.0.0",
+  "counts": {
+    "eras": 12,
+    "freeEras": 2,
+    "events": 300,
+    "connections": 100,
+    "questions": 36,
+    "references": 130,
+    "territorySnapshots": 24
+  },
+  "sha256": {
+    "eras_v1.json": "c7f0083af0e302eda35034e3601f4d2c5c4a1ae2098938a9c568d7aacb6a1c3d",
+    "events_v1.json": "4683b7899f6290b1ffabe6dd680cc615d4d02df3c9d09f8cc5f041dde0a403d4",
+    "causal_edges_v1.json": "56d973b28785d925708615df3238177e7ab4281220038227f678f17a7606b62d",
+    "quizzes_v1.json": "f108922a46a9a7796afb73b296e4b20162eff130a9d97fe33f85045ed0d947bb",
+    "references_v1.json": "92b5269d40bfe43c3e0657dec584673c0a3276d68d664fe73be5d1e00892bcd4",
+    "territories_v1.json": "2fbfeb91b7064480951d5284d9f3cfe9f2043baa64fa3e517b1b3bb1046c16ad",
+    "chrono.sqlite": "8e46e13fa1051299213362a9f6e349905e8a51a6185ef16ea8c1fc3145d27ad4"
+  }
+}

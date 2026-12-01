@@ -2,17 +2,23 @@ import EduContent
 import Foundation
 
 public struct CausalEdge: Codable, Equatable, Identifiable, Sendable {
+    public enum Relation: String, Codable, Sendable {
+        case triggers, enables, accelerates, respondsTo
+    }
+
     public let fromID: String
     public let toID: String
     public let sourceURL: URL
     public let explanation: ExhibitText
+    public let relation: Relation?
     public var id: String { "\(fromID)–\(toID)" }
 
-    public init(fromID: String, toID: String, sourceURL: URL, explanation: ExhibitText) {
+    public init(fromID: String, toID: String, sourceURL: URL, explanation: ExhibitText, relation: Relation? = nil) {
         self.fromID = fromID
         self.toID = toID
         self.sourceURL = sourceURL
         self.explanation = explanation
+        self.relation = relation
     }
 }
 

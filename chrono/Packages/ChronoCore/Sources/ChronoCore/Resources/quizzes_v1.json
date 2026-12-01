@@ -1,0 +1,806 @@
+{
+  "river-civilizations": [
+    {
+      "id": "river-civilizations-contemporary",
+      "kind": "alignment",
+      "anchorID": "Q192418",
+      "choices": [
+        "Q1178509",
+        "Q1057935",
+        "Q1051663"
+      ],
+      "correct": [
+        "Q1057935"
+      ],
+      "prompt": {
+        "english": "Which exhibit on the China track is closest in date to Djoser's pyramid?",
+        "chinese": "哪项中国史展陈与左塞尔阶梯金字塔年代最接近？"
+      },
+      "explanation": {
+        "english": "The Longshan exhibit is placed around 3000 BCE, nearer to the pyramid's approximate 2650 BCE date than the other options.",
+        "chinese": "龙山展陈约在前3000年，比其余选项更接近金字塔约前2650年的年代。"
+      }
+    },
+    {
+      "id": "river-civilizations-record-keeping",
+      "kind": "cause",
+      "anchorID": "Q401",
+      "choices": [
+        "Q5725",
+        "Q731494",
+        "Q1178509"
+      ],
+      "correct": [
+        "Q731494"
+      ],
+      "prompt": {
+        "english": "What created the local demand for the earliest Uruk accounts?",
+        "chinese": "什么变化在当地造成乌鲁克早期记账需求？"
+      },
+      "explanation": {
+        "english": "The growing city's public institutions tracked goods and work on clay tablets.",
+        "chinese": "发展中的城市公共机构用泥板记录物资与劳动。"
+      }
+    },
+    {
+      "id": "river-civilizations-early-chronology",
+      "kind": "order",
+      "anchorID": null,
+      "choices": [
+        "Q93304",
+        "Q1204909",
+        "Q37200"
+      ],
+      "correct": [
+        "Q1204909",
+        "Q37200",
+        "Q93304"
+      ],
+      "prompt": {
+        "english": "Put a walled center, a royal pyramid and a legal collection in time order.",
+        "chinese": "请按年代排列一处城址、一座王室金字塔和一部法律汇编。"
+      },
+      "explanation": {
+        "english": "Liangzhu, Khufu's pyramid and Hammurabi's collection belong to successively later periods.",
+        "chinese": "良渚、胡夫金字塔、汉谟拉比法律汇编分别属于由早到晚的三个时期。"
+      }
+    }
+  ],
+  "bronze-iron": [
+    {
+      "id": "bronze-iron-contemporary",
+      "kind": "alignment",
+      "anchorID": "Q1972397",
+      "choices": [
+        "Q270018",
+        "Q1279943",
+        "Q7256118"
+      ],
+      "correct": [
+        "Q7256118"
+      ],
+      "prompt": {
+        "english": "Which Chinese object is closest in date to the inscribed sarcophagus from Byblos?",
+        "chinese": "哪件中国器物与比布鲁斯有铭石棺年代最接近？"
+      },
+      "explanation": {
+        "english": "The Li gui is conventionally placed near 1046 BCE, about half a century before the Byblos exhibit.",
+        "chinese": "利簋通常定于前1046年前后，比比布鲁斯展陈约早半个世纪。"
+      }
+    },
+    {
+      "id": "bronze-iron-zhou-transition",
+      "kind": "cause",
+      "anchorID": "Q1069609",
+      "choices": [
+        "Q772613",
+        "Q1273506",
+        "Q26752"
+      ],
+      "correct": [
+        "Q1273506"
+      ],
+      "prompt": {
+        "english": "Which event opened the way for the Western Zhou to organize a new dynasty?",
+        "chinese": "哪项事件使西周能够建立新的王朝统治？"
+      },
+      "explanation": {
+        "english": "Victory at Muye allowed the Zhou to replace the Shang royal line.",
+        "chinese": "牧野取胜使周人得以取代商王室。"
+      }
+    },
+    {
+      "id": "bronze-iron-regional-centers",
+      "kind": "order",
+      "anchorID": null,
+      "choices": [
+        "Q849474",
+        "Q270018",
+        "Q1972397"
+      ],
+      "correct": [
+        "Q270018",
+        "Q1972397",
+        "Q849474"
+      ],
+      "prompt": {
+        "english": "Order these three pieces of evidence for changing regional societies.",
+        "chinese": "将反映区域社会变化的三项展陈由早到晚排列。"
+      },
+      "explanation": {
+        "english": "Fu Hao's burial predates the Byblos inscription, which predates the coalition at Qarqar.",
+        "chinese": "妇好墓早于比布鲁斯铭文，后者又早于卡尔卡尔联盟交战。"
+      }
+    }
+  ],
+  "axial-age": [
+    {
+      "id": "axial-age-contemporary",
+      "kind": "alignment",
+      "anchorID": "Q188468",
+      "choices": [
+        "Q4604",
+        "Q307066",
+        "Q7183"
+      ],
+      "correct": [
+        "Q307066"
+      ],
+      "prompt": {
+        "english": "Which China-track event is nearest to the traditional date of the first recorded Olympic contest?",
+        "chinese": "哪件中国史事件最接近传统记载中第一届奥林匹克竞赛的年份？"
+      },
+      "explanation": {
+        "english": "The Zhou moved east in 770 BCE, close to the Olympic tradition's date of 776 BCE.",
+        "chinese": "周王室前770年东迁，接近奥林匹克竞赛传统纪年的前776年。"
+      }
+    },
+    {
+      "id": "axial-age-alliances",
+      "kind": "cause",
+      "anchorID": "Q33745",
+      "choices": [
+        "Q10288",
+        "Q193235",
+        "Q87"
+      ],
+      "correct": [
+        "Q193235"
+      ],
+      "prompt": {
+        "english": "Which alliance had concentrated resources under Athens before the war with Sparta?",
+        "chinese": "与斯巴达开战之前，哪个同盟使资源进一步集中于雅典？"
+      },
+      "explanation": {
+        "english": "Athenian control over Delian League resources contributed to rivalry with Sparta and its allies.",
+        "chinese": "雅典控制提洛同盟资源，加深与斯巴达及其盟友的竞争。"
+      }
+    },
+    {
+      "id": "axial-age-early-to-imperial",
+      "kind": "order",
+      "anchorID": null,
+      "choices": [
+        "Q7183",
+        "Q31900",
+        "Q307066"
+      ],
+      "correct": [
+        "Q307066",
+        "Q31900",
+        "Q7183"
+      ],
+      "prompt": {
+        "english": "Order the Zhou court's move, Marathon and Qin unification.",
+        "chinese": "请按时间先后排列周王室东迁、马拉松战役与秦统一。"
+      },
+      "explanation": {
+        "english": "The years are 770, 490 and 221 BCE in that order.",
+        "chinese": "依次是前770年、前490年和前221年。"
+      }
+    }
+  ],
+  "classical-empires": [
+    {
+      "id": "classical-empires-contemporary",
+      "kind": "alignment",
+      "anchorID": "Q2411998",
+      "choices": [
+        "Q504769",
+        "Q830059",
+        "Q229235"
+      ],
+      "correct": [
+        "Q229235"
+      ],
+      "prompt": {
+        "english": "Which China-track event falls nearest to the Pompeii eruption?",
+        "chinese": "哪个中国史事件最接近庞贝火山喷发的年代？"
+      },
+      "explanation": {
+        "english": "The papermaking report of 105 CE is 26 years after the eruption in 79 CE.",
+        "chinese": "105年的造纸呈报比79年的火山喷发晚26年。"
+      }
+    },
+    {
+      "id": "classical-empires-octavian",
+      "kind": "cause",
+      "anchorID": "Q1405",
+      "choices": [
+        "Q504739",
+        "Q160387",
+        "Q174450"
+      ],
+      "correct": [
+        "Q160387"
+      ],
+      "prompt": {
+        "english": "Which battle defeated the last military rivals of Octavian before he became Augustus?",
+        "chinese": "屋大维获得奥古斯都尊号之前，在哪场战役击败最后的军事对手？"
+      },
+      "explanation": {
+        "english": "Actium ended the decisive contest with Antony and Cleopatra.",
+        "chinese": "亚克兴战役结束了与安东尼及克娄巴特拉的决定性争斗。"
+      }
+    },
+    {
+      "id": "classical-empires-routes-and-cities",
+      "kind": "order",
+      "anchorID": null,
+      "choices": [
+        "Q16869",
+        "Q197276",
+        "Q2411998"
+      ],
+      "correct": [
+        "Q197276",
+        "Q2411998",
+        "Q16869"
+      ],
+      "prompt": {
+        "english": "Place an embassy, an eruption and a new imperial capital in order.",
+        "chinese": "请按年代排列一次出使、一次火山喷发和一座新帝都。"
+      },
+      "explanation": {
+        "english": "Zhang Qian's embassy went west before Pompeii's eruption and Constantinople's dedication.",
+        "chinese": "张骞出使早于庞贝火山喷发和君士坦丁堡正式设都。"
+      }
+    }
+  ],
+  "silk-roads": [
+    {
+      "id": "silk-roads-contemporary",
+      "kind": "alignment",
+      "anchorID": "Q3044",
+      "choices": [
+        "Q494235",
+        "Q253774",
+        "Q9683"
+      ],
+      "correct": [
+        "Q253774"
+      ],
+      "prompt": {
+        "english": "Which China-track event is closest to Charlemagne's coronation?",
+        "chinese": "哪个中国史事件最接近查理曼加冕的年代？"
+      },
+      "explanation": {
+        "english": "The rebellion of 755 is 45 years before the coronation of 800.",
+        "chinese": "755年的安史之乱比800年的加冕早45年。"
+      }
+    },
+    {
+      "id": "silk-roads-rebuilding",
+      "kind": "cause",
+      "anchorID": "Q12506",
+      "choices": [
+        "Q131482",
+        "Q162665",
+        "Q5933860"
+      ],
+      "correct": [
+        "Q162665"
+      ],
+      "prompt": {
+        "english": "What destroyed the earlier church that Justinian's builders replaced?",
+        "chinese": "查士丁尼主持重建之前，什么毁掉了原来的教堂？"
+      },
+      "explanation": {
+        "english": "The Nika revolt damaged buildings in the capital and destroyed the earlier church on the site.",
+        "chinese": "尼卡暴动毁坏首都建筑，其中包括原址早前教堂。"
+      }
+    },
+    {
+      "id": "silk-roads-corridors-and-capitals",
+      "kind": "order",
+      "anchorID": null,
+      "choices": [
+        "Q1191316",
+        "Q1047061",
+        "Q62454"
+      ],
+      "correct": [
+        "Q62454",
+        "Q1047061",
+        "Q1191316"
+      ],
+      "prompt": {
+        "english": "Order the Sui conquest of Chen, the goose pagoda and the foundation of Baghdad.",
+        "chinese": "请排列隋灭陈、大雁塔兴建及巴格达建都的年代。"
+      },
+      "explanation": {
+        "english": "The selected events date to 589, 652 and 762.",
+        "chinese": "三个事件的年份分别是589、652和762。"
+      }
+    }
+  ],
+  "song-yuan": [
+    {
+      "id": "song-yuan-contemporary",
+      "kind": "alignment",
+      "anchorID": "Q12519",
+      "choices": [
+        "Q9903",
+        "Q7489",
+        "Q7313"
+      ],
+      "correct": [
+        "Q7313"
+      ],
+      "prompt": {
+        "english": "Which China-track event is closest to Magna Carta in date?",
+        "chinese": "哪件中国史事件发生的年份最接近《大宪章》？"
+      },
+      "explanation": {
+        "english": "The 1271 announcement of the Yuan name is closer to 1215 than the two other dates.",
+        "chinese": "1271年定国号为元，比另外两个年份更接近1215年。"
+      }
+    },
+    {
+      "id": "song-yuan-song-court",
+      "kind": "cause",
+      "anchorID": "Q7489",
+      "choices": [
+        "Q1151686",
+        "Q1326831",
+        "Q68695"
+      ],
+      "correct": [
+        "Q1326831"
+      ],
+      "prompt": {
+        "english": "What forced Song leaders to reestablish a court in the south?",
+        "chinese": "什么事件使宋朝领袖在南方重建朝廷？"
+      },
+      "explanation": {
+        "english": "Jin captured Kaifeng and two Song emperors, and Zhao Gou reestablished a court.",
+        "chinese": "金攻陷开封并俘获两位宋帝，赵构随后重建朝廷。"
+      }
+    },
+    {
+      "id": "song-yuan-borders-and-charters",
+      "kind": "order",
+      "anchorID": null,
+      "choices": [
+        "Q1078359",
+        "Q83224",
+        "Q12519"
+      ],
+      "correct": [
+        "Q83224",
+        "Q12519",
+        "Q1078359"
+      ],
+      "prompt": {
+        "english": "Order the Norman victory, the English charter and the final Song battle.",
+        "chinese": "请排列诺曼征服战役、英格兰宪章和南宋最后战事。"
+      },
+      "explanation": {
+        "english": "The Battle of Hastings came in 1066, Magna Carta in 1215 and Yamen in 1279.",
+        "chinese": "黑斯廷斯战役于1066年，《大宪章》于1215年，崖门之战于1279年。"
+      }
+    }
+  ],
+  "oceanic-voyages": [
+    {
+      "id": "oceanic-voyages-contemporary",
+      "kind": "alignment",
+      "anchorID": "Q160077",
+      "choices": [
+        "Q80290",
+        "Q1196236",
+        "Q816658"
+      ],
+      "correct": [
+        "Q1196236"
+      ],
+      "prompt": {
+        "english": "Which China-track event is nearest to the fall of Constantinople?",
+        "chinese": "哪个中国史事件最接近君士坦丁堡陷落的年代？"
+      },
+      "explanation": {
+        "english": "The Tumu Crisis of 1449 preceded the fall of Constantinople by four years.",
+        "chinese": "1449年的土木之变比君士坦丁堡陷落早四年。"
+      }
+    },
+    {
+      "id": "oceanic-voyages-tordesillas",
+      "kind": "cause",
+      "anchorID": "Q180897",
+      "choices": [
+        "Q160077",
+        "Q1134342",
+        "Q80290"
+      ],
+      "correct": [
+        "Q1134342"
+      ],
+      "prompt": {
+        "english": "Which document directly shaped the negotiations leading to the Treaty of Tordesillas?",
+        "chinese": "哪份文书直接影响《托尔德西里亚斯条约》的谈判？"
+      },
+      "explanation": {
+        "english": "The papal bull of 1493 preceded bilateral Spanish and Portuguese negotiation of another line.",
+        "chinese": "1493年教宗谕令颁布后，西班牙和葡萄牙另行谈判划线。"
+      }
+    },
+    {
+      "id": "oceanic-voyages-early-voyages",
+      "kind": "order",
+      "anchorID": null,
+      "choices": [
+        "Q18280110",
+        "Q80290",
+        "Q160077"
+      ],
+      "correct": [
+        "Q80290",
+        "Q160077",
+        "Q18280110"
+      ],
+      "prompt": {
+        "english": "Order the Forbidden City opening, the Ottoman conquest and Columbus's crossing.",
+        "chinese": "请排列紫禁城建成、奥斯曼攻占君士坦丁堡与哥伦布横渡的年代。"
+      },
+      "explanation": {
+        "english": "The highlighted dates are 1420, 1453 and 1492.",
+        "chinese": "这三项展陈年份分别为1420、1453及1492年。"
+      }
+    }
+  ],
+  "science-absolutism": [
+    {
+      "id": "science-absolutism-contemporary",
+      "kind": "alignment",
+      "anchorID": "Q205921",
+      "choices": [
+        "Q8733",
+        "Q696094",
+        "Q19133"
+      ],
+      "correct": [
+        "Q696094"
+      ],
+      "prompt": {
+        "english": "Which China-track event occurred closest to the publication of Newton's Principia?",
+        "chinese": "哪件中国史事件与牛顿《原理》发表的年份最接近？"
+      },
+      "explanation": {
+        "english": "The Treaty of Nerchinsk followed the 1687 publication by two years.",
+        "chinese": "《尼布楚条约》比1687年《原理》发表晚两年。"
+      }
+    },
+    {
+      "id": "science-absolutism-galileo",
+      "kind": "cause",
+      "anchorID": "Q2517983",
+      "choices": [
+        "Q1768303",
+        "Q868502",
+        "Q150995"
+      ],
+      "correct": [
+        "Q1768303"
+      ],
+      "prompt": {
+        "english": "Which publication immediately preceded the Roman tribunal's case against Galileo?",
+        "chinese": "罗马裁判机构审理伽利略案之前，哪本著作直接引发争议？"
+      },
+      "explanation": {
+        "english": "The 1632 Dialogue renewed the dispute and came under scrutiny the following year.",
+        "chinese": "1632年的《对话》重新引起争议，并在次年受到审查。"
+      }
+    },
+    {
+      "id": "science-absolutism-science-and-state",
+      "kind": "order",
+      "anchorID": null,
+      "choices": [
+        "Q205921",
+        "Q485541",
+        "Q4520158"
+      ],
+      "correct": [
+        "Q485541",
+        "Q4520158",
+        "Q205921"
+      ],
+      "prompt": {
+        "english": "Order the Chinese world map, the passage at Shanhai and Newton's book.",
+        "chinese": "排列中文世界地图刊行、通过山海关与牛顿著作的年代。"
+      },
+      "explanation": {
+        "english": "The map dates to 1602, Shanhai to 1644 and the Principia to 1687.",
+        "chinese": "地图在1602年、山海关事件在1644年、《原理》在1687年。"
+      }
+    }
+  ],
+  "industrial-atlantic": [
+    {
+      "id": "industrial-atlantic-contemporary",
+      "kind": "alignment",
+      "anchorID": "Q11698",
+      "choices": [
+        "Q1825430",
+        "Q699477",
+        "Q6722675"
+      ],
+      "correct": [
+        "Q6722675"
+      ],
+      "prompt": {
+        "english": "Which China-track event is closest to the signing of the U.S. Constitution?",
+        "chinese": "哪件中国史事件最接近美国宪法签署的年代？"
+      },
+      "explanation": {
+        "english": "The Macartney delegation arrived six years after the convention, in 1793.",
+        "chinese": "马戛尔尼使团于1793年抵达，比美国制宪会议晚六年。"
+      }
+    },
+    {
+      "id": "industrial-atlantic-treaty-ports",
+      "kind": "cause",
+      "anchorID": "Q238262",
+      "choices": [
+        "Q191282",
+        "Q997220",
+        "Q2617767"
+      ],
+      "correct": [
+        "Q191282"
+      ],
+      "prompt": {
+        "english": "What armed conflict was ended by the Treaty of Nanjing?",
+        "chinese": "《南京条约》结束哪一场战争？"
+      },
+      "explanation": {
+        "english": "The treaty ended the First Opium War and imposed new commercial terms.",
+        "chinese": "条约结束第一次鸦片战争，并规定新的通商条件。"
+      }
+    },
+    {
+      "id": "industrial-atlantic-three-signposts",
+      "kind": "order",
+      "anchorID": null,
+      "choices": [
+        "Q375044",
+        "Q193155",
+        "Q127912"
+      ],
+      "correct": [
+        "Q127912",
+        "Q193155",
+        "Q375044"
+      ],
+      "prompt": {
+        "english": "Order a declaration, a land treaty and a railway opening.",
+        "chinese": "请排列一次宣布独立、一次土地条约和一次铁路开通。"
+      },
+      "explanation": {
+        "english": "The events took place in 1776, 1803 and 1825.",
+        "chinese": "事件年份依次为1776、1803及1825年。"
+      }
+    }
+  ],
+  "states-empires": [
+    {
+      "id": "states-empires-contemporary",
+      "kind": "alignment",
+      "anchorID": "Q688605",
+      "choices": [
+        "Q269655",
+        "Q150229",
+        "Q1657621"
+      ],
+      "correct": [
+        "Q150229"
+      ],
+      "prompt": {
+        "english": "Which China-track development is closest to the date of the Wright brothers' first powered flight?",
+        "chinese": "哪件中国史事情的年代与莱特兄弟首次动力飞行最接近？"
+      },
+      "explanation": {
+        "english": "The Boxer movement exhibit is anchored to 1899, four years before the 1903 flight.",
+        "chinese": "义和团运动展陈以1899年为锚点，比1903年的飞行早四年。"
+      }
+    },
+    {
+      "id": "states-empires-shimonoseki",
+      "kind": "cause",
+      "anchorID": "Q269655",
+      "choices": [
+        "Q418151",
+        "Q178687",
+        "Q159950"
+      ],
+      "correct": [
+        "Q178687"
+      ],
+      "prompt": {
+        "english": "Which war produced the Treaty of Shimonoseki?",
+        "chinese": "哪场战争产生了《马关条约》？"
+      },
+      "explanation": {
+        "english": "The Qing and Japan signed the treaty after fighting in 1894–95.",
+        "chinese": "清朝与日本结束1894至1895年间的战事后签署该条约。"
+      }
+    },
+    {
+      "id": "states-empires-states-and-reform",
+      "kind": "order",
+      "anchorID": null,
+      "choices": [
+        "Q917709",
+        "Q7169780",
+        "Q8707"
+      ],
+      "correct": [
+        "Q7169780",
+        "Q8707",
+        "Q917709"
+      ],
+      "prompt": {
+        "english": "Place Perry's visit, the Meiji Restoration and the Hundred Days' Reform in order.",
+        "chinese": "请将佩里来航、明治维新和百日维新按时序排列。"
+      },
+      "explanation": {
+        "english": "They took place in 1853, 1868 and 1898.",
+        "chinese": "三者发生于1853、1868和1898年。"
+      }
+    }
+  ],
+  "world-wars": [
+    {
+      "id": "world-wars-contemporary",
+      "kind": "alignment",
+      "anchorID": "Q8736",
+      "choices": [
+        "Q696785",
+        "Q279790",
+        "Q2268189"
+      ],
+      "correct": [
+        "Q279790"
+      ],
+      "prompt": {
+        "english": "Which China-track event took place in the same year as the Versailles peace treaty?",
+        "chinese": "哪件中国史事件与凡尔赛和约发生在同一年？"
+      },
+      "explanation": {
+        "english": "Both belong to 1919, although the May Fourth protests preceded the treaty's signature.",
+        "chinese": "两者都在1919年，但五四抗议早于和约正式签署。"
+      }
+    },
+    {
+      "id": "world-wars-league-covenant",
+      "kind": "cause",
+      "anchorID": "Q38130",
+      "choices": [
+        "Q8736",
+        "Q253224",
+        "Q16470"
+      ],
+      "correct": [
+        "Q8736"
+      ],
+      "prompt": {
+        "english": "Which agreement included the League of Nations Covenant?",
+        "chinese": "哪项协定列入国际联盟盟约？"
+      },
+      "explanation": {
+        "english": "The Versailles treaty included the Covenant and supplied part of the League's legal foundation.",
+        "chinese": "凡尔赛条约列入盟约，为国际联盟提供部分法律基础。"
+      }
+    },
+    {
+      "id": "world-wars-diplomacy-at-war",
+      "kind": "order",
+      "anchorID": null,
+      "choices": [
+        "Q696894",
+        "Q192050",
+        "Q219230"
+      ],
+      "correct": [
+        "Q192050",
+        "Q219230",
+        "Q696894"
+      ],
+      "prompt": {
+        "english": "Order the Sarajevo attack, the Lugou Bridge clash and the Cairo Conference.",
+        "chinese": "请依次排列萨拉热窝刺杀、卢沟桥冲突和开罗会议。"
+      },
+      "explanation": {
+        "english": "These took place in 1914, 1937 and 1943.",
+        "chinese": "这些事件发生在1914、1937和1943年。"
+      }
+    }
+  ],
+  "cold-war": [
+    {
+      "id": "cold-war-contemporary",
+      "kind": "alignment",
+      "anchorID": "Q80811",
+      "choices": [
+        "Q1205521",
+        "Q49678",
+        "Q855055"
+      ],
+      "correct": [
+        "Q855055"
+      ],
+      "prompt": {
+        "english": "Which China-track event began closest to Sputnik's launch?",
+        "chinese": "哪个中国史事件的起点最接近斯普特尼克一号发射？"
+      },
+      "explanation": {
+        "english": "China's first Five-year Plan began in 1953, four years before Sputnik reached orbit.",
+        "chinese": "中国第一个五年计划始于1953年，比斯普特尼克一号进入轨道早四年。"
+      }
+    },
+    {
+      "id": "cold-war-diplomatic-contact",
+      "kind": "cause",
+      "anchorID": "Q6269155",
+      "choices": [
+        "Q862054",
+        "Q49678",
+        "Q855055"
+      ],
+      "correct": [
+        "Q862054"
+      ],
+      "prompt": {
+        "english": "Which trip reopened major diplomatic contacts before China and the United States normalized relations?",
+        "chinese": "中美关系正常化之前，哪一次访问恢复了重要外交接触？"
+      },
+      "explanation": {
+        "english": "Nixon's visit and the Shanghai Communiqué advanced a process that culminated in 1979.",
+        "chinese": "尼克松访问与《上海公报》推动了1979年建交前的外交进程。"
+      }
+    },
+    {
+      "id": "cold-war-orbits-and-borders",
+      "kind": "order",
+      "anchorID": null,
+      "choices": [
+        "Q69163529",
+        "Q171328",
+        "Q49678"
+      ],
+      "correct": [
+        "Q171328",
+        "Q49678",
+        "Q69163529"
+      ],
+      "prompt": {
+        "english": "Order a global charter, China's first satellite and the opening of Berlin's crossings.",
+        "chinese": "请排列联合国宪章、中国首颗卫星和柏林口岸开放的年代。"
+      },
+      "explanation": {
+        "english": "The years are 1945, 1970 and 1989.",
+        "chinese": "年份依次为1945、1970和1989年。"
+      }
+    }
+  ]
+}

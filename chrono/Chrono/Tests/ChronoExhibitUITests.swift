@@ -38,13 +38,65 @@ final class ChronoExhibitUITests: XCTestCase {
         let check = app.buttons["Check answer"]
         XCTAssertTrue(check.waitForExistence(timeout: 5))
         XCTAssertFalse(check.isEnabled)
-        app.buttons["Forbidden City completed"].tap()
-        app.buttons["Fall of Constantinople"].tap()
-        app.buttons["Columbus crosses the Atlantic"].tap()
+        app.buttons["The Ming emperor is captured in the Tumu Crisis"].tap()
         XCTAssertTrue(check.isEnabled)
         check.tap()
         XCTAssertTrue(app.staticTexts["Correct"].waitForExistence(timeout: 5))
         app.buttons["Continue"].tap()
         XCTAssertTrue(app.staticTexts["Question 2 of 3"].waitForExistence(timeout: 5))
+        app.buttons["Inter caetera issued"].tap()
+        check.tap()
+        XCTAssertTrue(app.staticTexts["Correct"].waitForExistence(timeout: 5))
+        app.buttons["Continue"].tap()
+        XCTAssertTrue(app.staticTexts["Question 3 of 3"].waitForExistence(timeout: 5))
+        app.buttons["Forbidden City completed"].tap()
+        app.buttons["Fall of Constantinople"].tap()
+        app.buttons["Columbus crosses the Atlantic"].tap()
+        check.tap()
+        XCTAssertTrue(app.staticTexts["Correct"].waitForExistence(timeout: 5))
+        app.buttons["Continue"].tap()
+        XCTAssertTrue(app.staticTexts["3 of 3 correct"].waitForExistence(timeout: 5))
     }
+
+    @MainActor
+    func testEraCatalogOpensFreeEraAndOffersProForLockedEra() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+
+        let browse = app.buttons["Browse eras"]
+        XCTAssertTrue(browse.waitForExistence(timeout: 10))
+        browse.tap()
+        let free = app.buttons["chrono.practice.axial-age"]
+        XCTAssertTrue(free.waitForExistence(timeout: 5))
+        if !free.isHittable { app.swipeUp() }
+        free.tap()
+        XCTAssertTrue(app.staticTexts["Question 1 of 3"].waitForExistence(timeout: 5))
+
+        app.buttons["Done"].tap()
+        browse.tap()
+        let locked = app.buttons["chrono.explore.river-civilizations"]
+        XCTAssertTrue(locked.waitForExistence(timeout: 5))
+        locked.tap()
+        XCTAssertTrue(app.staticTexts["Chrono Pro"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["Restore purchases"].exists)
+    }
+
+    @MainActor
+    func testOpenAReferencedHistoricalMapOutlineInTheFreeEra() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+
+        let atlas = app.buttons["Historical outlines"]
+        XCTAssertTrue(atlas.waitForExistence(timeout: 10))
+        atlas.tap()
+        let ming = app.buttons.containing(.staticText, identifier: "Great Ming").firstMatch
+        if !ming.isHittable { app.swipeUp() }
+        XCTAssertTrue(ming.waitForExistence(timeout: 5))
+        ming.tap()
+        XCTAssertTrue(atlas.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "1453")).firstMatch.exists)
+    }
+
 }

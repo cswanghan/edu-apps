@@ -31,7 +31,7 @@
 | 维度 | v1 范围（Must Have） | 明确不做（Out of Scope） |
 |---|---|---|
 | 历史体量 | 世界史 12 大时代 + 中国史平行对照轨；300 个原创结构化事件；100 条可跳转因果链（DAG） | 维基百科全文离线镜像、海量流水账年表 |
-| 离线地图 | Natural Earth Public Domain 110m 海岸线底图 + 24 个关键历史断面原创简化疆域多边形（复用 `EduGeo`） | 复制任何 GPL 历史地图库、高精度街区瓦片 |
+| 离线地图 | Natural Earth Public Domain 110m 海岸线底图 + 24 个关键历史断面简化疆域多边形（原创 / CC0，复用 `EduGeo`） | 复制任何 GPL 历史地图库、高精度街区瓦片 |
 | 检索与测验 | SQLite FTS5 全文检索（人物/地点/事件/年代）；每时代 3 题（共 36 题）时空排序与因果测验 | 在线搜索、UGC 社区投稿、用户自建词条 |
 | 时间边界 | 公元前 3500 年 – 公元 1991 年（学术共识明确的历史节点，附 Wikidata QID 与史学来源） | 当代争议政治议题、时政新闻点评 |
 
@@ -115,7 +115,7 @@ DualCanvasStageView（全屏地图 + 双轨时间轴双联画布，根视图）
 
 ### 4.1 引擎复用与模块分层
 - **复用 `EduCoreKit.EduGeo`**：
-  - `GeoJSONDecoder` 解析 Natural Earth 110m 陆地底图与自建历史疆域多边形；
+  - `GeoJSONDecoder` 解析 Natural Earth 110m 陆地底图与本地历史疆域多边形（原创 / CC0）；
   - `GeoProjection`（Equirectangular / NaturalEarth 近似投影）将经纬度映射至 Canvas 视口坐标；
   - `GeoHitTester`（BBox 预过滤 + Ray-Casting 点选命中）实现点击帝国疆域识别政权名称。
 - **`Packages/ChronoCore`（纯 Swift + 系统 `SQLite3`）**：
@@ -348,7 +348,7 @@ public struct TerritorySnapshot: Codable, Sendable, Identifiable, Equatable {
 1. 恰好 12 个时代（2 个 `isFreeTier == true`）、≥ 300 个结构化事件（世界史与中国史双轨均衡覆盖）、≥ 100 条因果边、每时代精确 3 题（共 36 题）；
 2. DAG 拓扑校验零环，且每条因果边满足 `from.yearStart <= to.yearStart`；
 3. 每个事件具备有效经纬度（`-90...90`, `-180...180`）、有效 `wikidataQID`（正则 `^Q[0-9]+$`）与非空三段简评；
-4. 所有疆域多边形均由本仓库脚本基于原创坐标生成，零外部 GPL 文件引用。
+4. 疆域多边形来自本仓库原创或明确以 CC0 发布的历史数据。转换脚本保留来源和适用年份。
 
 ---
 
@@ -380,7 +380,7 @@ public struct TerritorySnapshot: Codable, Sendable, Identifiable, Equatable {
 - **`PrivacyInfo.xcprivacy`**：声明 `NSPrivacyTracking: false`、`NSPrivacyCollectedDataTypes: []`，仅声明 `UserDefaults`（`CA92.1`）用于偏好与离线权益缓存。
 
 ### 8.2 版权与史学合规红线
-- **GPL-3.0 零容忍**：严禁使用 `aourednik/historical-basemaps` 的任何 GeoJSON 或代码，确保所有地理轮廓为 Public Domain Natural Earth 海岸线 + 原创历史势力范围矢量；
+- **GPL-3.0 零容忍**：严禁使用 `aourednik/historical-basemaps` 的任何 GeoJSON 或代码，确保所有地理轮廓为 Public Domain Natural Earth 海岸线 + 原创或 CC0 历史势力范围矢量；
 - **Wikipedia CC-BY-SA 隔离**：全部事件简评由团队依据 Wikidata（CC0）事实独立撰写，不复制维基百科正文，避免 Share-Alike 传染；
 - **App Store 1.1 & 4.3 合规**：客观中立历史参考表达，时间轴止于 1991 年学术共识清晰时期，杜绝当代政治争议；博物馆深棕羊皮纸美学 + 双联地图时间轴确保与全线其他 App 彻底差异化。
 
@@ -389,7 +389,7 @@ public struct TerritorySnapshot: Codable, Sendable, Identifiable, Equatable {
 ## 9. Codex 里程碑与单元测试用例清单
 
 ### 9.1 开发里程碑
-1. **M0 工程骨架与离线数据库构建脚本**：创建 `project.yml`、`Packages/ChronoCore`、`.storekit`、`PrivacyInfo.xcprivacy`、`coastlines_ne110m.geojson`、原创历史疆域多边形与 `scripts/build_chrono_db.py`，生成包含 12 时代 / 300 事件 / 100 因果链 / 36 测验题的 `chrono.sqlite` 并通过校验。
+1. **M0 工程骨架与离线数据库构建脚本**：创建 `project.yml`、`Packages/ChronoCore`、`.storekit`、`PrivacyInfo.xcprivacy`、`coastlines_ne110m.geojson`、原创或 CC0 历史疆域多边形与 `scripts/build_chrono_db.py`，生成包含 12 时代 / 300 事件 / 100 因果链 / 36 测验题的 `chrono.sqlite` 并通过校验。
 2. **M1 时间轴、因果 DAG、FTS5 与历史地图核心（`ChronoCore`）**：实现 `VirtualizedTimelineEngine`、`CausalDAG`、`HistoricalMapEngine`（对接 `EduGeo`）、`FTS5HistorySearchEngine` 与 `ChronoQuizEngine`，macOS `swift test` 覆盖率 ≥ 85%。
 3. **M2 全屏双联展陈画布 UI**：实现 `ChronoTokens`、`DualCanvasStageView`（上半动态地图 + 下半世界/中国双轨虚拟化时间轴，支持捏合三档缩放与年份双向联动）、`EraDrawerSheet`。
 4. **M3 羊皮纸事件卡、因果连线图、检索与测验**：实现 `EventExhibitionCardSheet`、`CausalDAGView`（可点击节点时空跳转）、`OfflineFTS5SearchSheet` 与 `EraChronoQuizView`。

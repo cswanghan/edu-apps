@@ -1,4 +1,5 @@
 import ChronoCore
+import EduStore
 import SwiftUI
 
 struct ChronoStageView: View {
@@ -9,6 +10,8 @@ struct ChronoStageView: View {
         _selected = State(initialValue: initial)
     }
     @State private var panel: Panel?
+    @State private var purchases = EntitlementManager(catalog: ChronoMembershipView.catalog)
+    @State private var mapYearOverride: Int?
     @State private var nearbyEvents: [HistoricalEvent] = []
     @State private var choosingLocation = false
 
@@ -16,14 +19,22 @@ struct ChronoStageView: View {
         case detail(HistoricalEvent)
         case search
         case settings
-        case quiz
+        case quiz(HistoricalEra)
+        case eras
+        case membership
+        case territories
+        case territory(HistoricalTerritory)
 
         var id: String {
             switch self {
             case .detail(let event): event.id
             case .search: "search"
             case .settings: "settings"
-            case .quiz: "quiz"
+            case .quiz(let era): "quiz-" + era.id
+            case .eras: "eras"
+            case .membership: "membership"
+            case .territories: "territories"
+            case .territory(let outline): "outline-" + outline.id
             }
         }
     }
@@ -48,6 +59,16 @@ struct ChronoStageView: View {
         }
         .background(ChronoPalette.umber.ignoresSafeArea())
         .foregroundStyle(ChronoPalette.ivory)
+        .task { try? await purchases.refresh() }
+        .task { await purchases.watchTransactions() }
+        .onChange(of: purchases.snapshot.isPro) { _, hasAccess in
+            if !hasAccess, let era = selectedEra, !canOpen(era),
+               let free = HistoricalEra.catalog.first(where: { $0.isFreeTier }),
+               let event = HistoricalExhibit.events.first(where: { free.years.contains($0.year) }) {
+                select(event)
+                panel = nil
+            }
+        }
         .sheet(item: $panel) { panel in
             NavigationStack {
                 switch panel {
@@ -55,12 +76,26 @@ struct ChronoStageView: View {
                     ExhibitDetailView(event: event, openConnection: open)
                         .toolbar { dismissButton }
                 case .search:
-                    ExhibitSearchView(onSelect: { selected = $0 }, openConnection: open)
+                    ExhibitSearchView(
+                        onSelect: select, openConnection: open,
+                        canOpen: { event in
+                            HistoricalEra.containing(event.year).map(canOpen) ?? false
+                        },
+                        unlock: { self.panel = .membership }
+                    )
                         .toolbar { dismissButton }
                 case .settings:
                     settings.toolbar { dismissButton }
-                case .quiz:
-                    VoyageQuizView().toolbar { dismissButton }
+                case .quiz(let era):
+                    EraQuizView(era: era).toolbar { dismissButton }
+                case .eras:
+                    eras.toolbar { dismissButton }
+                case .membership:
+                    ChronoMembershipView(store: purchases).toolbar { dismissButton }
+                case .territories:
+                    territories.toolbar { dismissButton }
+                case .territory(let outline):
+                    territory(outline).toolbar { dismissButton }
                 }
             }
             .tint(ChronoPalette.bronze)
@@ -73,17 +108,35 @@ struct ChronoStageView: View {
         }
     }
 
+    private var mapYear: Int { mapYearOverride ?? selected.year }
+
+    private var selectedEra: HistoricalEra? { HistoricalEra.containing(selected.year) }
+
+    private var currentEvents: [HistoricalEvent] {
+        guard let era = selectedEra else { return [] }
+        return HistoricalExhibit.events.filter { era.years.contains($0.year) }
+    }
+
     private var header: some View {
-        HStack(spacing: 12) {
+        HStack(spacing: 3) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(chronoYear(selected.year, locale: locale))
+                Text(chronoDate(selected, locale: locale))
                     .font(.footnote.monospacedDigit())
                     .foregroundStyle(ChronoPalette.sand)
                 Text("app.name")
                     .font(.system(.title2, design: .serif, weight: .semibold))
                     .accessibilityAddTraits(.isHeader)
             }
-            Spacer()
+            Spacer(minLength: 3)
+            Button {
+                panel = .eras
+            } label: {
+                Image(systemName: "books.vertical")
+                    .frame(width: 44, height: 44)
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(ChronoPalette.bronze)
+            .accessibilityLabel("Browse eras")
             Button {
                 panel = .search
             } label: {
@@ -95,7 +148,7 @@ struct ChronoStageView: View {
             .foregroundStyle(ChronoPalette.bronze)
             .accessibilityLabel("Search events")
             Button {
-                panel = .quiz
+                if let era = selectedEra { practice(era) }
             } label: {
                 Image(systemName: "list.bullet.rectangle")
                     .frame(width: 44, height: 44)
@@ -119,7 +172,10 @@ struct ChronoStageView: View {
     }
 
     private var map: some View {
-        ExhibitMapView(selected: selected) { events in
+        ExhibitMapView(
+            selected: selected, events: currentEvents, year: mapYear,
+            showTerritory: { panel = .territory($0) }
+        ) { events in
             if events.count == 1, let event = events.first {
                 open(event)
             } else if !events.isEmpty {
@@ -134,28 +190,113 @@ struct ChronoStageView: View {
         }
         .overlay(alignment: .bottomLeading) {
             VStack(alignment: .leading, spacing: 3) {
-                Text(chronoYear(selected.year, locale: locale))
+                Text(mapYearOverride == nil ? chronoDate(selected, locale: locale) : chronoYear(mapYear, locale: locale))
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(ChronoPalette.bronze)
-                Text(selected.place.localized(locale))
-                    .font(.headline)
+                if mapYearOverride == nil {
+                    Text(selected.place.localized(locale)).font(.headline)
+                }
             }
             .padding(10)
             .background(ChronoPalette.umber)
             .padding(12)
             .allowsHitTesting(false)
         }
+        .overlay(alignment: .topLeading) {
+            Button {
+                panel = .territories
+            } label: {
+                Label("Historical outlines", systemImage: "map")
+                    .font(.caption.weight(.medium))
+                    .padding(.horizontal, 8)
+                    .frame(minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(ChronoPalette.bronze)
+            .padding(4)
+        }
     }
 
     private var timeline: some View {
-        ChronoTimelineView(selected: $selected) {
-            panel = .detail(selected)
+        ChronoTimelineView(selected: Binding(get: { selected }, set: select), events: currentEvents) {
+            open(selected)
         }
+    }
+
+    private var eras: some View {
+        List(HistoricalEra.catalog) { era in
+            Section {
+                Button {
+                    guard canOpen(era) else { panel = .membership; return }
+                    guard let event = HistoricalExhibit.events.first(where: { era.years.contains($0.year) }) else { return }
+                    select(event)
+                    panel = nil
+                } label: {
+                    Label("Explore era", systemImage: canOpen(era) ? "clock" : "lock")
+                }
+                .accessibilityIdentifier("chrono.explore." + era.id)
+                Button("Practice this era") { practice(era) }
+                    .accessibilityIdentifier("chrono.practice." + era.id)
+            } header: {
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(era.title.localized(locale))
+                    Text(chronoYear(era.startYear, locale: locale) + " – " + chronoYear(era.endYear, locale: locale))
+                        .font(.caption.monospacedDigit())
+                }
+            }
+        }
+        .navigationTitle("Browse eras")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private var territories: some View {
+        List(HistoricalTerritories.snapshots) { outline in
+            let era = HistoricalEra.containing(outline.referenceYear)
+            Button {
+                guard let era, canOpen(era) else { panel = .membership; return }
+                let anchor = HistoricalExhibit.events
+                    .filter { era.years.contains($0.year) }
+                    .min { abs($0.year - outline.referenceYear) < abs($1.year - outline.referenceYear) }
+                guard let anchor else { return }
+                select(anchor)
+                mapYearOverride = outline.referenceYear
+                panel = nil
+            } label: {
+                HStack {
+                    Text(outline.name.localized(locale))
+                    Spacer()
+                    Text(chronoYear(outline.referenceYear, locale: locale)).monospacedDigit()
+                    if let era, !canOpen(era) { Image(systemName: "lock") }
+                }
+            }
+        }
+        .navigationTitle("Historical outlines")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func territory(_ outline: HistoricalTerritory) -> some View {
+        Form {
+            Section {
+                Text(chronoYear(outline.startYear, locale: locale) + " – " +
+                     chronoYear(outline.exclusiveEndYear - 1, locale: locale))
+                    .monospacedDigit()
+                Text("Approximate historical extent for the available map years.")
+                if let source = HistoricalTerritories.sourceURL {
+                    Link("OpenHistoricalMap · CC0", destination: source)
+                }
+                if let wikidata = outline.wikidataURL {
+                    Link("Wikidata", destination: wikidata)
+                }
+            }
+        }
+        .navigationTitle(outline.name.localized(locale))
+        .navigationBarTitleDisplayMode(.inline)
     }
 
     private var settings: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 15) {
+                Button("Chrono Pro") { panel = .membership }.frame(minHeight: 44)
                 let language = locale.language.languageCode?.identifier == "zh" ? "" : "#english"
                 if let privacy = URL(string: "https://eduapps-support.pages.dev/chrono/privacy" + language),
                    let support = URL(string: "https://eduapps-support.pages.dev/chrono/" + language) {
@@ -177,16 +318,40 @@ struct ChronoStageView: View {
         .navigationBarTitleDisplayMode(.inline)
     }
 
+    private func canOpen(_ era: HistoricalEra) -> Bool {
+        era.isFreeTier || purchases.snapshot.isPro
+    }
+
+    private func practice(_ era: HistoricalEra) {
+        panel = canOpen(era) ? .quiz(era) : .membership
+    }
+
     private func open(_ event: HistoricalEvent) {
-        selected = event
+        guard let era = HistoricalEra.containing(event.year), canOpen(era) else {
+            panel = .membership
+            return
+        }
+        select(event)
         panel = .detail(event)
+    }
+
+    private func select(_ event: HistoricalEvent) {
+        selected = event
+        mapYearOverride = nil
     }
 
 }
 
 private struct ExhibitMapView: View {
     let selected: HistoricalEvent
+    let events: [HistoricalEvent]
+    let year: Int
+    let showTerritory: (HistoricalTerritory) -> Void
     let onSelect: ([HistoricalEvent]) -> Void
+    @State private var zoom = 1.0
+    @State private var offset = CGSize.zero
+    @GestureState private var pinch = 1.0
+    @GestureState private var drag = CGSize.zero
 
     private static let land: [[[[Double]]]] = {
         guard let url = Bundle.main.url(forResource: "NaturalEarthLand", withExtension: "json"),
@@ -196,6 +361,11 @@ private struct ExhibitMapView: View {
 
     var body: some View {
         GeometryReader { geometry in
+            let scale = min(5, max(1, zoom * pinch))
+            let translation = clamped(
+                CGSize(width: offset.width + drag.width, height: offset.height + drag.height),
+                in: geometry.size, scale: scale
+            )
             Canvas { context, size in
                 let coast = Path { path in
                     for polygon in Self.land {
@@ -212,7 +382,20 @@ private struct ExhibitMapView: View {
                 }
                 context.fill(coast, with: .color(ChronoPalette.land), style: FillStyle(eoFill: true))
                 context.stroke(coast, with: .color(ChronoPalette.coast), lineWidth: 0.8)
-                for event in HistoricalExhibit.events {
+                for outline in HistoricalTerritories.active(at: year) {
+                    let extent = Path { path in
+                        for polygon in outline.feature.polygons {
+                            let vertices = polygon.outer.points.map { coordinate in
+                                ExhibitPoint(longitude: coordinate.longitude, latitude: coordinate.latitude).scaled(to: size)
+                            }
+                            path.addLines(vertices)
+                            path.closeSubpath()
+                        }
+                    }
+                    context.fill(extent, with: .color(ChronoPalette.bronze.opacity(0.35)), style: FillStyle(eoFill: true))
+                    context.stroke(extent, with: .color(ChronoPalette.bronze.opacity(0.8)), lineWidth: 0.9)
+                }
+                for event in events {
                     let point = event.point.scaled(to: size)
                     let radius: CGFloat = event == selected ? 5 : 2.5
                     let dotRect = CGRect(x: point.x - radius, y: point.y - radius, width: radius * 2, height: radius * 2)
@@ -223,13 +406,45 @@ private struct ExhibitMapView: View {
                     }
                 }
             }
+            .scaleEffect(scale)
+            .offset(translation)
+            .frame(width: geometry.size.width, height: geometry.size.height)
             .background(ChronoPalette.walnut)
             .contentShape(.rect)
             .gesture(SpatialTapGesture().onEnded { value in
                 guard geometry.size.width > 0, geometry.size.height > 0 else { return }
-                let point = ExhibitPoint(x: value.location.x / geometry.size.width, y: value.location.y / geometry.size.height)
-                onSelect(HistoricalExhibit.nearbyEvents(at: point, maxDistance: 0.055))
+                let point = ExhibitPoint(
+                    x: (value.location.x - translation.width - geometry.size.width / 2) / (scale * geometry.size.width) + 0.5,
+                    y: (value.location.y - translation.height - geometry.size.height / 2) / (scale * geometry.size.height) + 0.5
+                )
+                let visibleIDs = Set(events.map(\.id))
+                let nearby = HistoricalExhibit.nearbyEvents(at: point, maxDistance: 0.04)
+                    .filter { visibleIDs.contains($0.id) }
+                if !nearby.isEmpty {
+                    onSelect(nearby)
+                } else if let outline = HistoricalTerritories.hit(at: point, year: year).first {
+                    showTerritory(outline)
+                }
             })
+            .simultaneousGesture(
+                MagnifyGesture()
+                    .updating($pinch) { value, state, _ in state = value.magnification }
+                    .onEnded { value in
+                        zoom = min(5, max(1, zoom * value.magnification))
+                        offset = clamped(offset, in: geometry.size, scale: zoom)
+                    }
+            )
+            .simultaneousGesture(
+                DragGesture(minimumDistance: 10)
+                    .updating($drag) { value, state, _ in state = value.translation }
+                    .onEnded { value in
+                        let delta = value.translation
+                        offset = clamped(
+                            CGSize(width: offset.width + delta.width, height: offset.height + delta.height),
+                            in: geometry.size, scale: zoom
+                        )
+                    }
+            )
             .overlay(alignment: .topTrailing) {
                 Text(Self.land.isEmpty ? "Coastline unavailable" : "Natural Earth · 1:110m")
                     .font(.caption)
@@ -241,6 +456,12 @@ private struct ExhibitMapView: View {
         .clipped()
         .accessibilityHidden(true)
     }
+
+    private func clamped(_ offset: CGSize, in size: CGSize, scale: Double) -> CGSize {
+        let x = size.width * (scale - 1) / 2
+        let y = size.height * (scale - 1) / 2
+        return CGSize(width: min(x, max(-x, offset.width)), height: min(y, max(-y, offset.height)))
+    }
 }
 
 private struct ExhibitSearchView: View {
@@ -248,15 +469,23 @@ private struct ExhibitSearchView: View {
     @State private var query = ""
     let onSelect: (HistoricalEvent) -> Void
     let openConnection: (HistoricalEvent) -> Void
+    let canOpen: (HistoricalEvent) -> Bool
+    let unlock: () -> Void
 
     var body: some View {
         let matches = HistoricalExhibit.search(query)
         List(matches) { event in
-            NavigationLink {
-                ExhibitDetailView(event: event, openConnection: openConnection)
-                    .onAppear { onSelect(event) }
-            } label: {
-                LabeledContent(event.title.localized(locale), value: chronoYear(event.year, locale: locale))
+            if canOpen(event) {
+                NavigationLink {
+                    ExhibitDetailView(event: event, openConnection: openConnection)
+                        .onAppear { onSelect(event) }
+                } label: {
+                    LabeledContent(event.title.localized(locale), value: chronoDate(event, locale: locale))
+                }
+            } else {
+                Button(action: unlock) {
+                    Label(event.title.localized(locale), systemImage: "lock")
+                }
             }
         }
         .overlay {
@@ -265,7 +494,7 @@ private struct ExhibitSearchView: View {
             }
         }
         .navigationTitle("Search events")
-        .searchable(text: $query, prompt: "Event, place, or year")
+        .searchable(text: $query, placement: .navigationBarDrawer(displayMode: .always), prompt: "Event, place, or year")
     }
 }
 
@@ -277,7 +506,7 @@ private struct ExhibitDetailView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 18) {
-                Text("\(chronoYear(event.year, locale: locale)) · \(event.place.localized(locale))")
+                Text("\(chronoDate(event, locale: locale)) · \(event.place.localized(locale))")
                     .font(.subheadline.monospacedDigit())
                 Text(event.title.localized(locale))
                     .font(.system(.largeTitle, design: .serif, weight: .semibold))
@@ -314,6 +543,14 @@ private struct ExhibitDetailView: View {
                         }
                     }
                 }
+                if !event.references.isEmpty {
+                    Divider()
+                    Text("Historical sources").font(.headline)
+                    ForEach(event.references) { reference in
+                        Link(reference.title.localized(locale), destination: reference.url)
+                            .underline()
+                    }
+                }
                 if let source = event.source {
                     Link("Wikidata · \(event.id)", destination: source)
                         .foregroundStyle(ChronoPalette.ink)
@@ -341,7 +578,7 @@ private struct ExhibitDetailView: View {
     }
 }
 
-private enum ChronoPalette {
+enum ChronoPalette {
     static let umber = Color(red: 28/255, green: 23/255, blue: 19/255)
     static let walnut = Color(red: 40/255, green: 33/255, blue: 27/255)
     static let land = Color(red: 54/255, green: 45/255, blue: 36/255)
@@ -367,8 +604,14 @@ private func chronoYear(_ year: Int, locale: Locale) -> String {
     year < 0 ? String(localized: "\(abs(year)) BCE", locale: locale) : String(year)
 }
 
+func chronoDate(_ event: HistoricalEvent, locale: Locale) -> String {
+    let year = chronoYear(event.year, locale: locale)
+    return event.approximate == true ? String(localized: "About \(year)", locale: locale) : year
+}
+
 private struct ChronoTimelineView: View {
     @Binding var selected: HistoricalEvent
+    let events: [HistoricalEvent]
     let showDetail: () -> Void
     @Environment(\.locale) private var locale
     @State private var scale: TimelineEngine.Scale = .century
@@ -377,7 +620,7 @@ private struct ChronoTimelineView: View {
     @ScaledMetric(relativeTo: .subheadline) private var laneHeight = 65.0
     @ScaledMetric(relativeTo: .footnote) private var rulerHeight = 22.0
 
-    private let engine = TimelineEngine(events: HistoricalExhibit.events)
+    private var engine: TimelineEngine { TimelineEngine(events: events) }
 
     var body: some View {
         ScrollView {
@@ -414,6 +657,15 @@ private struct ChronoTimelineView: View {
                                 }
                                 .padding(.trailing, 12)
                             }
+                            .simultaneousGesture(MagnifyGesture(minimumScaleDelta: 0.15).onEnded { value in
+                                let scales = TimelineEngine.Scale.allCases
+                                guard let index = scales.firstIndex(of: scale) else { return }
+                                if value.magnification > 1.15, index + 1 < scales.count {
+                                    scale = scales[index + 1]
+                                } else if value.magnification < 0.85, index > 0 {
+                                    scale = scales[index - 1]
+                                }
+                            })
                             .onAppear { proxy.scrollTo("year-" + selected.id, anchor: .center) }
                             .onChange(of: selected.id) { _, id in proxy.scrollTo("year-" + id, anchor: .center) }
                             .onChange(of: scale) { _, _ in proxy.scrollTo("year-" + selected.id, anchor: .center) }
@@ -480,7 +732,7 @@ private struct ChronoTimelineView: View {
                     selected = event
                 } label: {
                     VStack(alignment: .leading, spacing: 3) {
-                        Text(chronoYear(event.year, locale: locale))
+                        Text(chronoDate(event, locale: locale))
                             .font(.caption.monospacedDigit())
                             .foregroundStyle(ChronoPalette.sand)
                         Text(event.title.localized(locale))

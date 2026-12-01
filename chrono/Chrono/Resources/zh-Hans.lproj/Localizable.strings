@@ -37,3 +37,27 @@
 "Correct answer" = "正确答案";
 "Privacy policy" = "隐私政策";
 "Technical support" = "技术支持";
+
+"Browse eras" = "浏览时代";
+"Explore era" = "探索本时代";
+"Practice this era" = "练习本时代";
+"Historical sources" = "史料来源";
+"Source" = "来源";
+"About %@" = "约%@";
+"Chrono Pro" = "时序 Pro";
+"chrono.pro.benefits" = "解锁全部十二个时代、三百条展陈、因果关联与三十六道测验。";
+"chrono.pro.active" = "时序 Pro 已解锁";
+"chrono.pro.unavailable" = "暂时无法载入价格，请稍后再试。";
+"chrono.pro.reload" = "重新载入";
+"chrono.pro.monthly" = "月度订阅";
+"chrono.pro.yearly" = "年度订阅";
+"chrono.pro.lifetime" = "终身买断";
+"chrono.pro.renewal" = "月度及年度方案自动续订，可在 Apple 账户设置中管理。买断只收费一次。";
+"chrono.pro.restore" = "恢复购买";
+"chrono.pro.restored" = "时序 Pro 已恢复。";
+"chrono.pro.none" = "当前账户没有时序 Pro 购买。";
+"chrono.pro.failed" = "暂时无法处理，请重试。";
+"chrono.pro.pending" = "正在等待 Apple 批准购买。";
+"chrono.pro.terms" = "使用条款";
+"Historical outlines" = "历史疆域";
+"Approximate historical extent for the available map years." = "所示年份的大致疆域范围。";

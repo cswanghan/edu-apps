@@ -41,6 +41,12 @@ public struct HistoricalEvent: Codable, Identifiable, Equatable, Sendable {
     public let context: ExhibitText
     public let event: ExhibitText
     public let consequence: ExhibitText
+    public var approximate: Bool? = nil
+    public var referenceIDs: [String]? = nil
+
+    public var references: [HistoryReference] {
+        (referenceIDs ?? []).compactMap { HistoryReference.byID[$0] }
+    }
 
     public var point: ExhibitPoint { ExhibitPoint(longitude: longitude, latitude: latitude) }
     public var source: URL? { URL(string: "https://www.wikidata.org/wiki/\(id)") }
@@ -58,14 +64,19 @@ public enum HistoricalExhibit {
     }
 
     public static func searchIndexed(_ query: String) throws -> [HistoricalEvent] {
+        let query = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        let exactYear = Int(query).flatMap { (-3500...1991).contains($0) ? $0 : nil }
         let tokens = SearchTerms.make(query)
         guard !tokens.isEmpty else { return [] }
         guard let url = Bundle.module.url(forResource: "chrono", withExtension: "sqlite") else {
             throw ContentError.resourceMissing("chrono.sqlite")
         }
+        let statement = exactYear != nil
+            ? "SELECT event_id FROM events_fts WHERE year_label = ? ORDER BY event_id"
+            : "SELECT event_id FROM events_fts WHERE events_fts MATCH ? ORDER BY bm25(events_fts) LIMIT 80"
         let rows = try ReadOnlySQLite.query(
-            "SELECT event_id FROM events_fts WHERE events_fts MATCH ? ORDER BY bm25(events_fts) LIMIT 80",
-            parameters: [tokens.joined(separator: " AND ")],
+            statement,
+            parameters: [exactYear.map(String.init) ?? tokens.joined(separator: " AND ")],
             at: url
         )
         let eventsByID = Dictionary(uniqueKeysWithValues: events.map { ($0.id, $0) })

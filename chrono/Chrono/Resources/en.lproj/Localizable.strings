@@ -1,3 +1,18 @@
 "app.name" = "Chrono";
 "Privacy policy" = "Privacy policy";
 "Technical support" = "Technical support";
+
+"chrono.pro.benefits" = "Unlock all 12 eras, 300 exhibits, documented connections, and 36 quiz questions.";
+"chrono.pro.active" = "Chrono Pro is active";
+"chrono.pro.unavailable" = "Prices are unavailable right now. Try again shortly.";
+"chrono.pro.reload" = "Reload prices";
+"chrono.pro.monthly" = "Monthly subscription";
+"chrono.pro.yearly" = "Yearly subscription";
+"chrono.pro.lifetime" = "Lifetime purchase";
+"chrono.pro.renewal" = "Monthly and yearly plans renew automatically and can be managed in your Apple Account settings. Lifetime access is a one-time purchase.";
+"chrono.pro.restore" = "Restore purchases";
+"chrono.pro.restored" = "Chrono Pro has been restored.";
+"chrono.pro.none" = "No Chrono Pro purchase was found for this account.";
+"chrono.pro.failed" = "This request could not be completed. Please try again.";
+"chrono.pro.pending" = "Your purchase is awaiting approval from Apple.";
+"chrono.pro.terms" = "Terms of use";

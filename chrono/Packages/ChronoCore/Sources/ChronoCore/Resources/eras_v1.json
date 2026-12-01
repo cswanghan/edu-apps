@@ -1,0 +1,122 @@
+[
+  {
+    "id": "river-civilizations",
+    "title": {
+      "english": "Early River Civilizations",
+      "chinese": "早期河谷文明"
+    },
+    "startYear": -3500,
+    "endYear": -1201,
+    "isFreeTier": false
+  },
+  {
+    "id": "bronze-iron",
+    "title": {
+      "english": "From Bronze to Iron",
+      "chinese": "青铜晚期与铁器转型"
+    },
+    "startYear": -1200,
+    "endYear": -801,
+    "isFreeTier": false
+  },
+  {
+    "id": "axial-age",
+    "title": {
+      "english": "The Axial Age",
+      "chinese": "轴心时代与春秋战国"
+    },
+    "startYear": -800,
+    "endYear": -201,
+    "isFreeTier": true
+  },
+  {
+    "id": "classical-empires",
+    "title": {
+      "english": "Classical Empires",
+      "chinese": "古典帝国鼎盛"
+    },
+    "startYear": -200,
+    "endYear": 499,
+    "isFreeTier": false
+  },
+  {
+    "id": "silk-roads",
+    "title": {
+      "english": "Early Medieval Eurasia and the Silk Roads",
+      "chinese": "欧亚中古重组与丝路盛世"
+    },
+    "startYear": 500,
+    "endYear": 999,
+    "isFreeTier": false
+  },
+  {
+    "id": "song-yuan",
+    "title": {
+      "english": "Song–Yuan Eurasia and the Crusades",
+      "chinese": "宋元跨欧亚交流与十字军"
+    },
+    "startYear": 1000,
+    "endYear": 1399,
+    "isFreeTier": false
+  },
+  {
+    "id": "oceanic-voyages",
+    "title": {
+      "english": "Renaissance and Oceanic Voyages",
+      "chinese": "文艺复兴与大航海时代"
+    },
+    "startYear": 1400,
+    "endYear": 1599,
+    "isFreeTier": true
+  },
+  {
+    "id": "science-absolutism",
+    "title": {
+      "english": "Scientific Revolution and Absolutism",
+      "chinese": "科学革命与绝对主义"
+    },
+    "startYear": 1600,
+    "endYear": 1749,
+    "isFreeTier": false
+  },
+  {
+    "id": "industrial-atlantic",
+    "title": {
+      "english": "Industrial and Atlantic Revolutions",
+      "chinese": "工业革命与大西洋革命"
+    },
+    "startYear": 1750,
+    "endYear": 1849,
+    "isFreeTier": false
+  },
+  {
+    "id": "states-empires",
+    "title": {
+      "english": "Nation-States and Global Empires",
+      "chinese": "民族国家与全球帝国格局"
+    },
+    "startYear": 1850,
+    "endYear": 1913,
+    "isFreeTier": false
+  },
+  {
+    "id": "world-wars",
+    "title": {
+      "english": "The World Wars and a New Order",
+      "chinese": "两次世界大战与秩序重塑"
+    },
+    "startYear": 1914,
+    "endYear": 1944,
+    "isFreeTier": false
+  },
+  {
+    "id": "cold-war",
+    "title": {
+      "english": "Cold War and Modern Technology",
+      "chinese": "冷战格局与现代科技转型"
+    },
+    "startYear": 1945,
+    "endYear": 1991,
+    "isFreeTier": false
+  }
+]

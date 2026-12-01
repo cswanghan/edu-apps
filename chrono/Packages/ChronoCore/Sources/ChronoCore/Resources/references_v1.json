@@ -1,0 +1,1042 @@
+[
+  {
+    "id": "met-china-neolithic",
+    "title": {
+      "english": "The Met · China, 8000–2000 BCE",
+      "chinese": "大都会艺术博物馆《中国，公元前8000–2000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/02/eac"
+  },
+  {
+    "id": "met-china-bronze",
+    "title": {
+      "english": "The Met · China, 2000–1000 BCE",
+      "chinese": "大都会艺术博物馆《中国，公元前2000–1000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/03/eac"
+  },
+  {
+    "id": "met-china-zhou",
+    "title": {
+      "english": "The Met · China, 1000 BCE–1 CE",
+      "chinese": "大都会艺术博物馆《中国，公元前1000年–公元1年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/04/eac"
+  },
+  {
+    "id": "met-china-han",
+    "title": {
+      "english": "The Met · China, 1–500 CE",
+      "chinese": "大都会艺术博物馆《中国，公元1–500年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/05/eac"
+  },
+  {
+    "id": "met-china-tang",
+    "title": {
+      "english": "The Met · China, 500–1000 CE",
+      "chinese": "大都会艺术博物馆《中国，公元500–1000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/06/eac"
+  },
+  {
+    "id": "met-china-song",
+    "title": {
+      "english": "The Met · China, 1000–1400 CE",
+      "chinese": "大都会艺术博物馆《中国，公元1000–1400年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/07/eac"
+  },
+  {
+    "id": "met-china-ming",
+    "title": {
+      "english": "The Met · China, 1400–1600 CE",
+      "chinese": "大都会艺术博物馆《中国，公元1400–1600年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/08/eac"
+  },
+  {
+    "id": "met-china-qing",
+    "title": {
+      "english": "The Met · China, 1600–1800 CE",
+      "chinese": "大都会艺术博物馆《中国，公元1600–1800年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/09/eac"
+  },
+  {
+    "id": "smith-asia",
+    "title": {
+      "english": "Smithsonian · Timeline of Chinese History, Art, and Culture",
+      "chinese": "史密森学会《中国历史、艺术与文化时间线》"
+    },
+    "url": "https://asia.si.edu/education/educator-resources/teaching-china-with-the-smithsonian/interactives/timelines/timeline-of-chinese-history-art-and-culture/"
+  },
+  {
+    "id": "nga-chinese",
+    "title": {
+      "english": "National Gallery of Art · The Golden Age of Chinese Archaeology",
+      "chinese": "美国国家美术馆《中国考古的黄金时代》"
+    },
+    "url": "https://www.nga.gov/sites/default/files/migrate_images/content/dam/ngaweb/education/learning-resources/teaching-packets/pdfs/chinese-archaeology-tp.pdf"
+  },
+  {
+    "id": "met-egypt-early",
+    "title": {
+      "english": "The Met · Egypt, 8000–2000 BCE",
+      "chinese": "大都会艺术博物馆《埃及，公元前8000–2000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/02/afe"
+  },
+  {
+    "id": "met-egypt-middle",
+    "title": {
+      "english": "The Met · Egypt, 2000–1000 BCE",
+      "chinese": "大都会艺术博物馆《埃及，公元前2000–1000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/03/afe"
+  },
+  {
+    "id": "met-egypt-late",
+    "title": {
+      "english": "The Met · Egypt, 1000 BCE–1 CE",
+      "chinese": "大都会艺术博物馆《埃及，公元前1000年–公元1年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/04/afe"
+  },
+  {
+    "id": "met-mesopotamia-early",
+    "title": {
+      "english": "The Met · Mesopotamia, 8000–2000 BCE",
+      "chinese": "大都会艺术博物馆《美索不达米亚，公元前8000–2000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/02/wam"
+  },
+  {
+    "id": "met-mesopotamia-middle",
+    "title": {
+      "english": "The Met · Mesopotamia, 2000–1000 BCE",
+      "chinese": "大都会艺术博物馆《美索不达米亚，公元前2000–1000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/03/wam"
+  },
+  {
+    "id": "met-mesopotamia-late",
+    "title": {
+      "english": "The Met · Mesopotamia, 1000 BCE–1 CE",
+      "chinese": "大都会艺术博物馆《美索不达米亚，公元前1000年–公元1年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/04/wam"
+  },
+  {
+    "id": "met-iran-early",
+    "title": {
+      "english": "The Met · Iran, 8000–2000 BCE",
+      "chinese": "大都会艺术博物馆《伊朗，公元前8000–2000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/02/wai"
+  },
+  {
+    "id": "met-greece-bronze",
+    "title": {
+      "english": "The Met · Ancient Greece, 2000–1000 BCE",
+      "chinese": "大都会艺术博物馆《古希腊，公元前2000–1000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/03/eusb"
+  },
+  {
+    "id": "met-greece-classical",
+    "title": {
+      "english": "The Met · Ancient Greece, 1000 BCE–1 CE",
+      "chinese": "大都会艺术博物馆《古希腊，公元前1000年–公元1年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/04/eusb"
+  },
+  {
+    "id": "met-greece-roman",
+    "title": {
+      "english": "The Met · Ancient Greece, 1–500 CE",
+      "chinese": "大都会艺术博物馆《古希腊，公元1–500年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/05/eusb"
+  },
+  {
+    "id": "met-rome-early",
+    "title": {
+      "english": "The Met · Italian Peninsula, 1000 BCE–1 CE",
+      "chinese": "大都会艺术博物馆《意大利半岛，公元前1000年–公元1年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/04/eust"
+  },
+  {
+    "id": "met-rome-imperial",
+    "title": {
+      "english": "The Met · Italian Peninsula, 1–500 CE",
+      "chinese": "大都会艺术博物馆《意大利半岛，公元1–500年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/05/eust"
+  },
+  {
+    "id": "unesco-liangzhu",
+    "title": {
+      "english": "UNESCO · Archaeological Ruins of Liangzhu City",
+      "chinese": "联合国教科文组织《良渚古城遗址》"
+    },
+    "url": "https://whc.unesco.org/en/list/1592/"
+  },
+  {
+    "id": "unesco-yinxu",
+    "title": {
+      "english": "UNESCO · Yin Xu",
+      "chinese": "联合国教科文组织《殷墟》"
+    },
+    "url": "https://whc.unesco.org/en/list/1114/"
+  },
+  {
+    "id": "unesco-mohenjo",
+    "title": {
+      "english": "UNESCO · Archaeological Ruins at Moenjodaro",
+      "chinese": "联合国教科文组织《摩亨佐·达罗考古遗址》"
+    },
+    "url": "https://whc.unesco.org/en/list/138/"
+  },
+  {
+    "id": "unesco-caral",
+    "title": {
+      "english": "UNESCO · Sacred City of Caral-Supe",
+      "chinese": "联合国教科文组织《卡拉尔—苏佩圣城》"
+    },
+    "url": "https://whc.unesco.org/en/list/1269/"
+  },
+  {
+    "id": "unesco-egypt-pyramids",
+    "title": {
+      "english": "UNESCO · Memphis and its Necropolis",
+      "chinese": "联合国教科文组织《孟菲斯及其墓地》"
+    },
+    "url": "https://whc.unesco.org/en/list/86/"
+  },
+  {
+    "id": "unesco-babylon",
+    "title": {
+      "english": "UNESCO · Babylon",
+      "chinese": "联合国教科文组织《巴比伦》"
+    },
+    "url": "https://whc.unesco.org/en/list/278/"
+  },
+  {
+    "id": "unesco-mycenae",
+    "title": {
+      "english": "UNESCO · Archaeological Sites of Mycenae and Tiryns",
+      "chinese": "联合国教科文组织《迈锡尼与梯林斯遗址》"
+    },
+    "url": "https://whc.unesco.org/en/list/941/"
+  },
+  {
+    "id": "unesco-troy",
+    "title": {
+      "english": "UNESCO · Archaeological Site of Troy",
+      "chinese": "联合国教科文组织《特洛伊考古遗址》"
+    },
+    "url": "https://whc.unesco.org/en/list/849/"
+  },
+  {
+    "id": "unesco-olympia",
+    "title": {
+      "english": "UNESCO · Archaeological Site of Olympia",
+      "chinese": "联合国教科文组织《奥林匹亚考古遗址》"
+    },
+    "url": "https://whc.unesco.org/en/list/517/"
+  },
+  {
+    "id": "unesco-tordesillas",
+    "title": {
+      "english": "UNESCO · Treaty of Tordesillas",
+      "chinese": "联合国教科文组织《托尔德西利亚斯条约》档案"
+    },
+    "url": "https://www.unesco.org/en/memory-world/treaty-tordesillas"
+  },
+  {
+    "id": "archive-diplomacy",
+    "title": {
+      "english": "U.S. Office of the Historian · Milestones",
+      "chinese": "美国国务院历史办公室《外交史大事》"
+    },
+    "url": "https://history.state.gov/milestones/all"
+  },
+  {
+    "id": "archive-milestones",
+    "title": {
+      "english": "U.S. National Archives · Milestone Documents",
+      "chinese": "美国国家档案馆《里程碑文献》"
+    },
+    "url": "https://www.archives.gov/milestone-documents/list"
+  },
+  {
+    "id": "nasa-apollo",
+    "title": {
+      "english": "NASA · Apollo 11 mission record",
+      "chinese": "美国国家航空航天局《阿波罗11号任务档案》"
+    },
+    "url": "https://www.nasa.gov/mission/apollo-11/"
+  },
+  {
+    "id": "unesco-taosi",
+    "title": {
+      "english": "UNESCO and ICOMOS · Taosi archaeological case study",
+      "chinese": "联合国教科文组织与国际古迹遗址理事会《陶寺考古专题》"
+    },
+    "url": "https://whc.unesco.org/document/104639#page=98"
+  },
+  {
+    "id": "met-rulers-mesopotamia",
+    "title": {
+      "english": "The Met · Rulers of Mesopotamia",
+      "chinese": "大都会艺术博物馆《美索不达米亚统治者名录》"
+    },
+    "url": "https://www.metmuseum.org/toah/hd/meru/hd_meru.htm"
+  },
+  {
+    "id": "met-iron-age",
+    "title": {
+      "english": "The Met · Assyria to Iberia chronology",
+      "chinese": "大都会艺术博物馆《从亚述到伊比利亚》年表"
+    },
+    "url": "https://resources.metmuseum.org/resources/metpublications/pdf/Assyria_to_Iberia_Art_and_Culture_in_the_Iron_Age.pdf#page=17"
+  },
+  {
+    "id": "unesco-palace",
+    "title": {
+      "english": "UNESCO · Imperial Palaces of the Ming and Qing Dynasties",
+      "chinese": "联合国教科文组织《明清故宫》"
+    },
+    "url": "https://whc.unesco.org/en/list/439/"
+  },
+  {
+    "id": "met-ottoman",
+    "title": {
+      "english": "The Met · Balkan Peninsula, 1400–1600 CE",
+      "chinese": "大都会艺术博物馆《巴尔干半岛，公元1400–1600年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/08/eusb"
+  },
+  {
+    "id": "loc-gutenberg",
+    "title": {
+      "english": "Library of Congress · Gutenberg Bible collection",
+      "chinese": "美国国会图书馆《古腾堡圣经》馆藏"
+    },
+    "url": "https://www.loc.gov/exhibits/bibles/the-gutenberg-bible.html"
+  },
+  {
+    "id": "unesco-voyages",
+    "title": {
+      "english": "UNESCO · Historical navigation source document",
+      "chinese": "联合国教科文组织《历史航海申报资料》"
+    },
+    "url": "https://whc.unesco.org/uploads/nominations/1466.pdf"
+  },
+  {
+    "id": "met-olmec-early",
+    "title": {
+      "english": "The Met · Mesoamerica and Central America, 2000–1000 BCE",
+      "chinese": "大都会艺术博物馆《中部美洲与中美洲，公元前2000–1000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/03/ca"
+  },
+  {
+    "id": "met-olmec-laventa",
+    "title": {
+      "english": "The Met · La Venta",
+      "chinese": "大都会艺术博物馆《拉文塔》"
+    },
+    "url": "https://www.metmuseum.org/essays/la-venta"
+  },
+  {
+    "id": "met-phoenicia",
+    "title": {
+      "english": "The Met · Assyria to Iberia exhibition",
+      "chinese": "大都会艺术博物馆《从亚述到伊比利亚》展览"
+    },
+    "url": "https://www.metmuseum.org/exhibitions/listings/2014/assyria-to-iberia"
+  },
+  {
+    "id": "unesco-byblos",
+    "title": {
+      "english": "UNESCO · Byblos",
+      "chinese": "联合国教科文组织《比布鲁斯》"
+    },
+    "url": "https://whc.unesco.org/en/list/295/"
+  },
+  {
+    "id": "chnm-ligui",
+    "title": {
+      "english": "National Museum of China · Li bronze gui",
+      "chinese": "中国国家博物馆《“利”青铜簋》"
+    },
+    "url": "https://www.chnmuseum.cn/zp/zpml/kgfjp/202108/t20210802_250931.shtml"
+  },
+  {
+    "id": "chnm-bronzes",
+    "title": {
+      "english": "National Museum of China · Western Zhou bronzes and inscriptions",
+      "chinese": "中国国家博物馆《宅兹中国》青铜器展"
+    },
+    "url": "https://www.chnmuseum.cn/portals/0/web/zt/202008zzzg/"
+  },
+  {
+    "id": "carnavalet",
+    "title": {
+      "english": "Musée Carnavalet · The Paris history galleries",
+      "chinese": "卡纳瓦雷博物馆《巴黎历史展陈》"
+    },
+    "url": "https://carnavalet.paris.fr/en/le-nouveau-parcours"
+  },
+  {
+    "id": "unesco-dujiangyan",
+    "title": {
+      "english": "UNESCO · Mount Qingcheng and Dujiangyan Irrigation System",
+      "chinese": "联合国教科文组织《青城山与都江堰》"
+    },
+    "url": "https://whc.unesco.org/en/list/1001/"
+  },
+  {
+    "id": "unesco-qin-tomb",
+    "title": {
+      "english": "UNESCO · Mausoleum of the First Qin Emperor",
+      "chinese": "联合国教科文组织《秦始皇陵》"
+    },
+    "url": "https://whc.unesco.org/en/list/441/"
+  },
+  {
+    "id": "unesco-acropolis",
+    "title": {
+      "english": "UNESCO · Acropolis, Athens",
+      "chinese": "联合国教科文组织《雅典卫城》"
+    },
+    "url": "https://whc.unesco.org/en/list/404/"
+  },
+  {
+    "id": "unesco-pompeii",
+    "title": {
+      "english": "UNESCO · Pompeii, Herculaneum and Torre Annunziata",
+      "chinese": "联合国教科文组织《庞贝、赫库兰尼姆与托雷安农齐亚塔》"
+    },
+    "url": "https://whc.unesco.org/en/list/829/"
+  },
+  {
+    "id": "unesco-roman-wall",
+    "title": {
+      "english": "UNESCO · Frontiers of the Roman Empire",
+      "chinese": "联合国教科文组织《罗马帝国边界》"
+    },
+    "url": "https://whc.unesco.org/en/list/430/"
+  },
+  {
+    "id": "met-byzantium",
+    "title": {
+      "english": "The Met · Byzantium, ca. 330–1453",
+      "chinese": "大都会艺术博物馆《拜占庭，约330–1453年》"
+    },
+    "url": "https://www.metmuseum.org/essays/byzantium-ca-330-1453"
+  },
+  {
+    "id": "met-byzantium-medieval",
+    "title": {
+      "english": "The Met · Balkan Peninsula, 500–1000 CE",
+      "chinese": "大都会艺术博物馆《巴尔干半岛，公元500–1000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/06/eusb"
+  },
+  {
+    "id": "met-levant-medieval",
+    "title": {
+      "english": "The Met · Eastern Mediterranean, 500–1000 CE",
+      "chinese": "大都会艺术博物馆《东地中海，公元500–1000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/06/wae"
+  },
+  {
+    "id": "met-iraq-medieval",
+    "title": {
+      "english": "The Met · Iraq, 500–1000 CE",
+      "chinese": "大都会艺术博物馆《伊拉克，公元500–1000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/06/wam"
+  },
+  {
+    "id": "met-arabia-medieval",
+    "title": {
+      "english": "The Met · Arabian Peninsula, 500–1000 CE",
+      "chinese": "大都会艺术博物馆《阿拉伯半岛，公元500–1000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/06/wap"
+  },
+  {
+    "id": "met-frankish",
+    "title": {
+      "english": "The Met · France, 500–1000 CE",
+      "chinese": "大都会艺术博物馆《法国，公元500–1000年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/06/euwf"
+  },
+  {
+    "id": "engheritage-lindisfarne",
+    "title": {
+      "english": "English Heritage · Lindisfarne Priory sources",
+      "chinese": "英格兰遗产委员会《林迪斯法恩修道院史料》"
+    },
+    "url": "https://www.english-heritage.org.uk/visit/places/lindisfarne-priory/History/sources/"
+  },
+  {
+    "id": "unesco-grand-canal",
+    "title": {
+      "english": "UNESCO · The Grand Canal",
+      "chinese": "联合国教科文组织《中国大运河》"
+    },
+    "url": "https://whc.unesco.org/en/list/1443/"
+  },
+  {
+    "id": "unesco-silkroad-eastern",
+    "title": {
+      "english": "UNESCO · Chang'an–Tianshan Silk Roads Corridor",
+      "chinese": "联合国教科文组织《丝绸之路：长安—天山廊道》"
+    },
+    "url": "https://whc.unesco.org/en/list/1442/"
+  },
+  {
+    "id": "met-anatolia-medieval",
+    "title": {
+      "english": "The Met · Anatolia and the Caucasus, 1000–1400 CE",
+      "chinese": "大都会艺术博物馆《安纳托利亚与高加索，公元1000–1400年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/07/waa"
+  },
+  {
+    "id": "met-central-asia-medieval",
+    "title": {
+      "english": "The Met · Central and North Asia, 1000–1400 CE",
+      "chinese": "大都会艺术博物馆《中亚与北亚，公元1000–1400年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/07/nc"
+  },
+  {
+    "id": "met-mali",
+    "title": {
+      "english": "The Met · Western and Central Sudan, 1000–1400 CE",
+      "chinese": "大都会艺术博物馆《西部与中部苏丹，公元1000–1400年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/07/afu"
+  },
+  {
+    "id": "met-crusades",
+    "title": {
+      "english": "The Met · Eastern Mediterranean, 1000–1400 CE",
+      "chinese": "大都会艺术博物馆《东地中海，公元1000–1400年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/07/wae"
+  },
+  {
+    "id": "met-france-medieval",
+    "title": {
+      "english": "The Met · France, 1000–1400 CE",
+      "chinese": "大都会艺术博物馆《法国，公元1000–1400年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/07/euwf"
+  },
+  {
+    "id": "engheritage-hastings",
+    "title": {
+      "english": "English Heritage · Battle of Hastings",
+      "chinese": "英格兰遗产委员会《黑斯廷斯战役》"
+    },
+    "url": "https://www.english-heritage.org.uk/visit/places/1066-battle-of-hastings-abbey-and-battlefield/history-and-stories/history/"
+  },
+  {
+    "id": "archives-magna-carta",
+    "title": {
+      "english": "U.S. National Archives · Magna Carta",
+      "chinese": "美国国家档案馆《大宪章》"
+    },
+    "url": "https://www.archives.gov/exhibits/featured-documents/magna-carta"
+  },
+  {
+    "id": "unesco-quanzhou",
+    "title": {
+      "english": "UNESCO · Quanzhou and maritime trade",
+      "chinese": "联合国教科文组织《泉州：宋元中国的世界海洋商贸中心》"
+    },
+    "url": "https://whc.unesco.org/en/list/1561/"
+  },
+  {
+    "id": "unesco-xanadu",
+    "title": {
+      "english": "UNESCO · Site of Xanadu",
+      "chinese": "联合国教科文组织《元上都遗址》"
+    },
+    "url": "https://whc.unesco.org/en/list/1389/"
+  },
+  {
+    "id": "met-renaissance",
+    "title": {
+      "english": "The Met · Florence and Central Italy, 1400–1600 CE",
+      "chinese": "大都会艺术博物馆《佛罗伦萨与意大利中部，公元1400–1600年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/08/eustc"
+  },
+  {
+    "id": "loc-yongle",
+    "title": {
+      "english": "Library of Congress · Yongle Encyclopedia collection",
+      "chinese": "美国国会图书馆《永乐大典》馆藏"
+    },
+    "url": "https://www.loc.gov/collections/yongle-da-dian/about-this-collection/"
+  },
+  {
+    "id": "loc-luther",
+    "title": {
+      "english": "Library of Congress · Martin Luther and the early Reformation",
+      "chinese": "美国国会图书馆《马丁·路德与早期宗教改革》"
+    },
+    "url": "https://guides.loc.gov/martin-luther-priest-heretic-outlaw"
+  },
+  {
+    "id": "loc-copernicus",
+    "title": {
+      "english": "Library of Congress · Early modern maps and astronomy",
+      "chinese": "美国国会图书馆《近世早期地图与天文学》"
+    },
+    "url": "https://www.loc.gov/exhibits/exploring-the-early-americas/documenting-new-knowledge.html"
+  },
+  {
+    "id": "bl-armada",
+    "title": {
+      "english": "British Library · Spanish Armada records",
+      "chinese": "大英图书馆《西班牙无敌舰队》档案"
+    },
+    "url": "https://searcharchives.bl.uk/catalog/040-001102917"
+  },
+  {
+    "id": "loc-ricci",
+    "title": {
+      "english": "Library of Congress · Matteo Ricci and the world map",
+      "chinese": "美国国会图书馆《利玛窦与世界地图》"
+    },
+    "url": "https://www.loc.gov/loc/lcib/1005/map.html"
+  },
+  {
+    "id": "unesco-macao",
+    "title": {
+      "english": "UNESCO · Historic Centre of Macao",
+      "chinese": "联合国教科文组织《澳门历史城区》"
+    },
+    "url": "https://whc.unesco.org/en/list/1110/"
+  },
+  {
+    "id": "unesco-granada",
+    "title": {
+      "english": "UNESCO · Alhambra and Granada",
+      "chinese": "联合国教科文组织《阿尔罕布拉宫与格拉纳达》"
+    },
+    "url": "https://whc.unesco.org/en/list/314/"
+  },
+  {
+    "id": "met-mesoamerica-contact",
+    "title": {
+      "english": "The Met · Mexico, 1400–1600 CE",
+      "chinese": "大都会艺术博物馆《墨西哥，公元1400–1600年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/08/cam"
+  },
+  {
+    "id": "met-india-mughal",
+    "title": {
+      "english": "The Met · The Art of the Mughals before 1600",
+      "chinese": "大都会艺术博物馆《1600年前的莫卧儿艺术》"
+    },
+    "url": "https://www.metmuseum.org/essays/the-art-of-the-mughals-before-1600"
+  },
+  {
+    "id": "uk-civil-war",
+    "title": {
+      "english": "UK Parliament · The Civil War and Restoration chronology",
+      "chinese": "英国议会《内战与复辟纪年》"
+    },
+    "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/civilwar/key-dates/1640-1660/"
+  },
+  {
+    "id": "uk-restoration",
+    "title": {
+      "english": "UK Parliament · Restoration and the Glorious Revolution",
+      "chinese": "英国议会《复辟与光荣革命》"
+    },
+    "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/legislativescrutiny/act-of-union-1707/overview/restoration/"
+  },
+  {
+    "id": "uk-union",
+    "title": {
+      "english": "UK Parliament · Parliamentary authority, 1689–1714",
+      "chinese": "英国议会《议会权力纪年，1689–1714年》"
+    },
+    "url": "https://www.parliament.uk/about/living-heritage/evolutionofparliament/parliamentaryauthority/revolution/keydates/keydates1689-1714/"
+  },
+  {
+    "id": "natarchives-charters",
+    "title": {
+      "english": "British Library · East India Company charter, IOR/A/1/2",
+      "chinese": "大英图书馆《东印度公司特许状》IOR/A/1/2"
+    },
+    "url": "https://searcharchives.bl.uk/catalog/040-000178602"
+  },
+  {
+    "id": "loc-mayflower",
+    "title": {
+      "english": "Library of Congress · The Mayflower Compact",
+      "chinese": "美国国会图书馆《五月花号公约》档案"
+    },
+    "url": "https://www.loc.gov/exhibits/religion/rel01.html"
+  },
+  {
+    "id": "rmg-galileo",
+    "title": {
+      "english": "Royal Museums Greenwich · Galileo Galilei",
+      "chinese": "格林尼治皇家博物馆《伽利略》"
+    },
+    "url": "https://www.rmg.co.uk/collections/objects/rmgc-object-14174"
+  },
+  {
+    "id": "cambridge-newton",
+    "title": {
+      "english": "Cambridge University Library · The Principia and gravity",
+      "chinese": "剑桥大学图书馆《〈数学原理〉与引力》"
+    },
+    "url": "https://wwwe.lib.cam.ac.uk/CUL/exhibitions/Footprints_of_the_Lion/gravity_glory.html"
+  },
+  {
+    "id": "met-early-modern-europe",
+    "title": {
+      "english": "The Met · Central Europe, 1600–1800 CE",
+      "chinese": "大都会艺术博物馆《中欧，公元1600–1800年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/09/euc"
+  },
+  {
+    "id": "archives-paris1783",
+    "title": {
+      "english": "U.S. National Archives · Treaty of Paris, 1783",
+      "chinese": "美国国家档案馆《1783年巴黎条约》"
+    },
+    "url": "https://www.archives.gov/milestone-documents/treaty-of-paris"
+  },
+  {
+    "id": "archives-louisiana",
+    "title": {
+      "english": "U.S. National Archives · Louisiana Purchase Treaty",
+      "chinese": "美国国家档案馆《路易斯安那购地条约》"
+    },
+    "url": "https://www.archives.gov/milestone-documents/louisiana-purchase-treaty"
+  },
+  {
+    "id": "british-railway",
+    "title": {
+      "english": "UK House of Commons Library · Railway 200",
+      "chinese": "英国下议院图书馆《铁路二百周年》"
+    },
+    "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-11012/"
+  },
+  {
+    "id": "uk-abolition",
+    "title": {
+      "english": "UK Parliament · Transatlantic slave trade and abolition",
+      "chinese": "英国议会《跨大西洋奴隶贸易与废除》"
+    },
+    "url": "https://www.parliament.uk/about/living-heritage/transformingsociety/tradeindustry/slavetrade/key-dates/"
+  },
+  {
+    "id": "us-china-opium",
+    "title": {
+      "english": "U.S. Office of the Historian · The First Opium War and Treaty of Wangxia",
+      "chinese": "美国国务院历史办公室《第一次鸦片战争与望厦条约》"
+    },
+    "url": "https://history.state.gov/milestones/1830-1860/china-1"
+  },
+  {
+    "id": "loc-canton",
+    "title": {
+      "english": "Library of Congress · Historical study, Canton trade and the Macartney embassy",
+      "chinese": "美国国会图书馆馆藏《中国通商制度与马戛尔尼使团》"
+    },
+    "url": "https://tile.loc.gov/storage-services/master/gdc/gdcebookspublic/20/21/75/86/72/2021758672/2021758672.pdf#page=15"
+  },
+  {
+    "id": "met-france-revolution",
+    "title": {
+      "english": "The Met · France, 1800–1900 CE",
+      "chinese": "大都会艺术博物馆《法国，公元1800–1900年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/10/euwf"
+  },
+  {
+    "id": "us-perry",
+    "title": {
+      "english": "U.S. Office of the Historian · The opening to Japan",
+      "chinese": "美国国务院历史办公室《日本开港》"
+    },
+    "url": "https://history.state.gov/milestones/1830-1860/opening-to-japan"
+  },
+  {
+    "id": "us-portsmouth",
+    "title": {
+      "english": "U.S. Office of the Historian · The Russo-Japanese War and Portsmouth",
+      "chinese": "美国国务院历史办公室《日俄战争与朴次茅斯条约》"
+    },
+    "url": "https://history.state.gov/milestones/1899-1913/portsmouth-treaty"
+  },
+  {
+    "id": "us-china-opium2",
+    "title": {
+      "english": "U.S. Office of the Historian · The Second Opium War and Tianjin",
+      "chinese": "美国国务院历史办公室《第二次鸦片战争与天津条约》"
+    },
+    "url": "https://history.state.gov/milestones/1830-1860/china-2"
+  },
+  {
+    "id": "sm-wright",
+    "title": {
+      "english": "Smithsonian National Air and Space Museum · 1903 Wright Flyer",
+      "chinese": "史密森国家航空航天博物馆《1903年莱特飞行器》"
+    },
+    "url": "https://airandspace.si.edu/collection-objects/1903-wrightflyer/nasm_A19610048000"
+  },
+  {
+    "id": "archives-chinese-exclusion",
+    "title": {
+      "english": "U.S. National Archives · Chinese Exclusion Act",
+      "chinese": "美国国家档案馆《排华法案》"
+    },
+    "url": "https://www.archives.gov/milestone-documents/chinese-exclusion-act"
+  },
+  {
+    "id": "met-china-nineteenth",
+    "title": {
+      "english": "The Met · China, 1800–1900 CE",
+      "chinese": "大都会艺术博物馆《中国，公元1800–1900年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/10/eac"
+  },
+  {
+    "id": "met-china-twentieth",
+    "title": {
+      "english": "The Met · China, 1900 CE onward",
+      "chinese": "大都会艺术博物馆《中国，公元1900年以后》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/11/eac"
+  },
+  {
+    "id": "us-worldwar1",
+    "title": {
+      "english": "U.S. Office of the Historian · Entry into World War I",
+      "chinese": "美国国务院历史办公室《美国参加第一次世界大战》"
+    },
+    "url": "https://history.state.gov/milestones/1914-1920/wwi"
+  },
+  {
+    "id": "us-versailles",
+    "title": {
+      "english": "U.S. Office of the Historian · Paris Peace Conference and Versailles",
+      "chinese": "美国国务院历史办公室《巴黎和会与凡尔赛条约》"
+    },
+    "url": "https://history.state.gov/milestones/1914-1920/paris-peace"
+  },
+  {
+    "id": "us-league",
+    "title": {
+      "english": "U.S. Office of the Historian · League of Nations",
+      "chinese": "美国国务院历史办公室《国际联盟》"
+    },
+    "url": "https://history.state.gov/milestones/1914-1920/league"
+  },
+  {
+    "id": "us-lend-lease",
+    "title": {
+      "english": "U.S. Office of the Historian · Lend-Lease",
+      "chinese": "美国国务院历史办公室《租借与盟国援助》"
+    },
+    "url": "https://history.state.gov/milestones/1937-1945/lend-lease"
+  },
+  {
+    "id": "us-wartime-conferences",
+    "title": {
+      "english": "U.S. Office of the Historian · Wartime conferences",
+      "chinese": "美国国务院历史办公室《战时会议》"
+    },
+    "url": "https://history.state.gov/milestones/1937-1945/war-time-conferences"
+  },
+  {
+    "id": "loc-china-republic",
+    "title": {
+      "english": "Library of Congress · China, A Country Study, historical setting",
+      "chinese": "美国国会图书馆《中国国别研究》历史沿革"
+    },
+    "url": "https://tile.loc.gov/storage-services/master/frd/frdcstdy/ch/chinacountrystud00word/chinacountrystud00word.pdf#page=78"
+  },
+  {
+    "id": "loc-sino-japanese",
+    "title": {
+      "english": "Library of Congress · Sino-Japanese War sources",
+      "chinese": "美国国会图书馆《中国抗日战争史料指南》"
+    },
+    "url": "https://guides.loc.gov/sino-japanese-war-1937-1945/e-resources"
+  },
+  {
+    "id": "archives-dday",
+    "title": {
+      "english": "U.S. National Archives · Records relating to D-Day",
+      "chinese": "美国国家档案馆《诺曼底登陆资料》"
+    },
+    "url": "https://www.archives.gov/research/military/ww2/d-day"
+  },
+  {
+    "id": "iwm-wwi",
+    "title": {
+      "english": "Imperial War Museums · First World War history",
+      "chinese": "帝国战争博物馆《第一次世界大战》历史馆藏"
+    },
+    "url": "https://www.iwm.org.uk/history/first-world-war"
+  },
+  {
+    "id": "un-charter",
+    "title": {
+      "english": "United Nations · Charter, full text",
+      "chinese": "联合国《联合国宪章》全文"
+    },
+    "url": "https://www.un.org/en/about-us/un-charter/full-text"
+  },
+  {
+    "id": "un-china-1971",
+    "title": {
+      "english": "United Nations Dag Hammarskjöld Library · Representation of China, 1971",
+      "chinese": "联合国哈马舍尔德图书馆《中国代表权，1971年》"
+    },
+    "url": "https://ask.un.org/faq/320138"
+  },
+  {
+    "id": "history-nato",
+    "title": {
+      "english": "U.S. Office of the Historian · NATO, 1949",
+      "chinese": "美国国务院历史办公室《北约，1949年》"
+    },
+    "url": "https://history.state.gov/milestones/1945-1952/nato"
+  },
+  {
+    "id": "history-cuban-missiles",
+    "title": {
+      "english": "U.S. Office of the Historian · Cuban Missile Crisis",
+      "chinese": "美国国务院历史办公室《古巴导弹危机》"
+    },
+    "url": "https://history.state.gov/milestones/1961-1968/cuban-missile-crisis"
+  },
+  {
+    "id": "history-rapprochement",
+    "title": {
+      "english": "U.S. Office of the Historian · Rapprochement with China",
+      "chinese": "美国国务院历史办公室《美国与中国关系缓和》"
+    },
+    "url": "https://history.state.gov/milestones/1969-1976/rapprochement-china"
+  },
+  {
+    "id": "history-soviet-end",
+    "title": {
+      "english": "U.S. Office of the Historian · Collapse of the Soviet Union",
+      "chinese": "美国国务院历史办公室《苏联解体》"
+    },
+    "url": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+  },
+  {
+    "id": "nasa-sputnik",
+    "title": {
+      "english": "NASA · Sputnik and the Origins of the Space Age",
+      "chinese": "美国国家航空航天局《斯普特尼克与太空时代起点》"
+    },
+    "url": "https://www.nasa.gov/history/sputnik/sputorig.html"
+  },
+  {
+    "id": "nasa-china-satellite",
+    "title": {
+      "english": "NASA · Astronautics and Aeronautics, 1970",
+      "chinese": "美国国家航空航天局《航天与航空年表，1970年》"
+    },
+    "url": "https://www.nasa.gov/wp-content/uploads/2023/04/1970.pdf#page=157"
+  },
+  {
+    "id": "scio-first-plan",
+    "title": {
+      "english": "China NDRC · First Five-Year Plan and adoption resolution, 1955",
+      "chinese": "国家发展和改革委员会《第一个五年计划》及1955年决议"
+    },
+    "url": "https://www.ndrc.gov.cn/fggz/fzzlgh/gjfzgh/202112/P020251029616784084236.pdf#page=132"
+  },
+  {
+    "id": "china-economic-reform",
+    "title": {
+      "english": "China Ministry of Foreign Affairs · Economic restructuring",
+      "chinese": "中国外交部《中国经济体制改革》"
+    },
+    "url": "https://th.china-embassy.gov.cn/eng/ztbd/AboutChina/ChinaBriefing/EconomicDevelopment/200011/t20001115_1433266.htm"
+  },
+  {
+    "id": "royal-armouries-hundred-years",
+    "title": {
+      "english": "Royal Armouries · The Hundred Years' War",
+      "chinese": "英国皇家军械博物馆《百年战争》"
+    },
+    "url": "https://royalarmouries.org/objects-and-stories/stories/the-hundred-years-war-1337-1453"
+  },
+  {
+    "id": "portugal-navy-voyages",
+    "title": {
+      "english": "Portuguese Navy · The Cape of Good Hope and the route to India",
+      "chinese": "葡萄牙海军《好望角与印度航路》"
+    },
+    "url": "https://www.marinha.pt/en/a-marinha/historia/servir-portugal/Pages/default.aspx"
+  },
+  {
+    "id": "smithsonian-kepler",
+    "title": {
+      "english": "Smithsonian Libraries · Astronomia nova, 1609",
+      "chinese": "史密森尼图书馆《新天文学》1609年版"
+    },
+    "url": "https://library.si.edu/digital-library/book/astronomianovaa00kepl"
+  },
+  {
+    "id": "smithsonian-early-astronomy",
+    "title": {
+      "english": "Smithsonian Libraries · Early astronomy collections",
+      "chinese": "史密森尼图书馆《早期天文学馆藏》"
+    },
+    "url": "https://repository.si.edu/bitstream/handle/10088/7192/25years.pdf#page=56"
+  },
+  {
+    "id": "state-paris1763",
+    "title": {
+      "english": "U.S. Office of the Historian · Treaty of Paris, 1763",
+      "chinese": "美国国务院历史办公室《1763年巴黎条约》"
+    },
+    "url": "https://history.state.gov/milestones/1750-1775/treaty-of-paris"
+  },
+  {
+    "id": "state-parliamentary-taxation",
+    "title": {
+      "english": "U.S. Office of the Historian · Parliamentary taxation of the colonies",
+      "chinese": "美国国务院历史办公室《议会在北美殖民地征税》"
+    },
+    "url": "https://history.state.gov/milestones/1750-1775/parliamentary-taxation"
+  },
+  {
+    "id": "met-france-19c",
+    "title": {
+      "english": "The Met · France, 1800–1900",
+      "chinese": "大都会艺术博物馆《法国，1800–1900年》"
+    },
+    "url": "https://www.metmuseum.org/toah/ht/10/euwf"
+  }
+]

@@ -1,0 +1,334 @@
+[
+  {
+    "id": "Q7183",
+    "year": -221,
+    "track": "china",
+    "title": {
+      "english": "Founding of the Qin dynasty",
+      "chinese": "秦朝建立"
+    },
+    "place": {
+      "english": "Xianyang",
+      "chinese": "咸阳"
+    },
+    "longitude": 108.71,
+    "latitude": 34.34,
+    "context": {
+      "english": "The state of Qin expanded during the Warring States period.",
+      "chinese": "战国时期，秦国逐渐扩张。"
+    },
+    "event": {
+      "english": "After defeating the remaining rival states in 221 BCE, Qin established an imperial dynasty.",
+      "chinese": "公元前 221 年，秦结束诸侯争雄，建立统一王朝。"
+    },
+    "consequence": {
+      "english": "The Qin imperial model and territorial administration influenced later dynasties.",
+      "chinese": "秦所建立的皇帝制度与地方行政体系影响了后世。"
+    },
+    "referenceIDs": [
+      "met-china-zhou",
+      "smith-asia"
+    ]
+  },
+  {
+    "id": "Q699127",
+    "year": 1405,
+    "track": "china",
+    "title": {
+      "english": "Zheng He's voyages begin",
+      "chinese": "郑和下西洋"
+    },
+    "place": {
+      "english": "Liujiagang, Taicang",
+      "chinese": "太仓刘家港"
+    },
+    "longitude": 121.16,
+    "latitude": 31.56,
+    "context": {
+      "english": "The Yongle emperor commissioned a fleet under Zheng He.",
+      "chinese": "明成祖命郑和率船队出海。"
+    },
+    "event": {
+      "english": "The first voyage began in 1405. Liujiagang served as a departure port.",
+      "chinese": "1405 年，郑和开启首次航行，刘家港是启航港口之一。"
+    },
+    "consequence": {
+      "english": "Seven voyages were made between 1405 and 1433.",
+      "chinese": "从 1405 年至 1433 年，郑和船队共七次下西洋。"
+    },
+    "referenceIDs": [
+      "met-china-ming",
+      "smith-asia"
+    ]
+  },
+  {
+    "id": "Q80290",
+    "year": 1420,
+    "track": "china",
+    "title": {
+      "english": "Forbidden City completed",
+      "chinese": "紫禁城建成"
+    },
+    "place": {
+      "english": "Beijing",
+      "chinese": "北京"
+    },
+    "longitude": 116.39,
+    "latitude": 39.92,
+    "context": {
+      "english": "The Ming court prepared a new imperial palace in Beijing.",
+      "chinese": "明廷在北京筹建新的皇家宫殿。"
+    },
+    "event": {
+      "english": "The palace complex was completed in 1420.",
+      "chinese": "紫禁城的宫殿建筑群于 1420 年建成。"
+    },
+    "consequence": {
+      "english": "It served as an imperial palace in both the Ming and Qing dynasties.",
+      "chinese": "紫禁城后来成为明、清两代的皇家宫殿。"
+    },
+    "referenceIDs": [
+      "unesco-palace"
+    ]
+  },
+  {
+    "id": "Q160077",
+    "year": 1453,
+    "track": "world",
+    "title": {
+      "english": "Fall of Constantinople",
+      "chinese": "君士坦丁堡陷落"
+    },
+    "place": {
+      "english": "Constantinople",
+      "chinese": "君士坦丁堡"
+    },
+    "longitude": 28.98,
+    "latitude": 41.01,
+    "context": {
+      "english": "Constantinople was the capital of the Byzantine Empire.",
+      "chinese": "君士坦丁堡是拜占庭帝国的首都。"
+    },
+    "event": {
+      "english": "An Ottoman siege ended with the capture of the city in 1453.",
+      "chinese": "1453 年，奥斯曼军队经过围攻后占领该城。"
+    },
+    "consequence": {
+      "english": "The conquest ended the Byzantine Empire.",
+      "chinese": "此役标志着拜占庭帝国的终结。"
+    },
+    "referenceIDs": [
+      "met-ottoman"
+    ]
+  },
+  {
+    "id": "Q158075",
+    "year": 1455,
+    "track": "world",
+    "title": {
+      "english": "Gutenberg Bible printed",
+      "chinese": "古腾堡印行《圣经》"
+    },
+    "place": {
+      "english": "Mainz",
+      "chinese": "美因茨"
+    },
+    "longitude": 8.27,
+    "latitude": 50.0,
+    "context": {
+      "english": "Johannes Gutenberg worked in Mainz in the mid-fifteenth century.",
+      "chinese": "十五世纪中叶，约翰内斯·古腾堡在美因茨工作。"
+    },
+    "event": {
+      "english": "The Latin Bible was printed with movable type in the 1450s.",
+      "chinese": "1450 年代，古腾堡以活字印刷出版拉丁文《圣经》。"
+    },
+    "consequence": {
+      "english": "Surviving copies document an early major work of European movable-type printing.",
+      "chinese": "现存版本见证了欧洲活字印刷史上的一项早期代表性成果。"
+    },
+    "referenceIDs": [
+      "loc-gutenberg"
+    ]
+  },
+  {
+    "id": "Q18280110",
+    "year": 1492,
+    "track": "world",
+    "title": {
+      "english": "Columbus crosses the Atlantic",
+      "chinese": "哥伦布横渡大西洋"
+    },
+    "place": {
+      "english": "Palos de la Frontera",
+      "chinese": "帕洛斯-德拉弗龙特拉"
+    },
+    "longitude": -6.89,
+    "latitude": 37.23,
+    "context": {
+      "english": "Columbus's first voyage sailed west from the Iberian Peninsula.",
+      "chinese": "哥伦布首次航行从伊比利亚半岛向西出发。"
+    },
+    "event": {
+      "english": "The fleet left Palos in August 1492 and reached the Caribbean in October.",
+      "chinese": "船队于 1492 年 8 月从帕洛斯启航，10 月抵达加勒比地区。"
+    },
+    "consequence": {
+      "english": "The crossing was followed by further voyages and European colonization in the Americas.",
+      "chinese": "此后还有多次航行，欧洲势力逐步在美洲建立殖民地。"
+    },
+    "referenceIDs": [
+      "unesco-tordesillas"
+    ]
+  },
+  {
+    "id": "Q1134342",
+    "year": 1493,
+    "track": "world",
+    "title": {
+      "english": "Inter caetera issued",
+      "chinese": "《教宗谕令》颁布"
+    },
+    "place": {
+      "english": "Rome",
+      "chinese": "罗马"
+    },
+    "longitude": 12.48,
+    "latitude": 41.9,
+    "context": {
+      "english": "The Castilian voyage of 1492 intensified competing claims to Atlantic lands.",
+      "chinese": "1492 年的卡斯蒂利亚远航使大西洋新发现地区的权利主张更趋激烈。"
+    },
+    "event": {
+      "english": "Pope Alexander VI issued the bull Inter caetera in 1493.",
+      "chinese": "1493 年，教宗亚历山大六世颁布《教宗谕令》。"
+    },
+    "consequence": {
+      "english": "Negotiations between Portugal and Castile later set a different dividing line.",
+      "chinese": "葡萄牙与卡斯蒂利亚随后通过谈判调整了划界。"
+    },
+    "referenceIDs": [
+      "unesco-tordesillas"
+    ]
+  },
+  {
+    "id": "Q180897",
+    "year": 1494,
+    "track": "world",
+    "title": {
+      "english": "Treaty of Tordesillas",
+      "chinese": "《托尔德西里亚斯条约》"
+    },
+    "place": {
+      "english": "Tordesillas",
+      "chinese": "托尔德西里亚斯"
+    },
+    "longitude": -5.04,
+    "latitude": 41.5,
+    "context": {
+      "english": "Portugal and Castile were negotiating over the division of new overseas spheres.",
+      "chinese": "葡萄牙和卡斯蒂利亚就新发现海外地区的势力范围展开谈判。"
+    },
+    "event": {
+      "english": "Representatives agreed in 1494 to shift a meridian line west of the Cape Verde islands.",
+      "chinese": "1494 年，双方代表同意将分界线设在佛得角群岛以西。"
+    },
+    "consequence": {
+      "english": "Portugal's allotted sphere included the eastern edge of present-day Brazil.",
+      "chinese": "按这条划界，今巴西最东端落在葡萄牙所主张的范围内。"
+    },
+    "referenceIDs": [
+      "unesco-tordesillas"
+    ]
+  },
+  {
+    "id": "Q1225170",
+    "year": 1519,
+    "track": "world",
+    "title": {
+      "english": "Magellan–Elcano expedition",
+      "chinese": "麦哲伦—埃尔卡诺远航"
+    },
+    "place": {
+      "english": "Seville",
+      "chinese": "塞维利亚"
+    },
+    "longitude": -5.99,
+    "latitude": 37.39,
+    "context": {
+      "english": "The expedition set out from Seville in 1519.",
+      "chinese": "1519 年，船队从塞维利亚出发。"
+    },
+    "event": {
+      "english": "The expedition crossed the Pacific and continued after Magellan's death.",
+      "chinese": "船队穿越太平洋，并在麦哲伦去世后继续航行。"
+    },
+    "consequence": {
+      "english": "One ship returned under Elcano in 1522, completing the circumnavigation.",
+      "chinese": "1522 年，一艘船在埃尔卡诺带领下返回，完成环球航行。"
+    },
+    "referenceIDs": [
+      "unesco-voyages"
+    ]
+  },
+  {
+    "id": "Q6534",
+    "year": 1789,
+    "track": "world",
+    "title": {
+      "english": "French Revolution begins",
+      "chinese": "法国大革命开始"
+    },
+    "place": {
+      "english": "Paris",
+      "chinese": "巴黎"
+    },
+    "longitude": 2.35,
+    "latitude": 48.86,
+    "context": {
+      "english": "A financial crisis led the French monarchy to summon the Estates-General in 1789.",
+      "chinese": "财政危机促使法国王室于 1789 年召集三级会议。"
+    },
+    "event": {
+      "english": "Political mobilization and the storming of the Bastille marked the first summer of the Revolution.",
+      "chinese": "政治动员与攻占巴士底狱成为革命初夏的标志性事件。"
+    },
+    "consequence": {
+      "english": "Constitutional, social and institutional changes transformed the French state over the following decade.",
+      "chinese": "随后十年法国经历了深刻的宪制、社会与国家制度变革。"
+    },
+    "referenceIDs": [
+      "carnavalet"
+    ]
+  },
+  {
+    "id": "Q43653",
+    "year": 1969,
+    "track": "world",
+    "title": {
+      "english": "Apollo 11 lands on the Moon",
+      "chinese": "阿波罗 11 号登月"
+    },
+    "place": {
+      "english": "Kennedy Space Center (launch)",
+      "chinese": "肯尼迪航天中心（发射）"
+    },
+    "longitude": -80.604,
+    "latitude": 28.608,
+    "context": {
+      "english": "NASA's Apollo program prepared for a crewed lunar landing.",
+      "chinese": "美国国家航空航天局通过阿波罗计划为载人登月作准备。"
+    },
+    "event": {
+      "english": "In July 1969, Neil Armstrong and Buzz Aldrin reached the Moon's surface while Michael Collins remained in lunar orbit.",
+      "chinese": "1969 年 7 月，尼尔·阿姆斯特朗与巴兹·奥尔德林抵达月面，迈克尔·柯林斯留在绕月轨道。"
+    },
+    "consequence": {
+      "english": "The crew returned with lunar material and scientific observations.",
+      "chinese": "乘组返回地球时带回月球样品与科学观测资料。"
+    },
+    "referenceIDs": [
+      "nasa-apollo"
+    ]
+  }
+]
