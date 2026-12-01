@@ -2,11 +2,11 @@
 
 ## 12 月 1 日商店与构建状态
 
-截至 2026-12-01 09:11 CST，十款均已在 App Store Connect 建档。元物质 1.0.0 已在美国商店公开，新图标随 1.0.1 提交。[美国商店](https://apps.apple.com/us/app/elementa-chemistry/id6841002350)
+截至 2026-12-01 09:43 CST，十款均已在 App Store Connect 建档，6 款的新图标版本已提交审核。元物质 1.0.0 已在美国商店公开，新图标随 1.0.1 提交。[美国商店](https://apps.apple.com/us/app/elementa-chemistry/id6841002350)
 
-十款 iPhone 和 iPad App 均采用展示图对应的 1024 × 1024 原稿。各原稿缩小后与展示图内的可见图案逐像素匹配。已从十个签名分发包中提取并核对系统实际使用的图标。时序使用已提交源码独立导出的校验包，正式候选仍在构建。[图标总览](icon-showcase.png)
+十款 App 均使用展示图所对应的 1024 × 1024 原稿。各原稿缩小后与展示图内的图案逐像素匹配。从当前十个签名分发包中分别提取了实际图标，并核对 iPhone、iPad 的主图标设置。[图标总览](icon-showcase.png)
 
-每款有 8 个实际操作场景，分别制作简体中文、美国英语及 iPhone、iPad 版本，共 320 张商店海报。Apple 回传的 40 个截图集各有 8 张，逐张核对了顺序、文件校验值及处理状态。[浏览海报](../release/store-gallery/index.html) · [Apple 核验记录](../release/store-gallery/apple-verification.json)
+每款都有 8 个来自真实界面的操作场景，各有简体中文、美国英语以及 iPhone、iPad 版本，共 320 张商店海报。Apple 回传的 40 个截图集各有 8 张，已逐张核对顺序、文件校验值和处理状态。[浏览海报](../release/store-gallery/index.html) · [Apple 核验记录](../release/store-gallery/apple-verification.json)
 
 | App | Apple ID | 新图标版本（构建号） | Apple 构建状态 | Apple 版本状态 |
 | --- | --- | --- | --- | --- |
@@ -15,13 +15,13 @@
 | 音标 Phonix | 6841008128 | 1.0.0（4） | VALID，已选定 | WAITING_FOR_REVIEW |
 | 图行 AtlasGo | 6841010428 | 1.0.0（4） | VALID，已选定 | PREPARE_FOR_SUBMISSION |
 | 耳界 Earscape | 6841010104 | 1.0.0（5） | VALID，已选定 | WAITING_FOR_REVIEW |
-| 卡序 CardSeq | 6841010107 | 1.0.0（5） | VALID，已选定 | PREPARE_FOR_SUBMISSION |
-| 诗芽 PoemSprout | 6841017633 | 1.0.0（4） | VALID，已选定 | READY_FOR_REVIEW |
+| 卡序 CardSeq | 6841010107 | 1.0.0（6） | VALID，已选定 | PREPARE_FOR_SUBMISSION |
+| 诗芽 PoemSprout | 6841017633 | 1.0.0（5） | VALID，已选定 | WAITING_FOR_REVIEW |
 | 解剖 Anatomia | 6841219485 | 1.0.0（3） | VALID，已选定 | PREPARE_FOR_SUBMISSION |
 | 疾读 Zipp | 6841219216 | 1.0.0（5） | VALID，已选定 | WAITING_FOR_REVIEW |
-| 时序 Chrono | 6841219961 | 1.0.0（3） | 待上传或处理 | PREPARE_FOR_SUBMISSION |
+| 时序 Chrono | 6841219961 | 1.0.0（4） | VALID，已选定 | PREPARE_FOR_SUBMISSION |
 
-“等待审核”对应 WAITING_FOR_REVIEW。READY_FOR_REVIEW 表示已加入审核草稿，还需正式发送。PREPARE_FOR_SUBMISSION 表示正在准备。
+WAITING_FOR_REVIEW 表示 Apple 已收到正式提交。图行、卡序、解剖和时序仍有中国大陆合规表单待在网页保存。其中图行、解剖和时序还需发布 App 隐私标签。
 
 ## 11 月 30 日工程与提审记录
 
