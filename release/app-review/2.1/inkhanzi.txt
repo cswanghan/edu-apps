@@ -1,3 +1,5 @@
+Physical iPhone recording: open the App Review attachment inkhanzi-1.0.0-build4-physical-demo-Review.zip and play inkhanzi-1.0.0-build4-physical-demo.mp4. Captured on an iPhone 16 Pro Max running iOS 27.3 beta 2 (24C5049d), using the submitted archive, development-signed for this device. The demo shows stroke order, handwriting and its saved score, a PDF copybook preview, the parent check, and the unlocked HSK Level 2 character 啊. InkHanzi Plus lifetime was verified in the Apple sandbox on this device.
+
 InkHanzi 1.0.0 (4) for iPhone and iPad
 
 InkHanzi teaches children and other learners how to write Chinese characters stroke by stroke. It compares the starting point, direction and shape of each finger-drawn stroke against a local reference, schedules review and makes printable practice sheets. No developer account, demo credentials, stylus, printer or external file is required to review it.

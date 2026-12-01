@@ -1,3 +1,5 @@
+Physical iPhone recording: open the App Review attachment earscape-1.0.0-build5-physical-demo-Review.zip and play earscape-1.0.0-build5-physical-demo.mp4. Captured on an iPhone 16 Pro Max running iOS 27.3 beta 2 (24C5049d), using the submitted archive, development-signed for this device. The demo shows graded interval and staff exercises, then Pro chord and scale practice and the pitch-matching screen. The recording is silent. Tap Play in the app to hear the tones. Earscape Pro monthly was verified in the Apple sandbox on this device.
+
 Earscape 1.0.0 (5) teaches musicians to identify intervals by ear, read a note from the staff, and sing back a target pitch. The app generates its tones locally and records practice results on the device. No developer account, demo credentials, audio file, or instrument is required for the main exercises.
 
 1. In Listen > Intervals, tap Play the interval. Choose an answer, compare it with the feedback and tap Next question. In Read, match the treble-staff note by tapping the on-screen piano. Ten graded answers across Listen and Read complete one set and display its score. Free use includes three ten-question sets per local day.

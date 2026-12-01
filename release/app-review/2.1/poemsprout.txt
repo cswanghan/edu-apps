@@ -1,3 +1,5 @@
+Physical iPhone recording: open the App Review attachment poemsprout-1.0.0-build5-physical-demo-Review.zip and play poemsprout-1.0.0-build5-physical-demo.mp4. Captured on an iPhone 16 Pro Max running iOS 27.3 beta 2 (24C5049d), using the submitted archive, development-signed for this device. The demo shows 山行, pinyin, a verse quiz, saved recitation and the parent check. After unlocking Plus it shows 长歌行, the 月 verse relay and the weekly report with its PDF button. PoemSprout Plus lifetime was verified in the Apple sandbox on this device.
+
 PoemSprout 1.0.0 (5) for iPhone and iPad
 
 PoemSprout helps primary-school learners and families read and recall classical Chinese poetry. Each poem combines original Chinese text, pinyin, an explanation and a next-line exercise. A parent can check recitation line by line and follow the child's progress in a weekly report. No developer account, demo credentials or external file is required.
