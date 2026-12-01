@@ -186,6 +186,7 @@ struct ThoraxAtlasView: View {
         .buttonStyle(.plain)
         .foregroundStyle(AnatomiaPalette.cyan)
         .accessibilityLabel("Study and settings")
+        .accessibilityIdentifier("anatomia.thoraxMenu")
     }
 
     private var viewport: some View {
@@ -279,6 +280,7 @@ struct ThoraxAtlasView: View {
         .buttonStyle(.plain)
         .foregroundStyle(AnatomiaPalette.cyan)
         .accessibilityLabel(Text(label))
+        .accessibilityIdentifier("anatomia.thoraxSearch")
     }
 }
 

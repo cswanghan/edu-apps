@@ -72,8 +72,9 @@ public enum ThoraxProjection: String, CaseIterable, Identifiable, Sendable {
 }
 
 public protocol AnatomyViewportProvider: Sendable {
+    associatedtype Structure: Identifiable & Sendable
     var projection: ThoraxProjection { get }
-    var structures: [ThoraxStructure] { get }
+    var structures: [Structure] { get }
 }
 
 public struct ThoraxAtlas: AnatomyViewportProvider {

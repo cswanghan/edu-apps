@@ -165,7 +165,7 @@ struct ThoraxReviewView: View {
         let due = reviews.queue.dueIDs(at: .now)
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                if let id = due.first,
+                if let id = due.first(where: { $0 > 0 }),
                    let diagram = ThoraxAtlas.containing(id, preferring: atlas.projection),
                    let structure = diagram.structures.first(where: { $0.id == id }) {
                     Text("Recall the highlighted structure.").font(.headline)

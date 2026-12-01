@@ -1,0 +1,6717 @@
+[
+  {
+    "chinese": "颅骨",
+    "components": [
+      "FJ3199",
+      "FJ3200",
+      "FJ3263",
+      "FJ3265",
+      "FJ3269",
+      "FJ3272",
+      "FJ3273",
+      "FJ3274",
+      "FJ3281",
+      "FJ3287",
+      "FJ3289",
+      "FJ3309",
+      "FJ3369",
+      "FJ3371",
+      "FJ3375",
+      "FJ3378",
+      "FJ3379",
+      "FJ3380",
+      "FJ3386",
+      "FJ3392",
+      "FJ3394",
+      "FJ3395"
+    ],
+    "english": "Cranium",
+    "id": 46565,
+    "latin": "CRANIUM",
+    "sourceName": "skull",
+    "system": "skeletal",
+    "ta2": 406,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "额骨",
+    "components": [
+      "FJ3200"
+    ],
+    "english": "Frontal bone",
+    "id": 52734,
+    "latin": "Os frontale",
+    "sourceName": "frontal bone",
+    "system": "skeletal",
+    "ta2": 520,
+    "termRelation": "exact",
+    "wiki": "Q16295"
+  },
+  {
+    "chinese": "顶骨",
+    "components": [
+      "FJ3274",
+      "FJ3380"
+    ],
+    "english": "Parietal bone",
+    "id": 9613,
+    "latin": "Os parietale",
+    "sourceName": "parietal bone",
+    "system": "skeletal",
+    "ta2": 504,
+    "termRelation": "exact",
+    "wiki": "Q16298"
+  },
+  {
+    "chinese": "枕骨",
+    "components": [
+      "FJ3309"
+    ],
+    "english": "Occipital bone",
+    "id": 52735,
+    "latin": "Os occipitale",
+    "sourceName": "occipital bone",
+    "system": "skeletal",
+    "ta2": 552,
+    "termRelation": "exact",
+    "wiki": "Q16317"
+  },
+  {
+    "chinese": "颞骨",
+    "components": [
+      "FJ3281",
+      "FJ3386"
+    ],
+    "english": "Temporal bone",
+    "id": 52737,
+    "latin": "Os temporale",
+    "sourceName": "temporal bone",
+    "system": "skeletal",
+    "ta2": 641,
+    "termRelation": "exact",
+    "wiki": "Q16313"
+  },
+  {
+    "chinese": "下颌骨",
+    "components": [
+      "FJ3289"
+    ],
+    "english": "Mandible",
+    "id": 52748,
+    "latin": "Mandibula",
+    "sourceName": "mandible",
+    "system": "skeletal",
+    "ta2": 835,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "上颌骨",
+    "components": [
+      "FJ3269",
+      "FJ3375"
+    ],
+    "english": "Maxilla",
+    "id": 9711,
+    "latin": "Maxilla",
+    "sourceName": "maxilla",
+    "system": "skeletal",
+    "ta2": 756,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "胸骨",
+    "components": [
+      "FJ3153",
+      "FJ3178",
+      "FJ3290"
+    ],
+    "english": "Sternum",
+    "id": 7485,
+    "latin": "STERNUM",
+    "sourceName": "sternum",
+    "system": "skeletal",
+    "ta2": 1129,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "寰椎",
+    "components": [
+      "FJ3176"
+    ],
+    "english": "Atlas",
+    "id": 12519,
+    "latin": "Atlas",
+    "sourceName": "atlas",
+    "system": "skeletal",
+    "ta2": 1038,
+    "termRelation": "exact",
+    "wiki": "Q655357"
+  },
+  {
+    "chinese": "枢椎",
+    "components": [
+      "FJ3177"
+    ],
+    "english": "Axis",
+    "id": 12520,
+    "latin": "Axis",
+    "sourceName": "axis",
+    "system": "skeletal",
+    "ta2": 1050,
+    "termRelation": "exact",
+    "wiki": "Q792567"
+  },
+  {
+    "chinese": "胸椎",
+    "components": [
+      "FJ3154",
+      "FJ3155",
+      "FJ3156",
+      "FJ3158",
+      "FJ3160",
+      "FJ3163",
+      "FJ3166",
+      "FJ3169",
+      "FJ3171",
+      "FJ3173",
+      "FJ3174",
+      "FJ3175"
+    ],
+    "english": "Thoracic vertebra",
+    "id": 9139,
+    "latin": "Vertebra thoracica",
+    "sourceName": "thoracic vertebra",
+    "system": "skeletal",
+    "ta2": 1059,
+    "termRelation": "exact",
+    "wiki": "Q578786"
+  },
+  {
+    "chinese": "腰椎",
+    "components": [
+      "FJ3157",
+      "FJ3159",
+      "FJ3162",
+      "FJ3165",
+      "FJ3168"
+    ],
+    "english": "Lumbar vertebra",
+    "id": 9921,
+    "latin": "Vertebra lumbalis",
+    "sourceName": "lumbar vertebra",
+    "system": "skeletal",
+    "ta2": 1068,
+    "termRelation": "exact",
+    "wiki": "Q405478"
+  },
+  {
+    "chinese": "骶骨",
+    "components": [
+      "FJ3393"
+    ],
+    "english": "Sacrum",
+    "id": 16202,
+    "latin": "OS SACRUM",
+    "sourceName": "sacrum",
+    "system": "skeletal",
+    "ta2": 1071,
+    "termRelation": "exact",
+    "wiki": "Q233316"
+  },
+  {
+    "chinese": "锁骨",
+    "components": [
+      "FJ3237",
+      "FJ3362"
+    ],
+    "english": "Clavicle",
+    "id": 13321,
+    "latin": "CLAVICULA",
+    "sourceName": "clavicle",
+    "system": "skeletal",
+    "ta2": 1168,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "肩胛骨",
+    "components": [
+      "FJ3279",
+      "FJ3384"
+    ],
+    "english": "Scapula",
+    "id": 13394,
+    "latin": "SCAPULA",
+    "sourceName": "scapula",
+    "system": "skeletal",
+    "ta2": 1143,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "肱骨",
+    "components": [
+      "FJ3262",
+      "FJ3368"
+    ],
+    "english": "Humerus",
+    "id": 13303,
+    "latin": "HUMERUS",
+    "sourceName": "humerus",
+    "system": "skeletal",
+    "ta2": 1180,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "桡骨",
+    "components": [
+      "FJ3277",
+      "FJ3349"
+    ],
+    "english": "Radius",
+    "id": 23463,
+    "latin": "RADIUS",
+    "sourceName": "radius",
+    "system": "skeletal",
+    "ta2": 1210,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "尺骨",
+    "components": [
+      "FJ3286",
+      "FJ3391"
+    ],
+    "english": "Ulna",
+    "id": 23466,
+    "latin": "ULNA",
+    "sourceName": "ulna",
+    "system": "skeletal",
+    "ta2": 1230,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "股骨",
+    "components": [
+      "FJ3259",
+      "FJ3365"
+    ],
+    "english": "Femur",
+    "id": 9611,
+    "latin": "OS FEMORIS",
+    "sourceName": "femur",
+    "system": "skeletal",
+    "ta2": 1360,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "胫骨",
+    "components": [
+      "FJ3282",
+      "FJ3387"
+    ],
+    "english": "Tibia",
+    "id": 24476,
+    "latin": "TIBIA",
+    "sourceName": "tibia",
+    "system": "skeletal",
+    "ta2": 1397,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "腓骨",
+    "components": [
+      "FJ3260",
+      "FJ3366"
+    ],
+    "english": "Fibula",
+    "id": 24479,
+    "latin": "FIBULA",
+    "sourceName": "fibula",
+    "system": "skeletal",
+    "ta2": 1427,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "髌骨",
+    "components": [
+      "FJ3275",
+      "FJ3381"
+    ],
+    "english": "Patella",
+    "id": 24485,
+    "latin": "Patella",
+    "sourceName": "patella",
+    "system": "skeletal",
+    "ta2": 1390,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "髋骨",
+    "components": [
+      "FJ3152",
+      "FJ3288"
+    ],
+    "english": "Hip bone",
+    "id": 16585,
+    "latin": "OS COXAE",
+    "sourceName": "hip bone",
+    "system": "skeletal",
+    "ta2": 1307,
+    "termRelation": "exact",
+    "wiki": "Q3356933"
+  },
+  {
+    "chinese": "跟骨",
+    "components": [
+      "FJ3256",
+      "FJ3360"
+    ],
+    "english": "Calcaneus",
+    "id": 24496,
+    "latin": "Calcaneus",
+    "sourceName": "calcaneus",
+    "system": "skeletal",
+    "ta2": 1468,
+    "termRelation": "exact",
+    "wiki": "Q13075"
+  },
+  {
+    "chinese": "距骨",
+    "components": [
+      "FJ3280",
+      "FJ3385"
+    ],
+    "english": "Talus",
+    "id": 9708,
+    "latin": "Os tali",
+    "sourceName": "talus",
+    "system": "skeletal",
+    "ta2": 1448,
+    "termRelation": "exact",
+    "wiki": "Q13100"
+  },
+  {
+    "chinese": "足舟骨",
+    "components": [
+      "FJ3307",
+      "FJ3308"
+    ],
+    "english": "Navicular bone",
+    "id": 24499,
+    "latin": "Os naviculare",
+    "sourceName": "navicular bone of foot",
+    "system": "skeletal",
+    "ta2": 1484,
+    "termRelation": "wikidata",
+    "wiki": "Q958194"
+  },
+  {
+    "chinese": "手舟骨",
+    "components": [
+      "FJ3278",
+      "FJ3383"
+    ],
+    "english": "Scaphoid bone",
+    "id": 23709,
+    "latin": "Os scaphoideum",
+    "sourceName": "scaphoid",
+    "system": "skeletal",
+    "ta2": 1250,
+    "termRelation": "wikidata",
+    "wiki": "Q13143"
+  },
+  {
+    "chinese": "腕骨",
+    "components": [
+      "FJ3257",
+      "FJ3261",
+      "FJ3268",
+      "FJ3276",
+      "FJ3278",
+      "FJ3283",
+      "FJ3284",
+      "FJ3285",
+      "FJ3361",
+      "FJ3367",
+      "FJ3374",
+      "FJ3382",
+      "FJ3383",
+      "FJ3388",
+      "FJ3389",
+      "FJ3390"
+    ],
+    "english": "Carpal bones",
+    "id": 23889,
+    "latin": "Ossa carpi",
+    "sourceName": "carpal bone",
+    "system": "skeletal",
+    "ta2": 1249,
+    "termRelation": "wikidata",
+    "wiki": "Q232377"
+  },
+  {
+    "chinese": "掌骨",
+    "components": [
+      "FJ3240",
+      "FJ3243",
+      "FJ3246",
+      "FJ3249",
+      "FJ3252",
+      "FJ3350",
+      "FJ3352",
+      "FJ3354",
+      "FJ3356",
+      "FJ3358"
+    ],
+    "english": "Metacarpal bone",
+    "id": 9612,
+    "latin": "Os metacarpi",
+    "sourceName": "metacarpal bone",
+    "system": "skeletal",
+    "ta2": 1265,
+    "termRelation": "exact",
+    "wiki": "Q237229"
+  },
+  {
+    "chinese": "肋骨",
+    "components": [
+      "FJ3225",
+      "FJ3226",
+      "FJ3227",
+      "FJ3228",
+      "FJ3229",
+      "FJ3230",
+      "FJ3231",
+      "FJ3232",
+      "FJ3233",
+      "FJ3234",
+      "FJ3235",
+      "FJ3236",
+      "FJ3330",
+      "FJ3331",
+      "FJ3332",
+      "FJ3334",
+      "FJ3336",
+      "FJ3338",
+      "FJ3340",
+      "FJ3342",
+      "FJ3344",
+      "FJ3346",
+      "FJ3347",
+      "FJ3348"
+    ],
+    "english": "Rib",
+    "id": 7574,
+    "latin": "Costa",
+    "sourceName": "rib",
+    "system": "skeletal",
+    "ta2": 1118,
+    "termRelation": "exact",
+    "wiki": "Q196672"
+  },
+  {
+    "chinese": "犁骨",
+    "components": [
+      "FJ3395"
+    ],
+    "english": "Vomer",
+    "id": 9710,
+    "latin": "Vomer",
+    "sourceName": "vomer",
+    "system": "skeletal",
+    "ta2": 751,
+    "termRelation": "exact",
+    "wiki": "Q193527"
+  },
+  {
+    "chinese": "牙齿",
+    "components": [
+      "FJ1254",
+      "FJ1255",
+      "FJ1256",
+      "FJ1257",
+      "FJ1258",
+      "FJ1259",
+      "FJ1260",
+      "FJ1261",
+      "FJ1262",
+      "FJ1263",
+      "FJ1264",
+      "FJ1265",
+      "FJ1266",
+      "FJ1267",
+      "FJ1268",
+      "FJ1269",
+      "FJ1270",
+      "FJ1271",
+      "FJ1272",
+      "FJ1273",
+      "FJ1274",
+      "FJ1275",
+      "FJ1276",
+      "FJ1277",
+      "FJ1278",
+      "FJ1279",
+      "FJ1280",
+      "FJ1281"
+    ],
+    "english": "Tooth",
+    "id": 12516,
+    "latin": "Dens",
+    "sourceName": "tooth",
+    "system": "skeletal",
+    "ta2": 914,
+    "termRelation": "exact",
+    "wiki": "Q553"
+  },
+  {
+    "chinese": "椎骨切迹",
+    "components": [
+      "FJ3154",
+      "FJ3155",
+      "FJ3156",
+      "FJ3157",
+      "FJ3158",
+      "FJ3159",
+      "FJ3160",
+      "FJ3161",
+      "FJ3162",
+      "FJ3163",
+      "FJ3164",
+      "FJ3165",
+      "FJ3166",
+      "FJ3167",
+      "FJ3168",
+      "FJ3169",
+      "FJ3170",
+      "FJ3171",
+      "FJ3172",
+      "FJ3173",
+      "FJ3174",
+      "FJ3175",
+      "FJ3176",
+      "FJ3177"
+    ],
+    "english": "Vertebra",
+    "id": 9914,
+    "latin": "Vertebra",
+    "sourceName": "vertebra",
+    "system": "skeletal",
+    "ta2": 1011,
+    "termRelation": "exact",
+    "wiki": "Q180323"
+  },
+  {
+    "chinese": "鼻骨",
+    "components": [
+      "FJ3272",
+      "FJ3378"
+    ],
+    "english": "Nasal bone",
+    "id": 52745,
+    "latin": "Os nasale",
+    "sourceName": "nasal bone",
+    "system": "skeletal",
+    "ta2": 748,
+    "termRelation": "exact",
+    "wiki": "Q38155"
+  },
+  {
+    "chinese": "舌骨",
+    "components": [
+      "FJ2772",
+      "FJ3201"
+    ],
+    "english": "Hyoid bone",
+    "id": 52749,
+    "latin": "Os hyoideum",
+    "sourceName": "hyoid bone",
+    "system": "skeletal",
+    "ta2": 876,
+    "termRelation": "exact",
+    "wiki": "Q16332"
+  },
+  {
+    "chinese": "大臼齿",
+    "components": [
+      "FJ1254",
+      "FJ1256",
+      "FJ1261",
+      "FJ1263",
+      "FJ1268",
+      "FJ1270",
+      "FJ1275",
+      "FJ1276"
+    ],
+    "english": "Molar tooth",
+    "id": 55638,
+    "latin": "Dens molaris",
+    "sourceName": "molar tooth",
+    "system": "skeletal",
+    "ta2": 910,
+    "termRelation": "exact",
+    "wiki": "Q189218"
+  },
+  {
+    "chinese": "骰骨",
+    "components": [
+      "FJ3258",
+      "FJ3364"
+    ],
+    "english": "Cuboid bone",
+    "id": 24527,
+    "latin": "Os cuboideum",
+    "sourceName": "cuboid bone",
+    "system": "skeletal",
+    "ta2": 1489,
+    "termRelation": "exact",
+    "wiki": "Q658424"
+  },
+  {
+    "chinese": "筛骨",
+    "components": [
+      "FJ3199"
+    ],
+    "english": "Ethmoid bone",
+    "id": 52740,
+    "latin": "Os ethmoideum",
+    "sourceName": "ethmoid",
+    "system": "skeletal",
+    "ta2": 721,
+    "termRelation": "exact",
+    "wiki": "Q16331"
+  },
+  {
+    "chinese": "犬齿",
+    "components": [
+      "FJ1260",
+      "FJ1267",
+      "FJ1274",
+      "FJ1281"
+    ],
+    "english": "Canine tooth",
+    "id": 55636,
+    "latin": "Dens caninus",
+    "sourceName": "canine tooth",
+    "system": "skeletal",
+    "ta2": 907,
+    "termRelation": "exact",
+    "wiki": "Q19625"
+  },
+  {
+    "chinese": "籽骨",
+    "components": [
+      "FJ3266",
+      "FJ3270",
+      "FJ3275",
+      "FJ3372",
+      "FJ3376",
+      "FJ3381"
+    ],
+    "english": "Sesamoid bone",
+    "id": 32672,
+    "latin": "Os sesamoideum",
+    "sourceName": "sesamoid bone",
+    "system": "skeletal",
+    "ta2": 374,
+    "termRelation": "exact",
+    "wiki": "Q1365684"
+  },
+  {
+    "chinese": "蝶骨",
+    "components": [
+      "FJ3394"
+    ],
+    "english": "Sphenoid bone",
+    "id": 52736,
+    "latin": "Os sphenoideum",
+    "sourceName": "sphenoid bone",
+    "system": "skeletal",
+    "ta2": 584,
+    "termRelation": "exact",
+    "wiki": "Q16321"
+  },
+  {
+    "chinese": "泪骨",
+    "components": [
+      "FJ3265",
+      "FJ3371"
+    ],
+    "english": "Lacrimal bone",
+    "id": 52741,
+    "latin": "Os lacrimale",
+    "sourceName": "lacrimal bone",
+    "system": "skeletal",
+    "ta2": 744,
+    "termRelation": "exact",
+    "wiki": "Q212721"
+  },
+  {
+    "chinese": "腭骨",
+    "components": [
+      "FJ3273",
+      "FJ3379"
+    ],
+    "english": "Palatine bone",
+    "id": 52746,
+    "latin": "Os palatinum",
+    "sourceName": "palatine bone",
+    "system": "skeletal",
+    "ta2": 798,
+    "termRelation": "exact",
+    "wiki": "Q237632"
+  },
+  {
+    "chinese": "门齿",
+    "components": [
+      "FJ1258",
+      "FJ1259",
+      "FJ1265",
+      "FJ1266",
+      "FJ1272",
+      "FJ1273",
+      "FJ1279",
+      "FJ1280"
+    ],
+    "english": "Incisor tooth",
+    "id": 12823,
+    "latin": "Dens incisivus",
+    "sourceName": "incisor tooth",
+    "system": "skeletal",
+    "ta2": 906,
+    "termRelation": "exact",
+    "wiki": "Q273543"
+  },
+  {
+    "chinese": "颧骨",
+    "components": [
+      "FJ3287",
+      "FJ3392"
+    ],
+    "english": "Zygomatic bone",
+    "id": 52747,
+    "latin": "Os zygomaticum",
+    "sourceName": "zygomatic bone",
+    "system": "skeletal",
+    "ta2": 818,
+    "termRelation": "exact",
+    "wiki": "Q186102"
+  },
+  {
+    "chinese": "前臼齿",
+    "components": [
+      "FJ1255",
+      "FJ1257",
+      "FJ1262",
+      "FJ1264",
+      "FJ1269",
+      "FJ1271",
+      "FJ1277",
+      "FJ1278"
+    ],
+    "english": "Premolar tooth",
+    "id": 55637,
+    "latin": "Dens premolaris",
+    "sourceName": "premolar tooth",
+    "system": "skeletal",
+    "ta2": 909,
+    "termRelation": "exact",
+    "wiki": "Q839483"
+  },
+  {
+    "chinese": "剑突",
+    "components": [
+      "FJ3153"
+    ],
+    "english": "Xiphoid process",
+    "id": 7488,
+    "latin": "Processus xiphoideus",
+    "sourceName": "xiphoid process",
+    "system": "skeletal",
+    "ta2": 1135,
+    "termRelation": "exact",
+    "wiki": "Q16359"
+  },
+  {
+    "chinese": "肋软骨",
+    "components": [
+      "FJ3239",
+      "FJ3242",
+      "FJ3245",
+      "FJ3248",
+      "FJ3251",
+      "FJ3254",
+      "FJ3255",
+      "FJ3333",
+      "FJ3335",
+      "FJ3337",
+      "FJ3339",
+      "FJ3341",
+      "FJ3343",
+      "FJ3345"
+    ],
+    "english": "Costal cartilage",
+    "id": 7591,
+    "latin": "Cartilago costalis",
+    "sourceName": "costal cartilage",
+    "system": "skeletal",
+    "ta2": 1140,
+    "termRelation": "exact",
+    "wiki": "Q4357062"
+  },
+  {
+    "chinese": "甲状软骨",
+    "components": [
+      "FJ2808"
+    ],
+    "english": "Thyroid cartilage",
+    "id": 55099,
+    "latin": "Cartilago thyreoidea",
+    "sourceName": "thyroid cartilage",
+    "system": "skeletal",
+    "ta2": 967,
+    "termRelation": "exact",
+    "wiki": "Q171093"
+  },
+  {
+    "chinese": "环状软骨",
+    "components": [
+      "FJ2440",
+      "FJ2769"
+    ],
+    "english": "Cricoid cartilage",
+    "id": 9615,
+    "latin": "Cartilago cricoidea",
+    "sourceName": "cricoid cartilage",
+    "system": "skeletal",
+    "ta2": 978,
+    "termRelation": "exact",
+    "wiki": "Q638244"
+  },
+  {
+    "chinese": "膈",
+    "components": [
+      "FJ3131"
+    ],
+    "english": "Diaphragm",
+    "id": 13295,
+    "latin": "DIAPHRAGMA",
+    "sourceName": "diaphragm",
+    "system": "muscular",
+    "ta2": 2327,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "肱肌",
+    "components": [
+      "FJ1486",
+      "FJ1486M"
+    ],
+    "english": "Brachialis muscle",
+    "id": 37667,
+    "latin": "Musculus brachialis",
+    "sourceName": "brachialis",
+    "system": "muscular",
+    "ta2": 2469,
+    "termRelation": "exact",
+    "wiki": "Q752441"
+  },
+  {
+    "chinese": "肱桡肌",
+    "components": [
+      "FJ1487",
+      "FJ1487M"
+    ],
+    "english": "Brachioradialis muscle",
+    "id": 38485,
+    "latin": "Musculus brachioradialis",
+    "sourceName": "brachioradialis",
+    "system": "muscular",
+    "ta2": 2496,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "旋后肌",
+    "components": [
+      "FJ1505",
+      "FJ1505M"
+    ],
+    "english": "Supinator",
+    "id": 38512,
+    "latin": "Supinator",
+    "sourceName": "supinator",
+    "system": "muscular",
+    "ta2": 2512,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "胸锁乳突肌",
+    "components": [
+      "FJ1573",
+      "FJ1595"
+    ],
+    "english": "Sternocleidomastoid muscle",
+    "id": 13407,
+    "latin": "Musculus sternocleidomastoideus",
+    "sourceName": "sternocleidomastoid",
+    "system": "muscular",
+    "ta2": 2156,
+    "termRelation": "exact",
+    "wiki": "Q272830"
+  },
+  {
+    "chinese": "胸小肌",
+    "components": [
+      "FJ1456",
+      "FJ1456M"
+    ],
+    "english": "Pectoralis minor muscle",
+    "id": 13109,
+    "latin": "Musculus pectoralis minor",
+    "sourceName": "pectoralis minor",
+    "system": "muscular",
+    "ta2": 2305,
+    "termRelation": "exact",
+    "wiki": "Q757083"
+  },
+  {
+    "chinese": "外斜肌",
+    "components": [
+      "FJ1452",
+      "FJ1452M"
+    ],
+    "english": "External abdominal oblique muscle",
+    "id": 13335,
+    "latin": "Musculus obliquus externus abdominis",
+    "sourceName": "external oblique",
+    "system": "muscular",
+    "ta2": 2364,
+    "termRelation": "exact",
+    "wiki": "Q746123"
+  },
+  {
+    "chinese": "臀大肌",
+    "components": [
+      "FJ1418",
+      "FJ1418M"
+    ],
+    "english": "Gluteus maximus muscle",
+    "id": 22314,
+    "latin": "Musculus gluteus maximus",
+    "sourceName": "gluteus maximus",
+    "system": "muscular",
+    "ta2": 2598,
+    "termRelation": "exact",
+    "wiki": "Q637545"
+  },
+  {
+    "chinese": "臀中肌",
+    "components": [
+      "FJ1419",
+      "FJ1419M"
+    ],
+    "english": "Gluteus medius muscle",
+    "id": 22315,
+    "latin": "Musculus gluteus medius",
+    "sourceName": "gluteus medius",
+    "system": "muscular",
+    "ta2": 2599,
+    "termRelation": "exact",
+    "wiki": "Q1126170"
+  },
+  {
+    "chinese": "髂肌",
+    "components": [
+      "FJ1422",
+      "FJ1422M"
+    ],
+    "english": "Iliacus muscle",
+    "id": 22310,
+    "latin": "Musculus iliacus",
+    "sourceName": "iliacus",
+    "system": "muscular",
+    "ta2": 2594,
+    "termRelation": "exact",
+    "wiki": "Q1508879"
+  },
+  {
+    "chinese": "腰大肌",
+    "components": [
+      "FJ1431",
+      "FJ1431M"
+    ],
+    "english": "Psoas major",
+    "id": 18060,
+    "latin": "Psoas major",
+    "sourceName": "psoas major",
+    "system": "muscular",
+    "ta2": 2595,
+    "termRelation": "exact",
+    "wiki": "Q1550323"
+  },
+  {
+    "chinese": "缝匠肌",
+    "components": [
+      "FJ1434",
+      "FJ1434M"
+    ],
+    "english": "Sartorius muscle",
+    "id": 22353,
+    "latin": "Musculus sartorius",
+    "sourceName": "sartorius",
+    "system": "muscular",
+    "ta2": 2610,
+    "termRelation": "exact",
+    "wiki": "Q740337"
+  },
+  {
+    "chinese": "股直肌",
+    "components": [
+      "FJ1433",
+      "FJ1433M"
+    ],
+    "english": "Rectus femoris muscle",
+    "id": 22430,
+    "latin": "Musculus rectus femoris",
+    "sourceName": "rectus femoris",
+    "system": "muscular",
+    "ta2": 2614,
+    "termRelation": "exact",
+    "wiki": "Q1633822"
+  },
+  {
+    "chinese": "股内侧肌",
+    "components": [
+      "FJ1443",
+      "FJ1443M"
+    ],
+    "english": "Vastus medialis muscle",
+    "id": 22432,
+    "latin": "Musculus vastus medialis",
+    "sourceName": "vastus medialis",
+    "system": "muscular",
+    "ta2": 2620,
+    "termRelation": "exact",
+    "wiki": "Q1590935"
+  },
+  {
+    "chinese": "外侧广肌",
+    "components": [
+      "FJ1442",
+      "FJ1442M"
+    ],
+    "english": "Vastus lateralis muscle",
+    "id": 22431,
+    "latin": "Musculus vastus lateralis",
+    "sourceName": "vastus lateralis",
+    "system": "muscular",
+    "ta2": 2618,
+    "termRelation": "exact",
+    "wiki": "Q975459"
+  },
+  {
+    "chinese": "比目鱼肌",
+    "components": [
+      "FJ1437",
+      "FJ1437M"
+    ],
+    "english": "Soleus muscle",
+    "id": 22542,
+    "latin": "Musculus soleus",
+    "sourceName": "soleus",
+    "system": "muscular",
+    "ta2": 2660,
+    "termRelation": "exact",
+    "wiki": "Q1954164"
+  },
+  {
+    "chinese": "胫前肌",
+    "components": [
+      "FJ1439",
+      "FJ1439M"
+    ],
+    "english": "Tibialis anterior muscle",
+    "id": 22532,
+    "latin": "Musculus tibialis anterior",
+    "sourceName": "tibialis anterior",
+    "system": "muscular",
+    "ta2": 2644,
+    "termRelation": "exact",
+    "wiki": "Q975054"
+  },
+  {
+    "chinese": "胫后肌",
+    "components": [
+      "FJ1440",
+      "FJ1440M"
+    ],
+    "english": "Tibialis posterior muscle",
+    "id": 51099,
+    "latin": "Musculus tibialis posterior",
+    "sourceName": "tibialis posterior",
+    "system": "muscular",
+    "ta2": 2666,
+    "termRelation": "exact",
+    "wiki": "Q1551145"
+  },
+  {
+    "chinese": "股薄肌",
+    "components": [
+      "FJ1421",
+      "FJ1421M"
+    ],
+    "english": "Gracilis muscle",
+    "id": 43882,
+    "latin": "Musculus gracilis",
+    "sourceName": "gracilis",
+    "system": "muscular",
+    "ta2": 2635,
+    "termRelation": "exact",
+    "wiki": "Q1428669"
+  },
+  {
+    "chinese": "棘下肌",
+    "components": [
+      "FJ1500",
+      "FJ1500M"
+    ],
+    "english": "Infraspinatus muscle",
+    "id": 32546,
+    "latin": "Musculus infraspinatus",
+    "sourceName": "infraspinatus",
+    "system": "muscular",
+    "ta2": 2458,
+    "termRelation": "exact",
+    "wiki": "Q19087"
+  },
+  {
+    "chinese": "棘上肌",
+    "components": [
+      "FJ1506",
+      "FJ1506M"
+    ],
+    "english": "Supraspinatus muscle",
+    "id": 9629,
+    "latin": "Musculus supraspinatus",
+    "sourceName": "supraspinatus",
+    "system": "muscular",
+    "ta2": 2457,
+    "termRelation": "exact",
+    "wiki": "Q74959"
+  },
+  {
+    "chinese": "肩胛下肌",
+    "components": [
+      "FJ1504",
+      "FJ1504M"
+    ],
+    "english": "Subscapularis muscle",
+    "id": 13413,
+    "latin": "Musculus subscapularis",
+    "sourceName": "subscapularis",
+    "system": "muscular",
+    "ta2": 2460,
+    "termRelation": "exact",
+    "wiki": "Q130050"
+  },
+  {
+    "chinese": "颈阔肌",
+    "components": [
+      "FJ1558",
+      "FJ1587"
+    ],
+    "english": "Platysma",
+    "id": 45738,
+    "latin": "Platysma",
+    "sourceName": "platysma",
+    "system": "muscular",
+    "ta2": 2147,
+    "termRelation": "exact",
+    "wiki": "Q841422"
+  },
+  {
+    "chinese": "腹部白线",
+    "components": [
+      "FJ1448"
+    ],
+    "english": "Linea alba",
+    "id": 11336,
+    "latin": "Linea alba",
+    "sourceName": "linea alba",
+    "system": "muscular",
+    "ta2": 2377,
+    "termRelation": "exact",
+    "wiki": "Q942068"
+  },
+  {
+    "chinese": "肩胛舌骨肌",
+    "components": [
+      "FJ1565",
+      "FJ1586"
+    ],
+    "english": "Omohyoid muscle",
+    "id": 13342,
+    "latin": "Musculus omohyoideus",
+    "sourceName": "omohyoid",
+    "system": "muscular",
+    "ta2": 2169,
+    "termRelation": "exact",
+    "wiki": "Q1049279"
+  },
+  {
+    "chinese": "肘肌",
+    "components": [
+      "FJ1485",
+      "FJ1485M"
+    ],
+    "english": "Anconeus muscle",
+    "id": 37704,
+    "latin": "Musculus anconeus",
+    "sourceName": "anconeus",
+    "system": "muscular",
+    "ta2": 2510,
+    "termRelation": "exact",
+    "wiki": "Q526403"
+  },
+  {
+    "chinese": "内收长肌",
+    "components": [
+      "FJ1402",
+      "FJ1402M"
+    ],
+    "english": "Adductor longus",
+    "id": 22441,
+    "latin": "Adductor longus",
+    "sourceName": "adductor longus",
+    "system": "muscular",
+    "ta2": 2628,
+    "termRelation": "exact",
+    "wiki": "Q1428231"
+  },
+  {
+    "chinese": "内收短肌",
+    "components": [
+      "FJ1401",
+      "FJ1401M"
+    ],
+    "english": "Adductor brevis",
+    "id": 22442,
+    "latin": "Adductor brevis",
+    "sourceName": "adductor brevis",
+    "system": "muscular",
+    "ta2": 2629,
+    "termRelation": "exact",
+    "wiki": "Q1551135"
+  },
+  {
+    "chinese": "内收大肌",
+    "components": [
+      "FJ1403",
+      "FJ1403M"
+    ],
+    "english": "Adductor magnus",
+    "id": 22443,
+    "latin": "Adductor magnus",
+    "sourceName": "adductor magnus",
+    "system": "muscular",
+    "ta2": 2630,
+    "termRelation": "exact",
+    "wiki": "Q478040"
+  },
+  {
+    "chinese": "二腹肌前腹",
+    "components": [
+      "FJ1555",
+      "FJ1556",
+      "FJ1560",
+      "FJ1578",
+      "FJ1579"
+    ],
+    "english": "Digastric muscle",
+    "id": 46291,
+    "latin": "Musculus digastricus",
+    "sourceName": "digastric",
+    "system": "muscular",
+    "ta2": 2160,
+    "termRelation": "exact",
+    "wiki": "Q645694"
+  },
+  {
+    "chinese": "颏舌肌",
+    "components": [
+      "FJ1562",
+      "FJ1583"
+    ],
+    "english": "Mylohyoid muscle",
+    "id": 46320,
+    "latin": "Musculus mylohyoideus",
+    "sourceName": "mylohyoid",
+    "system": "muscular",
+    "ta2": 2165,
+    "termRelation": "exact",
+    "wiki": "Q927901"
+  },
+  {
+    "chinese": "咽裂",
+    "components": [
+      "FJ2749"
+    ],
+    "english": "Pharyngeal raphe",
+    "id": 55077,
+    "latin": "Raphe pharyngis",
+    "sourceName": "pharyngeal raphe",
+    "system": "muscular",
+    "ta2": 2177,
+    "termRelation": "exact",
+    "wiki": "Q7180892"
+  },
+  {
+    "chinese": "提肩胛肌",
+    "components": [
+      "FJ1532",
+      "FJ1532M"
+    ],
+    "english": "Levator scapulae",
+    "id": 32519,
+    "latin": "Levator scapulae",
+    "sourceName": "levator scapulae",
+    "system": "muscular",
+    "ta2": 2234,
+    "termRelation": "exact",
+    "wiki": "Q755141"
+  },
+  {
+    "chinese": "脊柱胸肌",
+    "components": [
+      "FJ1543",
+      "FJ1543M",
+      "FJ1544",
+      "FJ1544M"
+    ],
+    "english": "Spinalis muscles",
+    "id": 77179,
+    "latin": "Musculi spinales",
+    "sourceName": "spinalis",
+    "system": "muscular",
+    "ta2": 2267,
+    "termRelation": "exact",
+    "wiki": "Q1088104"
+  },
+  {
+    "chinese": "夹肌",
+    "components": [
+      "FJ1545",
+      "FJ1545M",
+      "FJ1546",
+      "FJ1546M"
+    ],
+    "english": "Splenius muscles",
+    "id": 77180,
+    "latin": "Musculi splenii",
+    "sourceName": "splenius",
+    "system": "muscular",
+    "ta2": 2272,
+    "termRelation": "exact",
+    "wiki": "Q2362434"
+  },
+  {
+    "chinese": "尾骨肌",
+    "components": [
+      "FJ1449M",
+      "FJ2542",
+      "FJ2547"
+    ],
+    "english": "Coccygeus muscle",
+    "id": 19088,
+    "latin": "Musculus coccygeus",
+    "sourceName": "coccygeus",
+    "system": "muscular",
+    "ta2": 2412,
+    "termRelation": "exact",
+    "wiki": "Q1059818"
+  },
+  {
+    "chinese": "伸食指肌",
+    "components": [
+      "FJ1493",
+      "FJ1493M"
+    ],
+    "english": "Extensor indicis",
+    "id": 38524,
+    "latin": "Extensor indicis",
+    "sourceName": "extensor indicis",
+    "system": "muscular",
+    "ta2": 2515,
+    "termRelation": "exact",
+    "wiki": "Q932883"
+  },
+  {
+    "chinese": "耻骨肌",
+    "components": [
+      "FJ1427",
+      "FJ1427M"
+    ],
+    "english": "Pectineus muscle",
+    "id": 22440,
+    "latin": "Musculus pectineus",
+    "sourceName": "pectineus",
+    "system": "muscular",
+    "ta2": 2627,
+    "termRelation": "exact",
+    "wiki": "Q1501677"
+  },
+  {
+    "chinese": "跟腱",
+    "components": [
+      "FJ1405",
+      "FJ1405M"
+    ],
+    "english": "Calcaneal tendon",
+    "id": 51061,
+    "latin": "Tendo calcaneus",
+    "sourceName": "calcaneal tendon",
+    "system": "muscular",
+    "ta2": 2662,
+    "termRelation": "exact",
+    "wiki": "Q223172"
+  },
+  {
+    "chinese": "蹠肌",
+    "components": [
+      "FJ1429",
+      "FJ1429M"
+    ],
+    "english": "Plantaris muscle",
+    "id": 22543,
+    "latin": "Musculus plantaris",
+    "sourceName": "plantaris",
+    "system": "muscular",
+    "ta2": 2663,
+    "termRelation": "exact",
+    "wiki": "Q526239"
+  },
+  {
+    "chinese": "腘肌",
+    "components": [
+      "FJ1430",
+      "FJ1430M"
+    ],
+    "english": "Popliteus muscle",
+    "id": 22590,
+    "latin": "Musculus popliteus",
+    "sourceName": "popliteus",
+    "system": "muscular",
+    "ta2": 2665,
+    "termRelation": "exact",
+    "wiki": "Q1308051"
+  },
+  {
+    "chinese": "髂胫束",
+    "components": [
+      "FJ1423",
+      "FJ1423M"
+    ],
+    "english": "Iliotibial tract",
+    "id": 51048,
+    "latin": "Tractus iliotibialis",
+    "sourceName": "iliotibial tract",
+    "system": "muscular",
+    "ta2": 2690,
+    "termRelation": "exact",
+    "wiki": "Q2447635"
+  },
+  {
+    "chinese": "舌骨舌肌",
+    "components": [
+      "FJ2739",
+      "FJ2751"
+    ],
+    "english": "Hyoglossus muscle",
+    "id": 46691,
+    "latin": "Musculus hyoglossus",
+    "sourceName": "hyoglossus",
+    "system": "muscular",
+    "ta2": 2118,
+    "termRelation": "exact",
+    "wiki": "Q247359"
+  },
+  {
+    "chinese": "茎突舌骨肌",
+    "components": [
+      "FJ1576",
+      "FJ1598"
+    ],
+    "english": "Stylohyoid muscle",
+    "id": 9625,
+    "latin": "Musculus stylohyoideus",
+    "sourceName": "stylohyoid",
+    "system": "muscular",
+    "ta2": 2164,
+    "termRelation": "exact",
+    "wiki": "Q899783"
+  },
+  {
+    "chinese": "颏舌骨肌",
+    "components": [
+      "FJ1559",
+      "FJ1580"
+    ],
+    "english": "Geniohyoid muscle",
+    "id": 46325,
+    "latin": "Musculus geniohyoideus",
+    "sourceName": "geniohyoid",
+    "system": "muscular",
+    "ta2": 2166,
+    "termRelation": "exact",
+    "wiki": "Q1072007"
+  },
+  {
+    "chinese": "甲状舌骨肌",
+    "components": [
+      "FJ1577",
+      "FJ1599"
+    ],
+    "english": "Thyrohyoid muscle",
+    "id": 13344,
+    "latin": "Musculus thyreohyoideus",
+    "sourceName": "thyrohyoid",
+    "system": "muscular",
+    "ta2": 2174,
+    "termRelation": "exact",
+    "wiki": "Q1072039"
+  },
+  {
+    "chinese": "锁骨下肌",
+    "components": [
+      "FJ1460",
+      "FJ1460M"
+    ],
+    "english": "Subclavius muscle",
+    "id": 13410,
+    "latin": "Musculus subclavius",
+    "sourceName": "subclavius",
+    "system": "muscular",
+    "ta2": 2306,
+    "termRelation": "exact",
+    "wiki": "Q130086"
+  },
+  {
+    "chinese": "梨状肌",
+    "components": [
+      "FJ1428",
+      "FJ1428M"
+    ],
+    "english": "Piriformis muscle",
+    "id": 19082,
+    "latin": "Musculus piriformis",
+    "sourceName": "piriformis",
+    "system": "muscular",
+    "ta2": 2604,
+    "termRelation": "exact",
+    "wiki": "Q1144893"
+  },
+  {
+    "chinese": "𧿹外展肌",
+    "components": [
+      "FJ1400",
+      "FJ1400M"
+    ],
+    "english": "Abductor hallucis",
+    "id": 37448,
+    "latin": "Abductor hallucis",
+    "sourceName": "abductor hallucis",
+    "system": "muscular",
+    "ta2": 2672,
+    "termRelation": "exact",
+    "wiki": "Q1475923"
+  },
+  {
+    "chinese": "胸骨舌骨肌",
+    "components": [
+      "FJ1574",
+      "FJ1596"
+    ],
+    "english": "Sternohyoid muscle",
+    "id": 13341,
+    "latin": "Musculus sternohyoideus",
+    "sourceName": "sternohyoid",
+    "system": "muscular",
+    "ta2": 2168,
+    "termRelation": "exact",
+    "wiki": "Q925888"
+  },
+  {
+    "chinese": "小圆肌",
+    "components": [
+      "FJ1508",
+      "FJ1508M"
+    ],
+    "english": "Teres minor muscle",
+    "id": 32550,
+    "latin": "Musculus teres minor",
+    "sourceName": "teres minor",
+    "system": "muscular",
+    "ta2": 2459,
+    "termRelation": "exact",
+    "wiki": "Q74963"
+  },
+  {
+    "chinese": "大圆肌",
+    "components": [
+      "FJ1507",
+      "FJ1507M"
+    ],
+    "english": "Teres major muscle",
+    "id": 32549,
+    "latin": "Musculus teres major",
+    "sourceName": "teres major",
+    "system": "muscular",
+    "ta2": 2462,
+    "termRelation": "exact",
+    "wiki": "Q56658"
+  },
+  {
+    "chinese": "旋前方肌",
+    "components": [
+      "FJ1503",
+      "FJ1503M"
+    ],
+    "english": "Pronator quadratus",
+    "id": 38453,
+    "latin": "Pronator quadratus",
+    "sourceName": "pronator quadratus",
+    "system": "muscular",
+    "ta2": 2493,
+    "termRelation": "exact",
+    "wiki": "Q840572"
+  },
+  {
+    "chinese": "伸指肌",
+    "components": [
+      "FJ1492",
+      "FJ1492M"
+    ],
+    "english": "Extensor digitorum",
+    "id": 38500,
+    "latin": "Extensor digitorum",
+    "sourceName": "extensor digitorum",
+    "system": "muscular",
+    "ta2": 2500,
+    "termRelation": "exact",
+    "wiki": "Q901101"
+  },
+  {
+    "chinese": "闭孔内肌",
+    "components": [
+      "FJ1426",
+      "FJ1426M"
+    ],
+    "english": "Obturator internus",
+    "id": 22298,
+    "latin": "Obturator internus",
+    "sourceName": "obturator internus",
+    "system": "muscular",
+    "ta2": 2605,
+    "termRelation": "exact",
+    "wiki": "Q1500758"
+  },
+  {
+    "chinese": "内收小肌",
+    "components": [
+      "FJ1404",
+      "FJ1404M"
+    ],
+    "english": "(Adductor minimus)",
+    "id": 43885,
+    "latin": "(Adductor minimus)",
+    "sourceName": "adductor minimus",
+    "system": "muscular",
+    "ta2": 2632,
+    "termRelation": "exact",
+    "wiki": "Q4681420"
+  },
+  {
+    "chinese": "外闭孔肌",
+    "components": [
+      "FJ1425",
+      "FJ1425M"
+    ],
+    "english": "Obturator externus",
+    "id": 22299,
+    "latin": "Obturator externus",
+    "sourceName": "obturator externus",
+    "system": "muscular",
+    "ta2": 2636,
+    "termRelation": "exact",
+    "wiki": "Q1756762"
+  },
+  {
+    "chinese": "颏舌肌",
+    "components": [
+      "FJ2738",
+      "FJ2750"
+    ],
+    "english": "Genioglossus muscle",
+    "id": 46690,
+    "latin": "Musculus genioglossus",
+    "sourceName": "genioglossus",
+    "system": "muscular",
+    "ta2": 2117,
+    "termRelation": "exact",
+    "wiki": "Q580326"
+  },
+  {
+    "chinese": "最长肌",
+    "components": [
+      "FJ1533",
+      "FJ1533M",
+      "FJ1534",
+      "FJ1534M",
+      "FJ1535",
+      "FJ1535M"
+    ],
+    "english": "Longissimus muscles",
+    "id": 77178,
+    "latin": "Musculi longissimi",
+    "sourceName": "longissimus",
+    "system": "muscular",
+    "ta2": 2262,
+    "termRelation": "exact",
+    "wiki": "Q1085907"
+  },
+  {
+    "chinese": "内直肌",
+    "components": [
+      "FJ1308",
+      "FJ1359"
+    ],
+    "english": "Medial rectus muscle",
+    "id": 49037,
+    "latin": "Musculus rectus medialis",
+    "sourceName": "medial rectus",
+    "system": "muscular",
+    "ta2": 2044,
+    "termRelation": "exact",
+    "wiki": "Q1090541"
+  },
+  {
+    "chinese": "颚帆张肌",
+    "components": [
+      "FJ2748",
+      "FJ2760"
+    ],
+    "english": "Tensor veli palatini",
+    "id": 46730,
+    "latin": "Tensor veli palatini",
+    "sourceName": "tensor veli palatini",
+    "system": "muscular",
+    "ta2": 2129,
+    "termRelation": "exact",
+    "wiki": "Q1073869"
+  },
+  {
+    "chinese": "胸骨甲状肌",
+    "components": [
+      "FJ1575",
+      "FJ1597"
+    ],
+    "english": "Sternothyroid muscle",
+    "id": 13343,
+    "latin": "Musculus sternothyreoideus",
+    "sourceName": "sternothyroid",
+    "system": "muscular",
+    "ta2": 2173,
+    "termRelation": "exact",
+    "wiki": "Q545171"
+  },
+  {
+    "chinese": "髂肋肌",
+    "components": [
+      "FJ1526",
+      "FJ1526M",
+      "FJ1527",
+      "FJ1527M",
+      "FJ1528",
+      "FJ1528M"
+    ],
+    "english": "Iliocostalis muscles",
+    "id": 77177,
+    "latin": "Musculi iliocostales",
+    "sourceName": "iliocostalis",
+    "system": "muscular",
+    "ta2": 2257,
+    "termRelation": "exact",
+    "wiki": "Q646925"
+  },
+  {
+    "chinese": "半棘肌",
+    "components": [
+      "FJ1538",
+      "FJ1538M",
+      "FJ1539",
+      "FJ1539M",
+      "FJ1540",
+      "FJ1540M"
+    ],
+    "english": "Semispinalis muscles",
+    "id": 22823,
+    "latin": "Musculi semispinales",
+    "sourceName": "semispinalis",
+    "system": "muscular",
+    "ta2": 2280,
+    "termRelation": "exact",
+    "wiki": "Q7449673"
+  },
+  {
+    "chinese": "耻骨尾骨肌",
+    "components": [
+      "FJ1457M",
+      "FJ2545",
+      "FJ2550"
+    ],
+    "english": "Pubococcygeus muscle",
+    "id": 19090,
+    "latin": "Musculus pubococcygeus",
+    "sourceName": "pubococcygeus",
+    "system": "muscular",
+    "ta2": 2405,
+    "termRelation": "exact",
+    "wiki": "Q1084757"
+  },
+  {
+    "chinese": "阔筋膜张肌",
+    "components": [
+      "FJ1438",
+      "FJ1438M"
+    ],
+    "english": "Tensor fasciae latae",
+    "id": 22423,
+    "latin": "Tensor fasciae latae",
+    "sourceName": "tensor fasciae latae",
+    "system": "muscular",
+    "ta2": 2602,
+    "termRelation": "exact",
+    "wiki": "Q1429453"
+  },
+  {
+    "chinese": "眼直肌",
+    "components": [
+      "FJ1304",
+      "FJ1355"
+    ],
+    "english": "Lateral rectus muscle",
+    "id": 49038,
+    "latin": "Musculus rectus lateralis bulbi oculi",
+    "sourceName": "lateral rectus",
+    "system": "muscular",
+    "ta2": 2045,
+    "termRelation": "exact",
+    "wiki": "Q1051835"
+  },
+  {
+    "chinese": "总腱环",
+    "components": [
+      "FJ1291",
+      "FJ1342"
+    ],
+    "english": "Common tendinous ring",
+    "id": 49071,
+    "latin": "Anulus tendineus communis",
+    "sourceName": "common tendinous ring",
+    "system": "muscular",
+    "ta2": 2047,
+    "termRelation": "exact",
+    "wiki": "Q612431"
+  },
+  {
+    "chinese": "腭帆提肌",
+    "components": [
+      "FJ2741",
+      "FJ2753"
+    ],
+    "english": "Levator veli palatini",
+    "id": 46727,
+    "latin": "Levator veli palatini",
+    "sourceName": "levator veli palatini",
+    "system": "muscular",
+    "ta2": 2128,
+    "termRelation": "exact",
+    "wiki": "Q1091321"
+  },
+  {
+    "chinese": "头长肌",
+    "components": [
+      "FJ1561",
+      "FJ1582"
+    ],
+    "english": "Longus capitis muscle",
+    "id": 46308,
+    "latin": "Musculus longus capitis",
+    "sourceName": "longus capitis",
+    "system": "muscular",
+    "ta2": 2149,
+    "termRelation": "exact",
+    "wiki": "Q1055786"
+  },
+  {
+    "chinese": "甲杓肌",
+    "components": [
+      "FJ2784",
+      "FJ2785",
+      "FJ2802",
+      "FJ2803"
+    ],
+    "english": "Thyroarytenoid muscle",
+    "id": 46588,
+    "latin": "Musculus thyreoarytenoideus",
+    "sourceName": "thyro-arytenoid",
+    "system": "muscular",
+    "ta2": 2199,
+    "termRelation": "exact",
+    "wiki": "Q932571"
+  },
+  {
+    "chinese": "大菱肌",
+    "components": [
+      "FJ1536",
+      "FJ1536M"
+    ],
+    "english": "Rhomboid major muscle",
+    "id": 13379,
+    "latin": "Musculus rhomboideus major",
+    "sourceName": "rhomboid major",
+    "system": "muscular",
+    "ta2": 2232,
+    "termRelation": "exact",
+    "wiki": "Q617389"
+  },
+  {
+    "chinese": "小菱肌",
+    "components": [
+      "FJ1537",
+      "FJ1537M"
+    ],
+    "english": "Rhomboid minor muscle",
+    "id": 13380,
+    "latin": "Musculus rhomboideus minor",
+    "sourceName": "rhomboid minor",
+    "system": "muscular",
+    "ta2": 2233,
+    "termRelation": "exact",
+    "wiki": "Q901538"
+  },
+  {
+    "chinese": "颈夹肌",
+    "components": [
+      "FJ1546",
+      "FJ1546M"
+    ],
+    "english": "Splenius colli muscle",
+    "id": 22681,
+    "latin": "Musculus splenius colli",
+    "sourceName": "splenius cervicis",
+    "system": "muscular",
+    "ta2": 2274,
+    "termRelation": "exact",
+    "wiki": "Q1076423"
+  },
+  {
+    "chinese": "桡侧屈腕肌",
+    "components": [
+      "FJ1496",
+      "FJ1496M"
+    ],
+    "english": "Flexor carpi radialis",
+    "id": 38459,
+    "latin": "Flexor radialis carpi",
+    "sourceName": "flexor carpi radialis",
+    "system": "muscular",
+    "ta2": 2481,
+    "termRelation": "exact",
+    "wiki": "Q914475"
+  },
+  {
+    "chinese": "半腱肌",
+    "components": [
+      "FJ1436",
+      "FJ1436M"
+    ],
+    "english": "Semitendinosus muscle",
+    "id": 22357,
+    "latin": "Musculus semitendinosus",
+    "sourceName": "semitendinosus",
+    "system": "muscular",
+    "ta2": 2641,
+    "termRelation": "exact",
+    "wiki": "Q1163035"
+  },
+  {
+    "chinese": "上直肌",
+    "components": [
+      "FJ1323",
+      "FJ1374"
+    ],
+    "english": "Superior rectus muscle",
+    "id": 49035,
+    "latin": "Musculus rectus superior",
+    "sourceName": "superior rectus",
+    "system": "muscular",
+    "ta2": 2042,
+    "termRelation": "exact",
+    "wiki": "Q1090548"
+  },
+  {
+    "chinese": "下直肌",
+    "components": [
+      "FJ1295",
+      "FJ1346"
+    ],
+    "english": "Inferior rectus muscle",
+    "id": 49036,
+    "latin": "Musculus rectus inferior",
+    "sourceName": "inferior rectus",
+    "system": "muscular",
+    "ta2": 2043,
+    "termRelation": "exact",
+    "wiki": "Q1090267"
+  },
+  {
+    "chinese": "茎咽肌",
+    "components": [
+      "FJ2746",
+      "FJ2758"
+    ],
+    "english": "Stylopharyngeus muscle",
+    "id": 46664,
+    "latin": "Musculus stylopharyngeus",
+    "sourceName": "stylopharyngeus",
+    "system": "muscular",
+    "ta2": 2190,
+    "termRelation": "exact",
+    "wiki": "Q579449"
+  },
+  {
+    "chinese": "掌长肌",
+    "components": [
+      "FJ1502",
+      "FJ1502M"
+    ],
+    "english": "Palmaris longus muscle",
+    "id": 38462,
+    "latin": "Musculus palmaris longus",
+    "sourceName": "palmaris longus",
+    "system": "muscular",
+    "ta2": 2482,
+    "termRelation": "exact",
+    "wiki": "Q672854"
+  },
+  {
+    "chinese": "拇长屈肌",
+    "components": [
+      "FJ1498",
+      "FJ1498M"
+    ],
+    "english": "Flexor pollicis longus",
+    "id": 38481,
+    "latin": "Flexor longus pollicis",
+    "sourceName": "flexor pollicis longus",
+    "system": "muscular",
+    "ta2": 2492,
+    "termRelation": "exact",
+    "wiki": "Q901571"
+  },
+  {
+    "chinese": "伸小指肌",
+    "components": [
+      "FJ1491",
+      "FJ1491M"
+    ],
+    "english": "Extensor digiti minimi",
+    "id": 38503,
+    "latin": "Extensor digiti minimi",
+    "sourceName": "extensor digiti minimi",
+    "system": "muscular",
+    "ta2": 2506,
+    "termRelation": "exact",
+    "wiki": "Q19030"
+  },
+  {
+    "chinese": "尺侧伸腕肌",
+    "components": [
+      "FJ1472",
+      "FJ1472M",
+      "FJ1517",
+      "FJ1517M"
+    ],
+    "english": "Extensor carpi ulnaris",
+    "id": 38506,
+    "latin": "Extensor ulnaris carpi",
+    "sourceName": "extensor carpi ulnaris",
+    "system": "muscular",
+    "ta2": 2507,
+    "termRelation": "exact",
+    "wiki": "Q527634"
+  },
+  {
+    "chinese": "拇短屈肌",
+    "components": [
+      "FJ1469",
+      "FJ1469M"
+    ],
+    "english": "Flexor pollicis brevis",
+    "id": 37378,
+    "latin": "Flexor brevis pollicis",
+    "sourceName": "flexor pollicis brevis",
+    "system": "muscular",
+    "ta2": 2522,
+    "termRelation": "exact",
+    "wiki": "Q257609"
+  },
+  {
+    "chinese": "臀小肌",
+    "components": [
+      "FJ1420",
+      "FJ1420M"
+    ],
+    "english": "Gluteus minimus muscle",
+    "id": 22317,
+    "latin": "Musculus gluteus minimus",
+    "sourceName": "gluteus minimus",
+    "system": "muscular",
+    "ta2": 2600,
+    "termRelation": "exact",
+    "wiki": "Q523799"
+  },
+  {
+    "chinese": "半膜肌",
+    "components": [
+      "FJ1435",
+      "FJ1435M"
+    ],
+    "english": "Semimembranosus muscle",
+    "id": 22438,
+    "latin": "Musculus semimembranosus",
+    "sourceName": "semimembranosus",
+    "system": "muscular",
+    "ta2": 2642,
+    "termRelation": "exact",
+    "wiki": "Q1270633"
+  },
+  {
+    "chinese": "足部屈肌",
+    "components": [
+      "FJ1415",
+      "FJ1415M"
+    ],
+    "english": "Flexor hallucis longus",
+    "id": 22593,
+    "latin": "Flexor longus hallucis",
+    "sourceName": "flexor hallucis longus",
+    "system": "muscular",
+    "ta2": 2668,
+    "termRelation": "exact",
+    "wiki": "Q1500559"
+  },
+  {
+    "chinese": "眼斜肌",
+    "components": [
+      "FJ1322",
+      "FJ1373"
+    ],
+    "english": "Superior oblique muscle",
+    "id": 49039,
+    "latin": "Musculus obliquus superior bulbi oculi",
+    "sourceName": "superior oblique",
+    "system": "muscular",
+    "ta2": 2048,
+    "termRelation": "exact",
+    "wiki": "Q913366"
+  },
+  {
+    "chinese": "下斜肌",
+    "components": [
+      "FJ1294",
+      "FJ1345"
+    ],
+    "english": "Inferior oblique muscle",
+    "id": 49040,
+    "latin": "Musculus obliquus inferior bulbi oculi",
+    "sourceName": "inferior oblique",
+    "system": "muscular",
+    "ta2": 2051,
+    "termRelation": "exact",
+    "wiki": "Q1051437"
+  },
+  {
+    "chinese": "腭咽肌",
+    "components": [
+      "FJ2743",
+      "FJ2755"
+    ],
+    "english": "Palatopharyngeus muscle",
+    "id": 46666,
+    "latin": "Musculus palatopharyngeus",
+    "sourceName": "palatopharyngeus",
+    "system": "muscular",
+    "ta2": 2132,
+    "termRelation": "exact",
+    "wiki": "Q932609"
+  },
+  {
+    "chinese": "翼下颔缝",
+    "components": [
+      "FJ2744",
+      "FJ2756"
+    ],
+    "english": "Pterygomandibular raphe",
+    "id": 55618,
+    "latin": "Raphe pterygomandibularis",
+    "sourceName": "pterygomandibular raphe",
+    "system": "muscular",
+    "ta2": 2178,
+    "termRelation": "exact",
+    "wiki": "Q340154"
+  },
+  {
+    "chinese": "头夹肌",
+    "components": [
+      "FJ1545",
+      "FJ1545M"
+    ],
+    "english": "Splenius capitis muscle",
+    "id": 22653,
+    "latin": "Musculus splenius capitis",
+    "sourceName": "splenius capitis",
+    "system": "muscular",
+    "ta2": 2273,
+    "termRelation": "exact",
+    "wiki": "Q1088126"
+  },
+  {
+    "chinese": "喙突肱肌",
+    "components": [
+      "FJ1488",
+      "FJ1488M"
+    ],
+    "english": "Coracobrachialis muscle",
+    "id": 37664,
+    "latin": "Musculus coracobrachialis",
+    "sourceName": "coracobrachialis",
+    "system": "muscular",
+    "ta2": 2468,
+    "termRelation": "exact",
+    "wiki": "Q730359"
+  },
+  {
+    "chinese": "腓长肌",
+    "components": [
+      "FJ1410",
+      "FJ1410M"
+    ],
+    "english": "Fibularis longus muscle",
+    "id": 22539,
+    "latin": "Musculus fibularis longus",
+    "sourceName": "fibularis longus",
+    "system": "muscular",
+    "ta2": 2652,
+    "termRelation": "exact",
+    "wiki": "Q1386945"
+  },
+  {
+    "chinese": "腓骨短肌",
+    "components": [
+      "FJ1409",
+      "FJ1409M"
+    ],
+    "english": "Fibularis brevis muscle",
+    "id": 22540,
+    "latin": "Musculus fibularis brevis",
+    "sourceName": "fibularis brevis",
+    "system": "muscular",
+    "ta2": 2653,
+    "termRelation": "exact",
+    "wiki": "Q1723682"
+  },
+  {
+    "chinese": "趾长屈肌",
+    "components": [
+      "FJ1414",
+      "FJ1414M"
+    ],
+    "english": "Flexor digitorum longus",
+    "id": 51071,
+    "latin": "Flexor longus digitorum",
+    "sourceName": "flexor digitorum longus",
+    "system": "muscular",
+    "ta2": 2667,
+    "termRelation": "exact",
+    "wiki": "Q1892025"
+  },
+  {
+    "chinese": "伸趾短肌",
+    "components": [
+      "FJ1413",
+      "FJ1413M"
+    ],
+    "english": "Flexor digitorum brevis",
+    "id": 37450,
+    "latin": "Flexor brevis digitorum",
+    "sourceName": "flexor digitorum brevis",
+    "system": "muscular",
+    "ta2": 2683,
+    "termRelation": "exact",
+    "wiki": "Q1328793"
+  },
+  {
+    "chinese": "前斜角肌",
+    "components": [
+      "FJ1570",
+      "FJ1592"
+    ],
+    "english": "Scalenus anterior muscle",
+    "id": 13385,
+    "latin": "Musculus scalenus anterior",
+    "sourceName": "scalenus anterior",
+    "system": "muscular",
+    "ta2": 2152,
+    "termRelation": "exact",
+    "wiki": "Q914148"
+  },
+  {
+    "chinese": "杓斜肌",
+    "components": [
+      "FJ2780",
+      "FJ2798"
+    ],
+    "english": "Oblique arytenoid muscle",
+    "id": 46583,
+    "latin": "Musculus arytenoideus obliquus",
+    "sourceName": "oblique arytenoid",
+    "system": "muscular",
+    "ta2": 2203,
+    "termRelation": "exact",
+    "wiki": "Q3867495"
+  },
+  {
+    "chinese": "前锯肌",
+    "components": [
+      "FJ1459",
+      "FJ1459M"
+    ],
+    "english": "Serratus anterior muscle",
+    "id": 13397,
+    "latin": "Musculus serratus anterior",
+    "sourceName": "serratus anterior",
+    "system": "muscular",
+    "ta2": 2307,
+    "termRelation": "exact",
+    "wiki": "Q743294"
+  },
+  {
+    "chinese": "伸拇长肌",
+    "components": [
+      "FJ1495",
+      "FJ1495M"
+    ],
+    "english": "Extensor pollicis longus",
+    "id": 38521,
+    "latin": "Extensor longus pollicis",
+    "sourceName": "extensor pollicis longus",
+    "system": "muscular",
+    "ta2": 2516,
+    "termRelation": "exact",
+    "wiki": "Q574632"
+  },
+  {
+    "chinese": "外展拇长肌",
+    "components": [
+      "FJ1484",
+      "FJ1484M"
+    ],
+    "english": "Abductor pollicis longus",
+    "id": 38515,
+    "latin": "Abductor longus pollicis",
+    "sourceName": "abductor pollicis longus",
+    "system": "muscular",
+    "ta2": 2517,
+    "termRelation": "exact",
+    "wiki": "Q915948"
+  },
+  {
+    "chinese": "拇短伸肌",
+    "components": [
+      "FJ1494",
+      "FJ1494M"
+    ],
+    "english": "Extensor pollicis brevis",
+    "id": 38518,
+    "latin": "Extensor brevis pollicis",
+    "sourceName": "extensor pollicis brevis",
+    "system": "muscular",
+    "ta2": 2518,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "拇短展肌",
+    "components": [
+      "FJ1483",
+      "FJ1483M"
+    ],
+    "english": "Abductor pollicis brevis",
+    "id": 37373,
+    "latin": "Abductor brevis pollicis",
+    "sourceName": "abductor pollicis brevis",
+    "system": "muscular",
+    "ta2": 2521,
+    "termRelation": "exact",
+    "wiki": "Q337824"
+  },
+  {
+    "chinese": "对掌拇肌",
+    "components": [
+      "FJ1501",
+      "FJ1501M"
+    ],
+    "english": "Opponens pollicis muscle",
+    "id": 37379,
+    "latin": "Musculus opponens pollicis",
+    "sourceName": "opponens pollicis",
+    "system": "muscular",
+    "ta2": 2525,
+    "termRelation": "exact",
+    "wiki": "Q931622"
+  },
+  {
+    "chinese": "股方肌",
+    "components": [
+      "FJ1432",
+      "FJ1432M"
+    ],
+    "english": "Quadratus femoris muscle",
+    "id": 22321,
+    "latin": "Musculus quadratus femoris",
+    "sourceName": "quadratus femoris",
+    "system": "muscular",
+    "ta2": 2608,
+    "termRelation": "exact",
+    "wiki": "Q1428240"
+  },
+  {
+    "chinese": "第三腓骨肌",
+    "components": [
+      "FJ1411",
+      "FJ1411M"
+    ],
+    "english": "Fibularis tertius muscle",
+    "id": 22538,
+    "latin": "Musculus fibularis tertius",
+    "sourceName": "fibularis tertius",
+    "system": "muscular",
+    "ta2": 2649,
+    "termRelation": "exact",
+    "wiki": "Q1757887"
+  },
+  {
+    "chinese": "伸足拇长肌",
+    "components": [
+      "FJ1408",
+      "FJ1408M"
+    ],
+    "english": "Extensor hallucis longus",
+    "id": 22533,
+    "latin": "Extensor longus hallucis",
+    "sourceName": "extensor hallucis longus",
+    "system": "muscular",
+    "ta2": 2650,
+    "termRelation": "exact",
+    "wiki": "Q1446138"
+  },
+  {
+    "chinese": "𧿹短伸肌",
+    "components": [
+      "FJ1407",
+      "FJ1407M"
+    ],
+    "english": "Extensor hallucis brevis",
+    "id": 51141,
+    "latin": "Extensor brevis hallucis",
+    "sourceName": "extensor hallucis brevis",
+    "system": "muscular",
+    "ta2": 2670,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "蹠方肌",
+    "components": [
+      "FJ1412",
+      "FJ1412M"
+    ],
+    "english": "Quadratus plantae muscle",
+    "id": 37452,
+    "latin": "Musculus quadratus plantae",
+    "sourceName": "flexor accessorius",
+    "system": "muscular",
+    "ta2": 2684,
+    "termRelation": "exact",
+    "wiki": "Q1665277"
+  },
+  {
+    "chinese": "耳咽管咽肌",
+    "components": [
+      "FJ2745",
+      "FJ2757"
+    ],
+    "english": "Salpingopharyngeus muscle",
+    "id": 46665,
+    "latin": "Musculus salpingopharyngeus",
+    "sourceName": "salpingopharyngeus",
+    "system": "muscular",
+    "ta2": 2191,
+    "termRelation": "exact",
+    "wiki": "Q1075747"
+  },
+  {
+    "chinese": "颈半棘肌",
+    "components": [
+      "FJ1539",
+      "FJ1539M"
+    ],
+    "english": "Semispinalis colli muscle",
+    "id": 22829,
+    "latin": "Musculus semispinalis colli",
+    "sourceName": "semispinalis cervicis",
+    "system": "muscular",
+    "ta2": 2282,
+    "termRelation": "exact",
+    "wiki": "Q225308"
+  },
+  {
+    "chinese": "股中间肌",
+    "components": [
+      "FJ1441",
+      "FJ1441M"
+    ],
+    "english": "Vastus intermedius muscle",
+    "id": 22433,
+    "latin": "Musculus vastus intermedius",
+    "sourceName": "vastus intermedius",
+    "system": "muscular",
+    "ta2": 2619,
+    "termRelation": "exact",
+    "wiki": "Q1812578"
+  },
+  {
+    "chinese": "伸足趾长肌",
+    "components": [
+      "FJ1406",
+      "FJ1406M"
+    ],
+    "english": "Extensor digitorum longus",
+    "id": 22534,
+    "latin": "Extensor longus digitorum",
+    "sourceName": "extensor digitorum longus",
+    "system": "muscular",
+    "ta2": 2645,
+    "termRelation": "exact",
+    "wiki": "Q1684283"
+  },
+  {
+    "chinese": "指深屈肌",
+    "components": [
+      "FJ1497",
+      "FJ1497M"
+    ],
+    "english": "Flexor digitorum profundus",
+    "id": 38478,
+    "latin": "Flexor profundus digitorum",
+    "sourceName": "flexor digitorum profundus",
+    "system": "muscular",
+    "ta2": 2491,
+    "termRelation": "exact",
+    "wiki": "Q840592"
+  },
+  {
+    "chinese": "杓肌",
+    "components": [
+      "FJ2809"
+    ],
+    "english": "Transverse arytenoid muscle",
+    "id": 46582,
+    "latin": "Musculus arytenoideus transversus",
+    "sourceName": "transverse arytenoid",
+    "system": "muscular",
+    "ta2": 2205,
+    "termRelation": "exact",
+    "wiki": "Q717887"
+  },
+  {
+    "chinese": "头半棘肌",
+    "components": [
+      "FJ1538",
+      "FJ1538M"
+    ],
+    "english": "Semispinalis capitis muscle",
+    "id": 22830,
+    "latin": "Musculus semispinalis capitis",
+    "sourceName": "semispinalis capitis",
+    "system": "muscular",
+    "ta2": 2283,
+    "termRelation": "exact",
+    "wiki": "Q1071881"
+  },
+  {
+    "chinese": "胸横肌",
+    "components": [
+      "FJ1461",
+      "FJ1461M"
+    ],
+    "english": "Transversus thoracis muscle",
+    "id": 9760,
+    "latin": "Musculus transversus thoracis",
+    "sourceName": "transversus thoracis",
+    "system": "muscular",
+    "ta2": 2315,
+    "termRelation": "exact",
+    "wiki": "Q936699"
+  },
+  {
+    "chinese": "手屈肌支持带",
+    "components": [
+      "FJ1471",
+      "FJ1471M"
+    ],
+    "english": "Flexor retinaculum of wrist",
+    "id": 39988,
+    "latin": "Retinaculum flexorium carpi",
+    "sourceName": "flexor retinaculum of wrist",
+    "system": "muscular",
+    "ta2": 2550,
+    "termRelation": "exact",
+    "wiki": "Q449457"
+  },
+  {
+    "chinese": "上睑提肌",
+    "components": [
+      "FJ1306",
+      "FJ1357"
+    ],
+    "english": "Levator palpebrae superioris",
+    "id": 49041,
+    "latin": "Levator palpebrae superioris",
+    "sourceName": "levator palpebrae superioris",
+    "system": "muscular",
+    "ta2": 2052,
+    "termRelation": "exact",
+    "wiki": "Q932908"
+  },
+  {
+    "chinese": "背半棘肌",
+    "components": [
+      "FJ1540",
+      "FJ1540M"
+    ],
+    "english": "Semispinalis thoracis muscle",
+    "id": 22828,
+    "latin": "Musculus semispinalis thoracis",
+    "sourceName": "semispinalis thoracis",
+    "system": "muscular",
+    "ta2": 2281,
+    "termRelation": "exact",
+    "wiki": "Q2799932"
+  },
+  {
+    "chinese": "中咽缩肌",
+    "components": [
+      "FJ2742",
+      "FJ2754"
+    ],
+    "english": "Middle pharyngeal constrictor",
+    "id": 46622,
+    "latin": "Constrictor medius pharyngis",
+    "sourceName": "middle pharyngeal constrictor",
+    "system": "muscular",
+    "ta2": 2184,
+    "termRelation": "exact",
+    "wiki": "Q254855"
+  },
+  {
+    "chinese": "外环杓肌",
+    "components": [
+      "FJ2778",
+      "FJ2796"
+    ],
+    "english": "Lateral cricoarytenoid muscle",
+    "id": 46579,
+    "latin": "Musculus cricoarytendoideus lateralis",
+    "sourceName": "lateral crico-arytenoid",
+    "system": "muscular",
+    "ta2": 2198,
+    "termRelation": "exact",
+    "wiki": "Q730870"
+  },
+  {
+    "chinese": "头前直肌",
+    "components": [
+      "FJ1566",
+      "FJ1588"
+    ],
+    "english": "Rectus anterior capitis muscle",
+    "id": 46312,
+    "latin": "Musculus rectus anterior capitis",
+    "sourceName": "rectus capitis anterior",
+    "system": "muscular",
+    "ta2": 2150,
+    "termRelation": "exact",
+    "wiki": "Q371122"
+  },
+  {
+    "chinese": "指浅屈肌",
+    "components": [
+      "FJ1475",
+      "FJ1475M",
+      "FJ1499",
+      "FJ1499M"
+    ],
+    "english": "Flexor digitorum superficialis",
+    "id": 38469,
+    "latin": "Flexor superficialis digitorum",
+    "sourceName": "flexor digitorum superficialis",
+    "system": "muscular",
+    "ta2": 2486,
+    "termRelation": "exact",
+    "wiki": "Q847112"
+  },
+  {
+    "chinese": "心脏",
+    "components": [
+      "FJ2417",
+      "FJ2418",
+      "FJ2419",
+      "FJ2420",
+      "FJ2421",
+      "FJ2422",
+      "FJ2423",
+      "FJ2424",
+      "FJ2425",
+      "FJ2426",
+      "FJ2427",
+      "FJ2429",
+      "FJ2430",
+      "FJ2431",
+      "FJ2432",
+      "FJ2433",
+      "FJ2434",
+      "FJ2435",
+      "FJ2436",
+      "FJ2437",
+      "FJ2438",
+      "FJ2439",
+      "FJ2631",
+      "FJ2632",
+      "FJ2633",
+      "FJ2634",
+      "FJ2635",
+      "FJ2636",
+      "FJ2637",
+      "FJ2638",
+      "FJ2639",
+      "FJ2640",
+      "FJ2641",
+      "FJ2642",
+      "FJ2643",
+      "FJ2644",
+      "FJ2645",
+      "FJ2646",
+      "FJ2647",
+      "FJ2648",
+      "FJ2649",
+      "FJ2650",
+      "FJ2651",
+      "FJ2652",
+      "FJ2653",
+      "FJ2654",
+      "FJ2655",
+      "FJ2656",
+      "FJ2667",
+      "FJ2668",
+      "FJ2670",
+      "FJ2671",
+      "FJ2672",
+      "FJ2673",
+      "FJ2674",
+      "FJ2675",
+      "FJ2676",
+      "FJ2677",
+      "FJ2692",
+      "FJ2693",
+      "FJ2694",
+      "FJ2695",
+      "FJ2696",
+      "FJ2697",
+      "FJ2698",
+      "FJ2699",
+      "FJ2700",
+      "FJ2714",
+      "FJ2715",
+      "FJ2716",
+      "FJ2717",
+      "FJ2718",
+      "FJ2719",
+      "FJ2720",
+      "FJ2721",
+      "FJ2722",
+      "FJ2723",
+      "FJ2724",
+      "FJ2727",
+      "FJ2728",
+      "FJ2729",
+      "FJ2731",
+      "FJ2737"
+    ],
+    "english": "Heart",
+    "id": 7088,
+    "latin": "COR",
+    "sourceName": "heart",
+    "system": "circulatory",
+    "ta2": 3932,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "升主动脉",
+    "components": [
+      "FJ3413"
+    ],
+    "english": "Ascending aorta",
+    "id": 3736,
+    "latin": "AORTA ASCENDENS",
+    "sourceName": "ascending aorta",
+    "system": "circulatory",
+    "ta2": 4176,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "主动脉弓",
+    "components": [
+      "FJ3411"
+    ],
+    "english": "Aortic arch",
+    "id": 3768,
+    "latin": "ARCUS AORTAE",
+    "sourceName": "arch of aorta",
+    "system": "circulatory",
+    "ta2": 4177,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "降主动脉",
+    "components": [
+      "FJ3427"
+    ],
+    "english": "Descending aorta",
+    "id": 3784,
+    "latin": "AORTA DESCENDENS",
+    "sourceName": "descending aorta",
+    "system": "circulatory",
+    "ta2": 4185,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "腹主动脉",
+    "components": [
+      "FJ1932"
+    ],
+    "english": "Abdominal aorta",
+    "id": 3789,
+    "latin": "Aorta abdominalis",
+    "sourceName": "abdominal aorta",
+    "system": "circulatory",
+    "ta2": 4205,
+    "termRelation": "exact",
+    "wiki": "Q2264329"
+  },
+  {
+    "chinese": "上腔静脉",
+    "components": [
+      "FJ3645"
+    ],
+    "english": "Superior vena cava",
+    "id": 4720,
+    "latin": "Vena cava superior",
+    "sourceName": "superior vena cava",
+    "system": "circulatory",
+    "ta2": 4745,
+    "termRelation": "exact",
+    "wiki": "Q736995"
+  },
+  {
+    "chinese": "下腔静脉",
+    "components": [
+      "FJ3441",
+      "FJ3659"
+    ],
+    "english": "Inferior vena cava",
+    "id": 10951,
+    "latin": "Vena cava inferior",
+    "sourceName": "inferior vena cava",
+    "system": "circulatory",
+    "ta2": 4991,
+    "termRelation": "exact",
+    "wiki": "Q745438"
+  },
+  {
+    "chinese": "总颈动脉",
+    "components": [
+      "FJ3483",
+      "FJ3564"
+    ],
+    "english": "Common carotid artery",
+    "id": 3939,
+    "latin": "Carotis communis",
+    "sourceName": "common carotid artery",
+    "system": "circulatory",
+    "ta2": 4366,
+    "termRelation": "exact",
+    "wiki": "Q214275"
+  },
+  {
+    "chinese": "内颈动脉",
+    "components": [
+      "FJ1682",
+      "FJ1682M"
+    ],
+    "english": "Internal carotid artery",
+    "id": 3947,
+    "latin": "CAROTIS INTERNA",
+    "sourceName": "internal carotid artery",
+    "system": "circulatory",
+    "ta2": 4463,
+    "termRelation": "exact",
+    "wiki": "Q515848"
+  },
+  {
+    "chinese": "锁骨下动脉",
+    "components": [
+      "FJ3479",
+      "FJ3579"
+    ],
+    "english": "Subclavian artery",
+    "id": 3951,
+    "latin": "Arteria subclavia",
+    "sourceName": "subclavian artery",
+    "system": "circulatory",
+    "ta2": 4537,
+    "termRelation": "exact",
+    "wiki": "Q490059"
+  },
+  {
+    "chinese": "腋动脉",
+    "components": [
+      "FJ2216",
+      "FJ2268"
+    ],
+    "english": "Axillary artery",
+    "id": 22654,
+    "latin": "ARTERIA AXILLARIS",
+    "sourceName": "axillary artery",
+    "system": "circulatory",
+    "ta2": 4616,
+    "termRelation": "exact",
+    "wiki": "Q502164"
+  },
+  {
+    "chinese": "肱动脉",
+    "components": [
+      "FJ2219",
+      "FJ2271"
+    ],
+    "english": "Brachial artery",
+    "id": 22689,
+    "latin": "Arteria brachialis",
+    "sourceName": "brachial artery",
+    "system": "circulatory",
+    "ta2": 4632,
+    "termRelation": "exact",
+    "wiki": "Q503643"
+  },
+  {
+    "chinese": "桡动脉",
+    "components": [
+      "FJ2242",
+      "FJ2294"
+    ],
+    "english": "Radial artery",
+    "id": 22730,
+    "latin": "Arteria radialis",
+    "sourceName": "radial artery",
+    "system": "circulatory",
+    "ta2": 4641,
+    "termRelation": "exact",
+    "wiki": "Q662857"
+  },
+  {
+    "chinese": "尺动脉",
+    "components": [
+      "FJ2258",
+      "FJ2310"
+    ],
+    "english": "Ulnar artery",
+    "id": 22796,
+    "latin": "Arteria ulnaris",
+    "sourceName": "ulnar artery",
+    "system": "circulatory",
+    "ta2": 4655,
+    "termRelation": "exact",
+    "wiki": "Q599817"
+  },
+  {
+    "chinese": "股动脉",
+    "components": [
+      "FJ2074",
+      "FJ2143"
+    ],
+    "english": "Femoral artery",
+    "id": 70248,
+    "latin": "Arteria femoralis",
+    "sourceName": "femoral artery",
+    "system": "circulatory",
+    "ta2": 4674,
+    "termRelation": "exact",
+    "wiki": "Q707174"
+  },
+  {
+    "chinese": "腘动脉",
+    "components": [
+      "FJ2086",
+      "FJ2170"
+    ],
+    "english": "Popliteal artery",
+    "id": 77155,
+    "latin": "ARTERIA POPLITEA",
+    "sourceName": "popliteal artery",
+    "system": "circulatory",
+    "ta2": 4699,
+    "termRelation": "exact",
+    "wiki": "Q707468"
+  },
+  {
+    "chinese": "足背动脉",
+    "components": [
+      "FJ2055",
+      "FJ2073"
+    ],
+    "english": "Dorsalis pedis artery",
+    "id": 43915,
+    "latin": "Arteria dorsalis pedis",
+    "sourceName": "dorsalis pedis artery",
+    "system": "circulatory",
+    "ta2": 4714,
+    "termRelation": "exact",
+    "wiki": "Q2865983"
+  },
+  {
+    "chinese": "椎动脉",
+    "components": [
+      "FJ1725",
+      "FJ1725M"
+    ],
+    "english": "Vertebral artery",
+    "id": 3956,
+    "latin": "ARTERIA VERTEBRALIS",
+    "sourceName": "vertebral artery",
+    "system": "circulatory",
+    "ta2": 4538,
+    "termRelation": "exact",
+    "wiki": "Q516546"
+  },
+  {
+    "chinese": "基底动脉",
+    "components": [
+      "FJ1672",
+      "FJ1844"
+    ],
+    "english": "Basilar artery",
+    "id": 50542,
+    "latin": "Arteria basilaris",
+    "sourceName": "basilar artery",
+    "system": "circulatory",
+    "ta2": 4548,
+    "termRelation": "exact",
+    "wiki": "Q500339"
+  },
+  {
+    "chinese": "肾动脉",
+    "components": [
+      "FJ2038",
+      "FJ2046"
+    ],
+    "english": "Renal artery",
+    "id": 14751,
+    "latin": "Arteria renalis",
+    "sourceName": "renal artery",
+    "system": "circulatory",
+    "ta2": 4269,
+    "termRelation": "exact",
+    "wiki": "Q707540"
+  },
+  {
+    "chinese": "腹腔动脉",
+    "components": [
+      "FJ1846",
+      "FJ2013"
+    ],
+    "english": "Celiac trunk",
+    "id": 50737,
+    "latin": "Truncus coeliacus",
+    "sourceName": "celiac artery",
+    "system": "circulatory",
+    "ta2": 4211,
+    "termRelation": "wikidata",
+    "wiki": "Q519368"
+  },
+  {
+    "chinese": "肠系膜上动脉",
+    "components": [
+      "FJ1928",
+      "FJ2011"
+    ],
+    "english": "Superior mesenteric artery",
+    "id": 14749,
+    "latin": "Arteria mesenterica superior",
+    "sourceName": "superior mesenteric artery",
+    "system": "circulatory",
+    "ta2": 4252,
+    "termRelation": "exact",
+    "wiki": "Q367570"
+  },
+  {
+    "chinese": "下肠系膜动脉",
+    "components": [
+      "FJ3442"
+    ],
+    "english": "Inferior mesenteric artery",
+    "id": 14750,
+    "latin": "Arteria mesenterica inferior",
+    "sourceName": "inferior mesenteric artery",
+    "system": "circulatory",
+    "ta2": 4291,
+    "termRelation": "exact",
+    "wiki": "Q707384"
+  },
+  {
+    "chinese": "冠状窦",
+    "components": [
+      "FJ2655"
+    ],
+    "english": "Coronary sinus",
+    "id": 4706,
+    "latin": "Sinus coronarius",
+    "sourceName": "coronary sinus",
+    "system": "circulatory",
+    "ta2": 4158,
+    "termRelation": "exact",
+    "wiki": "Q629460"
+  },
+  {
+    "chinese": "心脏大静脉",
+    "components": [
+      "FJ2656"
+    ],
+    "english": "Great cardiac vein",
+    "id": 4707,
+    "latin": "Vena magna cordis",
+    "sourceName": "great cardiac vein",
+    "system": "circulatory",
+    "ta2": 4159,
+    "termRelation": "exact",
+    "wiki": "Q2886255"
+  },
+  {
+    "chinese": "奇静脉",
+    "components": [
+      "FJ3416"
+    ],
+    "english": "Azygos vein",
+    "id": 4838,
+    "latin": "VENA AZYGA",
+    "sourceName": "azygos vein",
+    "system": "circulatory",
+    "ta2": 4747,
+    "termRelation": "exact",
+    "wiki": "Q591137"
+  },
+  {
+    "chinese": "掌动脉弓",
+    "components": [
+      "FJ2068",
+      "FJ2085",
+      "FJ2136",
+      "FJ2169"
+    ],
+    "english": "Plantar arch",
+    "id": 43942,
+    "latin": "Arcus plantaris",
+    "sourceName": "plantar arch",
+    "system": "circulatory",
+    "ta2": 4738,
+    "termRelation": "exact",
+    "wiki": "Q39075360"
+  },
+  {
+    "chinese": "股静脉",
+    "components": [
+      "FJ2102",
+      "FJ2144"
+    ],
+    "english": "Femoral vein",
+    "id": 21185,
+    "latin": "Vena femoralis",
+    "sourceName": "femoral vein",
+    "system": "circulatory",
+    "ta2": 5055,
+    "termRelation": "exact",
+    "wiki": "Q368521"
+  },
+  {
+    "chinese": "脾静脉",
+    "components": [
+      "FJ3641"
+    ],
+    "english": "Splenic vein",
+    "id": 14331,
+    "latin": "Vena splenica",
+    "sourceName": "splenic vein",
+    "system": "circulatory",
+    "ta2": 5123,
+    "termRelation": "exact",
+    "wiki": "Q3091615"
+  },
+  {
+    "chinese": "腋静脉",
+    "components": [
+      "FJ2217",
+      "FJ2269"
+    ],
+    "english": "Axillary vein",
+    "id": 13329,
+    "latin": "Vena axillaris",
+    "sourceName": "axillary vein",
+    "system": "circulatory",
+    "ta2": 4963,
+    "termRelation": "exact",
+    "wiki": "Q682122"
+  },
+  {
+    "chinese": "脾动脉",
+    "components": [
+      "FJ2562",
+      "FJ3420",
+      "FJ3544",
+      "FJ3640"
+    ],
+    "english": "Splenic artery",
+    "id": 14773,
+    "latin": "Arteria splenica",
+    "sourceName": "splenic artery",
+    "system": "circulatory",
+    "ta2": 4239,
+    "termRelation": "exact",
+    "wiki": "Q707326"
+  },
+  {
+    "chinese": "弓状动脉",
+    "components": [
+      "FJ2067",
+      "FJ2133"
+    ],
+    "english": "Arcuate artery",
+    "id": 44594,
+    "latin": "Arteria arcuata",
+    "sourceName": "arcuate artery",
+    "system": "circulatory",
+    "ta2": 4717,
+    "termRelation": "exact",
+    "wiki": "Q4787730"
+  },
+  {
+    "chinese": "腘静脉",
+    "components": [
+      "FJ2117",
+      "FJ2171"
+    ],
+    "english": "Popliteal vein",
+    "id": 44327,
+    "latin": "Vena poplitea",
+    "sourceName": "popliteal vein",
+    "system": "circulatory",
+    "ta2": 5072,
+    "termRelation": "exact",
+    "wiki": "Q2746562"
+  },
+  {
+    "chinese": "回结肠静脉",
+    "components": [
+      "FJ3415",
+      "FJ3440"
+    ],
+    "english": "Ileocolic vein",
+    "id": 15408,
+    "latin": "Vena ileocolica",
+    "sourceName": "ileocolic vein",
+    "system": "circulatory",
+    "ta2": 5119,
+    "termRelation": "exact",
+    "wiki": "Q4115339"
+  },
+  {
+    "chinese": "半奇静脉",
+    "components": [
+      "FJ3434"
+    ],
+    "english": "Hemiazygos vein",
+    "id": 4944,
+    "latin": "Vena hemiazyga",
+    "sourceName": "hemiazygos vein",
+    "system": "circulatory",
+    "ta2": 4764,
+    "termRelation": "exact",
+    "wiki": "Q2214048"
+  },
+  {
+    "chinese": "锁骨下静脉",
+    "components": [
+      "FJ3486",
+      "FJ3587"
+    ],
+    "english": "Subclavian vein",
+    "id": 4725,
+    "latin": "Vena subclavia",
+    "sourceName": "subclavian vein",
+    "system": "circulatory",
+    "ta2": 4953,
+    "termRelation": "exact",
+    "wiki": "Q493430"
+  },
+  {
+    "chinese": "结肠左静脉",
+    "components": [
+      "FJ3400",
+      "FJ3429",
+      "FJ3495"
+    ],
+    "english": "Left colic vein",
+    "id": 15394,
+    "latin": "Vena colica sinistra",
+    "sourceName": "left colic vein",
+    "system": "circulatory",
+    "ta2": 5128,
+    "termRelation": "exact",
+    "wiki": "Q4115340"
+  },
+  {
+    "chinese": "肋下动脉",
+    "components": [
+      "FJ1967",
+      "FJ1977"
+    ],
+    "english": "Subcostal artery",
+    "id": 4613,
+    "latin": "Arteria subcostalis",
+    "sourceName": "subcostal artery",
+    "system": "circulatory",
+    "ta2": 4202,
+    "termRelation": "exact",
+    "wiki": "Q5645489"
+  },
+  {
+    "chinese": "回结肠动脉",
+    "components": [
+      "FJ3439"
+    ],
+    "english": "Ileocolic artery",
+    "id": 14815,
+    "latin": "Arteria ileocolica",
+    "sourceName": "ileocolic artery",
+    "system": "circulatory",
+    "ta2": 4258,
+    "termRelation": "exact",
+    "wiki": "Q241186"
+  },
+  {
+    "chinese": "左结肠动脉",
+    "components": [
+      "FJ3494"
+    ],
+    "english": "Left colic artery",
+    "id": 14826,
+    "latin": "Arteria colica sinistra",
+    "sourceName": "left colic artery",
+    "system": "circulatory",
+    "ta2": 4292,
+    "termRelation": "exact",
+    "wiki": "Q1816515"
+  },
+  {
+    "chinese": "眼动脉",
+    "components": [
+      "FJ1695",
+      "FJ1695M"
+    ],
+    "english": "Ophthalmic artery",
+    "id": 49868,
+    "latin": "Arteria ophthalmica",
+    "sourceName": "ophthalmic artery",
+    "system": "circulatory",
+    "ta2": 4469,
+    "termRelation": "exact",
+    "wiki": "Q497574"
+  },
+  {
+    "chinese": "肠骨的静脉",
+    "components": [
+      "FJ3465",
+      "FJ3566"
+    ],
+    "english": "Common iliac vein",
+    "id": 14333,
+    "latin": "VENA ILIACA COMMUNIS",
+    "sourceName": "common iliac vein",
+    "system": "circulatory",
+    "ta2": 5021,
+    "termRelation": "exact",
+    "wiki": "Q3143036"
+  },
+  {
+    "chinese": "股骨深静脉",
+    "components": [
+      "FJ2099",
+      "FJ2135"
+    ],
+    "english": "Deep femoral vein",
+    "id": 51041,
+    "latin": "Vena profunda femoris",
+    "sourceName": "deep femoral vein",
+    "system": "circulatory",
+    "ta2": 5070,
+    "termRelation": "exact",
+    "wiki": "Q6641978"
+  },
+  {
+    "chinese": "胃左静脉",
+    "components": [
+      "FJ3500"
+    ],
+    "english": "Left gastric vein",
+    "id": 15399,
+    "latin": "Vena gastrica sinistra",
+    "sourceName": "left gastric vein",
+    "system": "circulatory",
+    "ta2": 5110,
+    "termRelation": "exact",
+    "wiki": "Q730403"
+  },
+  {
+    "chinese": "心脏小静脉",
+    "components": [
+      "FJ2724",
+      "FJ2731"
+    ],
+    "english": "Small cardiac vein",
+    "id": 4714,
+    "latin": "Vena parva cordis",
+    "sourceName": "small cardiac vein",
+    "system": "circulatory",
+    "ta2": 4166,
+    "termRelation": "exact",
+    "wiki": "Q7543026"
+  },
+  {
+    "chinese": "右结肠动脉",
+    "components": [
+      "FJ3590"
+    ],
+    "english": "Right colic artery",
+    "id": 14811,
+    "latin": "Arteria colica dextra",
+    "sourceName": "right colic artery",
+    "system": "circulatory",
+    "ta2": 4264,
+    "termRelation": "exact",
+    "wiki": "Q707113"
+  },
+  {
+    "chinese": "下肩胛动脉",
+    "components": [
+      "FJ2246",
+      "FJ2298"
+    ],
+    "english": "Subscapular artery",
+    "id": 22677,
+    "latin": "Arteria subscapularis",
+    "sourceName": "subscapular artery",
+    "system": "circulatory",
+    "ta2": 4627,
+    "termRelation": "exact",
+    "wiki": "Q707588"
+  },
+  {
+    "chinese": "心脏中静脉",
+    "components": [
+      "FJ2678",
+      "FJ2679",
+      "FJ2680",
+      "FJ2681",
+      "FJ2682",
+      "FJ2683",
+      "FJ2684",
+      "FJ2685",
+      "FJ2686",
+      "FJ2687",
+      "FJ2688",
+      "FJ2689",
+      "FJ2690",
+      "FJ2691"
+    ],
+    "english": "Middle cardiac vein",
+    "id": 4713,
+    "latin": "Vena media cordis",
+    "sourceName": "middle cardiac vein",
+    "system": "circulatory",
+    "ta2": 4165,
+    "termRelation": "exact",
+    "wiki": "Q6841662"
+  },
+  {
+    "chinese": "左胃动脉",
+    "components": [
+      "FJ3499"
+    ],
+    "english": "Left gastric artery",
+    "id": 14768,
+    "latin": "Arteria gastrica sinistra",
+    "sourceName": "left gastric artery",
+    "system": "circulatory",
+    "ta2": 4212,
+    "termRelation": "exact",
+    "wiki": "Q508792"
+  },
+  {
+    "chinese": "阑尾动脉",
+    "components": [
+      "FJ3410"
+    ],
+    "english": "Appendicular artery",
+    "id": 14818,
+    "latin": "Arteria appendicularis",
+    "sourceName": "appendicular artery",
+    "system": "circulatory",
+    "ta2": 4261,
+    "termRelation": "exact",
+    "wiki": "Q706969"
+  },
+  {
+    "chinese": "中结肠动脉",
+    "components": [
+      "FJ3542"
+    ],
+    "english": "Middle colic artery",
+    "id": 14810,
+    "latin": "Arteria colica media",
+    "sourceName": "middle colic artery",
+    "system": "circulatory",
+    "ta2": 4265,
+    "termRelation": "exact",
+    "wiki": "Q707115"
+  },
+  {
+    "chinese": "睾丸动脉",
+    "components": [
+      "FJ3532",
+      "FJ3617"
+    ],
+    "english": "Testicular artery ♂",
+    "id": 14758,
+    "latin": "Arteria testicularis ♂",
+    "sourceName": "testicular artery",
+    "system": "circulatory",
+    "ta2": 4288,
+    "termRelation": "exact",
+    "wiki": "Q707616"
+  },
+  {
+    "chinese": "髂总动脉",
+    "components": [
+      "FJ3464",
+      "FJ3565"
+    ],
+    "english": "Common iliac artery",
+    "id": 14764,
+    "latin": "Arteria iliaca communis",
+    "sourceName": "common iliac artery",
+    "system": "circulatory",
+    "ta2": 4301,
+    "termRelation": "exact",
+    "wiki": "Q707257"
+  },
+  {
+    "chinese": "甲状腺颈动脉干",
+    "components": [
+      "FJ2255",
+      "FJ2307"
+    ],
+    "english": "Thyrocervical trunk",
+    "id": 3990,
+    "latin": "TRUNCUS THYREOCERVICALIS",
+    "sourceName": "thyrocervical trunk",
+    "system": "circulatory",
+    "ta2": 4590,
+    "termRelation": "exact",
+    "wiki": "Q2456456"
+  },
+  {
+    "chinese": "肋颈动脉干",
+    "components": [
+      "FJ2224",
+      "FJ2276"
+    ],
+    "english": "Costocervical trunk",
+    "id": 10636,
+    "latin": "TRUNCUS COSTOCERVICALIS",
+    "sourceName": "costocervical trunk",
+    "system": "circulatory",
+    "ta2": 4607,
+    "termRelation": "exact",
+    "wiki": "Q484868"
+  },
+  {
+    "chinese": "足底深动脉",
+    "components": [
+      "FJ2068",
+      "FJ2136"
+    ],
+    "english": "Deep plantar artery",
+    "id": 69513,
+    "latin": "Arteria plantaris profunda",
+    "sourceName": "deep plantar artery",
+    "system": "circulatory",
+    "ta2": 4720,
+    "termRelation": "exact",
+    "wiki": "Q5250428"
+  },
+  {
+    "chinese": "髂内静脉",
+    "components": [
+      "FJ3469",
+      "FJ3470",
+      "FJ3471",
+      "FJ3570",
+      "FJ3571",
+      "FJ3572",
+      "FJ3607",
+      "FJ3608",
+      "FJ3609"
+    ],
+    "english": "Internal iliac vein",
+    "id": 18884,
+    "latin": "Vena iliaca interna",
+    "sourceName": "internal iliac vein",
+    "system": "circulatory",
+    "ta2": 5024,
+    "termRelation": "exact",
+    "wiki": "Q1165743"
+  },
+  {
+    "chinese": "髂外静脉",
+    "components": [
+      "FJ3484",
+      "FJ3522",
+      "FJ3523",
+      "FJ3524",
+      "FJ3568"
+    ],
+    "english": "External iliac vein",
+    "id": 18883,
+    "latin": "Vena iliaca externa",
+    "sourceName": "external iliac vein",
+    "system": "circulatory",
+    "ta2": 5050,
+    "termRelation": "exact",
+    "wiki": "Q3090687"
+  },
+  {
+    "chinese": "肝门静脉",
+    "components": [
+      "FJ1853"
+    ],
+    "english": "Hepatic portal vein",
+    "id": 50735,
+    "latin": "Vena portae hepatis",
+    "sourceName": "hepatic portal vein",
+    "system": "circulatory",
+    "ta2": 5092,
+    "termRelation": "exact",
+    "wiki": "Q464543"
+  },
+  {
+    "chinese": "右胃动脉",
+    "components": [
+      "FJ3594"
+    ],
+    "english": "Right gastric artery",
+    "id": 14776,
+    "latin": "Arteria gastrica dextra",
+    "sourceName": "right gastric artery",
+    "system": "circulatory",
+    "ta2": 4228,
+    "termRelation": "exact",
+    "wiki": "Q707177"
+  },
+  {
+    "chinese": "肩胛上动脉",
+    "components": [
+      "FJ2251",
+      "FJ2303"
+    ],
+    "english": "Suprascapular artery",
+    "id": 10663,
+    "latin": "Arteria suprascapularis",
+    "sourceName": "suprascapular artery",
+    "system": "circulatory",
+    "ta2": 4599,
+    "termRelation": "exact",
+    "wiki": "Q493426"
+  },
+  {
+    "chinese": "深颈动脉",
+    "components": [
+      "FJ2226",
+      "FJ2278"
+    ],
+    "english": "Deep cervical artery",
+    "id": 10659,
+    "latin": "Arteria cervicalis profunda",
+    "sourceName": "deep cervical artery",
+    "system": "circulatory",
+    "ta2": 4608,
+    "termRelation": "exact",
+    "wiki": "Q485148"
+  },
+  {
+    "chinese": "胸背动脉",
+    "components": [
+      "FJ2253",
+      "FJ2305"
+    ],
+    "english": "Thoracodorsal artery",
+    "id": 66320,
+    "latin": "Arteria thoracodorsalis",
+    "sourceName": "thoracodorsal artery",
+    "system": "circulatory",
+    "ta2": 4628,
+    "termRelation": "exact",
+    "wiki": "Q707638"
+  },
+  {
+    "chinese": "臂深动脉",
+    "components": [
+      "FJ2225",
+      "FJ2277"
+    ],
+    "english": "Deep brachial artery",
+    "id": 22695,
+    "latin": "Arteria profunda brachii",
+    "sourceName": "deep brachial artery",
+    "system": "circulatory",
+    "ta2": 4634,
+    "termRelation": "exact",
+    "wiki": "Q707473"
+  },
+  {
+    "chinese": "头臂静脉",
+    "components": [
+      "FJ3482",
+      "FJ3583"
+    ],
+    "english": "Brachiocephalic vein",
+    "id": 4723,
+    "latin": "VENA BRACHIOCEPHALICA",
+    "sourceName": "brachiocephalic vein",
+    "system": "circulatory",
+    "ta2": 4772,
+    "termRelation": "exact",
+    "wiki": "Q2341350"
+  },
+  {
+    "chinese": "大隐静脉",
+    "components": [
+      "FJ2103",
+      "FJ2145"
+    ],
+    "english": "Great saphenous vein",
+    "id": 21376,
+    "latin": "Vena saphena magna",
+    "sourceName": "great saphenous vein",
+    "system": "circulatory",
+    "ta2": 5058,
+    "termRelation": "exact",
+    "wiki": "Q543323"
+  },
+  {
+    "chinese": "小隐静脉",
+    "components": [
+      "FJ2121",
+      "FJ2176"
+    ],
+    "english": "Small saphenous vein",
+    "id": 44333,
+    "latin": "Vena saphena parva",
+    "sourceName": "small saphenous vein",
+    "system": "circulatory",
+    "ta2": 5085,
+    "termRelation": "exact",
+    "wiki": "Q2736974"
+  },
+  {
+    "chinese": "肝总动脉",
+    "components": [
+      "FJ3078"
+    ],
+    "english": "Common hepatic artery",
+    "id": 14771,
+    "latin": "Arteria hepatica communis",
+    "sourceName": "common hepatic artery",
+    "system": "circulatory",
+    "ta2": 4214,
+    "termRelation": "exact",
+    "wiki": "Q707236"
+  },
+  {
+    "chinese": "固有肝动脉",
+    "components": [
+      "FJ3081"
+    ],
+    "english": "Proper hepatic artery",
+    "id": 14772,
+    "latin": "Arteria hepatica propria",
+    "sourceName": "hepatic artery proper",
+    "system": "circulatory",
+    "ta2": 4227,
+    "termRelation": "exact",
+    "wiki": "Q542166"
+  },
+  {
+    "chinese": "前盲肠动脉",
+    "components": [
+      "FJ3406"
+    ],
+    "english": "Anterior cecal artery",
+    "id": 14816,
+    "latin": "Arteria caecalis anterior",
+    "sourceName": "anterior cecal artery",
+    "system": "circulatory",
+    "ta2": 4259,
+    "termRelation": "exact",
+    "wiki": "Q707052"
+  },
+  {
+    "chinese": "髂内动脉",
+    "components": [
+      "FJ3468",
+      "FJ3569"
+    ],
+    "english": "Internal iliac artery",
+    "id": 18808,
+    "latin": "Arteria iliaca interna",
+    "sourceName": "internal iliac artery",
+    "system": "circulatory",
+    "ta2": 4302,
+    "termRelation": "exact",
+    "wiki": "Q532558"
+  },
+  {
+    "chinese": "外髂动脉",
+    "components": [
+      "FJ3466",
+      "FJ3567"
+    ],
+    "english": "External iliac artery",
+    "id": 18805,
+    "latin": "Arteria iliaca externa",
+    "sourceName": "external iliac artery",
+    "system": "circulatory",
+    "ta2": 4357,
+    "termRelation": "exact",
+    "wiki": "Q585053"
+  },
+  {
+    "chinese": "跗外动脉",
+    "components": [
+      "FJ2081",
+      "FJ2163"
+    ],
+    "english": "Lateral tarsal artery",
+    "id": 44595,
+    "latin": "Arteria tarsea lateralis",
+    "sourceName": "lateral tarsal artery",
+    "system": "circulatory",
+    "ta2": 4715,
+    "termRelation": "exact",
+    "wiki": "Q6495719"
+  },
+  {
+    "chinese": "足底内侧动脉",
+    "components": [
+      "FJ2082",
+      "FJ2164"
+    ],
+    "english": "Medial plantar artery",
+    "id": 43925,
+    "latin": "Arteria plantaris medialis",
+    "sourceName": "medial plantar artery",
+    "system": "circulatory",
+    "ta2": 4734,
+    "termRelation": "exact",
+    "wiki": "Q1134588"
+  },
+  {
+    "chinese": "内颈静脉",
+    "components": [
+      "FJ3485",
+      "FJ3585"
+    ],
+    "english": "Internal jugular vein",
+    "id": 4724,
+    "latin": "Vena jugularis interna",
+    "sourceName": "internal jugular vein",
+    "system": "circulatory",
+    "ta2": 4800,
+    "termRelation": "exact",
+    "wiki": "Q540598"
+  },
+  {
+    "chinese": "胸外静脉",
+    "components": [
+      "FJ2233",
+      "FJ2285"
+    ],
+    "english": "Lateral thoracic vein",
+    "id": 71210,
+    "latin": "Vena thoracica lateralis",
+    "sourceName": "lateral thoracic vein",
+    "system": "circulatory",
+    "ta2": 4971,
+    "termRelation": "exact",
+    "wiki": "Q1311339"
+  },
+  {
+    "chinese": "后盲肠动脉",
+    "components": [
+      "FJ3553"
+    ],
+    "english": "Posterior cecal artery",
+    "id": 14817,
+    "latin": "Arteria caecalis posterior",
+    "sourceName": "posterior cecal artery",
+    "system": "circulatory",
+    "ta2": 4260,
+    "termRelation": "exact",
+    "wiki": "Q707058"
+  },
+  {
+    "chinese": "脊髓前动脉",
+    "components": [
+      "FJ1657",
+      "FJ1657M"
+    ],
+    "english": "Anterior spinal artery",
+    "id": 50531,
+    "latin": "Arteria spinalis anterior",
+    "sourceName": "anterior spinal artery",
+    "system": "circulatory",
+    "ta2": 4525,
+    "termRelation": "exact",
+    "wiki": "Q490172"
+  },
+  {
+    "chinese": "胫前动脉",
+    "components": [
+      "FJ2065",
+      "FJ2130"
+    ],
+    "english": "Anterior tibial artery",
+    "id": 43894,
+    "latin": "Arteria tibialis anterior",
+    "sourceName": "anterior tibial artery",
+    "system": "circulatory",
+    "ta2": 4708,
+    "termRelation": "exact",
+    "wiki": "Q707651"
+  },
+  {
+    "chinese": "外蹠动脉",
+    "components": [
+      "FJ2079",
+      "FJ2159"
+    ],
+    "english": "Lateral plantar artery",
+    "id": 43926,
+    "latin": "Arteria plantaris lateralis",
+    "sourceName": "lateral plantar artery",
+    "system": "circulatory",
+    "ta2": 4737,
+    "termRelation": "exact",
+    "wiki": "Q707450"
+  },
+  {
+    "chinese": "阴部内静脉",
+    "components": [
+      "FJ3525",
+      "FJ3610"
+    ],
+    "english": "Internal pudendal vein",
+    "id": 18917,
+    "latin": "Vena pudendalis interna",
+    "sourceName": "internal pudendal vein",
+    "system": "circulatory",
+    "ta2": 5032,
+    "termRelation": "exact",
+    "wiki": "Q4116893"
+  },
+  {
+    "chinese": "横膈下动脉",
+    "components": [
+      "FJ3514",
+      "FJ3515",
+      "FJ3516",
+      "FJ3517",
+      "FJ3518",
+      "FJ3519",
+      "FJ3520",
+      "FJ3619",
+      "FJ3620",
+      "FJ3621",
+      "FJ3622",
+      "FJ3623",
+      "FJ3624",
+      "FJ3625",
+      "FJ3626"
+    ],
+    "english": "Inferior phrenic artery",
+    "id": 14734,
+    "latin": "Arteria phrenica inferior",
+    "sourceName": "inferior phrenic artery",
+    "system": "circulatory",
+    "ta2": 4206,
+    "termRelation": "exact",
+    "wiki": "Q3491693"
+  },
+  {
+    "chinese": "大胰动脉",
+    "components": [
+      "FJ3433"
+    ],
+    "english": "Great pancreatic artery",
+    "id": 14792,
+    "latin": "Arteria pancreatica magna",
+    "sourceName": "great pancreatic artery",
+    "system": "circulatory",
+    "ta2": 4244,
+    "termRelation": "exact",
+    "wiki": "Q707433"
+  },
+  {
+    "chinese": "下甲状腺动脉",
+    "components": [
+      "FJ2209",
+      "FJ2210"
+    ],
+    "english": "Inferior thyroid artery",
+    "id": 10662,
+    "latin": "Arteria thyreoidea inferior",
+    "sourceName": "inferior thyroid artery",
+    "system": "circulatory",
+    "ta2": 4591,
+    "termRelation": "exact",
+    "wiki": "Q488711"
+  },
+  {
+    "chinese": "外胸动脉",
+    "components": [
+      "FJ1938",
+      "FJ1976"
+    ],
+    "english": "Lateral thoracic artery",
+    "id": 22674,
+    "latin": "Arteria thoracica lateralis",
+    "sourceName": "lateral thoracic artery",
+    "system": "circulatory",
+    "ta2": 4625,
+    "termRelation": "exact",
+    "wiki": "Q707624"
+  },
+  {
+    "chinese": "桡侧返动脉",
+    "components": [
+      "FJ2243",
+      "FJ2295"
+    ],
+    "english": "Radial recurrent artery",
+    "id": 22748,
+    "latin": "Arteria recurrens radialis",
+    "sourceName": "radial recurrent artery",
+    "system": "circulatory",
+    "ta2": 4642,
+    "termRelation": "exact",
+    "wiki": "Q543450"
+  },
+  {
+    "chinese": "膝中动脉",
+    "components": [
+      "FJ2084",
+      "FJ2167"
+    ],
+    "english": "Middle genicular artery",
+    "id": 22536,
+    "latin": "Arteria media genus",
+    "sourceName": "middle genicular artery",
+    "system": "circulatory",
+    "ta2": 4702,
+    "termRelation": "exact",
+    "wiki": "Q707208"
+  },
+  {
+    "chinese": "胫后动脉",
+    "components": [
+      "FJ2087",
+      "FJ2172"
+    ],
+    "english": "Posterior tibial artery",
+    "id": 43895,
+    "latin": "Arteria tibialis posterior",
+    "sourceName": "posterior tibial artery",
+    "system": "circulatory",
+    "ta2": 4721,
+    "termRelation": "exact",
+    "wiki": "Q707659"
+  },
+  {
+    "chinese": "背侧胰动脉",
+    "components": [
+      "FJ3430"
+    ],
+    "english": "Dorsal pancreatic artery",
+    "id": 14787,
+    "latin": "Arteria pancreatica dorsalis",
+    "sourceName": "dorsal pancreatic artery",
+    "system": "circulatory",
+    "ta2": 4241,
+    "termRelation": "exact",
+    "wiki": "Q5298799"
+  },
+  {
+    "chinese": "中肾上腺动脉",
+    "components": [
+      "FJ3472",
+      "FJ3586"
+    ],
+    "english": "Middle suprarenal artery",
+    "id": 14754,
+    "latin": "Arteria suprarenalis media",
+    "sourceName": "middle suprarenal artery",
+    "system": "circulatory",
+    "ta2": 4268,
+    "termRelation": "exact",
+    "wiki": "Q3507797"
+  },
+  {
+    "chinese": "阴茎背动脉",
+    "components": [
+      "FJ3496",
+      "FJ3497",
+      "FJ3592",
+      "FJ3593"
+    ],
+    "english": "Dorsal artery of penis ♂",
+    "id": 19795,
+    "latin": "Arteria dorsalis penis ♂",
+    "sourceName": "dorsal artery of penis",
+    "system": "circulatory",
+    "ta2": 4354,
+    "termRelation": "exact",
+    "wiki": "Q2080394"
+  },
+  {
+    "chinese": "前大脑动脉",
+    "components": [
+      "FJ1654",
+      "FJ1654M"
+    ],
+    "english": "Anterior cerebral artery",
+    "id": 50028,
+    "latin": "Arteria anterior cerebri",
+    "sourceName": "anterior cerebral artery",
+    "system": "circulatory",
+    "ta2": 4502,
+    "termRelation": "exact",
+    "wiki": "Q498935"
+  },
+  {
+    "chinese": "乳内动脉",
+    "components": [
+      "FJ1937",
+      "FJ1972"
+    ],
+    "english": "Internal thoracic artery",
+    "id": 3960,
+    "latin": "ARTERIA THORACICA INTERNA",
+    "sourceName": "internal thoracic artery",
+    "system": "circulatory",
+    "ta2": 4576,
+    "termRelation": "exact",
+    "wiki": "Q497563"
+  },
+  {
+    "chinese": "桡侧副动脉",
+    "components": [
+      "FJ2261",
+      "FJ2262"
+    ],
+    "english": "Radial collateral artery",
+    "id": 23120,
+    "latin": "Arteria collateralis radialis",
+    "sourceName": "radial collateral artery",
+    "system": "circulatory",
+    "ta2": 4638,
+    "termRelation": "exact",
+    "wiki": "Q3323540"
+  },
+  {
+    "chinese": "下腹壁静脉",
+    "components": [
+      "FJ3512",
+      "FJ3605"
+    ],
+    "english": "Inferior epigastric vein",
+    "id": 21162,
+    "latin": "Vena epigastrica inferior",
+    "sourceName": "inferior epigastric vein",
+    "system": "circulatory",
+    "ta2": 5051,
+    "termRelation": "exact",
+    "wiki": "Q6029315"
+  },
+  {
+    "chinese": "肠系膜上静脉",
+    "components": [
+      "FJ3647"
+    ],
+    "english": "Superior mesenteric vein",
+    "id": 14332,
+    "latin": "Vena mesenterica superior",
+    "sourceName": "superior mesenteric vein",
+    "system": "circulatory",
+    "ta2": 5113,
+    "termRelation": "exact",
+    "wiki": "Q751322"
+  },
+  {
+    "chinese": "下肠系膜静脉",
+    "components": [
+      "FJ3443"
+    ],
+    "english": "Inferior mesenteric vein",
+    "id": 15391,
+    "latin": "Vena mesenterica inferior",
+    "sourceName": "inferior mesenteric vein",
+    "system": "circulatory",
+    "ta2": 5127,
+    "termRelation": "exact",
+    "wiki": "Q3176575"
+  },
+  {
+    "chinese": "左胃网膜动脉",
+    "components": [
+      "FJ3501"
+    ],
+    "english": "Left gastroomental artery",
+    "id": 14796,
+    "latin": "Arteria gastroomentalis sinistra",
+    "sourceName": "left gastro-epiploic artery",
+    "system": "circulatory",
+    "ta2": 4248,
+    "termRelation": "exact",
+    "wiki": "Q707204"
+  },
+  {
+    "chinese": "上直肠动脉",
+    "components": [
+      "FJ3656"
+    ],
+    "english": "Superior anorectal artery",
+    "id": 14832,
+    "latin": "Arteria anorectalis superior",
+    "sourceName": "superior rectal artery",
+    "system": "circulatory",
+    "ta2": 4296,
+    "termRelation": "exact",
+    "wiki": "Q384950"
+  },
+  {
+    "chinese": "前脉络丛动脉",
+    "components": [
+      "FJ1658",
+      "FJ1658M"
+    ],
+    "english": "Anterior choroidal artery",
+    "id": 50087,
+    "latin": "Arteria chorioidea anterior",
+    "sourceName": "anterior choroidal artery",
+    "system": "circulatory",
+    "ta2": 4501,
+    "termRelation": "exact",
+    "wiki": "Q518616"
+  },
+  {
+    "chinese": "副半奇静脉",
+    "components": [
+      "FJ1981"
+    ],
+    "english": "Accessory hemiazygos vein",
+    "id": 5011,
+    "latin": "Vena hemiazyga accessoria",
+    "sourceName": "accessory hemiazygos vein",
+    "system": "circulatory",
+    "ta2": 4758,
+    "termRelation": "exact",
+    "wiki": "Q4672537"
+  },
+  {
+    "chinese": "左头臂静脉",
+    "components": [
+      "FJ3482"
+    ],
+    "english": "Left brachiocephalic vein",
+    "id": 4761,
+    "latin": "Vena brachiocephalica sinistra",
+    "sourceName": "left brachiocephalic vein",
+    "system": "circulatory",
+    "ta2": 4794,
+    "termRelation": "exact",
+    "wiki": "Q66501490"
+  },
+  {
+    "chinese": "左回旋支动脉",
+    "components": [
+      "FJ2649",
+      "FJ2650",
+      "FJ2651",
+      "FJ2652",
+      "FJ2653",
+      "FJ2654"
+    ],
+    "english": "Circumflex artery of heart",
+    "id": 3895,
+    "latin": "Arteria circumflexa cordis",
+    "sourceName": "circumflex branch of left coronary artery",
+    "system": "circulatory",
+    "ta2": 4148,
+    "termRelation": "exact",
+    "wiki": "Q5121741"
+  },
+  {
+    "chinese": "胃网膜右动脉",
+    "components": [
+      "FJ3596"
+    ],
+    "english": "Right gastroomental artery",
+    "id": 14781,
+    "latin": "Arteria gastroomentalis dextra",
+    "sourceName": "right gastro-epiploic artery",
+    "system": "circulatory",
+    "ta2": 4221,
+    "termRelation": "exact",
+    "wiki": "Q707202"
+  },
+  {
+    "chinese": "下肾上腺动脉",
+    "components": [
+      "FJ3467",
+      "FJ3584"
+    ],
+    "english": "Inferior suprarenal artery",
+    "id": 69264,
+    "latin": "Arteria suprarenalis inferior",
+    "sourceName": "inferior suprarenal artery",
+    "system": "circulatory",
+    "ta2": 4271,
+    "termRelation": "exact",
+    "wiki": "Q2865999"
+  },
+  {
+    "chinese": "下腹壁动脉",
+    "components": [
+      "FJ3511",
+      "FJ3604"
+    ],
+    "english": "Inferior epigastric artery",
+    "id": 20686,
+    "latin": "Arteria epigastrica inferior",
+    "sourceName": "inferior epigastric artery",
+    "system": "circulatory",
+    "ta2": 4358,
+    "termRelation": "exact",
+    "wiki": "Q305187"
+  },
+  {
+    "chinese": "小脑上动脉",
+    "components": [
+      "FJ1726",
+      "FJ1726M"
+    ],
+    "english": "Superior cerebellar artery",
+    "id": 50573,
+    "latin": "Arteria superior cerebelli",
+    "sourceName": "superior cerebellar artery",
+    "system": "circulatory",
+    "ta2": 4563,
+    "termRelation": "exact",
+    "wiki": "Q707592"
+  },
+  {
+    "chinese": "上腹壁动脉",
+    "components": [
+      "FJ1936",
+      "FJ1971"
+    ],
+    "english": "Superior epigastric artery",
+    "id": 10646,
+    "latin": "Arteria epigastrica superior",
+    "sourceName": "superior epigastric artery",
+    "system": "circulatory",
+    "ta2": 4588,
+    "termRelation": "exact",
+    "wiki": "Q707152"
+  },
+  {
+    "chinese": "颈横动脉",
+    "components": [
+      "FJ2257",
+      "FJ2309"
+    ],
+    "english": "Transverse cervical artery",
+    "id": 10664,
+    "latin": "Arteria transversa colli",
+    "sourceName": "transverse cervical artery",
+    "system": "circulatory",
+    "ta2": 4601,
+    "termRelation": "exact",
+    "wiki": "Q591706"
+  },
+  {
+    "chinese": "旋肩胛动脉",
+    "components": [
+      "FJ2221",
+      "FJ2273"
+    ],
+    "english": "Circumflex scapular artery",
+    "id": 23179,
+    "latin": "Arteria circumflexa scapulae",
+    "sourceName": "circumflex scapular artery",
+    "system": "circulatory",
+    "ta2": 4629,
+    "termRelation": "exact",
+    "wiki": "Q707112"
+  },
+  {
+    "chinese": "骨间总动脉",
+    "components": [
+      "FJ2223",
+      "FJ2275"
+    ],
+    "english": "Common interosseous artery",
+    "id": 22806,
+    "latin": "Arteria interossea communis",
+    "sourceName": "common interosseous artery",
+    "system": "circulatory",
+    "ta2": 4661,
+    "termRelation": "exact",
+    "wiki": "Q707303"
+  },
+  {
+    "chinese": "膝降动脉",
+    "components": [
+      "FJ2069",
+      "FJ2137"
+    ],
+    "english": "Descending genicular artery",
+    "id": 22506,
+    "latin": "Arteria descendens genus",
+    "sourceName": "descending genicular artery",
+    "system": "circulatory",
+    "ta2": 4682,
+    "termRelation": "exact",
+    "wiki": "Q707138"
+  },
+  {
+    "chinese": "浅腹壁静脉",
+    "components": [
+      "FJ2122",
+      "FJ2178"
+    ],
+    "english": "Superficial epigastric vein",
+    "id": 44318,
+    "latin": "Vena epigastrica superficialis",
+    "sourceName": "superficial epigastric vein",
+    "system": "circulatory",
+    "ta2": 5067,
+    "termRelation": "exact",
+    "wiki": "Q7643313"
+  },
+  {
+    "chinese": "前骨间动脉",
+    "components": [
+      "FJ2214",
+      "FJ2266"
+    ],
+    "english": "Anterior interosseous artery",
+    "id": 22810,
+    "latin": "Arteria interossea anterior",
+    "sourceName": "anterior interosseous artery",
+    "system": "circulatory",
+    "ta2": 4662,
+    "termRelation": "exact",
+    "wiki": "Q3391674"
+  },
+  {
+    "chinese": "前交通动脉",
+    "components": [
+      "FJ1655"
+    ],
+    "english": "Anterior communicating artery",
+    "id": 50169,
+    "latin": "Arteria communicans anterior",
+    "sourceName": "anterior communicating artery",
+    "system": "circulatory",
+    "ta2": 4517,
+    "termRelation": "exact",
+    "wiki": "Q598769"
+  },
+  {
+    "chinese": "骨间返动脉",
+    "components": [
+      "FJ2245",
+      "FJ2297"
+    ],
+    "english": "Recurrent interosseous artery",
+    "id": 77144,
+    "latin": "Arteria interossea recurrens",
+    "sourceName": "recurrent interosseous artery",
+    "system": "circulatory",
+    "ta2": 4666,
+    "termRelation": "exact",
+    "wiki": "Q6056249"
+  },
+  {
+    "chinese": "浅腹壁动脉",
+    "components": [
+      "FJ3529",
+      "FJ3614"
+    ],
+    "english": "Superficial epigastric artery",
+    "id": 20734,
+    "latin": "Arteria epigastrica superficialis",
+    "sourceName": "superficial epigastric artery",
+    "system": "circulatory",
+    "ta2": 4675,
+    "termRelation": "exact",
+    "wiki": "Q707145"
+  },
+  {
+    "chinese": "手背静脉",
+    "components": [
+      "FJ2228",
+      "FJ2280"
+    ],
+    "english": "Dorsal venous network of hand",
+    "id": 67977,
+    "latin": "Rete venosum dorsale manus",
+    "sourceName": "dorsal venous network of hand",
+    "system": "circulatory",
+    "ta2": 4967,
+    "termRelation": "exact",
+    "wiki": "Q3324393"
+  },
+  {
+    "chinese": "后交通动脉",
+    "components": [
+      "FJ1713",
+      "FJ1713M"
+    ],
+    "english": "Posterior communicating artery",
+    "id": 50084,
+    "latin": "Arteria communicans posterior",
+    "sourceName": "posterior communicating artery",
+    "system": "circulatory",
+    "ta2": 4521,
+    "termRelation": "exact",
+    "wiki": "Q185438"
+  },
+  {
+    "chinese": "左心室后静脉",
+    "components": [
+      "FJ2701",
+      "FJ2702",
+      "FJ2706",
+      "FJ2707",
+      "FJ2708",
+      "FJ2709",
+      "FJ2710",
+      "FJ2711",
+      "FJ2712",
+      "FJ2713"
+    ],
+    "english": "Inferior vein of left ventricle",
+    "id": 4712,
+    "latin": "Vena inferior ventriculi sinistri",
+    "sourceName": "posterior vein of left ventricle",
+    "system": "circulatory",
+    "ta2": 4162,
+    "termRelation": "exact",
+    "wiki": "Q7234258"
+  },
+  {
+    "chinese": "脑",
+    "components": [
+      "FJ1730",
+      "FJ1731",
+      "FJ1732",
+      "FJ1733",
+      "FJ1738",
+      "FJ1739",
+      "FJ1740",
+      "FJ1743",
+      "FJ1744",
+      "FJ1745",
+      "FJ1746",
+      "FJ1747",
+      "FJ1748",
+      "FJ1749",
+      "FJ1750",
+      "FJ1751",
+      "FJ1758",
+      "FJ1759",
+      "FJ1760",
+      "FJ1762",
+      "FJ1767",
+      "FJ1769",
+      "FJ1770",
+      "FJ1775",
+      "FJ1779",
+      "FJ1780",
+      "FJ1781",
+      "FJ1783",
+      "FJ1784",
+      "FJ1785",
+      "FJ1786",
+      "FJ1787",
+      "FJ1788",
+      "FJ1789",
+      "FJ1790",
+      "FJ1791",
+      "FJ1792",
+      "FJ1795",
+      "FJ1797",
+      "FJ1798",
+      "FJ1800",
+      "FJ1801",
+      "FJ1806",
+      "FJ1807",
+      "FJ1808",
+      "FJ1810",
+      "FJ1814",
+      "FJ1817",
+      "FJ1822",
+      "FJ1826",
+      "FJ1828",
+      "FJ1830",
+      "FJ1831",
+      "FJ1833",
+      "FJ1834",
+      "FJ1835",
+      "FJ1836",
+      "FJ1841",
+      "FJ1842"
+    ],
+    "english": "Brain",
+    "id": 50801,
+    "latin": "Encephalon",
+    "sourceName": "brain",
+    "system": "nervous",
+    "ta2": 5415,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "小脑",
+    "components": [
+      "FJ1781",
+      "FJ1830"
+    ],
+    "english": "Cerebellum",
+    "id": 67944,
+    "latin": "CEREBELLUM",
+    "sourceName": "cerebellum",
+    "system": "nervous",
+    "ta2": 5788,
+    "termRelation": "exact",
+    "wiki": "Q130983"
+  },
+  {
+    "chinese": "中脑",
+    "components": [
+      "FJ1770",
+      "FJ1817"
+    ],
+    "english": "Midbrain",
+    "id": 61993,
+    "latin": "Mesencephalon",
+    "sourceName": "midbrain",
+    "system": "nervous",
+    "ta2": 5874,
+    "termRelation": "exact",
+    "wiki": "Q185080"
+  },
+  {
+    "chinese": "桥脑",
+    "components": [
+      "FJ1775",
+      "FJ1822"
+    ],
+    "english": "Pons",
+    "id": 67943,
+    "latin": "Pons",
+    "sourceName": "pons",
+    "system": "nervous",
+    "ta2": 5921,
+    "termRelation": "exact",
+    "wiki": "Q192570"
+  },
+  {
+    "chinese": "延髓",
+    "components": [
+      "FJ1769",
+      "FJ1831"
+    ],
+    "english": "Medulla oblongata",
+    "id": 62004,
+    "latin": "Medulla oblongata",
+    "sourceName": "medulla oblongata",
+    "system": "nervous",
+    "ta2": 5983,
+    "termRelation": "exact",
+    "wiki": "Q189033"
+  },
+  {
+    "chinese": "丘脑",
+    "components": [
+      "FJ1782",
+      "FJ1827"
+    ],
+    "english": "Thalamus",
+    "id": 62007,
+    "latin": "Thalamus",
+    "sourceName": "thalamus",
+    "system": "nervous",
+    "ta2": 5678,
+    "termRelation": "exact",
+    "wiki": "Q184215"
+  },
+  {
+    "chinese": "下丘脑",
+    "components": [
+      "FJ1760",
+      "FJ1808"
+    ],
+    "english": "Hypothalamus",
+    "id": 62008,
+    "latin": "Hypothalamus",
+    "sourceName": "hypothalamus",
+    "system": "nervous",
+    "ta2": 5714,
+    "termRelation": "exact",
+    "wiki": "Q164386"
+  },
+  {
+    "chinese": "胼胝体",
+    "components": [
+      "FJ1742"
+    ],
+    "english": "Corpus callosum",
+    "id": 86464,
+    "latin": "Corpus callosum",
+    "sourceName": "corpus callosum",
+    "system": "nervous",
+    "ta2": 5604,
+    "termRelation": "exact",
+    "wiki": "Q223851"
+  },
+  {
+    "chinese": "视交叉",
+    "components": [
+      "FJ1771",
+      "FJ1818"
+    ],
+    "english": "Optic chiasm",
+    "id": 62045,
+    "latin": "Chiasma opticum",
+    "sourceName": "optic chiasm",
+    "system": "nervous",
+    "ta2": 5668,
+    "termRelation": "exact",
+    "wiki": "Q1071710"
+  },
+  {
+    "chinese": "视束",
+    "components": [
+      "FJ1773",
+      "FJ1820"
+    ],
+    "english": "Optic tract",
+    "id": 62046,
+    "latin": "Tractus opticus",
+    "sourceName": "optic tract",
+    "system": "nervous",
+    "ta2": 5669,
+    "termRelation": "exact",
+    "wiki": "Q1079316"
+  },
+  {
+    "chinese": "视神经",
+    "components": [
+      "FJ1313",
+      "FJ1364",
+      "FJ1772",
+      "FJ1819"
+    ],
+    "english": "Optic nerve",
+    "id": 50863,
+    "latin": "Nervus opticus",
+    "sourceName": "optic nerve",
+    "system": "nervous",
+    "ta2": 6183,
+    "termRelation": "exact",
+    "wiki": "Q186029"
+  },
+  {
+    "chinese": "滑车神经",
+    "components": [
+      "FJ1330",
+      "FJ1381"
+    ],
+    "english": "Trochlear nerve",
+    "id": 50865,
+    "latin": "Nervus trochlearis",
+    "sourceName": "trochlear nerve",
+    "system": "nervous",
+    "ta2": 6191,
+    "termRelation": "exact",
+    "wiki": "Q319584"
+  },
+  {
+    "chinese": "岛叶",
+    "components": [
+      "FJ1748",
+      "FJ1749"
+    ],
+    "english": "Insula",
+    "id": 67329,
+    "latin": "Insula",
+    "sourceName": "insula",
+    "system": "nervous",
+    "ta2": 5502,
+    "termRelation": "exact",
+    "wiki": "Q1422654"
+  },
+  {
+    "chinese": "核壳",
+    "components": [
+      "FJ1776",
+      "FJ1823"
+    ],
+    "english": "Putamen",
+    "id": 61834,
+    "latin": "Putamen",
+    "sourceName": "putamen",
+    "system": "nervous",
+    "ta2": 5566,
+    "termRelation": "exact",
+    "wiki": "Q550934"
+  },
+  {
+    "chinese": "缰",
+    "components": [
+      "FJ1743"
+    ],
+    "english": "Habenula",
+    "id": 62032,
+    "latin": "Habenula",
+    "sourceName": "habenula",
+    "system": "nervous",
+    "ta2": 5662,
+    "termRelation": "exact",
+    "wiki": "Q267641"
+  },
+  {
+    "chinese": "脑干",
+    "components": [
+      "FJ1738",
+      "FJ1762",
+      "FJ1769",
+      "FJ1770",
+      "FJ1775",
+      "FJ1779",
+      "FJ1810",
+      "FJ1817",
+      "FJ1822",
+      "FJ1826",
+      "FJ1831"
+    ],
+    "english": "Brainstem",
+    "id": 79876,
+    "latin": "TRUNCUS ENCEPHALI",
+    "sourceName": "brainstem",
+    "system": "nervous",
+    "ta2": 5856,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "海马",
+    "components": [
+      "FJ1759",
+      "FJ1807"
+    ],
+    "english": "Hippocampus",
+    "id": 62493,
+    "latin": "Hippocampus",
+    "sourceName": "hippocampus",
+    "system": "nervous",
+    "ta2": 5518,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "间脑",
+    "components": [
+      "FJ1730",
+      "FJ1743",
+      "FJ1760",
+      "FJ1780",
+      "FJ1795",
+      "FJ1808",
+      "FJ1828"
+    ],
+    "english": "Diencephalon",
+    "id": 62001,
+    "latin": "Diencephalon",
+    "sourceName": "diencephalon",
+    "system": "nervous",
+    "ta2": 5661,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "角回",
+    "components": [
+      "FJ1732",
+      "FJ1733"
+    ],
+    "english": "Angular gyrus",
+    "id": 61898,
+    "latin": "Gyrus angularis",
+    "sourceName": "angular gyrus",
+    "system": "nervous",
+    "ta2": 5472,
+    "termRelation": "exact",
+    "wiki": "Q1038781"
+  },
+  {
+    "chinese": "额神经",
+    "components": [
+      "FJ1290",
+      "FJ1341"
+    ],
+    "english": "Frontal nerve",
+    "id": 52638,
+    "latin": "Nervus frontalis",
+    "sourceName": "frontal nerve",
+    "system": "nervous",
+    "ta2": 6199,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "枕叶",
+    "components": [
+      "FJ1791",
+      "FJ1792"
+    ],
+    "english": "Occipital lobe",
+    "id": 67325,
+    "latin": "Lobus occipitalis",
+    "sourceName": "occipital lobe",
+    "system": "nervous",
+    "ta2": 5480,
+    "termRelation": "exact",
+    "wiki": "Q848340"
+  },
+  {
+    "chinese": "灰结节",
+    "components": [
+      "FJ1780",
+      "FJ1828"
+    ],
+    "english": "Tuber cinereum",
+    "id": 62327,
+    "latin": "Tuber cinereum",
+    "sourceName": "tuber cinereum",
+    "system": "nervous",
+    "ta2": 5673,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "泪神经",
+    "components": [
+      "FJ1300",
+      "FJ1351"
+    ],
+    "english": "Lacrimal nerve",
+    "id": 52628,
+    "latin": "Nervus lacrimalis",
+    "sourceName": "lacrimal nerve",
+    "system": "nervous",
+    "ta2": 6198,
+    "termRelation": "exact",
+    "wiki": "Q3270318"
+  },
+  {
+    "chinese": "扣带皮层",
+    "components": [
+      "FJ1739",
+      "FJ1740"
+    ],
+    "english": "Cingulate gyrus",
+    "id": 62434,
+    "latin": "Gyrus cinguli",
+    "sourceName": "cingulate gyrus",
+    "system": "nervous",
+    "ta2": 5513,
+    "termRelation": "exact",
+    "wiki": "Q1892702"
+  },
+  {
+    "chinese": "杏仁核",
+    "components": [
+      "FJ1753",
+      "FJ1829"
+    ],
+    "english": "Amygdaloid body",
+    "id": 61841,
+    "latin": "Corpus amygdaloideum",
+    "sourceName": "amygdala",
+    "system": "nervous",
+    "ta2": 5549,
+    "termRelation": "exact",
+    "wiki": "Q338924"
+  },
+  {
+    "chinese": "尾状核",
+    "components": [
+      "FJ1754",
+      "FJ1802"
+    ],
+    "english": "Caudate nucleus",
+    "id": 61833,
+    "latin": "Nucleus caudatus",
+    "sourceName": "caudate nucleus",
+    "system": "nervous",
+    "ta2": 5561,
+    "termRelation": "exact",
+    "wiki": "Q1132309"
+  },
+  {
+    "chinese": "苍白球",
+    "components": [
+      "FJ1757",
+      "FJ1805"
+    ],
+    "english": "Globus pallidus",
+    "id": 61835,
+    "latin": "Globus pallidus",
+    "sourceName": "globus pallidus",
+    "system": "nervous",
+    "ta2": 5569,
+    "termRelation": "exact",
+    "wiki": "Q1759633"
+  },
+  {
+    "chinese": "乳头状体",
+    "components": [
+      "FJ1768",
+      "FJ1815"
+    ],
+    "english": "Mammillary body",
+    "id": 74877,
+    "latin": "Corpus mamillare",
+    "sourceName": "mammillary body",
+    "system": "nervous",
+    "ta2": 5674,
+    "termRelation": "exact",
+    "wiki": "Q499802"
+  },
+  {
+    "chinese": "第三脑室",
+    "components": [
+      "FJ1730"
+    ],
+    "english": "Third ventricle",
+    "id": 78454,
+    "latin": "Ventriculus tertius",
+    "sourceName": "third ventricle",
+    "system": "nervous",
+    "ta2": 5769,
+    "termRelation": "exact",
+    "wiki": "Q662322"
+  },
+  {
+    "chinese": "中央前回",
+    "components": [
+      "FJ1800",
+      "FJ1801"
+    ],
+    "english": "Precentral gyrus",
+    "id": 61894,
+    "latin": "Gyrus precentralis",
+    "sourceName": "precentral gyrus",
+    "system": "nervous",
+    "ta2": 5458,
+    "termRelation": "exact",
+    "wiki": "Q5272263"
+  },
+  {
+    "chinese": "内囊",
+    "components": [
+      "FJ1750",
+      "FJ1751"
+    ],
+    "english": "Internal capsule",
+    "id": 61950,
+    "latin": "Capsula interna",
+    "sourceName": "internal capsule",
+    "system": "nervous",
+    "ta2": 5576,
+    "termRelation": "exact",
+    "wiki": "Q604747"
+  },
+  {
+    "chinese": "终纹床核",
+    "components": [
+      "FJ1778",
+      "FJ1825"
+    ],
+    "english": "Stria terminalis",
+    "id": 61974,
+    "latin": "Stria terminalis",
+    "sourceName": "stria terminalis",
+    "system": "nervous",
+    "ta2": 5592,
+    "termRelation": "exact",
+    "wiki": "Q3122152"
+  },
+  {
+    "chinese": "第四脑室",
+    "components": [
+      "FJ1731"
+    ],
+    "english": "Fourth ventricle",
+    "id": 78469,
+    "latin": "Ventriculus quartus",
+    "sourceName": "fourth ventricle",
+    "system": "nervous",
+    "ta2": 5966,
+    "termRelation": "exact",
+    "wiki": "Q1069121"
+  },
+  {
+    "chinese": "眼神经",
+    "components": [
+      "FJ1312",
+      "FJ1363"
+    ],
+    "english": "Ophthalmic nerve",
+    "id": 52621,
+    "latin": "Nervus ophthalmicus",
+    "sourceName": "ophthalmic nerve",
+    "system": "nervous",
+    "ta2": 6196,
+    "termRelation": "exact",
+    "wiki": "Q1420571"
+  },
+  {
+    "chinese": "睫状神经节",
+    "components": [
+      "FJ1288",
+      "FJ1339"
+    ],
+    "english": "Ciliary ganglion",
+    "id": 6964,
+    "latin": "Ganglion ciliare",
+    "sourceName": "ciliary ganglion",
+    "system": "nervous",
+    "ta2": 6663,
+    "termRelation": "exact",
+    "wiki": "Q1493507"
+  },
+  {
+    "chinese": "中央后回",
+    "components": [
+      "FJ1797",
+      "FJ1798"
+    ],
+    "english": "Postcentral gyrus",
+    "id": 61896,
+    "latin": "Gyrus postcentralis",
+    "sourceName": "postcentral gyrus",
+    "system": "nervous",
+    "ta2": 5469,
+    "termRelation": "exact",
+    "wiki": "Q956517"
+  },
+  {
+    "chinese": "侧脑室",
+    "components": [
+      "FJ1767",
+      "FJ1814"
+    ],
+    "english": "Lateral ventricle",
+    "id": 78448,
+    "latin": "Ventriculus lateralis",
+    "sourceName": "lateral ventricle",
+    "system": "nervous",
+    "ta2": 5639,
+    "termRelation": "exact",
+    "wiki": "Q1929623"
+  },
+  {
+    "chinese": "终板",
+    "components": [
+      "FJ1764",
+      "FJ1812"
+    ],
+    "english": "Lamina terminalis",
+    "id": 61975,
+    "latin": "Lamina terminalis",
+    "sourceName": "lamina terminalis",
+    "system": "nervous",
+    "ta2": 5776,
+    "termRelation": "exact",
+    "wiki": "Q1148419"
+  },
+  {
+    "chinese": "鼻睫神经",
+    "components": [
+      "FJ1310",
+      "FJ1361"
+    ],
+    "english": "Nasociliary nerve",
+    "id": 52668,
+    "latin": "Nervus nasociliaris",
+    "sourceName": "nasociliary nerve",
+    "system": "nervous",
+    "ta2": 6204,
+    "termRelation": "exact",
+    "wiki": "Q918513"
+  },
+  {
+    "chinese": "上眶神经",
+    "components": [
+      "FJ1325",
+      "FJ1376"
+    ],
+    "english": "Supraorbital nerve",
+    "id": 52655,
+    "latin": "Nervus supraorbitalis",
+    "sourceName": "supra-orbital nerve",
+    "system": "nervous",
+    "ta2": 6200,
+    "termRelation": "exact",
+    "wiki": "Q7644726"
+  },
+  {
+    "chinese": "小脑疝",
+    "components": [
+      "FJ1843"
+    ],
+    "english": "Tentorium cerebelli",
+    "id": 83966,
+    "latin": "Tentorium cerebelli",
+    "sourceName": "tentorium cerebelli",
+    "system": "nervous",
+    "ta2": 5375,
+    "termRelation": "exact",
+    "wiki": "Q1089501"
+  },
+  {
+    "chinese": "缘上回",
+    "components": [
+      "FJ1841",
+      "FJ1842"
+    ],
+    "english": "Supramarginal gyrus",
+    "id": 61897,
+    "latin": "Gyrus supramarginalis",
+    "sourceName": "supramarginal gyrus",
+    "system": "nervous",
+    "ta2": 5473,
+    "termRelation": "exact",
+    "wiki": "Q1528202"
+  },
+  {
+    "chinese": "前连合",
+    "components": [
+      "FJ1734"
+    ],
+    "english": "Anterior commissure",
+    "id": 61961,
+    "latin": "Commissura anterior",
+    "sourceName": "anterior commissure",
+    "system": "nervous",
+    "ta2": 5613,
+    "termRelation": "exact",
+    "wiki": "Q203800"
+  },
+  {
+    "chinese": "上丘",
+    "components": [
+      "FJ1779",
+      "FJ1826"
+    ],
+    "english": "Superior colliculus",
+    "id": 62403,
+    "latin": "Colliculus superior",
+    "sourceName": "superior colliculus",
+    "system": "nervous",
+    "ta2": 5912,
+    "termRelation": "exact",
+    "wiki": "Q1109417"
+  },
+  {
+    "chinese": "下丘",
+    "components": [
+      "FJ1762",
+      "FJ1810"
+    ],
+    "english": "Inferior colliculus",
+    "id": 62404,
+    "latin": "Colliculus inferior",
+    "sourceName": "inferior colliculus",
+    "system": "nervous",
+    "ta2": 5916,
+    "termRelation": "exact",
+    "wiki": "Q358512"
+  },
+  {
+    "chinese": "额中回",
+    "components": [
+      "FJ1787",
+      "FJ1788"
+    ],
+    "english": "Middle frontal gyrus",
+    "id": 61859,
+    "latin": "Gyrus frontalis medius",
+    "sourceName": "middle frontal gyrus",
+    "system": "nervous",
+    "ta2": 5454,
+    "termRelation": "exact",
+    "wiki": "Q3063753"
+  },
+  {
+    "chinese": "后连合",
+    "components": [
+      "FJ1799"
+    ],
+    "english": "Posterior commissure",
+    "id": 62072,
+    "latin": "Commissura posterior",
+    "sourceName": "posterior commissure",
+    "system": "nervous",
+    "ta2": 5749,
+    "termRelation": "exact",
+    "wiki": "Q915729"
+  },
+  {
+    "chinese": "大脑导水管",
+    "components": [
+      "FJ1738"
+    ],
+    "english": "Aqueduct of midbrain",
+    "id": 78467,
+    "latin": "Aquaeductus mesencephali",
+    "sourceName": "cerebral aqueduct",
+    "system": "nervous",
+    "ta2": 5910,
+    "termRelation": "exact",
+    "wiki": "Q623016"
+  },
+  {
+    "chinese": "上滑车神经",
+    "components": [
+      "FJ1326",
+      "FJ1377"
+    ],
+    "english": "Supratrochlear nerve",
+    "id": 52642,
+    "latin": "Nervus supratrochlearis",
+    "sourceName": "supratrochlear nerve",
+    "system": "nervous",
+    "ta2": 6203,
+    "termRelation": "exact",
+    "wiki": "Q4306347"
+  },
+  {
+    "chinese": "下滑车神经",
+    "components": [
+      "FJ1296",
+      "FJ1347"
+    ],
+    "english": "Infratrochlear nerve",
+    "id": 52693,
+    "latin": "Nervus infratrochlearis",
+    "sourceName": "infratrochlear nerve",
+    "system": "nervous",
+    "ta2": 6214,
+    "termRelation": "exact",
+    "wiki": "Q6031619"
+  },
+  {
+    "chinese": "颞中回",
+    "components": [
+      "FJ1789",
+      "FJ1790"
+    ],
+    "english": "Middle temporal gyrus",
+    "id": 61906,
+    "latin": "Gyrus temporalis medius",
+    "sourceName": "middle temporal gyrus",
+    "system": "nervous",
+    "ta2": 5495,
+    "termRelation": "exact",
+    "wiki": "Q5407200"
+  },
+  {
+    "chinese": "旁海马回",
+    "components": [
+      "FJ1785",
+      "FJ1786"
+    ],
+    "english": "Parahippocampal gyrus",
+    "id": 61918,
+    "latin": "Gyrus parahippocampalis",
+    "sourceName": "parahippocampal gyrus",
+    "system": "nervous",
+    "ta2": 5515,
+    "termRelation": "exact",
+    "wiki": "Q1545429"
+  },
+  {
+    "chinese": "脚间窝",
+    "components": [
+      "FJ1763",
+      "FJ1811"
+    ],
+    "english": "Interpeduncular fossa",
+    "id": 83740,
+    "latin": "Fossa interpeduncularis",
+    "sourceName": "interpeduncular fossa",
+    "system": "nervous",
+    "ta2": 5875,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "额叶额下回",
+    "components": [
+      "FJ1744",
+      "FJ1745"
+    ],
+    "english": "Inferior frontal gyrus",
+    "id": 61860,
+    "latin": "Gyrus frontalis inferior",
+    "sourceName": "inferior frontal gyrus",
+    "system": "nervous",
+    "ta2": 5447,
+    "termRelation": "exact",
+    "wiki": "Q1558534"
+  },
+  {
+    "chinese": "额上回",
+    "components": [
+      "FJ1833",
+      "FJ1834"
+    ],
+    "english": "Superior frontal gyrus",
+    "id": 61857,
+    "latin": "Gyrus frontalis superior",
+    "sourceName": "superior frontal gyrus",
+    "system": "nervous",
+    "ta2": 5456,
+    "termRelation": "exact",
+    "wiki": "Q3064113"
+  },
+  {
+    "chinese": "内膝状核",
+    "components": [
+      "FJ1816",
+      "FJ1816M"
+    ],
+    "english": "Medial geniculate body",
+    "id": 62211,
+    "latin": "Corpus geniculatum mediale",
+    "sourceName": "medial geniculate body",
+    "system": "nervous",
+    "ta2": 5667,
+    "termRelation": "exact",
+    "wiki": "Q3694103"
+  },
+  {
+    "chinese": "下颞回",
+    "components": [
+      "FJ1746",
+      "FJ1747"
+    ],
+    "english": "Inferior temporal gyrus",
+    "id": 61907,
+    "latin": "Gyrus temporalis inferior",
+    "sourceName": "inferior temporal gyrus",
+    "system": "nervous",
+    "ta2": 5497,
+    "termRelation": "exact",
+    "wiki": "Q3063959"
+  },
+  {
+    "chinese": "外侧膝状核",
+    "components": [
+      "FJ1766",
+      "FJ1813"
+    ],
+    "english": "Lateral geniculate body",
+    "id": 62209,
+    "latin": "Corpus geniculatum laterale",
+    "sourceName": "lateral geniculate body",
+    "system": "nervous",
+    "ta2": 5666,
+    "termRelation": "exact",
+    "wiki": "Q719179"
+  },
+  {
+    "chinese": "顶上小叶",
+    "components": [
+      "FJ1835",
+      "FJ1836"
+    ],
+    "english": "Superior parietal lobule",
+    "id": 61899,
+    "latin": "Lobulus parietalis superior",
+    "sourceName": "superior parietal lobule",
+    "system": "nervous",
+    "ta2": 5476,
+    "termRelation": "exact",
+    "wiki": "Q1332793"
+  },
+  {
+    "chinese": "室间孔",
+    "components": [
+      "FJ1752"
+    ],
+    "english": "Interventricular foramen",
+    "id": 75351,
+    "latin": "Foramen interventriculare",
+    "sourceName": "interventricular foramen",
+    "system": "nervous",
+    "ta2": 5641,
+    "termRelation": "exact",
+    "wiki": "Q3540833"
+  },
+  {
+    "chinese": "前筛神经",
+    "components": [
+      "FJ1283",
+      "FJ1333"
+    ],
+    "english": "Anterior ethmoidal nerve",
+    "id": 52675,
+    "latin": "Nervus ethmoideus anterior",
+    "sourceName": "anterior ethmoidal nerve",
+    "system": "nervous",
+    "ta2": 6208,
+    "termRelation": "exact",
+    "wiki": "Q1217108"
+  },
+  {
+    "chinese": "脑穹窿",
+    "components": [
+      "FJ1756",
+      "FJ1804"
+    ],
+    "english": "Fornix",
+    "id": 61965,
+    "latin": "Fornix",
+    "sourceName": "fornix of forebrain",
+    "system": "nervous",
+    "ta2": 5633,
+    "termRelation": "wikidata",
+    "wiki": "Q1230047"
+  },
+  {
+    "chinese": "气管",
+    "components": [
+      "FJ2541"
+    ],
+    "english": "Trachea",
+    "id": 7394,
+    "latin": "TRACHEA",
+    "sourceName": "trachea",
+    "system": "respiratory",
+    "ta2": 3213,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "右肺",
+    "components": [
+      "FJ2041",
+      "FJ2044",
+      "FJ2449",
+      "FJ2451",
+      "FJ2452",
+      "FJ2453",
+      "FJ2454",
+      "FJ2455",
+      "FJ2456",
+      "FJ2457",
+      "FJ2458",
+      "FJ2459",
+      "FJ2470",
+      "FJ2481",
+      "FJ2486",
+      "FJ2487",
+      "FJ2488",
+      "FJ2489",
+      "FJ2490",
+      "FJ2491",
+      "FJ2492",
+      "FJ2493",
+      "FJ2494",
+      "FJ2495",
+      "FJ2496",
+      "FJ2497",
+      "FJ2498",
+      "FJ2499",
+      "FJ2500",
+      "FJ2501",
+      "FJ2502",
+      "FJ2503",
+      "FJ2504",
+      "FJ2505",
+      "FJ2506",
+      "FJ2507",
+      "FJ2508",
+      "FJ2509",
+      "FJ2510",
+      "FJ2511",
+      "FJ2512",
+      "FJ2513",
+      "FJ2514",
+      "FJ2515",
+      "FJ2516",
+      "FJ2517",
+      "FJ2518",
+      "FJ2519",
+      "FJ2520",
+      "FJ2521",
+      "FJ2522",
+      "FJ2523",
+      "FJ2524",
+      "FJ2525",
+      "FJ2526",
+      "FJ2967",
+      "FJ2968",
+      "FJ2969",
+      "FJ2970",
+      "FJ2971",
+      "FJ2972",
+      "FJ2973",
+      "FJ2974",
+      "FJ2975",
+      "FJ2976",
+      "FJ2977",
+      "FJ2978",
+      "FJ2979",
+      "FJ2980",
+      "FJ2981",
+      "FJ2982",
+      "FJ2983",
+      "FJ2984",
+      "FJ2985",
+      "FJ2986",
+      "FJ2987",
+      "FJ2988",
+      "FJ2989",
+      "FJ2990",
+      "FJ2991",
+      "FJ2992",
+      "FJ2993",
+      "FJ2994",
+      "FJ2995",
+      "FJ2996",
+      "FJ2997",
+      "FJ2998",
+      "FJ2999",
+      "FJ3000",
+      "FJ3001",
+      "FJ3002",
+      "FJ3003",
+      "FJ3004",
+      "FJ3005",
+      "FJ3006",
+      "FJ3007",
+      "FJ3008",
+      "FJ3009",
+      "FJ3010",
+      "FJ3011",
+      "FJ3012",
+      "FJ3013",
+      "FJ3014",
+      "FJ3015",
+      "FJ3016",
+      "FJ3017",
+      "FJ3018",
+      "FJ3021",
+      "FJ3022",
+      "FJ3023",
+      "FJ3024",
+      "FJ3025",
+      "FJ3026",
+      "FJ3027",
+      "FJ3028",
+      "FJ3029",
+      "FJ3030",
+      "FJ3031",
+      "FJ3032",
+      "FJ3033",
+      "FJ3034",
+      "FJ3035",
+      "FJ3036",
+      "FJ3037",
+      "FJ3038",
+      "FJ3039",
+      "FJ3041",
+      "FJ3042",
+      "FJ3043",
+      "FJ3044",
+      "FJ3045",
+      "FJ3046",
+      "FJ3047",
+      "FJ3048",
+      "FJ3049",
+      "FJ3050",
+      "FJ3051",
+      "FJ3052",
+      "FJ3053",
+      "FJ3054",
+      "FJ3055",
+      "FJ3056",
+      "FJ3057",
+      "FJ3058",
+      "FJ3059",
+      "FJ3060",
+      "FJ3061",
+      "FJ3062",
+      "FJ3063",
+      "FJ3064",
+      "FJ3065",
+      "FJ3066",
+      "FJ3067",
+      "FJ3068",
+      "FJ3069",
+      "FJ3070"
+    ],
+    "english": "Right lung",
+    "id": 7309,
+    "latin": "Pulmo dexter",
+    "sourceName": "right lung",
+    "system": "respiratory",
+    "ta2": 3283,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "左肺",
+    "components": [
+      "FJ2441",
+      "FJ2442",
+      "FJ2443",
+      "FJ2444",
+      "FJ2445",
+      "FJ2446",
+      "FJ2447",
+      "FJ2448",
+      "FJ2460",
+      "FJ2461",
+      "FJ2462",
+      "FJ2463",
+      "FJ2464",
+      "FJ2465",
+      "FJ2466",
+      "FJ2467",
+      "FJ2468",
+      "FJ2469",
+      "FJ2471",
+      "FJ2472",
+      "FJ2473",
+      "FJ2474",
+      "FJ2475",
+      "FJ2476",
+      "FJ2477",
+      "FJ2478",
+      "FJ2479",
+      "FJ2480",
+      "FJ2482",
+      "FJ2483",
+      "FJ2484",
+      "FJ2485",
+      "FJ2527",
+      "FJ2528",
+      "FJ2529",
+      "FJ2530",
+      "FJ2531",
+      "FJ2532",
+      "FJ2533",
+      "FJ2534",
+      "FJ2535",
+      "FJ2536",
+      "FJ2537",
+      "FJ2538",
+      "FJ2540",
+      "FJ2881",
+      "FJ2882",
+      "FJ2883",
+      "FJ2884",
+      "FJ2885",
+      "FJ2886",
+      "FJ2887",
+      "FJ2888",
+      "FJ2889",
+      "FJ2890",
+      "FJ2891",
+      "FJ2892",
+      "FJ2893",
+      "FJ2894",
+      "FJ2895",
+      "FJ2896",
+      "FJ2897",
+      "FJ2898",
+      "FJ2899",
+      "FJ2900",
+      "FJ2901",
+      "FJ2902",
+      "FJ2903",
+      "FJ2904",
+      "FJ2905",
+      "FJ2906",
+      "FJ2907",
+      "FJ2908",
+      "FJ2909",
+      "FJ2910",
+      "FJ2911",
+      "FJ2912",
+      "FJ2913",
+      "FJ2914",
+      "FJ2915",
+      "FJ2916",
+      "FJ2917",
+      "FJ2918",
+      "FJ2919",
+      "FJ2920",
+      "FJ2921",
+      "FJ2922",
+      "FJ2923",
+      "FJ2926",
+      "FJ2927",
+      "FJ2928",
+      "FJ2929",
+      "FJ2930",
+      "FJ2931",
+      "FJ2932",
+      "FJ2934",
+      "FJ2935",
+      "FJ2936",
+      "FJ2937",
+      "FJ2938",
+      "FJ2939",
+      "FJ2940",
+      "FJ2941",
+      "FJ2942",
+      "FJ2943",
+      "FJ2945",
+      "FJ2946",
+      "FJ2947",
+      "FJ2948",
+      "FJ2949",
+      "FJ2951",
+      "FJ2952",
+      "FJ2953",
+      "FJ2954",
+      "FJ2956",
+      "FJ2957",
+      "FJ2958",
+      "FJ2959",
+      "FJ2960",
+      "FJ2961",
+      "FJ2962",
+      "FJ2963",
+      "FJ2964",
+      "FJ2965"
+    ],
+    "english": "Left lung",
+    "id": 7310,
+    "latin": "Pulmo sinister",
+    "sourceName": "left lung",
+    "system": "respiratory",
+    "ta2": 3299,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "左主支气管",
+    "components": [
+      "FJ2450"
+    ],
+    "english": "Left main bronchus",
+    "id": 7396,
+    "latin": "Bronchus principalis sinister",
+    "sourceName": "left main bronchus",
+    "system": "respiratory",
+    "ta2": 3252,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "右主支气管",
+    "components": [
+      "FJ2539"
+    ],
+    "english": "Right main bronchus",
+    "id": 7395,
+    "latin": "Bronchus principalis dexter",
+    "sourceName": "right main bronchus",
+    "system": "respiratory",
+    "ta2": 3237,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "会厌",
+    "components": [
+      "FJ2770"
+    ],
+    "english": "Epiglottis",
+    "id": 55130,
+    "latin": "Epiglottis",
+    "sourceName": "epiglottis",
+    "system": "respiratory",
+    "ta2": 3190,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "支气管",
+    "components": [
+      "FJ2450",
+      "FJ2539"
+    ],
+    "english": "Bronchus",
+    "id": 7409,
+    "latin": "Bronchus",
+    "sourceName": "bronchus",
+    "system": "respiratory",
+    "ta2": 3232,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "鼻中隔",
+    "components": [
+      "FJ2557",
+      "FJ3395"
+    ],
+    "english": "Nasal septum",
+    "id": 54375,
+    "latin": "Septum nasi",
+    "sourceName": "nasal septum",
+    "system": "respiratory",
+    "ta2": 3137,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "下鼻甲",
+    "components": [
+      "FJ3263",
+      "FJ3369"
+    ],
+    "english": "Inferior nasal concha",
+    "id": 54736,
+    "latin": "Concha inferior nasi",
+    "sourceName": "inferior nasal concha",
+    "system": "respiratory",
+    "ta2": 3151,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "外鼻",
+    "components": [
+      "FJ2554",
+      "FJ2555",
+      "FJ2556",
+      "FJ2558",
+      "FJ3272",
+      "FJ3378"
+    ],
+    "english": "External nose",
+    "id": 59515,
+    "latin": "Nasus externus",
+    "sourceName": "external nose",
+    "system": "respiratory",
+    "ta2": 3135,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "鼻中隔软骨部",
+    "components": [
+      "FJ2557"
+    ],
+    "english": "Cartilaginous part of nasal septum",
+    "id": 59838,
+    "latin": "Pars cartilaginea septi nasi",
+    "sourceName": "cartilaginous part of nasal septum",
+    "system": "respiratory",
+    "ta2": 3139,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "鼻",
+    "components": [
+      "FJ2554",
+      "FJ2555",
+      "FJ2556",
+      "FJ2557",
+      "FJ2558",
+      "FJ3263",
+      "FJ3272",
+      "FJ3369",
+      "FJ3378",
+      "FJ3395"
+    ],
+    "english": "Nose",
+    "id": 46472,
+    "latin": "Nasus",
+    "sourceName": "nose",
+    "system": "respiratory",
+    "ta2": 3134,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "食管",
+    "components": [
+      "FJ2563"
+    ],
+    "english": "Esophagus",
+    "id": 7131,
+    "latin": "OESOPHAGUS",
+    "sourceName": "esophagus",
+    "system": "digestive",
+    "ta2": 2887,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "胃",
+    "components": [
+      "FJ2564"
+    ],
+    "english": "Stomach",
+    "id": 7148,
+    "latin": "GASTER",
+    "sourceName": "stomach",
+    "system": "digestive",
+    "ta2": 2901,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "肝",
+    "components": [
+      "FJ1883",
+      "FJ1893",
+      "FJ1913",
+      "FJ1914",
+      "FJ1916",
+      "FJ2386",
+      "FJ2404",
+      "FJ2405",
+      "FJ2409",
+      "FJ2415",
+      "FJ2416",
+      "FJ2816",
+      "FJ2818",
+      "FJ2819",
+      "FJ2820",
+      "FJ2821",
+      "FJ2822",
+      "FJ2823",
+      "FJ2824",
+      "FJ3071",
+      "FJ3072",
+      "FJ3073",
+      "FJ3074",
+      "FJ3075",
+      "FJ3076",
+      "FJ3077",
+      "FJ3081",
+      "FJ3083",
+      "FJ3086",
+      "FJ3088",
+      "FJ3089",
+      "FJ3090",
+      "FJ3091",
+      "FJ3092",
+      "FJ3093",
+      "FJ3095",
+      "FJ3096",
+      "FJ3102",
+      "FJ3103",
+      "FJ3104",
+      "FJ3105",
+      "FJ3106",
+      "FJ3107",
+      "FJ3108",
+      "FJ3109",
+      "FJ3110",
+      "FJ3111",
+      "FJ3112",
+      "FJ3113",
+      "FJ3114",
+      "FJ3115",
+      "FJ3116",
+      "FJ3117",
+      "FJ3122",
+      "FJ3123",
+      "FJ3124",
+      "FJ3125",
+      "FJ3126",
+      "FJ3127",
+      "FJ3128"
+    ],
+    "english": "Liver",
+    "id": 7197,
+    "latin": "Hepar",
+    "sourceName": "liver",
+    "system": "digestive",
+    "ta2": 3023,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "胆囊",
+    "components": [
+      "FJ2817"
+    ],
+    "english": "Gallbladder",
+    "id": 7202,
+    "latin": "Vesica biliaris",
+    "sourceName": "gallbladder",
+    "system": "digestive",
+    "ta2": 3081,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "胰腺",
+    "components": [
+      "FJ1895"
+    ],
+    "english": "Pancreas",
+    "id": 7198,
+    "latin": "Pancreas",
+    "sourceName": "pancreas",
+    "system": "digestive",
+    "ta2": 3114,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "十二指肠",
+    "components": [
+      "FJ2573"
+    ],
+    "english": "Duodenum",
+    "id": 7206,
+    "latin": "Duodenum",
+    "sourceName": "duodenum",
+    "system": "digestive",
+    "ta2": 2944,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "空肠",
+    "components": [
+      "FJ2606",
+      "FJ2607",
+      "FJ2608",
+      "FJ2609",
+      "FJ2610",
+      "FJ2611",
+      "FJ2612",
+      "FJ2613",
+      "FJ2614",
+      "FJ2615",
+      "FJ2616",
+      "FJ2617",
+      "FJ2618",
+      "FJ2619",
+      "FJ2620",
+      "FJ2621",
+      "FJ2622",
+      "FJ2623",
+      "FJ2624",
+      "FJ2625",
+      "FJ2626",
+      "FJ2627",
+      "FJ2628"
+    ],
+    "english": "Jejunum",
+    "id": 7207,
+    "latin": "Jejunum",
+    "sourceName": "jejunum",
+    "system": "digestive",
+    "ta2": 2958,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "回肠",
+    "components": [
+      "FJ2574",
+      "FJ2575",
+      "FJ2576",
+      "FJ2577",
+      "FJ2578",
+      "FJ2579",
+      "FJ2580",
+      "FJ2581",
+      "FJ2582",
+      "FJ2583",
+      "FJ2584",
+      "FJ2585",
+      "FJ2586",
+      "FJ2587",
+      "FJ2588",
+      "FJ2589",
+      "FJ2590",
+      "FJ2591",
+      "FJ2592",
+      "FJ2593",
+      "FJ2594",
+      "FJ2595",
+      "FJ2596",
+      "FJ2597",
+      "FJ2598",
+      "FJ2599",
+      "FJ2600",
+      "FJ2601",
+      "FJ2602",
+      "FJ2603",
+      "FJ2604",
+      "FJ2605"
+    ],
+    "english": "Ileum",
+    "id": 7208,
+    "latin": "Ileum",
+    "sourceName": "ileum",
+    "system": "digestive",
+    "ta2": 2959,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "盲肠",
+    "components": [
+      "FJ2599"
+    ],
+    "english": "Cecum",
+    "id": 14541,
+    "latin": "Caecum",
+    "sourceName": "cecum",
+    "system": "digestive",
+    "ta2": 2970,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "阑尾",
+    "components": [
+      "FJ2565"
+    ],
+    "english": "Vermiform appendix",
+    "id": 14542,
+    "latin": "Appendix vermiformis",
+    "sourceName": "appendix",
+    "system": "digestive",
+    "ta2": 2976,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "升结肠",
+    "components": [
+      "FJ2566"
+    ],
+    "english": "Ascending colon",
+    "id": 14545,
+    "latin": "Colon ascendens",
+    "sourceName": "ascending colon",
+    "system": "digestive",
+    "ta2": 2982,
+    "termRelation": "exact",
+    "wiki": "Q2562556"
+  },
+  {
+    "chinese": "横结肠",
+    "components": [
+      "FJ2572"
+    ],
+    "english": "Transverse colon",
+    "id": 14546,
+    "latin": "Colon transversum",
+    "sourceName": "transverse colon",
+    "system": "digestive",
+    "ta2": 2984,
+    "termRelation": "exact",
+    "wiki": "Q2619732"
+  },
+  {
+    "chinese": "降结肠",
+    "components": [
+      "FJ2567"
+    ],
+    "english": "Descending colon",
+    "id": 14547,
+    "latin": "Colon descendens",
+    "sourceName": "descending colon",
+    "system": "digestive",
+    "ta2": 2986,
+    "termRelation": "exact",
+    "wiki": "Q2562565"
+  },
+  {
+    "chinese": "直肠",
+    "components": [
+      "FJ2571"
+    ],
+    "english": "Rectum",
+    "id": 14544,
+    "latin": "Rectum",
+    "sourceName": "rectum",
+    "system": "digestive",
+    "ta2": 2998,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "胰管",
+    "components": [
+      "FJ1896"
+    ],
+    "english": "Pancreatic duct",
+    "id": 10419,
+    "latin": "Ductus pancreaticus",
+    "sourceName": "pancreatic duct",
+    "system": "digestive",
+    "ta2": 3129,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "胆囊管",
+    "components": [
+      "FJ3080"
+    ],
+    "english": "Cystic duct",
+    "id": 14539,
+    "latin": "Ductus cysticus",
+    "sourceName": "cystic duct",
+    "system": "digestive",
+    "ta2": 3101,
+    "termRelation": "exact",
+    "wiki": "Q664439"
+  },
+  {
+    "chinese": "肝总管",
+    "components": [
+      "FJ3079"
+    ],
+    "english": "Common hepatic duct",
+    "id": 14668,
+    "latin": "Ductus hepaticus communis",
+    "sourceName": "common hepatic duct",
+    "system": "digestive",
+    "ta2": 3092,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "下颌腺",
+    "components": [
+      "FJ2766",
+      "FJ2768"
+    ],
+    "english": "Submandibular gland",
+    "id": 55093,
+    "latin": "Glandula submandibularis",
+    "sourceName": "submandibular gland",
+    "system": "digestive",
+    "ta2": 2810,
+    "termRelation": "exact",
+    "wiki": "Q579886"
+  },
+  {
+    "chinese": "舌下腺",
+    "components": [
+      "FJ2765",
+      "FJ2767"
+    ],
+    "english": "Sublingual gland",
+    "id": 59791,
+    "latin": "Glandula sublingualis",
+    "sourceName": "sublingual gland",
+    "system": "digestive",
+    "ta2": 2807,
+    "termRelation": "exact",
+    "wiki": "Q692200"
+  },
+  {
+    "chinese": "舌",
+    "components": [
+      "FJ2761"
+    ],
+    "english": "Tongue",
+    "id": 54640,
+    "latin": "Lingua",
+    "sourceName": "tongue",
+    "system": "digestive",
+    "ta2": 2820,
+    "termRelation": "exact",
+    "wiki": "Q9614"
+  },
+  {
+    "chinese": "牙龈",
+    "components": [
+      "FJ1252",
+      "FJ1253"
+    ],
+    "english": "Gingiva",
+    "id": 59762,
+    "latin": "Gingiva",
+    "sourceName": "gingiva",
+    "system": "digestive",
+    "ta2": 2790,
+    "termRelation": "exact",
+    "wiki": "Q104280"
+  },
+  {
+    "chinese": "胆管",
+    "components": [
+      "FJ3079",
+      "FJ3080",
+      "FJ3096",
+      "FJ3123"
+    ],
+    "english": "Bile duct",
+    "id": 9706,
+    "latin": "Ductus biliaris",
+    "sourceName": "bile duct",
+    "system": "digestive",
+    "ta2": 3103,
+    "termRelation": "exact",
+    "wiki": "Q851111"
+  },
+  {
+    "chinese": "唇结节",
+    "components": [
+      "FJ2814"
+    ],
+    "english": "Lips",
+    "id": 59816,
+    "latin": "Labia oris",
+    "sourceName": "lip",
+    "system": "digestive",
+    "ta2": 2775,
+    "termRelation": "wikidata",
+    "wiki": "Q15173"
+  },
+  {
+    "chinese": "唾腺",
+    "components": [
+      "FJ2765",
+      "FJ2766",
+      "FJ2767",
+      "FJ2768"
+    ],
+    "english": "Salivary glands",
+    "id": 9597,
+    "latin": "Glandulae salivariae",
+    "sourceName": "salivary gland",
+    "system": "digestive",
+    "ta2": 2798,
+    "termRelation": "wikidata",
+    "wiki": "Q134938"
+  },
+  {
+    "chinese": "肾",
+    "components": [
+      "FJ3145",
+      "FJ3147"
+    ],
+    "english": "Kidney",
+    "id": 7203,
+    "latin": "Ren",
+    "sourceName": "kidney",
+    "system": "urinary",
+    "ta2": 3358,
+    "termRelation": "exact",
+    "wiki": "Q9377"
+  },
+  {
+    "chinese": "输尿管",
+    "components": [
+      "FJ3144",
+      "FJ3146"
+    ],
+    "english": "Ureter",
+    "id": 9704,
+    "latin": "Ureter",
+    "sourceName": "ureter",
+    "system": "urinary",
+    "ta2": 3394,
+    "termRelation": "exact",
+    "wiki": "Q9385"
+  },
+  {
+    "chinese": "膀胱",
+    "components": [
+      "FJ3149"
+    ],
+    "english": "Urinary bladder",
+    "id": 15900,
+    "latin": "Vesica urinaria",
+    "sourceName": "urinary bladder",
+    "system": "urinary",
+    "ta2": 3401,
+    "termRelation": "exact",
+    "wiki": "Q9382"
+  },
+  {
+    "chinese": "尿道",
+    "components": [
+      "FJ3148"
+    ],
+    "english": "Urethra",
+    "id": 19667,
+    "latin": "Urethra",
+    "sourceName": "urethra",
+    "system": "urinary",
+    "ta2": 3425,
+    "termRelation": "exact",
+    "wiki": null
+  },
+  {
+    "chinese": "脑下垂体",
+    "components": [
+      "FJ1796"
+    ],
+    "english": "Pituitary gland",
+    "id": 13889,
+    "latin": "Glandula pituitaria",
+    "sourceName": "pituitary gland",
+    "system": "endocrine",
+    "ta2": 3854,
+    "termRelation": "exact",
+    "wiki": "Q156871"
+  },
+  {
+    "chinese": "松果体",
+    "components": [
+      "FJ1795"
+    ],
+    "english": "Pineal gland",
+    "id": 62033,
+    "latin": "Glandula pinealis",
+    "sourceName": "pineal body",
+    "system": "endocrine",
+    "ta2": 3862,
+    "termRelation": "exact",
+    "wiki": "Q198654"
+  },
+  {
+    "chinese": "肾上腺",
+    "components": [
+      "FJ3129",
+      "FJ3130"
+    ],
+    "english": "Suprarenal gland",
+    "id": 9604,
+    "latin": "Glandula suprarenalis",
+    "sourceName": "adrenal gland",
+    "system": "endocrine",
+    "ta2": 3874,
+    "termRelation": "exact",
+    "wiki": "Q712294"
+  }
+]

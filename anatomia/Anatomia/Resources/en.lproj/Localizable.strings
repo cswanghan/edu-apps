@@ -2,3 +2,11 @@
 "app.medicalDisclaimer" = "For anatomy education and reference only. This app does not provide clinical diagnosis or medical advice.";
 "Privacy policy" = "Privacy policy";
 "Technical support" = "Technical support";
+"atlas.system.skeletal" = "Skeletal";
+"atlas.system.muscular" = "Muscular";
+"atlas.system.circulatory" = "Circulatory";
+"atlas.system.nervous" = "Nervous";
+"atlas.system.respiratory" = "Respiratory";
+"atlas.system.digestive" = "Digestive";
+"atlas.system.urinary" = "Urinary";
+"atlas.system.endocrine" = "Endocrine";

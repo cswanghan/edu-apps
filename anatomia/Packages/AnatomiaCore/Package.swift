@@ -14,7 +14,8 @@ let package = Package(
                 .product(name: "EduSRS", package: "EduCoreKit"),
                 .product(name: "EduStore", package: "EduCoreKit"),
                 .product(name: "EduContent", package: "EduCoreKit"),
-            ]
+            ],
+            resources: [.process("Resources")]
         ),
         .testTarget(name: "AnatomiaCoreTests", dependencies: ["AnatomiaCore"]),
     ]

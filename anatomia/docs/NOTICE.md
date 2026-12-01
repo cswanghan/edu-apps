@@ -12,10 +12,11 @@
 
 ## 2. 医学术语标准基准
 
-本应用所收录的 8 大系统 400 项解剖结构中、英、拉丁三语名称及编码，参照以下国际与国家权威解剖学术语标准进行校对：
+本应用收录 400 个可在图中定位的结构，覆盖八个解剖系统。结构取自 BodyParts3D 的 FMA 记录，TA2 编号与英、拉丁名称来自独立术语条目。
 
 - **Terminologia Anatomica (TA98 / TA2)** — Federative International Programme for Anatomical Terminology (FIPAT), International Federation of Associations of Anatomists (IFAA).
-- **《人体解剖学名词》** — 全国科学技术名词审定委员会审定公布。
+- 中文名称来自可定位到具体 FMA 概念的 [Wikidata CC0 数据](https://www.wikidata.org/wiki/Wikidata:Licensing)及本应用核对的中文解剖术语。保留逐项 FMA 编号和适用的 TA2 编号。
+- FIPAT. *Terminologia Anatomica*. 2nd ed. Federative International Programme for Anatomical Terminology, 2019. 仅引用公有领域中的独立术语及编号。未重新发布 CC BY-ND 的原著、成套编排和注释。
 
 胸椎（TA2 1058）和气管（TA2 3213）的编号与术语依 FIPAT 的独立条目校对。胸部三视图为原创二维示意图。 [FIPAT Part II](https://fipat.library.dal.ca/wp-content/uploads/2020/09/FIPAT-TA2-Part-2.pdf) · [FIPAT Part III](https://cdn.dal.ca/content/dam/dalhousie/pdf/library/FIPAT/TA2/FIPAT-TA2-Part-3.pdf)
 
@@ -52,22 +53,18 @@ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
 
 ---
 
-## 4. 3D 解剖模型资产许可说明（CC-BY-SA 合规条款）
+## 4. BodyParts3D 派生图谱与局部模型
 
-本应用 v1.0 核心 2D 分层矢量图谱数据为原创制作。对于可选加载的局部 3D USDZ 解剖模型（颅骨、心脏、脊柱、手骨等），如源自下列开源解剖模型项目，本应用严格遵守相应的 **Creative Commons Attribution-ShareAlike (CC-BY-SA)** 协议：
+**BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International.**
 
-### 4.1 BodyParts3D / Anatomography
-- **来源**：Database Center for Life Science (DBCLS), University of Tokyo — *BodyParts3D* (`Kevin-Mattheus-Moerman/BodyParts3D` 网格整理仓库)
-- **许可证**：[CC-BY-SA 2.1 Japan](https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en)
-- **合规履行**：
-  - 保留原作者 DBCLS 完整署名；
-  - 凡基于 BodyParts3D 进行减面、坐标系对齐与 USDZ 格式转换的衍生 3D 模型资产，继续以 **CC-BY-SA 2.1 JP** 许可免费向公众开放下载（下载页地址配置于 App 设置页「衍生 3D 模型开放下载」入口）；
-  - 本应用独立编写的 Swift 应用程序源码与 UI 设计属于独立聚合作品，不受数据资产 CC-BY-SA 条款传染。
+- [原始 LSDB Archive 数据](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html) · [官方 CC BY 4.0 许可页](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html) · [2026-11-26 对旧 OBJ 文件头的官方说明](https://dbarchive.biosciencedbc.jp/update_histories/180).
+- [CC BY 4.0 正文](https://creativecommons.org/licenses/by/4.0/). 其适用于这里使用的官方归档数据及本应用发布的网格与轮廓派生素材。
+- 数据版本 `isa_BP3D_4.0_obj_99.zip`，SHA-256 `ac7d9ab0b3d75b4c75445f0f39e3782f309bbb321d2191f449773107ae504793`。原归档及 IS-A/PART-OF 的 FMA–FJ 对照表可在下载页取得。逐项结构和原始网格组件列在本工程的 `scripts/selected_structures.json`。
+- 前、后、右侧的二维轮廓来自同一成年男性参考模型的正交投影。轮廓经过栅格化、矢量化和简化，保留同一原始轴系与可追溯位置。其叠加深度是结构级近似；实际人体存在正常差异。
+- 颅骨、心脏、脊柱、右掌骨的局部 3D 文件按官方 PART-OF 聚合，转换轴向、居中、按最大跨度等比例缩放，并打包为 USDZ。颅骨选取原始聚合中的骨性组件，排除眼球、泪腺、晶状体韧带和舌骨。它们用于观察形态，视图中的缩放比例不用于测量。
+- 原始研究：[Mitsuhashi 等，BodyParts3D: 3D structure database for anatomical concepts](https://doi.org/10.1093/nar/gkn613).
 
-### 4.2 Z-Anatomy（备选模型与命名结构参考）
-- **来源**：`Z-Anatomy/Models-of-human-anatomy` (Z-Anatomy open-source 3D atlas project)
-- **许可证**：[CC-BY-SA 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/)
-- **合规履行**：若使用或改编 Z-Anatomy 的 3D 网格资产，均在对应模型信息卡及设置页标明原作者署名，并将改编后的衍生网格以 CC-BY-SA 4.0 同类许可共享。
+The 400 atlas entries combine published BodyParts3D geometry with separately referenced anatomical terms. The anterior, posterior, and right-lateral outlines are simplified projections derived from the same adult male reference. The four local USDZ files contain reoriented, recentered, uniformly scaled DBCLS meshes. Individual anatomical variation and spatial measurement are outside this reference's intended use.
 
 ---
 

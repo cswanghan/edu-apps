@@ -40,8 +40,8 @@ public struct AnatomyQuizRound: Sendable {
     }
 
     @discardableResult
-    public mutating func submit(_ selection: Int) -> Answer? {
-        guard let target, lastAnswer == nil, choices.contains(selection) else { return nil }
+    public mutating func submit(_ selection: Int, allowed: Set<Int>? = nil) -> Answer? {
+        guard let target, lastAnswer == nil, allowed?.contains(selection) ?? choices.contains(selection) else { return nil }
         let answer = Answer(selection: selection, expected: target)
         lastAnswer = answer
         if answer.isCorrect { correct += 1 }
