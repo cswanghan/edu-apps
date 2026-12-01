@@ -61,3 +61,15 @@
 "Best streak %lld" = "最高连对 %lld 题";
 "Privacy policy" = "隐私政策";
 "Technical support" = "技术支持";
+"Europe · Countries" = "欧洲 · 国家";
+"World · Countries" = "世界 · 国家";
+"Find %@" = "找到%@";
+"Try another country" = "试试另一个国家";
+"Offline world map" = "离线世界地图";
+"Tap the country on the map. Brass dots mark small countries." = "在地图上点选国家。黄铜圆点标记面积较小的国家。";
+"No land at this point. Zoom in and tap again." = "这里没有陆地。请放大地图后重试。";
+"This area is outside the quiz. Try another location." = "这片区域不计入测验。请选择其他位置。";
+"Offline country map unavailable" = "离线国家地图不可用";
+"Country borders are available in the offline atlas in supported regions. Apple Maps is used for mainland China, Chinese provincial-level practice, and when the region cannot be verified." = "离线国家地图仅在支持的地区可用。中国大陆、中国省级行政区练习及地区信息无法核实时使用 Apple 地图。";
+"The offline map uses a generalized 2022 dataset. Disputed areas in the source are ungraded, and the map does not track current territorial control." = "离线地图使用 2022 年的概化数据。数据源所列争议地区不计入测验，地图不反映领土控制现状。";
+"OK" = "好";

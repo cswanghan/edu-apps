@@ -10,6 +10,35 @@ public struct AtlasCoordinate: Equatable, Sendable {
     }
 }
 
+extension AtlasCoordinate {
+    public func greatCircle(to destination: Self) -> [Self] {
+        let start = spherePosition
+        let end = destination.spherePosition
+        let dot = start.x * end.x + start.y * end.y + start.z * end.z
+        guard abs(dot) < 1 - 1e-12 else { return [self, destination] }
+        let angle = acos(dot)
+        let sine = sin(angle)
+
+        let degrees = 180 / Double.pi
+        let segments = 32
+        let intermediate = (1..<segments).map { index in
+            let fraction = Double(index) / Double(segments)
+            let point = start * (sin((1 - fraction) * angle) / sine) + end * (sin(fraction * angle) / sine)
+            return Self(
+                latitude: atan2(point.z, hypot(point.x, point.y)) * degrees,
+                longitude: atan2(point.y, point.x) * degrees
+            )
+        }
+        return [self] + intermediate + [destination]
+    }
+
+    private var spherePosition: SIMD3<Double> {
+        let latitude = latitude * .pi / 180
+        let longitude = longitude * .pi / 180
+        return .init(cos(latitude) * cos(longitude), cos(latitude) * sin(longitude), sin(latitude))
+    }
+}
+
 public struct AtlasPlace: Identifiable, Equatable, Sendable {
     public let id: String
     public let city: String
@@ -82,7 +111,7 @@ public struct CapitalRound: Sendable {
         }
     }
 
-    public mutating func select(_ place: AtlasPlace) {
+    public mutating func select(_ place: AtlasPlace, at coordinate: AtlasCoordinate? = nil) {
         guard let target, answers.contains(place), !isResolved, attemptedIDs.insert(place.id).inserted else {
             return
         }
@@ -95,12 +124,14 @@ public struct CapitalRound: Sendable {
             feedback = .correct
         } else {
             streak = 0
-            let distance = AtlasDistance(from: place.coordinate, to: target.coordinate)
+            let position = coordinate ?? place.coordinate
+            let attempt = AtlasPlace(id: place.id, city: place.city, coordinate: position)
+            let distance = AtlasDistance(from: position, to: target.coordinate)
             if attemptedIDs.count == 1 {
-                feedback = .hint(place, distance)
+                feedback = .hint(attempt, distance)
             } else {
                 missedPlaces.append(target)
-                feedback = .revealed(place, distance)
+                feedback = .revealed(attempt, distance)
             }
         }
     }

@@ -12,12 +12,17 @@ struct CapitalMapView: View {
     @State private var panel: Panel?
     @State private var resetVector = 0
     @State private var reviewing = false
+    @State private var mapNotice: MapNotice?
+    @State private var unavailable = false
+    @State private var pendingUnavailableNotice = false
     @AppStorage("atlasgo.practice-progress-v1") private var progressData = Data()
 
     private enum Panel: String, Identifiable {
         case guide, modes, flagQuiz, mistakes
         var id: Self { self }
     }
+
+    private enum MapNotice { case noLand, ungraded }
 
     private var markers: [AtlasPlace] {
         guard round.answers.count > 6, let target = round.target else { return round.answers.sorted { $0.id < $1.id } }
@@ -29,16 +34,27 @@ struct CapitalMapView: View {
     }
 
     private static func places(for scope: AtlasPracticeScope) -> [AtlasPlace] {
-        let candidates = scope.entries.compactMap(\.point)
+        let candidates = scope.usesCountryBorders ? countryPlaces(for: scope) : scope.entries.compactMap(\.point)
         if candidates.isEmpty, scope == .europeanCapitals {
             return AtlasPlace.europeanCapitals.shuffled()
         }
+        #if DEBUG
+        if scope.usesCountryBorders, let id = ProcessInfo.processInfo.environment["ATLAS_TEST_COUNTRY"],
+           let target = candidates.first(where: { $0.id == id }) {
+            return [target] + candidates.filter { $0.id != id }.prefix(11)
+        }
+        #endif
         return Array(candidates.shuffled().prefix(12))
+    }
+
+    private static func countryPlaces(for scope: AtlasPracticeScope) -> [AtlasPlace] {
+        let ids = Set(scope.entries.map(\.id))
+        return CountryAtlas.offline.places.filter { ids.contains($0.id) }
     }
 
     private static func region(for scope: AtlasPracticeScope) -> MKCoordinateRegion {
         switch scope {
-        case .europeanCapitals:
+        case .europeanCapitals, .europeanCountries:
             MKCoordinateRegion(
                 center: .init(latitude: 51, longitude: 15),
                 span: .init(latitudeDelta: 44, longitudeDelta: 70)
@@ -48,7 +64,7 @@ struct CapitalMapView: View {
                 center: .init(latitude: 34, longitude: 105),
                 span: .init(latitudeDelta: 38, longitudeDelta: 58)
             )
-        case .worldCapitals, .flags:
+        case .worldCapitals, .worldCountries, .flags:
             MKCoordinateRegion(
                 center: .init(latitude: 12, longitude: 0),
                 span: .init(latitudeDelta: 145, longitudeDelta: 345)
@@ -56,28 +72,51 @@ struct CapitalMapView: View {
         }
     }
 
-    private var useOffline: Bool {
+    private var useOffline: Bool { offlineAvailable(for: scope) }
+
+    private func offlineAvailable(for scope: AtlasPracticeScope) -> Bool {
         RegionMapCompliancePolicy.backend(
             storefront: storefront, region: locale.region?.identifier, scope: scope
-        ) == .offlineVectorAtlas && !AtlasCatalog.worldFeatures.isEmpty
+        ) == .offlineVectorAtlas && CountryAtlas.offline.isAvailable
+    }
+
+    private var highlightedCountry: String? {
+        scope.usesCountryBorders && round.isResolved ? round.target?.id : nil
+    }
+
+    @ViewBuilder private var map: some View {
+        if useOffline {
+            offlineMap
+                .id(resetVector)
+        } else {
+            nativeMap
+        }
+    }
+
+    private var offlineMap: some View {
+        let region = Self.region(for: scope)
+        let center = AtlasCoordinate(latitude: region.center.latitude, longitude: region.center.longitude)
+        let initialZoom = scope == .europeanCapitals || scope == .europeanCountries ? 4.25 : 1.0
+        let pins = scope.usesCountryBorders || round.target == nil ? [] : markers
+        let smallPlaces = scope.usesCountryBorders ? CountryAtlas.offline.smallPlaces : []
+        let selection: ((AtlasCoordinate, Double) -> Void)? = scope.usesCountryBorders
+            ? { point, tolerance in selectCountry(point, tolerance: tolerance) } : nil
+        return AtlasVectorMap(
+            center: center,
+            initialZoom: initialZoom,
+            markers: pins,
+            route: route,
+            smallPlaces: smallPlaces,
+            highlightedCountry: highlightedCountry,
+            correct: round.feedback == .correct,
+            onSelect: selection
+        ) { place, number in
+            mapAnswer(place, number: number)
+        }
     }
 
     var body: some View {
-        Group {
-            if useOffline {
-                let region = Self.region(for: scope)
-                AtlasVectorMap(
-                    center: AtlasCoordinate(latitude: region.center.latitude, longitude: region.center.longitude),
-                    initialZoom: scope == .europeanCapitals ? 4.25 : 1,
-                    markers: round.target == nil ? [] : markers,
-                    route: route,
-                    pin: mapAnswer
-                )
-                .id(resetVector)
-            } else {
-                nativeMap
-            }
-        }
+        map
         .safeAreaInset(edge: .top, spacing: 0) {
             question
                 .padding(.horizontal, 16)
@@ -89,12 +128,35 @@ struct CapitalMapView: View {
                 .padding(.bottom, 8)
         }
         .task {
+            #if DEBUG
+            if let simulated = ProcessInfo.processInfo.environment["ATLAS_TEST_STOREFRONT"] {
+                storefront = simulated
+                return
+            }
+            #endif
             storefront = await Storefront.current?.countryCode
             for await current in Storefront.updates {
                 storefront = current.countryCode
             }
         }
-        .sheet(item: $panel) { panel in
+        .onChange(of: useOffline) { _, available in
+            if !available && scope.usesCountryBorders {
+                scope = .worldCapitals
+                resetRound()
+                unavailable = true
+            }
+        }
+        .alert("Offline country map unavailable", isPresented: $unavailable) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Country borders are available in the offline atlas in supported regions. Apple Maps is used for mainland China, Chinese provincial-level practice, and when the region cannot be verified.")
+        }
+        .sheet(item: $panel, onDismiss: {
+            if pendingUnavailableNotice {
+                pendingUnavailableNotice = false
+                unavailable = true
+            }
+        }) { panel in
             NavigationStack {
                 switch panel {
                 case .guide:
@@ -160,6 +222,7 @@ struct CapitalMapView: View {
             Section {
                 if useOffline {
                     Text("Offline map data is from Natural Earth.")
+                    Text("The offline map uses a generalized 2022 dataset. Disputed areas in the source are ungraded, and the map does not track current territorial control.")
                 } else {
                     Text("Geography uses Apple Maps.")
                 }
@@ -187,6 +250,9 @@ struct CapitalMapView: View {
                     Button {
                         if mode == .flags {
                             panel = .flagQuiz
+                        } else if mode.usesCountryBorders && !offlineAvailable(for: mode) {
+                            panel = nil
+                            pendingUnavailableNotice = true
                         } else {
                             scope = mode
                             resetRound()
@@ -236,7 +302,10 @@ struct CapitalMapView: View {
                 }
             } else {
                 ForEach(due, id: \.id) { card in
-                    if let entry = byID[card.id], let point = entry.point {
+                    if card.id.hasPrefix("country-"),
+                       let entry = byID[String(card.id.dropFirst("country-".count))] {
+                        Button(localName(entry)) { startCountryReview(entry) }
+                    } else if let entry = byID[card.id], let point = entry.point {
                         Button(localName(entry)) { startReview(point) }
                     }
                 }
@@ -261,6 +330,8 @@ struct CapitalMapView: View {
     private func scopeTitle(_ scope: AtlasPracticeScope) -> LocalizedStringKey {
         switch scope {
         case .europeanCapitals: "Europe · Capitals"
+        case .europeanCountries: "Europe · Countries"
+        case .worldCountries: "World · Countries"
         case .worldCapitals: "World · Capitals"
         case .chinaProvinces: "China · Provincial-level regions"
         case .flags: "Flags"
@@ -269,11 +340,14 @@ struct CapitalMapView: View {
 
     private func resetRound() {
         reviewing = false
-        round = CapitalRound(places: Self.places(for: scope))
+        mapNotice = nil
+        let places = Self.places(for: scope)
+        round = CapitalRound(places: places, answers: scope.usesCountryBorders ? CountryAtlas.offline.places : nil)
         recenter()
     }
 
     private func startReview(_ target: AtlasPlace) {
+        mapNotice = nil
         scope = target.id.hasPrefix("CN-") ? .chinaProvinces : .worldCapitals
         let distractors = scope.entries.compactMap(\.point)
             .filter { $0.id != target.id }
@@ -287,17 +361,48 @@ struct CapitalMapView: View {
         panel = nil
     }
 
-    private func select(_ place: AtlasPlace) {
+    private func startCountryReview(_ entry: AtlasCatalogEntry) {
+        guard offlineAvailable(for: .worldCountries) else {
+            panel = nil
+            pendingUnavailableNotice = true
+            return
+        }
+        guard let place = CountryAtlas.offline.places.first(where: { $0.id == entry.id }) else { return }
+        scope = .worldCountries
+        reviewing = true
+        mapNotice = nil
+        round = CapitalRound(places: [place], answers: CountryAtlas.offline.places)
+        recenter()
+        panel = nil
+    }
+
+    private func selectCountry(_ coordinate: AtlasCoordinate, tolerance: Double) {
+        guard useOffline, round.target != nil, !round.isResolved else { return }
+        switch CountryAtlas.offline.select(coordinate, markerTolerance: tolerance) {
+        case let .country(id):
+            if let place = round.answers.first(where: { $0.id == id }) {
+                mapNotice = nil
+                select(place, at: coordinate)
+            }
+        case .water:
+            mapNotice = .noLand
+        case .ungraded:
+            mapNotice = .ungraded
+        }
+    }
+
+    private func select(_ place: AtlasPlace, at coordinate: AtlasCoordinate? = nil) {
         guard let target = round.target else { return }
+        let key = scope.usesCountryBorders ? "country-" + target.id : target.id
         let firstTry = round.feedback == nil
-        round.select(place)
+        round.select(place, at: coordinate)
         guard firstTry else { return }
         var progress = progress
         switch round.feedback {
         case .correct:
-            progress.recordFirstTry(id: target.id, streak: round.streak, reviewing: reviewing, now: .now)
+            progress.recordFirstTry(id: key, streak: round.streak, reviewing: reviewing, now: .now)
         case .hint:
-            progress.recordMiss(id: target.id, now: .now)
+            progress.recordMiss(id: key, now: .now)
         default:
             return
         }
@@ -329,9 +434,7 @@ struct CapitalMapView: View {
             .foregroundStyle(AtlasPalette.forest)
 
             if let target = round.target {
-                Text(scope == .chinaProvinces
-                    ? "Find the administrative center of \(country(target))"
-                    : "Find the capital of \(country(target))")
+                Text(prompt(for: target))
                     .font(.system(.title2, design: .serif, weight: .bold))
                     .accessibilityAddTraits(.isHeader)
             } else {
@@ -343,40 +446,61 @@ struct CapitalMapView: View {
         .modifier(AtlasPanel())
     }
 
+    private func prompt(for target: AtlasPlace) -> LocalizedStringKey {
+        if scope.usesCountryBorders { return "Find \(country(target))" }
+        if scope == .chinaProvinces { return "Find the administrative center of \(country(target))" }
+        return "Find the capital of \(country(target))"
+    }
+
+    private func answerName(_ place: AtlasPlace) -> String {
+        scope.usesCountryBorders ? country(place) : city(place)
+    }
+
     private var response: some View {
         VStack(alignment: .leading, spacing: 12) {
             if let target = round.target {
                 VStack(alignment: .leading, spacing: 4) {
                     switch round.feedback {
                     case .correct:
-                        Label(city(target), systemImage: "checkmark.circle.fill")
+                        Label(answerName(target), systemImage: "checkmark.circle.fill")
                             .foregroundStyle(AtlasPalette.emerald)
                         Text("Correct")
                             .font(.subheadline)
                     case let .revealed(_, distance):
-                        Label(city(target), systemImage: "mappin.circle.fill")
+                        Label(answerName(target), systemImage: "mappin.circle.fill")
                             .foregroundStyle(AtlasPalette.forest)
                         Text(distanceLabel(distance))
                             .font(.subheadline)
                     case let .hint(_, distance):
-                        Label("Try another marker", systemImage: "arrow.turn.up.right")
+                        Label(scope.usesCountryBorders ? "Try another country" : "Try another marker", systemImage: "arrow.turn.up.right")
                             .foregroundStyle(AtlasPalette.brick)
                         Text(distanceLabel(distance))
                             .font(.subheadline)
                     case nil:
-                        Text(scope == .chinaProvinces
-                            ? "Tap a numbered administrative center on the map."
-                            : "Tap a numbered capital on the map.")
+                        if scope.usesCountryBorders {
+                            Text("Tap the country on the map. Brass dots mark small countries.")
+                        } else {
+                            Text(scope == .chinaProvinces
+                                ? "Tap a numbered administrative center on the map."
+                                : "Tap a numbered capital on the map.")
+                        }
                     }
                 }
                 .accessibilityElement(children: .combine)
 
+                if let mapNotice {
+                    Text(mapNotice == .noLand
+                         ? "No land at this point. Zoom in and tap again."
+                         : "This area is outside the quiz. Try another location.")
+                        .font(.footnote)
+                }
                 if round.isResolved {
                     Button(round.index + 1 == round.places.count ? "See results" : "Next question") {
+                        mapNotice = nil
                         round.advance()
                     }
                     .buttonStyle(AtlasActionStyle())
-                } else {
+                } else if !scope.usesCountryBorders {
                     HStack(spacing: 0) {
                         ForEach(markers.indices, id: \.self) { index in
                             Button {
@@ -400,7 +524,7 @@ struct CapitalMapView: View {
                 Text("Best streak \(round.bestStreak)")
                     .font(.subheadline.monospacedDigit())
                 if !round.missedPlaces.isEmpty {
-                    Text(round.missedPlaces.map(city).joined(separator: ", "))
+                    Text(round.missedPlaces.map(answerName).joined(separator: ", "))
                         .font(.subheadline)
                 }
                 Button("Practice again", action: resetRound)
@@ -455,7 +579,7 @@ struct CapitalMapView: View {
     }
 
     private func country(_ place: AtlasPlace) -> String {
-        if let entry = scope.entries.first(where: { $0.id == place.id }) {
+        if let entry = (scope.usesCountryBorders ? AtlasCatalog.countries : scope.entries).first(where: { $0.id == place.id }) {
             return localName(entry)
         }
         return locale.localizedString(forRegionCode: place.id) ?? place.id

@@ -38,26 +38,32 @@ public enum AtlasCatalog {
         [AtlasCatalogEntry].self, resource: "china_provinces_34", bundle: .module
     )) ?? []
 
-    public static let worldFeatures: [GeoFeature] = {
-        guard let url = Bundle.module.url(forResource: "world_50m", withExtension: "json"),
+    public static let worldFeatures = geometry(named: "world_50m")
+
+    static func geometry(named resource: String) -> [GeoFeature] {
+        guard let url = Bundle.module.url(forResource: resource, withExtension: "json"),
               let data = try? Data(contentsOf: url, options: .mappedIfSafe)
         else { return [] }
         return (try? GeoJSON.features(from: data)) ?? []
-    }()
+    }
 }
 
 public enum AtlasPracticeScope: String, CaseIterable, Identifiable, Sendable {
     case europeanCapitals
+    case europeanCountries
+    case worldCountries
     case worldCapitals
     case chinaProvinces
     case flags
 
     public var id: Self { self }
 
+    public var usesCountryBorders: Bool { self == .europeanCountries || self == .worldCountries }
+
     public var entries: [AtlasCatalogEntry] {
         switch self {
-        case .europeanCapitals: AtlasCatalog.countries.filter { $0.continent == "Europe" }
-        case .worldCapitals, .flags: AtlasCatalog.countries
+        case .europeanCapitals, .europeanCountries: AtlasCatalog.countries.filter { $0.continent == "Europe" }
+        case .worldCapitals, .worldCountries, .flags: AtlasCatalog.countries
         case .chinaProvinces: AtlasCatalog.provinces
         }
     }

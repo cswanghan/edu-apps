@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Convert Natural Earth public-domain data to the AtlasGo offline collection."""
+"""Convert Natural Earth country names and city positions to the AtlasGo study catalog."""
 import argparse
 import json
 import unicodedata
@@ -97,14 +97,6 @@ def city(record, local_name=None):
         longitude=round(record["longitude"], 4),
     )
 
-def rounded_coordinates(coords):
-    if isinstance(coords[0], (float, int)):
-        return [
-            round(min(180, max(-180, coords[0])), 4),
-            round(min(90, max(-90, coords[1])), 4),
-        ]
-    return [rounded_coordinates(value) for value in coords]
-
 def normalized_name(text):
     return "".join(character for character in unicodedata.normalize("NFKD", text.casefold()) if character.isalnum())
 
@@ -129,8 +121,7 @@ def main():
                 all_points[normalized_name(name)].append(point)
 
     countries = {}
-    geometries = []
-    for country, geometry in rows(args.countries):
+    for country, _ in rows(args.countries):
         code = country["ISO_A2_EH"]
         if code not in CODES or (country["ISO_A2"] == "-99" and country["TYPE"] == "Dependency"):
             continue
@@ -146,17 +137,9 @@ def main():
             id=code, english=country["NAME_EN"], chinese=country["NAME_ZH"],
             continent=country["CONTINENT"], capital=capital,
         )
-        shape = geometry.__geo_interface__
-        geometries.append({
-            "type": "Feature",
-            "id": code,
-            "geometry": {"type": shape["type"], "coordinates": rounded_coordinates(shape["coordinates"])},
-        })
-
     if CODES - countries.keys():
         raise ValueError(f"Missing Natural Earth records: {sorted(CODES - countries.keys())}")
     write("countries_195.json", [countries[code] for code in sorted(CODES)])
-    write("world_50m.json", {"type": "FeatureCollection", "features": geometries})
 
     provinces = []
     for code, english, chinese, center, local_center in PROVINCES:
@@ -175,7 +158,7 @@ def main():
     assert len(provinces) == 34 and len({row["id"] for row in provinces}) == 34
     write("china_provinces_34.json", provinces)
     print(f"{len(countries)} country records, {sum(bool(c['capital']) for c in countries.values())} verified-source capital points, "
-          f"{len(geometries)} geometry features and {len(provinces)} provincial-level records.")
+          f"and {len(provinces)} provincial-level records.")
 
 if __name__ == "__main__":
     main()
