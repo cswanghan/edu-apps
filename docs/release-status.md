@@ -1,25 +1,29 @@
-# EduApps 1.0.0 提审记录
+# EduApps 1.0 发布记录
 
-目标为 10 款 iOS App 的 1.0.0。用户已授权上传、提交审核和正式发布。元物质已设置为审核通过后自动发布，其余草稿的发布方式在正式送审时核对。现有产品计划面向中国大陆与美国，实际 App Store 销售地区、商品可用性和隐私资料在各应用记录中核对。
+## 12 月 1 日商店与构建状态
 
-## App Store Connect
+截至 2026-12-01 09:11 CST，十款均已在 App Store Connect 建档。元物质 1.0.0 已在美国商店公开，新图标随 1.0.1 提交。[美国商店](https://apps.apple.com/us/app/elementa-chemistry/id6841002350)
 
-2026-11-30 23:30（北京时间）已核对 Apple Developer 的 10 个 Bundle ID。下表中的 Apple App ID 来自 App Store Connect 的正式应用记录。此时已验证 7 款建档，1 款提交审核，0 款公开上架。
+十款 iPhone 和 iPad App 均采用展示图对应的 1024 × 1024 原稿。各原稿缩小后与展示图内的可见图案逐像素匹配。已从十个签名分发包中提取并核对系统实际使用的图标。时序使用已提交源码独立导出的校验包，正式候选仍在构建。[图标总览](icon-showcase.png)
 
-| App | Bundle ID / SKU | Apple App ID | 构建与审核进度 |
-| --- | --- | --- | --- |
-| 墨字 InkHanzi | com.hanwang.inkhanzi | 6841003082 | 构建 2 已 VALID；HSK 构建 3 已送达 Apple，等待处理 |
-| 元物质 Elementa | com.hanwang.elementa | 6841002350 | 构建 2 和首个买断商品已提交，Apple 返回 WAITING_FOR_REVIEW |
-| 音标 Phonix | com.hanwang.phonix | 6841008128 | 含 9 段真人示范的构建 3 已 VALID |
-| 图行 AtlasGo | com.hanwang.atlasgo | 6841010428 | 构建 2 已 VALID |
-| 耳界 Earscape | com.hanwang.earscape | 6841010104 | 构建 3 已 VALID 并已选定；买断、月订阅、年订阅与订阅组均已加入审核草稿 |
-| 卡序 CardSeq | com.hanwang.cardseq | 6841010107 | 构建 2 已 VALID |
-| 诗芽 PoemSprout | com.hanwang.poemsprout | 6841017633 | 构建 2 已 VALID，四张双语商店截图均已处理 |
-| 解剖 Anatomia | com.hanwang.anatomia | 待核验 | 已验证本地签名包 |
-| 疾读 Zipp | com.hanwang.zipp | 待核验 | 已验证本地签名包 |
-| 时序 Chrono | com.hanwang.chrono | 待核验 | 已验证本地签名包 |
+每款有 8 个实际操作场景，分别制作简体中文、美国英语及 iPhone、iPad 版本，共 320 张商店海报。Apple 回传的 40 个截图集各有 8 张，逐张核对了顺序、文件校验值及处理状态。[浏览海报](../release/store-gallery/index.html) · [Apple 核验记录](../release/store-gallery/apple-verification.json)
 
-## 工程与提审证据
+| App | Apple ID | 新图标版本（构建号） | Apple 构建状态 | Apple 版本状态 |
+| --- | --- | --- | --- | --- |
+| 墨字 InkHanzi | 6841003082 | 1.0.0（4） | VALID，已选定 | WAITING_FOR_REVIEW |
+| 元物质 Elementa | 6841002350 | 1.0.1（3） | VALID，已选定 | WAITING_FOR_REVIEW |
+| 音标 Phonix | 6841008128 | 1.0.0（4） | VALID，已选定 | WAITING_FOR_REVIEW |
+| 图行 AtlasGo | 6841010428 | 1.0.0（4） | VALID，已选定 | PREPARE_FOR_SUBMISSION |
+| 耳界 Earscape | 6841010104 | 1.0.0（5） | VALID，已选定 | WAITING_FOR_REVIEW |
+| 卡序 CardSeq | 6841010107 | 1.0.0（5） | VALID，已选定 | PREPARE_FOR_SUBMISSION |
+| 诗芽 PoemSprout | 6841017633 | 1.0.0（4） | VALID，已选定 | READY_FOR_REVIEW |
+| 解剖 Anatomia | 6841219485 | 1.0.0（3） | VALID，已选定 | PREPARE_FOR_SUBMISSION |
+| 疾读 Zipp | 6841219216 | 1.0.0（5） | VALID，已选定 | WAITING_FOR_REVIEW |
+| 时序 Chrono | 6841219961 | 1.0.0（3） | 待上传或处理 | PREPARE_FOR_SUBMISSION |
+
+“等待审核”对应 WAITING_FOR_REVIEW。READY_FOR_REVIEW 表示已加入审核草稿，还需正式发送。PREPARE_FOR_SUBMISSION 表示正在准备。
+
+## 11 月 30 日工程与提审记录
 
 - 基线为 Git 提交 e555460。从该提交在独立目录使用 Xcode 27.2 和自动签名归档解剖 Release，实际签名 Team 为 QY29J9ZMPU。此归档用于验证签名流程，最终候选构建另按应用记录核对。
 - 10 款 App 均有独立 1024 × 1024 像素图标和签名分发预检 IPA。已核对 Apple Distribution 签名与 Team、版本 1.0.0（1）、iPhone 和 iPad 设备族、图标及隐私清单。各包路径和 SHA-256 在本地 `.build/release-v1/signed-package-audit.json`。签名预检包基于分别冻结的源码快照，供后续对照和复现。
@@ -27,9 +31,9 @@
 - 待核对每款应用记录的构建号、真实内购商品、生产隐私和支持链接、年龄分级、当期截图、出口合规、审核说明及提交回执。当前各应用的完整 v1 范围以 [开发计划](./DEVELOPMENT_PLAN.md) 与本项目设计文档为准。
 - 本机已发现可用 iPhone / iPad 模拟器。已配对的实体 iPhone 在预检时不可用，麦克风、Pencil 和其他硬件相关用例的真机记录待补。
 
-## 1.0.0 范围核对
+## 11 月 30 日的功能范围核对
 
-| App | 本轮完成 | 完整 1.0.0 待交付 |
+| App | 当时已完成 | 当时待交付 |
 | --- | --- | --- |
 | 墨字 | 9,565 条可追溯离线笔顺、100 个免费基础字、到期复习、A4 字帖、1 至 20 字姓名字帖、HSK 六级的 1,800 个分级字与家长门控 | 小学教材年级映射、Apple Pencil 与 AirPrint 真机验收 |
 | 元物质 | 118 个元素、118 条配平回归、历史与主题设置、溶解性、质量与物质的量换算、变式题和买断 | 等待 Apple 审核，批准后自动发布并核验商店 |
@@ -42,7 +46,7 @@
 | 疾读 | TXT／EPUB 导入、逐词阅读、2 本公版选读共 6 章、理解测验和有效阅读速度 | 20 本公版书目标及双区内容验收 |
 | 时序 | 11 个有来源的双语事件、2 条因果关联、3 道测验、FTS5 离线检索 | 12 个时代、300 个事件、100 条因果关联、36 道测验、24 个历史疆域断面与付费入口 |
 
-## 元物质候选包
+## 元物质首次上架记录
 
 元物质 1.0.0（2）的源代码提交为 `43ae1fd`。Apple Distribution 签名归档使用 Team QY29J9ZMPU，支持 iOS 17.0 起的 iPhone 和 iPad。独立快照的源码清单、分发包及签名审计位于 `.build/release-v1/elementa-distribution-check-policy2/` 和 `.build/release-v1/elementa-policy2-audit.json`。IPA SHA-256 为 `ad093678ac69c96d093e82bfce2ef5b8efe46487da1ca911c84b9f24d9c43bed`。
 
