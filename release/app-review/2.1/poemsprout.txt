@@ -1,0 +1,23 @@
+PoemSprout 1.0.0 (5) for iPhone and iPad
+
+PoemSprout helps primary-school learners and families read and recall classical Chinese poetry. Each poem combines original Chinese text, pinyin, an explanation and a next-line exercise. A parent can check recitation line by line and follow the child's progress in a weekly report. No developer account, demo credentials or external file is required.
+
+Free walkthrough
+
+1. Tap Poems > 20 free > 山行 (Mountain Path). Open Horizontal and enable Pinyin, then switch back to Vertical. Tap Listen to hear the Mandarin system voice. Open Finish the verse and select 霜叶红于二月花 for this poem's prompt. Return to the poem.
+
+2. Open Recite. Mark one or more lines yourself and tap Save this practice. To try optional spoken matching on a supported device, tap Start on-device listening, grant Speech Recognition and microphone access, recite the lines, then Stop and check. Review the marked lines before saving. Recognition requires the device's local Mandarin speech support. Manual marking works even if that support or permission is unavailable. Open Weekly report to see the saved practice.
+
+3. Open Verse Relay. The spring theme (春) is free. Choose Play together to take turns on one device, or Play the app. Tap a suggested line or type a line from the poem collection.
+
+Purchases
+
+4. Tap Poems > Curriculum list and search for 长歌行 (Chang Ge Xing). Tap the locked poem. An adult must solve the displayed multiplication question and tap Continue to reach PoemSprout Plus. Select any one offer in Apple's sandbox. Monthly and yearly auto-renewable subscriptions and the lifetime non-consumable grant the same access. Reopen 长歌行 and read the opening line 青青园中葵. The other 135 poems are now available in addition to the 20 free poems.
+
+5. In Verse Relay, select another theme such as 月 (moon). All six themes are unlocked. In Weekly report choose Save the weekly report as PDF, complete the parent check and choose a Files destination. Weekly report > Restore purchases uses the same Apple test account. Export, purchases, restores and outward links require adult action.
+
+Services, privacy and sources
+
+The Chinese and US storefronts have the same study content and entitlements. The controls support English and Simplified Chinese. The poems and speech are in Mandarin Chinese. Apple AVFoundation supplies synthesized narration. Apple Speech runs with on-device recognition required. The app does not save or transmit recordings or transcripts. Local progress and review dates are retained. Verse Relay accepts private answers checked against a bundled index. The app has no public posts, networked players, ads or analytics. Apple StoreKit 2 handles purchases and local prices.
+
+The 155 public-domain poems include 75 titles from the 2022 Chinese primary curriculum recommendations and 80 additional readings selected by the developer. Each poem identifies its source collection. The project wrote the glosses and exercises. Settings > Licenses includes credits for 62 digital transcriptions from chinese-poetry (MIT) and the pypinyin 0.55.0 build tool/data (MIT). Source collections and license details are available at https://github.com/chinese-poetry/chinese-poetry and https://github.com/mozillazg/python-pinyin.

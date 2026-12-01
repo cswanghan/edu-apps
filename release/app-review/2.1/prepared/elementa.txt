@@ -1,0 +1,12 @@
+Elementa 1.0.1 (3) is a chemistry study workbench for students and teachers. Learners balance an equation, check conservation and use periodic-table data and calculators to understand the result.
+
+This update refreshes the app icon. 1. Launch the app without signing in. In Equations, open Examples or Recent equations, select Fe2O3 + CO → Fe + CO2, then tap Balance equation. Check the coefficients and conservation totals.
+2. Switch to Periodic table and search for 26 to open the iron entry.
+3. Open the calculators from the workspace and select molar mass. Enter CuSO4·5H2O to view the compound and its mass breakdown.
+4. Open the solubility view and the quiz menu from the workspace. The free experience has a limited solubility preview and daily quiz.
+5. Open Settings and the Pro purchase view to reach the single lifetime purchase and Restore Purchases controls. The App Store product identifier is com.hanwang.elementa.pro.lifetime.
+6. There is no demo account or special hardware requirement. The iPhone and iPad views use the same local content and calculation engine.
+
+After a sandbox purchase, return to the equation result to view Pro's balancing steps and to the solubility view to explore the expanded table. StoreKit 2 handles the one-time purchase, local price and restoration. There is no developer checkout, hosted AI service or public content feed. The equation solver, periodic table, solubility calculations and quizzes use bundled data and on-device calculations. Learning content and entitlements are the same in the supported US and mainland China storefronts.
+
+Open Settings > Open-source licenses for data references. Standard atomic weights are checked against CIAAW, and other factual data against PubChem and NIST. The balancing algorithm and practice questions were written for the app. Elementa is an educational reference. Source references include https://ciaaw.org/abridged-atomic-weights.htm and https://pubchem.ncbi.nlm.nih.gov/periodic-table/ .

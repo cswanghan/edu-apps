@@ -1,0 +1,11 @@
+Phonix 1.0.0 (4) helps students and teachers of English connect a sound with its articulation, compare two accents, and practise hearing and producing the contrast. No sign-in, external files or study account is needed.
+
+From the main sound catalogue, pick GA and open /ɪ/ to hear the General American recording of “English” in the first lesson step. Pick RP and open /ɪ/ to hear “ship” in a near-RP sentence from the University of Liverpool ARU corpus. Each panel identifies the recording. These recordings are bundled and play offline. Other example words, minimal-pair prompts, and the compare-with-your-voice reference use on-device speech synthesis. The microphone prompt appears when the reviewer taps the recording control in the fourth step.
+
+General American single-word recordings cover “English”, “I”, “thin”, “this”, and “tree”. The four British recordings demonstrate “ship”, “thin”, “this”, and “tree” in context. The source recordings, rights statements, and original ARU list and sentence identifiers are linked in the licenses page.
+
+To review the lifetime unlock, tap the gear in the catalog and open Phonix Pro. Purchase and Restore are available on the same page. No account is required.
+
+For the review walkthrough, use the fourth lesson step to record a short sample, stop and replay it beside the reference. Use your own voice in the test. Recordings remain on the device. There is no public gallery, speech-upload or account service. The app uses Apple AVFoundation for playback, synthesis and microphone input. Apple StoreKit 2 supplies the lifetime purchase, localized price and restoration. After a sandbox purchase, return to the catalogue and open a previously locked lesson. The GA and RP learning materials and the unlock are the same across supported storefronts.
+
+The app's articulation drawings are original. Settings includes source-by-source credits. Five American word recordings are public domain or CC0 (Muke Tever and Dabblequeen, Wikimedia Commons). The four near-RP clips from speaker ID01 of the University of Liverpool ARU Speech Corpus are distributed under CC BY 3.0. The authors are Carl Hopkins, Simone Graetzer and Gary Seiffert; the bundled audio was converted to AAC. Archive and rights: https://datacat.liverpool.ac.uk/681/ .

@@ -1,0 +1,23 @@
+InkHanzi 1.0.0 (4) for iPhone and iPad
+
+InkHanzi teaches children and other learners how to write Chinese characters stroke by stroke. It compares the starting point, direction and shape of each finger-drawn stroke against a local reference, schedules review and makes printable practice sheets. No developer account, demo credentials, stylus, printer or external file is required to review it.
+
+Free walkthrough
+
+1. On Today, tap Practise beside a character. Tap Show stroke order and follow the red start point with a finger. Finish the strokes in order, choose a review rating and tap Save practice. Open Progress to see the entry. The speaker button pronounces the character using Apple's Mandarin system voice.
+
+2. In Today > Preview today's copybook, change the writing grid or column count. Choose Save PDF, answer the displayed parent multiplication question and choose a Files destination. The free daily copybook allows one export per day.
+
+3. Open Copybook to search the 9,565-entry offline archive by character or pinyin. The 100 basic characters are free to practise. In Copybook > HSK levels 1–6 > Level 1, try 爱, 八 or 爸. These are the three free samples for the HSK course. Tap a different locked course character to see the upgrade path.
+
+Purchases
+
+4. Open Progress > Settings > InkHanzi Plus and answer the multiplication question shown. There is no fixed PIN. All three products are one-time StoreKit 2 non-consumables. Use the Apple sandbox purchase sheet and Restore purchases with the same Apple test account. Use separate fresh sandbox accounts if comparing the individual packs with Plus.
+
+• HSK pack (com.hanwang.inkhanzi.pack.hsk). Open Copybook > HSK levels 1–6, select any level, practise its characters and preview or export the course sheet. There are 300 characters per level, 1,800 total.
+• Custom Copybook (com.hanwang.inkhanzi.pack.custom_name). Expand Copybook > Custom copybook, paste 山水, tap Prepare practice, then select a character or Preview custom PDF. The tool accepts 1–20 supported characters.
+• InkHanzi Plus (com.hanwang.inkhanzi.pro.lifetime). Includes both packs, practice throughout the supported archive and unlimited daily-copybook exports.
+
+The same content and purchase paths are used in the Chinese and US storefronts. The interface supports English and Simplified Chinese. Stroke evaluation and review history run on the device. Apple handles StoreKit, speech synthesis, PDF preview, saving and optional printing. A custom name stays in memory. Saving practice records the individual character, score and date. Exported PDFs contain the characters the adult selected. There are no public profiles, content-sharing feed, ads or analytics.
+
+Progress > Settings > Open-source licenses and Arphic Public License provide the data notices. The 9,565 stroke geometries come from Hanzi Writer Data 2.0.1 / Make Me a Hanzi under the Arphic Public License. The licensed database can be exported from Settings after the parent check. HSK groupings follow GF 0025–2021 with MIT-licensed transcription. The app contains no textbook pages. Sources are https://github.com/chanind/hanzi-writer-data and https://github.com/ivankra/hsk30.

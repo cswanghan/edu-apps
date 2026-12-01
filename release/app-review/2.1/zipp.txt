@@ -1,0 +1,21 @@
+Zipp 1.0.0 (5) for iPhone and iPad
+
+Zipp helps English and Chinese readers practise pacing and check whether they understood what they read. It displays successive words or Chinese phrases at a fixed point, measures reading time and combines measured speed with quiz accuracy. No developer account, demo credentials or external equipment are required.
+
+Free walkthrough
+
+1. On Bookshelf > All, scroll to Short practice > The Wind and the Sun. Tap Full passage to see the source text, then Done. Adjust the WPM with + or − and tap Play. Tap the reading area to pause. Finish the passage, answer the three comprehension questions and tap View results. Return to Bookshelf > Reading history to see the result. Free readers can use 150–350 WPM and see their three most recent records.
+
+2. On Bookshelf > English, select Alice’s Adventures in Wonderland > Down the Rabbit-Hole. Three of the 20 bundled works are free, with three selections per work. There are 60 selected passages across the full collection, plus two separate short exercises. Each bundled selection has authored questions.
+
+Purchases and import
+
+3. On Bookshelf, open Reading settings > Zipp Pro. Monthly and yearly auto-renewable subscriptions and a lifetime non-consumable grant the same features. To verify, purchase any one in Apple's sandbox. Open Pride and Prejudice, a previously locked work. In its reader, increase speed above 350 WPM (maximum 1,000). Reading history now offers all saved sessions and trend charts. For a returning sandbox purchaser, use Restore purchases on the Zipp Pro screen with the same Apple test account.
+
+4. To try personal documents with Pro, save a UTF-8 plain-text file named Reading-test.txt in Files containing “The rain stopped at noon. Two sparrows landed on the wet garden gate.” Tap + (Import TXT or EPUB) on Bookshelf and choose the file. Open Imported > Reading-test and select its passage. DRM-free EPUB also works. Imported documents support paced reading and timing. Their text does not acquire authored quizzes. Long-press the imported title to remove the local copy.
+
+Services, privacy and rights
+
+The Chinese and US storefronts use the same reader and library. The interface supports English and Simplified Chinese. StoreKit 2 provides local prices, purchases and restores. Reading, tokenization (Apple NaturalLanguage), document parsing, pacing and history (Apple Charts) run on the device. A Files provider can download a selected cloud file. The developer receives neither manuscripts nor reading records. The app has no public uploads, feeds, messaging, ads or analytics.
+
+Reading settings > Licenses lists each work, author or translator, edition and public-domain source for the US and China. Examples include Lewis Carroll’s 1865 Alice (Project Gutenberg ebook 11) and O. Henry’s The Four Million (1906, ebook 2776). We wrote the comprehension exercises. The edition list and credits ship in the app. Source catalogues and terms are available at https://www.gutenberg.org/ebooks/11 and https://www.gutenberg.org/policy/license.html.

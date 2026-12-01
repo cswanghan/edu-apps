@@ -1,0 +1,83 @@
+{
+  "verifiedAt": "2026-12-01T13:37:24.392882+08:00",
+  "guideline": "2.1 - Information Needed - New App Submission",
+  "apps": [
+    {
+      "app": "inkhanzi",
+      "versionId": "a1e1a7aa-5cb0-431c-b4da-48df8a076ba4",
+      "notesSha256": "6e8b77570e3f8080129bc214b6fb2a4a307510f7c834b7270c9ed55f4a9b5925",
+      "notesCharacters": 3175,
+      "appleAttachments": [
+        {
+          "file": "inkhanzi-content-rights.zip",
+          "id": "1d435180-a8ac-458c-b0cb-f6b60caf04e8",
+          "state": "COMPLETE",
+          "sourceFileChecksum": "7f618260519b392a53628919e83d3c9c"
+        }
+      ]
+    },
+    {
+      "app": "atlasgo",
+      "versionId": "7a81ca34-efb6-4a92-99f7-d2987bda3178",
+      "notesSha256": "c2b57eeab2a89a5b9c87542ad3cc4d756f30184054e5b2e7a77242de7165aff0",
+      "notesCharacters": 2034,
+      "appleAttachments": [
+        {
+          "file": "atlasgo-content-rights.pdf",
+          "id": "6363ccb5-3808-40d5-9308-1d264b85d4be",
+          "state": "COMPLETE",
+          "sourceFileChecksum": "b73d7dc58d0bbd7fd78a770fa8a1bfed"
+        }
+      ]
+    },
+    {
+      "app": "earscape",
+      "versionId": "fc48ee38-2b51-407f-931f-8ee52abe1b2f",
+      "notesSha256": "146c9c28ed7449a86c4840ffd19ec693caf1bb38751c4b525a97ad7e6ddb470f",
+      "notesCharacters": 2468,
+      "appleAttachments": []
+    },
+    {
+      "app": "poemsprout",
+      "versionId": "0020f2a2-57a7-4e42-8e66-7845d51508a0",
+      "notesSha256": "7c9f065541abe6422a1baea70622719f22219cf9c60c3b1477592c378fd7c7fc",
+      "notesCharacters": 3252,
+      "appleAttachments": [
+        {
+          "file": "poemsprout-content-rights.zip",
+          "id": "deddbac5-c5ad-4d2f-aa7e-c79dda15eb48",
+          "state": "COMPLETE",
+          "sourceFileChecksum": "245cc5b887955edf7afcd67cf23f2a9a"
+        }
+      ]
+    },
+    {
+      "app": "anatomia",
+      "versionId": "d1822b84-6069-4c87-9e99-14ffd69402d6",
+      "notesSha256": "5af193b932fe6dfa69f208942428d6ce0e668b021a891c5009005691347ad740",
+      "notesCharacters": 2614,
+      "appleAttachments": [
+        {
+          "file": "anatomia-content-rights.pdf",
+          "id": "ef5d8b20-fc71-4ea6-8e37-39a08c464017",
+          "state": "COMPLETE",
+          "sourceFileChecksum": "c788e08db26fc01b46e85fc07593bd9d"
+        }
+      ]
+    },
+    {
+      "app": "zipp",
+      "versionId": "395b9123-c885-4979-bcb8-5a3cc7899ae5",
+      "notesSha256": "e1e2088e8b9c15b8b734b1469e7ce5677b9180bed46c9fcf7ca550532b91b307",
+      "notesCharacters": 3054,
+      "appleAttachments": [
+        {
+          "file": "zipp-content-rights.zip",
+          "id": "e6730f68-2633-4789-8061-d5a620c3eeaa",
+          "state": "COMPLETE",
+          "sourceFileChecksum": "93eeae23e02c92ecc6785c89bfbc3c20"
+        }
+      ]
+    }
+  ]
+}
