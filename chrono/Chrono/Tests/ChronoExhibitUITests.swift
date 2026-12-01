@@ -91,9 +91,17 @@ final class ChronoExhibitUITests: XCTestCase {
         let atlas = app.buttons["Historical outlines"]
         XCTAssertTrue(atlas.waitForExistence(timeout: 10))
         atlas.tap()
-        let ming = app.buttons.containing(.staticText, identifier: "Great Ming").firstMatch
-        if !ming.isHittable { app.swipeUp() }
-        XCTAssertTrue(ming.waitForExistence(timeout: 5))
+        let gallery = app.navigationBars["Historical outlines"]
+        XCTAssertTrue(gallery.waitForExistence(timeout: 5))
+        let list = app.collectionViews.firstMatch
+        XCTAssertTrue(list.waitForExistence(timeout: 5))
+        let ming = list.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Great Ming")).firstMatch
+        for _ in 0..<4 where !ming.isHittable {
+            let start = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
+            let end = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35))
+            start.press(forDuration: 0.05, thenDragTo: end)
+        }
+        XCTAssertTrue(ming.isHittable)
         ming.tap()
         XCTAssertTrue(atlas.waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts.matching(NSPredicate(format: "label == %@", "1453")).firstMatch.exists)

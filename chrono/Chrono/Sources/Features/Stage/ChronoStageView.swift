@@ -138,6 +138,16 @@ struct ChronoStageView: View {
             .foregroundStyle(ChronoPalette.bronze)
             .accessibilityLabel("Browse eras")
             Button {
+                panel = .territories
+            } label: {
+                Image(systemName: "map")
+                    .frame(width: 44, height: 44)
+                    .contentShape(.rect)
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(ChronoPalette.bronze)
+            .accessibilityLabel("Historical outlines")
+            Button {
                 panel = .search
             } label: {
                 Image(systemName: "magnifyingglass")
@@ -202,19 +212,7 @@ struct ChronoStageView: View {
             .padding(12)
             .allowsHitTesting(false)
         }
-        .overlay(alignment: .topLeading) {
-            Button {
-                panel = .territories
-            } label: {
-                Label("Historical outlines", systemImage: "map")
-                    .font(.caption.weight(.medium))
-                    .padding(.horizontal, 8)
-                    .frame(minHeight: 44)
-            }
-            .buttonStyle(.plain)
-            .foregroundStyle(ChronoPalette.bronze)
-            .padding(4)
-        }
+
     }
 
     private var timeline: some View {
