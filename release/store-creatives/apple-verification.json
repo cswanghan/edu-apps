@@ -1,0 +1,185 @@
+{
+  "verified": "2026-12-01T10:54:24+08:00",
+  "assetLibraryImages": [
+    {
+      "app": "anatomia",
+      "appleAppId": "6841219485",
+      "file": "anatomia.png",
+      "sha256": "b0dd90c475d8f5e956f854e83a028db4a095aee44a5b538dcbae19d2d6c354da",
+      "assetId": "46c00019-7c4b-899d-800f-2efe01d35d0b",
+      "applePreviewDimensions": [
+        5244,
+        2950
+      ],
+      "appleCompatiblePlacements": [
+        "PRODUCT_PAGE_HEADER_ASSET",
+        "APP_STORE_SEARCH_RESULTS_ASSET"
+      ],
+      "appleVerifiedParts": 3,
+      "stateAtVerification": "PREPARE_FOR_SUBMISSION"
+    },
+    {
+      "app": "atlasgo",
+      "appleAppId": "6841010428",
+      "file": "atlasgo.png",
+      "sha256": "7dc794b8fa16646cab540118493c477e62c33dc6a237d5523d151b429f254e81",
+      "assetId": "3f800019-7c18-88fc-8011-d56ce6ee2c84",
+      "applePreviewDimensions": [
+        5244,
+        2950
+      ],
+      "appleCompatiblePlacements": [
+        "PRODUCT_PAGE_HEADER_ASSET",
+        "APP_STORE_SEARCH_RESULTS_ASSET"
+      ],
+      "appleVerifiedParts": 5,
+      "stateAtVerification": "PREPARE_FOR_SUBMISSION"
+    },
+    {
+      "app": "cardseq",
+      "appleAppId": "6841010107",
+      "file": "cardseq.png",
+      "sha256": "fb37929adc941d4f5c2b44d77e86b88796d11cd636e5b1ca54ec27cde155b891",
+      "assetId": "61000019-7c18-87bb-802b-7ea3f811002b",
+      "applePreviewDimensions": [
+        5244,
+        2950
+      ],
+      "appleCompatiblePlacements": [
+        "PRODUCT_PAGE_HEADER_ASSET",
+        "APP_STORE_SEARCH_RESULTS_ASSET"
+      ],
+      "appleVerifiedParts": 3,
+      "stateAtVerification": "PREPARE_FOR_SUBMISSION"
+    },
+    {
+      "app": "chrono",
+      "appleAppId": "6841219961",
+      "file": "chrono.png",
+      "sha256": "2e439097d8b43423d319d5703b578d1b94423102d43aaa6e8efcf2ade9dcd9ca",
+      "assetId": "63400019-7c4b-8b79-802c-7fd81d31d1ca",
+      "applePreviewDimensions": [
+        5244,
+        2950
+      ],
+      "appleCompatiblePlacements": [
+        "PRODUCT_PAGE_HEADER_ASSET",
+        "APP_STORE_SEARCH_RESULTS_ASSET"
+      ],
+      "appleVerifiedParts": 3,
+      "stateAtVerification": "PREPARE_FOR_SUBMISSION"
+    },
+    {
+      "app": "earscape",
+      "appleAppId": "6841010104",
+      "file": "earscape.png",
+      "sha256": "4bb3022501b28f6ddeb9d3c3b8499b3741a190ea8da4bb830fe66f944fbdfa9b",
+      "assetId": "cb400019-7c18-87b8-8021-5dd4ed72c766",
+      "applePreviewDimensions": [
+        5244,
+        2950
+      ],
+      "appleCompatiblePlacements": [
+        "PRODUCT_PAGE_HEADER_ASSET",
+        "APP_STORE_SEARCH_RESULTS_ASSET"
+      ],
+      "appleVerifiedParts": 3,
+      "stateAtVerification": "PREPARE_FOR_SUBMISSION"
+    },
+    {
+      "app": "elementa",
+      "appleAppId": "6841002350",
+      "file": "elementa.png",
+      "sha256": "2f933ef6a43ae1a74fa16eada8c6b80e8acc31ad5947c0aee002fe46b26f2b35",
+      "assetId": "2b000019-7c16-896e-8019-f3c1d3e7ceaa",
+      "applePreviewDimensions": [
+        5244,
+        2950
+      ],
+      "appleCompatiblePlacements": [
+        "PRODUCT_PAGE_HEADER_ASSET",
+        "APP_STORE_SEARCH_RESULTS_ASSET"
+      ],
+      "appleVerifiedParts": 3,
+      "stateAtVerification": "WAITING_FOR_REVIEW"
+    },
+    {
+      "app": "inkhanzi",
+      "appleAppId": "6841003082",
+      "file": "inkhanzi.png",
+      "sha256": "cfb00d449502d5592104b0ddc9ee849ed32e6ecac35f1d845f1ebb91ff47e9ed",
+      "assetId": "8a800019-7c16-8c4a-803d-ab1d5be2de2a",
+      "applePreviewDimensions": [
+        5244,
+        2950
+      ],
+      "appleCompatiblePlacements": [
+        "PRODUCT_PAGE_HEADER_ASSET",
+        "APP_STORE_SEARCH_RESULTS_ASSET"
+      ],
+      "appleVerifiedParts": 3,
+      "stateAtVerification": "PREPARE_FOR_SUBMISSION"
+    },
+    {
+      "app": "phonix",
+      "appleAppId": "6841008128",
+      "file": "phonix.png",
+      "sha256": "c0644ae2f1c3d1aae32e8fa03380b20627238b64845d3027067e889bddf1c962",
+      "assetId": "96800019-7c18-8000-8024-035c306268fb",
+      "applePreviewDimensions": [
+        5244,
+        2950
+      ],
+      "appleCompatiblePlacements": [
+        "PRODUCT_PAGE_HEADER_ASSET",
+        "APP_STORE_SEARCH_RESULTS_ASSET"
+      ],
+      "appleVerifiedParts": 4,
+      "stateAtVerification": "PREPARE_FOR_SUBMISSION"
+    },
+    {
+      "app": "poemsprout",
+      "appleAppId": "6841017633",
+      "file": "poemsprout.png",
+      "sha256": "672509afbfe6632cc45ec6a52348889cce8d2588a57da535d35321f32d3b4f34",
+      "assetId": "04000019-7c1a-8521-800e-d63b47616c0c",
+      "applePreviewDimensions": [
+        5244,
+        2950
+      ],
+      "appleCompatiblePlacements": [
+        "PRODUCT_PAGE_HEADER_ASSET",
+        "APP_STORE_SEARCH_RESULTS_ASSET"
+      ],
+      "appleVerifiedParts": 3,
+      "stateAtVerification": "PREPARE_FOR_SUBMISSION"
+    },
+    {
+      "app": "zipp",
+      "appleAppId": "6841219216",
+      "file": "zipp.png",
+      "sha256": "13e9e1041ecb7310b718bb294b21163bcb5eb392d4988c27ef9bdc3096fd10f0",
+      "assetId": "a8400019-7c4b-8890-8000-0f54ee42fd39",
+      "applePreviewDimensions": [
+        5244,
+        2950
+      ],
+      "appleCompatiblePlacements": [
+        "PRODUCT_PAGE_HEADER_ASSET",
+        "APP_STORE_SEARCH_RESULTS_ASSET"
+      ],
+      "appleVerifiedParts": 2,
+      "stateAtVerification": "PREPARE_FOR_SUBMISSION"
+    }
+  ],
+  "separateSubmissions": [
+    {
+      "app": "elementa",
+      "reviewSubmission": "bdba79bb-33bc-4b06-b4be-49e848733587",
+      "image": "2b000019-7c16-896e-8019-f3c1d3e7ceaa",
+      "imageState": "WAITING_FOR_REVIEW",
+      "submissionState": "WAITING_FOR_REVIEW",
+      "submittedDate": "2026-12-01T02:52:22.128Z"
+    }
+  ]
+}
